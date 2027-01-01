@@ -1,11 +1,9 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-sys.path.insert(0, casa.memoria())   # a memória (guarda, aprende…) mora em memoria/ (12/12)
 # B3 · AS FERRAMENTAS NA CONVERSA — CONSULTAR, NÃO DECORAR (work/esbocos/cerebro-final/ESBOCO.md, dono 08/12: "vamos começar").
 # O robô pensa; se precisa de um FATO que não está na pergunta, ele pede {"consulta": {"onde": "<ferramenta>", "busca": "<o quê>"}};
 # o código faz a consulta e pergunta de novo com o que achou (no máximo MAX_CONSULTAS por mensagem). Tudo SÓ LEITURA. Uma lista só,
 # na casa da Stella. O que a consulta não acha volta como "não achei" — e ele diz que não sabe.
-import os, re, json, glob, subprocess
-sys.path.insert(0, casa.cerebro())   # o intelecto e a escada, ao lado
+import os, re, json, glob, subprocess, time
 MAX_CONSULTAS = 2
 LONGAS = {'pesquisar_na_internet': 3000}   # a que traz mais do que uma consulta comum: o que LEU e VIU em três páginas (29/12)
 TAM = 1500   # o que uma consulta devolve, no máximo (a pergunta continua curta) — a RECEITA (as mãos com passos) volta inteira: ela é a resposta (programa.SAIDA)
@@ -13,7 +11,7 @@ R = casa.raiz()
 
 
 def _memoria(busca, robo):
-    sys.path.insert(0, casa.memoria()); import indice
+    import indice
     A = indice.busca(busca or '', n=4)
     return '\n'.join('- %s:%s — %s%s' % (x['arq'], x['linha'], re.sub(r'\s+', ' ', x['texto'])[:330], ' (%s)' % x['aviso'] if x.get('aviso') else '') for x in A)
 
@@ -30,7 +28,7 @@ def _girias(busca, robo):
 
 
 def _casos(busca, robo):
-    import aprende; return aprende.para_o_cerebro(robo, busca or '', quem='dono')   # a consulta é ferramenta do DONO: só a conversa com o carimbo dele chega às ferramentas (vigia.atende)
+    import aprende; return aprende.para_o_cerebro(robo, busca or '', quem='dono')   # a consulta é ferramenta do DONO: só a conversa com o carimbo dele chega às ferramentas (caminho_da_fala.atende)
 
 
 # O STATUS DO TIME (B3 · R1 da recepção, 06/12: consultar em vez de inventar — veio do consulta.py, 13/12): o docs/STATUS.md que o
@@ -114,7 +112,7 @@ def _confere_tela(busca, robo, quem=None):   # quem: as mãos de quem pediu (a m
     (motor/compara.py: peça por peça, posição, tamanho, cor, letra, ícone) — NO APARELHO DE UM OLHO (maos/aparelho.confere, o corpo único
     dos olhos, 15/12): a câmera dele mostra a conferência ao vivo e o olho fica parado no defeito. Só o escuro. Só olha. Uns 20 s."""
     if not retratos(busca): return ''
-    sys.path[:0] = [casa.maos(), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
+    import aparelho
     return aparelho.pede(casa.OLHOS_TODOS[0], {'faz': 'confere', 'tela': busca})   # a conferência roda no navegador do PC, uma por vez: a 1ª câmera (28/12: os olhos sem nome)
 
 
@@ -181,12 +179,12 @@ def _maos(busca, robo, quem=None, passos=None):
     da frase de agora (a tela, o botão); o que o corpo VIU (a foto, a tela) vai no balão. Sem passos, o de sempre: os alvos que a frase
     nomeia, em ordem (até 4), e a FOTO, se a frase a pede ("vai na tela de Clientes e tira uma foto": até 26/12 ele ia, e a foto ficava para a sessão)."""
     if not quem: return ''
-    sys.path[:0] = [casa.maos(), casa.robo('argus', 'motor'), casa.kit(), casa.central()]; import aparelho
+    import aparelho
     from fonte import caminhos, programa
     resto = _ditas(busca); feitos = []; usadas = []
     telas = sorted(caminhos.mapa().values(), key=lambda v: -len(caminhos._n(v['tela'])))
-    if passos:   # os passos, um de cada vez, conferidos (vigia.executa: o mesmo dos vários passos — para no primeiro que não deu e conta onde)
-        import vigia; marcas, leu = [], []
+    if passos:   # os passos, um de cada vez, conferidos (aparelho.executa: para no primeiro que não deu e conta onde)
+        marcas, leu = [], []
         def um(g):
             nonlocal resto
             g = dict(g); usou = None
@@ -212,7 +210,7 @@ def _maos(busca, robo, quem=None, passos=None):
                 if m: marcas.append(m)
                 return 'vi a tela' if g.get('faz') in ('olha', 've_dono') else 'tirei a foto'
             return str(r)
-        fala, deu, F = vigia.executa(passos, um)
+        fala, deu, F = aparelho.executa(passos, um)
         if not deu: return 'não achei como fazer agora: ' + fala   # não deu: quem decide é a conversa (pede_stella._segue_a_memoria)
         return ' '.join(marcas[:1] + ['\n'.join(leu) if leu else '; '.join(str(r) for _, r in F)])   # a marca na frente: o corte do tamanho nunca a parte · leu algo: a resposta é o que leu
     for _ in range(4):   # até 4 gestos numa frase (o mesmo teto dos vários passos)
@@ -272,7 +270,7 @@ def _andamento(busca, robo):
                    {'pronto': 'deu certo', 'erro': 'parou com erro', 'parado': 'foi parado'}.get(m.group(4), m.group(4)), (': ' + o_que) if o_que else ''))
         if len(fim) >= 5: break
     try:   # o estudo da folha (central/estuda.folha: o mesmo estado dos Controles da Stella)
-        sys.path.insert(0, casa.central()); import estuda; e = estuda.folha(casa.pc_central())
+        import estuda; e = estuda.folha(casa.pc_central())
         if e.get('estado') == 'estudando': agora.append('agora a Stella estuda a folha, desde %s' % str(e.get('em'))[11:16])
         elif e.get('resumo'): fim.insert(0, 'o último estudo da Stella terminou às %s: %s' % (str(e.get('em'))[11:16], json.loads(e['resumo']).get('conta') or 'nada para estudar'))
     except Exception: pass
@@ -300,7 +298,7 @@ def _estudos(faz):
     Só no PC (é lá que se estuda); só com as mãos do dono (quem)."""
     def f(busca, robo, quem=None):
         if not quem: return ''
-        sys.path.insert(0, casa.central()); import estuda; CX = casa.pc_central()
+        import estuda; CX = casa.pc_central()
         if not os.path.isdir(CX): return 'os estudos são no PC, e daqui (a nuvem) não os ligo'
         e = estuda.folha(CX).get('estado') or 'parado'
         if faz == 'estudar':
@@ -319,7 +317,7 @@ def _estudos(faz):
 def _foto_do_boletim(busca, robo, quem=None):
     """as notas dela, no balão (cerebro/livre.fotografa_o_boletim). Só o dono pede (quem)."""
     if not quem: return ''
-    sys.path.insert(0, casa.central()); import livre; return livre.fotografa_o_boletim()
+    import livre; return livre.fotografa_o_boletim()
 
 
 def _parar_trabalho(busca, robo, quem=None):
@@ -329,7 +327,7 @@ def _parar_trabalho(busca, robo, quem=None):
     import intelecto; de = intelecto.para_quem(); de = [str(x).lower() for x in ((robo,) if de is None else de)]
     T = sys.modules.get('trabalho'); saiu, segue = T.para_tudo(de) if T else ([], [])
     diz = lambda L: ' e '.join('%s ("%s")' % (casa.o_a(q), o[:80]) for q, o in L)
-    sys.path.insert(0, casa.central()); import estuda; CX = casa.pc_central()
+    import estuda; CX = casa.pc_central()
     e = _estudos('parar')(busca, robo, quem) if (not de or casa.STELLA in de) and os.path.isdir(CX) and estuda.folha(CX).get('estado') == 'estudando' else ''
     if not saiu and not e: return 'não havia nada rodando' + ('. Quem trabalha agora é %s; se é para parar também, me diga' % diz(segue) if segue else '')
     return '; '.join(x for x in ('parei %s, e o que já estava feito ficou guardado' % diz(saiu) if saiu else '', e, 'continua %s' % diz(segue) if segue else '') if x)
@@ -344,22 +342,24 @@ def _pesquisar(busca, robo):   # ela diz o que procurar, e o navegador do PC pro
 
 
 def _onde_estou(busca, robo):   # o corpo que está respondendo AGORA (10/12: o cérebro dizia "estou na nuvem" no PC — lia a conversa e chutava)
-    sys.path.insert(0, casa.central()); import vigia; return vigia.quem_sou()
+    import saude; return saude.quem_sou()
 
 
 def _exercicio_do_bug(busca, robo, quem=None):
     """o exercício do bug (dono 07/12 00:00) com os olhos e as mãos do Argus: dois aparelhos novos no PC, uns 2 minutos (aparelho.exercicio). Só o dono pede (quem)."""
     if not quem: return ''
     if os.environ.get('STELLA_TRABALHO'): return 'não dá daqui: o exercício é no PC, e agora eu estou na nuvem'
-    sys.path[:0] = [casa.maos(), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
+    import aparelho
     r = aparelho.exercicio(casa.pc_central('aprendizado')); return r[:1].lower() + r[1:]
 
 
 def _ir_para_a_nuvem(busca, robo, quem=None):
-    """o PC sai da conversa pelo prazo que o dono disse, ou 15 minutos (vigia.vai_para_a_nuvem). Só o dono pede (quem)."""
+    """o PC sai da conversa pelo prazo que o dono disse, ou 15 minutos (ponte_stella.sai_da_conversa), e a nuvem atende. Só o dono pede (quem)."""
     if not quem: return ''
-    sys.path.insert(0, casa.central()); import vigia; m = re.search(r'(\d{1,3})\s*min', busca)
-    r = vigia.vai_para_a_nuvem(casa.pc_central(), int(m.group(1)) if m else None); return r[:1].lower() + r[1:]
+    if os.environ.get('STELLA_TRABALHO'): return 'já estou na nuvem, senhor. O PC volta sozinho quando o prazo dele acabar.'
+    import ponte_stella; m = re.search(r'(\d{1,3})\s*min', busca); ate = ponte_stella.sai_da_conversa(casa.pc_central(), int(m.group(1)) if m else 15)
+    return ('saindo da conversa, senhor: até as %s quem atende é a nuvem (a primeira resposta demora um pouco, ela precisa acordar). '
+            'Volto sozinho nessa hora.' % time.strftime('%H:%M', time.localtime(ate)))
 
 
 # AS FERRAMENTAS DO ARGUS — UMA LISTA SÓ, TODAS SEMPRE COM ELE (dono 15/12 12:47: "Todas as ferramentas dele precisam estar sempre com
@@ -367,7 +367,7 @@ def _ir_para_a_nuvem(busca, robo, quem=None):
 # em outra lista (OLHOS_FERRAMENTA), a linha "Ferramentas" escrita à mão no caderno (que ainda filtrava) e o texto fixo da conversa.
 # nome → (para que serve — vai na pergunta · a função que roda NA HORA, ou None = quem roda é a SESSÃO dele · o comando da sessão).
 # Na conversa ele pede qualquer uma do mesmo jeito ({"consulta": …}): a que tem função roda na hora; a que não tem, o pedido vai à sessão
-# dele já com o nome dela (vigia.pedido_do_olho). A sessão lê esta mesma lista: python3 work/stella/cerebro/fonte/ferramentas.py
+# dele já com o nome dela (trabalho.pedido_da_conversa). A sessão lê esta mesma lista: python3 work/stella/cerebro/fonte/ferramentas.py
 FERRAMENTAS = {
     'onde_estou': ('onde VOCÊ está agora (no PC ou na nuvem), a sua versão e desde quando — nunca responda isso de cabeça', _onde_estou, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'onde_estou'),
     'memoria': ('as decisões do dono, o mapa do que foi aprovado, os documentos e os 10 conhecimentos (o jeito de pensar, os caminhos, os botões, as telas, o design, a loja, quem conserta o quê, os defeitos conhecidos, o vocabulário do dono, os casos resolvidos)', _memoria,
@@ -440,7 +440,7 @@ _GANHAS = [None, {}]   # (a marca do caderno das fichas, as ferramentas que ela 
 
 
 def ganha_de(f):
-    """o NOME da ferramenta que a Stella ganhou com esta ficha (a receita que o dono aprovou e que só lê), ou '': um lugar só para o nome — a lista (ganhas) e a dica de quem responde (vigia._pela_vontade)"""
+    """o NOME da ferramenta que a Stella ganhou com esta ficha (a receita que o dono aprovou e que só lê), ou '': um lugar só para o nome — a lista (ganhas) e a dica de quem responde (caminho_da_fala.pensa)"""
     r = f.get('resolve') if isinstance(f, dict) and isinstance(f.get('resolve'), dict) else {}; P = r.get('passos') or []
     n = re.sub(r'[^a-z0-9]+', '_', str((f or {}).get('situacao') or '').lower()).strip('_') if isinstance(f, dict) else ''
     ok = n and r.get('de') == 'dono' and f.get('oficio') in (casa.TODOS, casa.STELLA) and any(p.get('programa') for p in P) and all(p.get('programa') or p.get('ferramenta') for p in P)
@@ -451,7 +451,7 @@ def ganhas():
     """AS FERRAMENTAS QUE A STELLA GANHOU (dono 28/12 20:14–20:24: "não é uma aula, ela tem que aprender automaticamente; o que tenho que ver é se a ferramenta é o que eu quero e dali eu aprovo para ela usar"): a RECEITA que ele
     aprovou e que só LÊ (a ficha da situação: resolve.passos, de 'dono' — ponte_stella.aprova_aula) é uma FERRAMENTA, na mesma lista das da casa (de_quem): aparece no que a leitura pode dizer e no que a Stella pode escolher, com a
     linha de para que serve, e quem a roda é quem já segue as receitas (_maos). Até aqui a receita ficava só na ficha: aprovada a pesquisa, ela disse "já estou buscando", e não buscou. → {o nome: (o que faz, a função, None)}"""
-    sys.path.insert(0, casa.memoria()); import aprende
+    import aprende
     try: m = os.path.getmtime(aprende.pasta('assuntos.jsonl'))
     except OSError: m = None
     if m is None or _GANHAS[0] != m:

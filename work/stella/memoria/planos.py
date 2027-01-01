@@ -131,7 +131,7 @@ def cartao(oficio=None, assunto=None):
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['busca'] and len(a) > 1:
-        sys.path.insert(0, casa.memoria()); import indice
+        import indice
         for r in indice.busca(' '.join(a[1:]), 8, onde='planos'): print('%s:%s\n   %s\n' % (r['arq'], r['linha'], r['texto'][:700]))
     elif a[:1] == ['lista']:
         of = next((x for x in a[1:] if x in OFICIOS), None); es = next((x for x in a[1:] if x in ESTADOS), None)

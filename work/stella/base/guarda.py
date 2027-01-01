@@ -1,5 +1,4 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-sys.path[:0] = [casa.memoria(), casa.cerebro()]   # a memória mora em memoria/ (12/12, a casa arrumada); o cérebro ao lado
 # A PORTA DE GUARDAR DO CÉREBRO DA STELLA (dono 07/12 04:47–05:04: "Stella é a colmeia, ela MORA na nuvem e fica mais forte com o PC; se o
 # PC desligar ela enfraquece mas continua trabalhando"; "o cérebro é dela, o Argus é só um pedaço"). O que ela aprende (aprende.py) e
 # lembra (memoria.py) passa SÓ por aqui. A casa é a CASA DA STELLA na nuvem (casa.CASA_NUVEM, 08/12; antes o teste) — Firestore:
@@ -29,7 +28,7 @@ _IDAS = threading.local()   # quanto a conversa desta linha de execução passou
 
 
 def medida(zera=False):
-    """(segundos, idas) que ESTA linha de execução passou indo à nuvem desde o último zera — a linha "tempos" de cada fala (vigia.atende),
+    """(segundos, idas) que ESTA linha de execução passou indo à nuvem desde o último zera — a linha "tempos" de cada fala (caminho_da_fala.atende),
     para saber quanto da espera de uma resposta é a memória conferindo com a nuvem (21/12: 4 a 6 s sem o Intelecto trabalhar)"""
     if zera: _IDAS.m = [0.0, 0]
     return tuple(getattr(_IDAS, 'm', None) or (0.0, 0))

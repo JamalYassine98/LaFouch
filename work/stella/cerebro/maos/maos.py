@@ -7,8 +7,7 @@
 # Medido 05/12: uma olhada (ir + ler + foto) ≈ 0,75 s; pela sala eram 20 s a 1 min.
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, re, time
-sys.path.insert(0, casa.robo('argus', 'motor'))   # o perigo (os botões que nunca se tocam) ainda mora na conferência do Argus
-import perigo
+import perigo   # os botões que nunca se tocam: ainda mora na conferência do Argus (motor/perigo.py)
 from urllib.parse import urlparse
 
 CASA = 'lafouch-teste'

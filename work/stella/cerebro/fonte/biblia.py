@@ -15,7 +15,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #                certo, o que não está no texto não sai · baloes(fala) → os balões do app: o texto, o cartão do versículo, a pergunta que continua no ar
 # Na mão:  python3 work/stella/cerebro/fonte/biblia.py "<um endereço, um pedaço lembrado ou um assunto>"
 import re, glob, json, math, os, random, functools, collections, unicodedata
-sys.path.insert(0, casa.cerebro()); from intelecto import lista, lingua   # as palavras de uma frase e a língua dela: a porta de ler, uma só
+from intelecto import lista, lingua   # as palavras de uma frase e a língua dela: a porta de ler, uma só
 
 TRECHO = 12   # quantos versículos cabem numa marca (as aulas têm de 5 a 12)
 
@@ -828,7 +828,7 @@ def ferramentas(a=None):
     o Intelecto entendeu e anotou na mesma leitura"""
     def traz(nome):
         def f(frase, robo='elia'):
-            sys.path[:0] = [casa.cerebro(), casa.memoria()]; import intelecto, bibliotecaria
+            import intelecto, bibliotecaria
             return pecas(nome, frase, bibliotecaria.fio(robo), a, intelecto.anotou(frase), intelecto.entendeu(frase))
         return f
     return {n: (faz, traz(n), None) for n, (faz, _) in _faz(a).items()}

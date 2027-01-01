@@ -5,7 +5,7 @@
 # O MESMO NASCIMENTO ("um Argus só", parte 2 — dono 10/12 09:28): o corpo da nuvem NASCE DO MAIN, como o do PC. Antes ele só mudava quando
 # alguém montava a imagem à mão (sobe.sh) e os dois corpos quase nunca estavam na mesma versão. Agora, ao nascer, ele baixa do projeto
 # (público) só a parte da Stella — a mesma lista do sobe.sh, ~4 s — e recomeça com ela; a versão fica escrita em work/stella/VERSAO
-# (vigia.quem_sou). Sem internet ou sem o git: nasce com o código que veio na imagem (mais fraco, nunca parado) e diz por quê.
+# (saude.quem_sou). Sem internet ou sem o git: nasce com o código que veio na imagem (mais fraco, nunca parado) e diz por quê.
 import os, subprocess, sys
 PROJETO = 'https://github.com/JamalYassine98/LaFouch.git'
 PARTE = ('/work/stella/', '!/work/stella/robos/argus/retratos/', '/work/stella/robos/argus/retratos/app/*.json', '!/work/stella/robos/argus/projetos/',

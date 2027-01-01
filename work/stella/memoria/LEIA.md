@@ -26,7 +26,7 @@ O que ainda NÃO está feito fica dito em cada linha. As seções de baixo descr
 **Sete categorias fixas** (só o dono cria outra): pessoas · dia a dia · saber geral · a loja · o app e o site · a Bíblia · os robôs. O grupo ela
 escolhe entre os que existem; novo, só quando nenhum serve. Ainda não está no código: hoje são 216 estantes, com nomes gêmeos.
 
-**Com o dono, no app, Stella, Argus e Elia pensam pelo MESMO caminho** (`vigia._pela_vontade` → `livre.responde(robo=)`), cada um com a ficha
+**Com o dono, no app, Stella, Argus e Elia pensam pelo MESMO caminho** (`caminho_da_fala.pensa` → `livre.responde(robo=)`), cada um com a ficha
 pessoal dele, e falam de tudo. As fichas de SITUAÇÃO (a colheita: uma situação e os jeitos de dizer) não são informação: as `para: cliente`
 são do atendimento; as `para: dono` saem da conversa com ele (guardadas com `aprende.tira_colhida`, que copia os dois cadernos antes; devolve-se
 com `aprende.colhe`), menos a estante de PERIGO (a fala de perigo não vai à vontade) e as RECEITAS que o dono aprovou (as ferramentas ganhas).
@@ -655,7 +655,7 @@ O defeito, o mesmo em todos os casos: a leitura entendia certo e a ação se per
   (`guarda.muda`: se outro mexeu, lê de novo e refaz), mas quase tudo no aprendizado ainda gravava por cima. Agora há um jeito só de gravar as fichas, as lições e a fila do estudo: pela vez
   (`aprende._muda`, `aprende._muda_fichas`, `estudo.muda`). Saíram `aprende._grava` e `estudo.grava`; a ficha nova nasce num lugar só (`aprende._nasce`).
 - **A ficha mudada no lugar não chegava à nuvem:** a guarda comparava a página nova com a lida, e quem muda uma ficha muda a lida junto; "igual", e não mandava. Agora ela compara pela conta de quando leu.
-- **O que grava não entra na espera da resposta:** o elogio ensina depois de o robô responder, ao caso que era o último antes dele (`vigia._elogio`); a reclamação continua antes, porque o que ela desfaz não pode voltar já
+- **O que grava não entra na espera da resposta:** o elogio ensina depois de o robô responder, ao caso que era o último antes dele (`caminho_da_fala.o_elogio_ensina`); a reclamação continua antes, porque o que ela desfaz não pode voltar já
   nesta resposta. A conta de uso das lições vai ao caderno depois da conversa (`ciclo.conversa_guardada`; antes, a cada 10 minutos uma resposta esperava por ela), e só conta lição: a resposta colhida ninguém olhava.
 - **O que já tinha sumido voltou:** comparadas as 49 cópias da memória desde 24/12, a fila e as respostas sem ficha, faltavam 19 situações da Lulinet (passaram na prova em 24/12 16:45 e a leva inteira se perdeu) e dez jeitos
   de pedir uma leitura à Elia. Estão de volta, e a nuvem ficou igual ao PC (31, 107 e 31 páginas).
@@ -744,7 +744,7 @@ pelas matérias da Stella → "não sei de qual ícone o senhor fala".
 - A lista dos poderes (work/esbocos/stella-fala/PODERES.md): 16 "tarefas agendadas e lembretes" = NÃO · 17 "avisar o dono" = parcial.
 
 **O que faltava ler — lido em 20/12, mais tarde (dono: "as coisas que ainda não leu, quero que leia também"):**
-- **A NUVEM (o PC desligado):** é o MESMO código (`lugar.escritorio_volta` → `ponte_stella.conversa` → `vigia.atende`) e o mesmo caderno (ele
+- **A NUVEM (o PC desligado):** é o MESMO código (`lugar.escritorio_volta` → `ponte_stella.conversa` → `caminho_da_fala.atende`) e o mesmo caderno (ele
   mora na nuvem). Então os recortes são os mesmos. A diferença é quem responde: lá não há o Intelecto maior (a memória vai pela reserva das
   palavras) e a cabeça é paga, então a fala "fica na escada" (`_conversa`: `fica_na_escada`) — o recorte que vale é o da escada (5 falas do robô, sem prazo).
 - **A REUNIÃO (a mesa ao vivo, `vigia.vigia`):** é um QUARTO recorte — `hist` = TODAS as mensagens daquela mesa antes da fala (`S.mensagens()`),
@@ -755,7 +755,7 @@ pelas matérias da Stella → "não sei de qual ícone o senhor fala".
   fala: `lugar`, `fuso`, `com` (quem estava falando na tela) e `responde` (a HORA da fala que o dono arrastou para responder). O PC usa o
   `responde` só para dois fins: "só ele responde" e levar o veredito àquela fala (`aprende.veredito(cita=)`). A fala arrastada NÃO entra no
   fio — o gesto que diz "é DESTE assunto que eu falo" existe e o fio não o aproveita.
-- **O TAMBÉM (`vigia.tambem`):** quem o dono chamou junto responde só pela memória, com a MESMA leitura da frase, e o que ele diz vai para o
+- **O TAMBÉM (`caminho_da_fala.tambem`):** quem o dono chamou junto responde só pela memória, com a MESMA leitura da frase, e o que ele diz vai para o
   caderno dele (é dali que sai o fio seguinte). A entrada por vontade (`vigia.com_vontade`) saiu em 31/12: sem chamar ninguém, responde só quem estava falando.
 - **"Nasce leve" × a conversa:** a regra de nascer leve é de 15/12 e a de continuar a conversa, de 13/12 — as duas de quando a cabeça só
   fazia TRABALHO. A cabeça virar quem conversa (a Stella "é literalmente um claude"; uma cabeça só para todos) é de 20/12. Ninguém refez a
@@ -827,7 +827,7 @@ servidor tem 4 vagas e cada pedido cai numa vazia. A memória sozinha (medida co
 sala na nuvem, o celular do dono a lê (de 2 em 2 s), recolhe a tela e devolve.
 
 **As mudanças** (dono 21/12 00:05–00:11: "não faz sentido a mesa fazer ele mais lento só por que tá aberta" · "isso é por lógica né?… o
-intelecto entende perfeitamente o que tô pedindo, não precisa de comandos" · "Concordo" · "Implementa 1 e 2"), em `central/vigia.atende`:
+intelecto entende perfeitamente o que tô pedindo, não precisa de comandos" · "Concordo" · "Implementa 1 e 2"), em `central/caminho_da_fala.atende`:
 1. **A tela só quando alguém a usa:** primeiro entende, depois olha. A memória respondeu → não olha; a fala segue para a escada (quem toca
    ou confere) → olha, uma vez. A ponte só passa a tela junto com a escada (`tela=tl_ if fica_na_escada`); a cabeça não a usa.
 2. **Uma leitura só:** a leitura da mesa (`aprende.pela_mesa`) vem ANTES do veredito, e o veredito usa essa mesma leitura (`aprende.lida`
@@ -876,14 +876,14 @@ O que aconteceu (01:37–01:46): a proposta do .txt subiu (olho OBRA) e, 1 min 3
 
 O "Bom dia" das 07:11: a última a falar era a Stella, o app pôs o balão nela, e a leitura (4,4 s; ninguém chamado pelo nome → o dono do assunto) disse Argus. A raiz: o app chutava um nome antes de o PC saber.
 - **App v763**: o balão nasce com `de: ''` — só os pontinhos, o lugar do rosto vazio, nenhum nome, e o título diz só "pensando…" (`chat-unico.js`: `chatRobo`; `conversa.js`: a fala, o título e o cartão). O chute saiu; quem estava falando segue indo ao PC como fato (`com`).
-- **PC**: o nome vai SEMPRE ao pedido (`ponte_stella._conversa.conta`: sem o "só quando muda o que o app mostra"), por fora da conversa e em ordem (não prende a fala); e a leitura avisa quem responde assim que termina (`vigia.atende`, logo depois de `pela_mesa`, pelo ouvinte que a conversa já punha na escada) — antes só no `junta`, depois do veredito e dos comandos (às 07:11: leitura aos 4,4 s, veredito aos 9,2 s).
+- **PC**: o nome vai SEMPRE ao pedido (`ponte_stella._conversa.conta`: sem o "só quando muda o que o app mostra"), por fora da conversa e em ordem (não prende a fala); e a leitura avisa quem responde assim que termina (`caminho_da_fala.atende`, logo depois de `pela_mesa`, pelo ouvinte que a conversa já punha na escada) — antes só no `junta`, depois do veredito e dos comandos (às 07:11: leitura aos 4,4 s, veredito aos 9,2 s).
 - **A medir**: o veredito levou 4,8 s depois da leitura nessa fala.
 
 ### 9.36 · O tempo de resposta: as falas em sequência + a medida da nuvem (dono 21/12 07:31–07:34: "Vamos tentar otimizar o tempo de resposta" · "Concordo") — implementado, NÃO testado no celular
 
 Medido no "Bom dia" das 07:30 (ponte.log + o registro do Intelecto): 23 s até as falas aparecerem — a fala chega 1 s · a leitura 3,3 s + o "estado de dentro" 1,1 s · 3,9 s SEM pedido ao Intelecto (dentro de `aprende.pronta`) · a montagem 1,3 s (a fala do Argus pronta aos 10 s) · a Stella entrando por vontade, 13 s — e só então o pedido fechava com as duas.
 - **As falas em sequência** (a conversa de mesa 3b, aprovada 20/12): `ponte_stella._conversa` escreve no pedido o campo `ja` — a resposta como está, no formato da do fim (`a_fala()` + `_com_mais`) — quando a fala de quem respondeu fica pronta e há mais gente para responder, e de novo a cada fala pronta (a última vai com o "feito"); a regra da nuvem aceita `ja` (2.000 letras) enquanto "recebido"; o app v764 mostra a fala de cada um quando chega (`chat-unico.js`: `entrega` · `chegou` · `fecha`).
-- **A medida** (`guarda.medida` + a linha "tempos" de `vigia.atende`): ao lado de cada marca, quanto da fala foi a memória indo à nuvem (segundos e idas) — para achar os 4 a 6 s parados antes de cortar.
+- **A medida** (`guarda.medida` + a linha "tempos" de `caminho_da_fala.atende`): ao lado de cada marca, quanto da fala foi a memória indo à nuvem (segundos e idas) — para achar os 4 a 6 s parados antes de cortar.
 - **Feito em 24/12** (dono 12:44 "Concordo"): saiu o "estado de dentro" (1,4 s por leitura, medido no registro do servidor; o de antes em work/obsoletos/estado-de-dentro-ate-24-12) e a fala do Intelecto aparece enquanto ele a escreve (`maior._monta` → `escada.ouvinte`; se ela não sai, a ponte manda um espaço e o app limpa o balão, v783).
 - **Falta**: o veredito que lê a frase de novo (07:11: +4,8 s); o livro reavaliado a cada pedido (0,8 s).
 - **Achado no app (não mexido)**: se o último a falar foi um robô que não é o Argus nem a Stella (entrou pela conversa de mesa), a fala seguinte sem nome vai para ele e o app responde "ainda não conversa" sem mandar nada (`chatRobo`).
@@ -906,7 +906,7 @@ mesa da montagem; a aula 07 (a fala cumpre o que entendeu; o que a ferramenta tr
 a fala promete) e a fala que promete sem nada rodar SOBE (maior.monta). Medido no PC: com o resultado na mesa ele usa o resultado; sem ele,
 ainda promete e só se denuncia às vezes. Parte 2: a ferramenta "andamento" (o que o PC faz agora e como terminaram os últimos pedidos —
 os dados das câmeras e do balão; sai pede_stella._andamento, que lia as sessões antigas e só entrava com certas palavras) e o passo da
-memória do atendimento (vigia.atende) usa o MESMO lugar do motor para "o que resolve" (pede_stella._segue_a_memoria, com a cabeça de quem
+memória do atendimento (caminho_da_fala.atende) usa o MESMO lugar do motor para "o que resolve" (pede_stella._segue_a_memoria, com a cabeça de quem
 responde): a ferramenta que FAZ roda antes de a memória falar. O ensinar fica só no cartão da aula (o "bom" do dono não entra — remendo).
 Parte 3 (a fazer): o cartão da aula com o "como fez" e o professor marcando de novo as 21 situações que só prometem.
 
@@ -924,7 +924,7 @@ no lugar dele), o cartão do plano quando o assunto é um plano aberto (planos.c
   Intelecto, sem balão, sem imagem, sem aula — outro caminho, outro comportamento. Quando a mesa fechava, a ata (memoria/ata.py). Com o PC
   desligado, a nuvem ligava a stella-mesa e o Argus entrava na sala por lá (lugar.na_nuvem), com a troca PC ↔ nuvem (respondido_ate, B8).
 - O que é: o vigia é só o CORPO — as mãos e os olhos dele no app do dono (aparelho.na_mesa: a fila das mãos, a tela, o vídeo). Ele não conversa:
-  toda fala vai pelo chat (ponte_stella._conversa → vigia.atende), com a mesa aberta ou fechada. O exercício roda pelo chat (os aparelhos são do PC).
+  toda fala vai pelo chat (ponte_stella._conversa → caminho_da_fala.atende), com a mesa aberta ou fechada. O exercício roda pelo chat (os aparelhos são do PC).
   A ata saiu (ninguém a lia: o app não mostra mais "Reuniões anteriores"). A nuvem não liga mais nada pela sala (functions/stellamesa.js: só o
   escritório) — e o escritório, ao acordar, liga o corpo junto (lugar.no_escritorio → sala_do_dono → vigia.liga; dono 17:20: "Me refiro a nuvem"): os dois dormem juntos, o corpo não deixa a máquina ligada mais tempo. Saíram também o ouvido dos olhos na mesa
   (ponte_stella.ouvido/olhos_na_mesa: a regra de nomes para os olhos), o chama_olho da mesa, a marca da nuvem na presença do PC e o
@@ -933,7 +933,7 @@ no lugar dele), o cartão do plano quando o assunto é um plano aberto (planos.c
 ### 9.41 · O mesmo fio para todos (ponto 2, item 5 — dono 21/12 17:43: "vamos continuar com o fluxograma original")
 - O que era: o motor recebia as 12 últimas falas DESTE robô, de qualquer assunto, de cada lugar marcado (conversa.recente); a leitura, a
   montagem e a cabeça recebiam o fio do ASSUNTO (bibliotecaria.fio). Duas saídas para o mesmo fio.
-- O que é: o motor recebe o MESMO fio (vigia.atende → bibliotecaria.fio, as falas do assunto de toda a mesa, com quem disse). Saíram
+- O que é: o motor recebe o MESMO fio (caminho_da_fala.atende → bibliotecaria.fio, as falas do assunto de toda a mesa, com quem disse). Saíram
   conversa.recente e conversa.LUGARES (só ela os usava).
 
 ### 9.42 · O plano no fio; quem faz o trabalho grava o plano (ponto 2, itens 3, 4 e 7 — aprovado 21/12 17:48, work/esbocos/planos-fio)
@@ -964,7 +964,7 @@ no lugar dele), o cartão do plano quando o assunto é um plano aberto (planos.c
 - O COMO FEZ NA AULA (dono 18:53 "Aprovado"; work/esbocos/como-fez): o "bom" do dono já levava à ficha a consulta que resolveu (aprende, C);
   agora leva também o que ele FEZ (aprende.como_fez: a ação do caso, em ordem; o alvo dito vira "<frase>") → {ferramenta: maos, passos}.
   A aula da cabeça aceita qualquer gesto do corpo (aparelho.GESTOS, um lugar só) e qualquer consulta da lista — sem gaiola. As mãos seguem
-  os passos pelo executor de sempre (vigia.executa); não deu = a conversa decide. Falta: a câmera do olho mostrar o corpo, pelo sinal.
+  os passos pelo executor de sempre (aparelho.executa); não deu = a conversa decide. Falta: a câmera do olho mostrar o corpo, pelo sinal.
 
 
 ### 9.45 · A aula aprovada chega à conversa (dono 24/12 21:01–21:05: "JÁ EXISTE", o fluxograma do ciclo)
@@ -976,7 +976,7 @@ Medido numa fala a todos da mesa às 03:12 (ponte.log + o registro do servidor d
 - **A causa**: a memória guardava as palavras de cada frase (`aprende._pal`), mas o guardador se esvaziava a cada mapa (o limite contava as fichas, e ele guarda as frases: ~140 mil). Cada ficha nova relia tudo.
 - **O conserto**: quem lembra é a porta de ler (`intelecto/porta.palavras`, um lugar só, para todos: a conversa, o Estuda, a escola); `_pal` e `_PAL` saíram. `casa.sem_acento` devolve na hora o texto que não tem acento. Os mapas saem idênticos (252.943 textos e os mapas de cinco combinações de robôs, o mesmo resumo); refazer os três caiu de 11–15 s para 2,2 s (fora do PC); 21 MB a mais de memória.
 - **A ponte liga com os mapas de quem está na mesa** (`ponte_stella.aquece`): a primeira fala não os paga.
-- **Quem o dono chamou responde junto** (`ponte_stella._conversa.junta` → `vigia.tambem`, ao lado do primeiro; o servidor do Intelecto atende 4 ao mesmo tempo): sem um ouvir o outro, cada um pega da ficha as palavras que ninguém pegou (`aprende.pronta`, 'pegas'); o que cada um montou é dele (`maior._MONTOU`); a fala do primeiro levada por outra = os outros não guardam nada (`vale`). Quem entra por VONTADE segue depois, para comentar. As falas juntadas também: ali respondem um depois do outro.
+- **Quem o dono chamou responde junto** (`ponte_stella._conversa.junta` → `caminho_da_fala.tambem`, ao lado do primeiro; o servidor do Intelecto atende 4 ao mesmo tempo): sem um ouvir o outro, cada um pega da ficha as palavras que ninguém pegou (`aprende.pronta`, 'pegas'); o que cada um montou é dele (`maior._MONTOU`); a fala do primeiro levada por outra = os outros não guardam nada (`vale`). Quem entra por VONTADE segue depois, para comentar. As falas juntadas também: ali respondem um depois do outro.
 - **Falta**: o livro da aula relido a cada pedido (~2,6 s: 1,05 na leitura, 1,6 na montagem — o servidor esvazia os lugares parados); a contagem de uso das lições desfaz o mapa delas a cada vez que vai ao caderno (a gravação saiu da conversa em 26/12, §9.48); a escola avisar o plantão quando põe ficha.
 
 ### 9.49 · As aulas chegam à conversa da Stella (dono 26/12, noite: conectar os estudos antes de limpar) — falta ver no app
@@ -1001,7 +1001,7 @@ Medido numa fala a todos da mesa às 03:12 (ponte.log + o registro do servidor d
 - **Um cérebro só (27/12 03:56; o desenho: o circuito, COMO FICARIA)**: o intelecto, a memória e a vontade da Stella eram uma fila só de ida; a memória chegava pronta, antes de ela querer, e com as frases dela, que ela repetia. O que é agora: `maior.quer` pensa em dois tempos — quer, e diz do que isso a faz lembrar; `livre.lembra` vai buscar (as conversas, o diário INTEIRO, as aulas); já lembrando, ela diz se ainda quer e escolhe. O mesmo na conversa, sozinha, no que escreve e na mão. O intelecto lê a fala dele com o que ela se lembra e com o que queria (`livre.para_entender`, em `aprende._do_intelecto`). `ficou` conta o que ACONTECEU, uma vez cada coisa, sem o "porquê"; o desenho vem em palavras, sem os pontos (com eles ela o copiava). A busca pelo sentido é uma, `bibliotecaria.perto`, a que morava dentro de `lembrancas`. SAIU: `livre._parecidos` (de 03:35) e o diário inteiro na frente dela. A trava: `provas/prova_um_cerebro.py`. A porta que havia, `minha_vida` (24/12), tinha saído em 26/12 20:44 sem ficar escrito.
 - **O código novo entra quando a conversa acaba (27/12)**: `ponte_stella.conversa` acorda o plantão no fim da última conversa; até ali o que esperava por ela só entrava no envio seguinte.
 - **Querer e falar variam; entender, não (27/12 04:06)**: o motor dela respondia sempre com a mais provável (temperatura 0) em tudo. Agora `maior.SOLTA` (0,7) vale no que é dela — querer, falar, escrever, desenhar —, e a leitura da fala, a ficha e a prova da escola seguem em 0. Ela disse "nada" em `lembrar`: `_busca` não procura. Perguntou na resposta: no tempo livre seguinte "perguntar" espera, como já esperava "falar". O que ela recebe para escrever chama-se O QUE EU VI, e não mais O MATERIAL (ela contava: "li o material").
-- **A fala citada chega a quem responde (27/12 04:11)**: o app manda a hora da fala que o dono arrastou, e ela só servia ao veredito; quem respondia lia "E este aqui?" sem saber de quê. `vigia.atende` guarda a hora em `bibliotecaria.CITOU`, e o `fio` (o mesmo de todos os robôs, da leitura à cabeça) traz aquela fala por último, dita como a que ele apontou, com o que o robô tinha feito nela.
+- **A fala citada chega a quem responde (27/12 04:11)**: o app manda a hora da fala que o dono arrastou, e ela só servia ao veredito; quem respondia lia "E este aqui?" sem saber de quê. `caminho_da_fala.atende` guarda a hora em `bibliotecaria.CITOU`, e o `fio` (o mesmo de todos os robôs, da leitura à cabeça) traz aquela fala por último, dita como a que ele apontou, com o que o robô tinha feito nela.
 - **A vontade que espera (27/12 04:57)**: no tempo livre, o que só acontece com o dono (mostrar, contar, saber dele) não tinha saída, e ela fazia o mais próximo: queria mostrar o desenho e desenhava outro. Entrou "esperar" em `livre.PODE`: a página fica no caderno (`livre.esperam`), o celular não chama, e o tempo livre acaba ali. Na próxima fala dele, chega em O QUE EU AINDA QUERO (`livre.responde`); depois da conversa a marca é a de sempre (`SEGUIU`), e se ela ainda quer, guarda de novo. Medido antes no Intelecto do PC, 5 vezes, com situações inventadas: desenhar outra vez caiu de 4 para 1.
 - **O dia dela não é uma lista de ordens (27/12 05:29)**: `livre.vivi` trazia, antes de ela querer qualquer coisa, "o senhor disse X, e eu fiz Y. Está feito" para cada pedido do dia (15 linhas às 05:19). A mesma coisa já chegava pela conversa e pela busca dela (`livre.lembra`). Saiu dali; no caderno e nas conversas nada mudou. Medida antes, no registro do PC: quis "ser útil, parceria…" em 1 de 14 vezes conversando e em 18 de 25 sozinha.
 - **O boletim também se mostra (27/12 06:14)**: ela queria mostrar as notas e só tinha como mostrar desenho; ficava falando das provas. `livre.fotografa_o_boletim` põe numa foto as notas que a Central já mostra (`aula_ao_vivo.boletim`), pela mesma folha e a mesma entrega da foto do caderno (`_papel`, `_revela`), e a ferramenta `foto_do_boletim` devolve a ela as notas de hoje em palavras.

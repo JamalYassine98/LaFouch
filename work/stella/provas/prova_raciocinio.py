@@ -7,7 +7,7 @@
 import os, sys, re, json, glob
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path[:0] = [L + '/work/stella', L + '/work/stella/central', L + '/work/stella/cerebro']
-import vigia, casa
+import pede_stella, casa
 PASTA = casa.cerebro('prova')
 RODA = __name__ == '__main__'
 if '--falso' not in sys.argv:   # a prova pensa COMO O PLANTÃO pensa: com o caderno das cotas ligado (o plano do mês, o Claude) — achado do PC 08/12
@@ -49,7 +49,7 @@ def mentira(msg, tela, textos, hist):   # um cérebro que acerta tudo: confere q
 
 
 def responde(caso, pensa=None):
-    pensa = pensa or (mentira if falso else vigia.pensa_argus)
+    pensa = pensa or (mentira if falso else pede_stella.conversa)
     try: rp = pensa(caso['msg'], caso.get('tela'), caso.get('textos') or [], list(caso.get('historico') or []) + [{'de': 'dono', 'texto': caso['msg']}]) or {}
     except Exception as e: rp = {'texto': None, 'caminho': ['%s: %s' % (type(e).__name__, e)]}
     return rp.get('texto'), rp

@@ -109,18 +109,18 @@ def escritorio_volta(robo, log=print):
 
 def no_escritorio(robo, log=print, dorme=time.sleep, cada=3):
     """UM ARGUS SÓ (dono 07/12 05:04–05:07): com o PC desligado, a conversa do escritório (pedido 'conversa', lugar sala|mesa) é
-    atendida AQUI pelo MESMO atendimento do PC (ponte_stella.conversa → vigia.atende: as lições, os casos, a memória única).
+    atendida AQUI pelo MESMO atendimento do PC (ponte_stella.conversa → caminho_da_fala.atende: as lições, os casos, a memória única).
     O PC voltou → sai (a ponte dele atende). Quem PEGA o pedido primeiro (ponte_stella.pega, de uma vez) responde: nunca os dois."""
     if robo not in ROBOS: log('robô desconhecido: %s' % robo); return 2
     here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here); sys.path.insert(0, os.path.join(here, '..', 'cerebro'))
     import cotas
     if RTDB and cotas._CADERNO[0] is None: cotas.usar(cotas.CadernoNuvem(lambda projeto: passe(robo, projeto)))   # o caderno único das cotas
     os.makedirs(TRAB, exist_ok=True); t0 = ultimo = time.time()
-    try: import vigia; vigia._memoria(TRAB).fuso()   # nasce falando na HORA DO DONO: o último fuso do celular dele (12/12, casa.fuso)
+    try: import aprende, conversa; aprende.na_caixa(TRAB); conversa.fuso()   # nasce falando na HORA DO DONO: o último fuso do celular dele (12/12, casa.fuso)
     except Exception as e: log('fuso: não li o último (%s) — sigo no relógio da máquina' % e)
     def erros():   # O GRAVADOR (parte 3, ligada 12/12): o Argus lê os erros que o app mandou e entrega os casos na Central (motor/casos.py)
         if robo != 'argus' or cotas._CADERNO[0] is None: return
-        try: sys.path.insert(0, casa.robo('argus', 'motor')); import casos; casos.ronda(cotas._CADERNO[0], log=log)
+        try: import casos; casos.ronda(cotas._CADERNO[0], log=log)
         except Exception as e: log('gravador (os casos, segue): %s' % str(e)[:200])
     erros()   # ao acordar (um relatório novo acorda o escritório: functions/index.js stellaRelatorio)
     try:

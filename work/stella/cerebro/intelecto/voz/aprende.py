@@ -40,7 +40,7 @@ def ensina(d):
                        'dono': d.get('motivo', ''), 'quando': time.strftime('%d/%m %H:%M')})
     json.dump(C, open(j, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     try:   # G3 (dono 14/12: "uma lição da ESCOLA ensina toda a stella"; MAPA 5 · ENSINA: a voz no MESMO placar): o veredito do dono sobre a fala
-        sys.path.insert(0, casa.escola()); import placar   # vai também ao placar único da escola (a nota que a escola lê), além do banco
+        import placar   # vai também ao placar único da escola (a nota que a escola lê), além do banco
         placar.anota('voz', d.get('robo') or 'stella', {'fala': d['fala'], 'lingua': d.get('lingua', 'es'), 'arquivo': nome,
                                                         'ruins': sorted(p for p, x in (d.get('palavras') or {}).items() if x == 'ruim')[:20]})
     except Exception: pass   # sem o placar: o banco já guardou (o ouvido aprende igual)

@@ -9,7 +9,7 @@ import os, sys, json, time, subprocess
 HOJE = os.environ.get('ARGUS_HOJE', '/argus-hoje')          # o Argus de hoje, dentro da imagem (work/stella/robos/argus + work/kit)
 REPO = os.environ.get('ARGUS_REPO', 'https://github.com/JamalYassine98/LaFouch.git')   # D3: muda quando sairmos do GitHub
 TRAB = os.environ.get('ARGUS_TRABALHO', '/trabalho'); SAIDA = os.environ.get('ARGUS_SAIDA', '/saida')
-sys.path.insert(0, casa.robo('argus', 'motor')); import montagem as M
+import montagem as M
 
 
 T0 = time.time()

@@ -93,7 +93,7 @@ def publicado():
     servido numa porta livre desta máquina (nunca a do aparelho vivo da mesa: servir derruba quem está na porta). → (porta, versão).
     Até 16/12 o passeio era um pedido em texto ao Argus no PC (git worktree + servidor à mão): parava sempre na permissão."""
     import socket
-    sys.path.insert(0, caminhos.casa.maos()); import aparelho, esboco   # a casa da Stella diz onde moram as mãos
+    import aparelho, esboco   # a casa da Stella diz onde moram as mãos
     www, v = aparelho.baixa()
     if not str(v.get('v', '')).isdigit(): raise SystemExit('o Teste não respondeu agora: sem a versão confirmada não há mapa novo')
     s = socket.socket(); s.bind(('127.0.0.1', 0)); porta = s.getsockname()[1]; s.close()

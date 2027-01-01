@@ -35,7 +35,7 @@ PONTEIRO = """(()=>{const mk=()=>{if(document.getElementById('__stellaP'))return
 
 def _abre(pw):
     """o navegador do PC, como ele é (kit/sim: o mesmo dos olhos), numa janela em pé"""
-    sys.path.insert(0, casa.kit()); import sim
+    import sim
     b = pw.chromium.launch(executable_path=sim.EXE, args=sim.ARGS); pg = b.new_context(viewport={'width': W, 'height': H}, device_scale_factor=DPR, locale='pt-BR').new_page(); pg.add_init_script(PONTEIRO); return b, pg
 
 
@@ -49,7 +49,7 @@ class Camera:
         self.pg, self.T, self.t, self.erro = pg, None, 0.0, None
         e_ = sys.modules.get('escada'); self.ouve = e_.ouvinte() if e_ else None
         if not self.ouve: return
-        try: sys.path.insert(0, casa.central()); import video; self.T = video.Transmissor(pg.context, pg, video.SinalEscritorio(CAMERA), W, H, DPR, lambda *a: None)
+        try: import video; self.T = video.Transmissor(pg.context, pg, video.SinalEscritorio(CAMERA), W, H, DPR, lambda *a: None)
         except Exception as e: self.T = None; self.erro = '%s: %s' % (type(e).__name__, str(e)[:80])
 
     def passo(self, texto):
@@ -104,7 +104,7 @@ def cookies(pg, cam, pediu):
 
 def ve(pg, q):
     """ELA OLHA A PÁGINA (a visão do Intelecto): a foto do que está na janela → o que aparece nela que serve à pesquisa, ou '' (sem a visão, segue só com o texto)"""
-    try: sys.path.insert(0, casa.cerebro()); import intelecto; return intelecto.olha(pg.screenshot(), 'Esta é a foto da página que abri pesquisando "%s". Diga em 2 ou 3 linhas, em português, o que APARECE nela que responde a isso (os produtos e os preços, o prato, os nomes) e se há um aviso cobrindo a página. Só o que está na foto: o que não der para ler, não diga.' % q[:120])[:VISTO]
+    try: import intelecto; return intelecto.olha(pg.screenshot(), 'Esta é a foto da página que abri pesquisando "%s". Diga em 2 ou 3 linhas, em português, o que APARECE nela que responde a isso (os produtos e os preços, o prato, os nomes) e se há um aviso cobrindo a página. Só o que está na foto: o que não der para ler, não diga.' % q[:120])[:VISTO]
     except Exception: return ''
 
 

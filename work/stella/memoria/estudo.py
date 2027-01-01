@@ -1,5 +1,5 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-sys.path[:0] = [casa.memoria(), casa.cerebro()]   # O ESTUDO DA MEMÓRIA mora na memória (dono 13/12: a escola forma as ferramentas; a memória
+# O ESTUDO DA MEMÓRIA mora na memória (dono 13/12: a escola forma as ferramentas; a memória
 # guarda o que a Stella sabe e aprende com o uso — este estudo é a memória estudando a fila dela; até 13/12 morava em escola/ com o nome trocado)
 # O ESTUDO DA STELLA · AS SESSÕES DE ESTUDO (dono 08/12: "nada impede a Stella de estudar TUDO, tudo que os 6 robôs precisam"; "a STELLA é
 # o cérebro"). O estudo é DELA; os robôs são as ÁREAS dela (Argus = conferências e conversa · Titan = finanças · Semp = marketing · Elia ·
@@ -16,7 +16,6 @@ sys.path[:0] = [casa.memoria(), casa.cerebro()]   # O ESTUDO DA MEMÓRIA mora na
 #   · A REGRA ACHADA ESPERA NA FOLHA (19/12): o item fica em 'folha' com o 'novo'; só entra() a põe na memória, e SÓ SE A PROVA DA ÁREA
 #     NÃO PIORAR ('caiu' = volta mais difícil).
 import os, re, json, time, zlib
-sys.path.insert(0, casa.cerebro())
 SOBE = {'repetitivo': 'medio', 'medio': 'dificil', 'dificil': 'dificil'}   # caiu no exame: na próxima vez, mais cabeça
 DIFICULDADES = tuple(SOBE)
 TENTATIVAS = 3
@@ -35,7 +34,7 @@ def le():
     L = [x for x in guarda.le('stellaAprendizado', 'estudo', _arq()) if isinstance(x, dict)]
     fila = [x for x in L if 'pergunta' in x]; outros = [x for x in L if 'pergunta' not in x]
     if outros:
-        sys.path.insert(0, casa.escola()); import placar
+        import placar
         placar.anota('exercicio', 'argus', *outros)   # numa gravação só
         muda(lambda F: [x for x in F if isinstance(x, dict) and 'pergunta' in x])
     return fila
@@ -99,7 +98,7 @@ def mudou(assunto, nota=''):
 # ---- a sessão de estudo pode rodar AGORA? (perguntado de novo a cada item; nada fica decidido) --------------------------------------
 def aberto():
     """→ (True, por onde) | (False, por que não): o estudo usa só o PLANO DA SEMANA — livre, estuda; cheio, espera (escada.plano_livre)."""
-    sys.path.insert(0, casa.cerebro()); import escada
+    import escada
     return (True, 'pelo plano da semana') if escada.plano_livre() else (False, 'o plano da semana não está livre')
 
 
@@ -233,7 +232,7 @@ def fontes(item, n=6):
     cérebro já sabe da área. O trecho vai INTEIRO (o estudo precisa copiá-lo palavra por palavra)."""
     out = []
     try:
-        sys.path.insert(0, casa.memoria()); import indice
+        import indice
         q = do_que_fala(item)
         S = indice.busca(q, SABER_N, onde='saber') or []
         for r in S + (indice.busca(q, n - len(S), onde='historia') or []): out.append('[%s:%s] %s' % (r['arq'], r['linha'], r['texto'][:indice.TAM]))
@@ -423,7 +422,7 @@ def entra(item, estado='provada'):
     if novo.get('tipo') == 'aula':      # o material escolar: a aula mora na pasta da matéria (as provas e o caderno a leem ali) E o que ela ensina entra na
         # MEMÓRIA pelo caminho do desenho do dono (24/12 21:05): as situações de conversa que a aula traz ("conversa", no formato da colheita — o que ele
         # pergunta sobre o assunto e o que se responde) vão para a FOLHA e, passando na prova da frase, a bibliotecária as guarda. Até aqui a aula parava na pasta
-        sys.path.insert(0, casa.escola()); import entrada
+        import entrada
         onde = entrada.guarda_aula(novo); n = poe_frases([dict(x, prioridade=1) for x in json.load(open(novo['arquivo'], encoding='utf-8')).get('conversa') or []], de=novo.get('de') or 'stella')
         return {'estado': 'feito', 'onde_parou': 'na escola: %s%s' % (onde, ' · %d situações de conversa na folha' % n if n else '')}
     if novo.get('tipo') == 'frase':     # a situação de conversa (uma; a escola entra com várias de uma vez: entra_frases)
@@ -574,7 +573,7 @@ def junta_colheita(pasta):
 
 
 AREAS = casa.oficios()   # os robôs, a Stella e o saber de todos (o ofício de cada lição) — a lista é a da casa, uma só
-sys.path.insert(0, casa.cerebro()); from intelecto import mesma_coisa   # "dizem a mesma coisa" é do INTELECTO (12/12; antes aqui). A regra parecida e o juntar (parecida · JUNTA) são da BIBLIOTECÁRIA desde 19/12: memoria/bibliotecaria.vizinha · guarda_regra
+from intelecto import mesma_coisa   # "dizem a mesma coisa" é do INTELECTO (12/12; antes aqui). A regra parecida e o juntar (parecida · JUNTA) são da BIBLIOTECÁRIA desde 19/12: memoria/bibliotecaria.vizinha · guarda_regra
 
 
 def aula_sem_materia(x):
@@ -612,7 +611,7 @@ if __name__ == '__main__':   # python3 estudo.py limpa-fila "o porquê"  (roda n
         for p in sorted(glob.glob(de + '/*/*.json'), key=lambda p: (json.load(open(p, encoding='utf-8')).get('_ordem', 99), p)):   # na ordem em que se ensina
             m, nome = os.path.basename(os.path.dirname(p)), os.path.basename(p)[:-5]; arq = casa.pc_central('aulas', 'material', '%s-%s.json' % (m, nome)); os.makedirs(os.path.dirname(arq), exist_ok=True); shutil.copy2(p, arq); arq = re.sub(r'^([A-Za-z]):', lambda d: '/mnt/' + d[1].lower(), arq).replace('\\', '/')   # quem lê é o professor, no Ubuntu do PC
             r['aulas'].append((m, nome, poe_aula('claude-%s-%s-%08x' % (m, nome, zlib.crc32(open(p, 'rb').read())), json.load(open(p, encoding='utf-8'))['aula'], {'materia': m, 'nome': nome, 'arquivo': arq}, de='stella')))
-        if sys.argv[3:4] == ['estuda']: sys.path.insert(0, casa.central()); import estuda; r['estudo'] = estuda.folha(casa.pc_central(), 'estudando', 'dono').get('estado'); casa.acorda()
+        if sys.argv[3:4] == ['estuda']: import estuda; r['estudo'] = estuda.folha(casa.pc_central(), 'estudando', 'dono').get('estado'); casa.acorda()
         r['folha'] = len(folha()); print(json.dumps(r, ensure_ascii=False))
     elif sys.argv[1:2] == ['na-memoria'] and len(sys.argv) > 2:   # as situações que o programa cumpre (na_memoria), com cópia antes
         c_ = copia('antes-de-entrar'); L_ = [json.loads(l) for l in open(casa.raiz() + '/' + sys.argv[2], encoding='utf-8') if l.strip()]; print(json.dumps(dict(na_memoria(L_), copia=c_), ensure_ascii=False)[:1500])

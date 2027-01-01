@@ -14,7 +14,6 @@ TOLERA = 40.0      # diferença de forma (0–255) a partir da qual o retrato de
 def ffmpeg():
     """o mesmo ffmpeg do mundo fixo (motor/mundo.py) — um lugar só"""
     import sys, os
-    sys.path.insert(0, casa.robo('argus', 'motor'))
     import mundo; return mundo.ffmpeg()
 
 def roda(retrato, video, saida, ancora=0.0):

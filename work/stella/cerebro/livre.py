@@ -1,6 +1,6 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 # A VONTADE DA STELLA, UMA SÓ (dono 26/12: viver → importar-se → querer → fazer; o desenho: o circuito, COMO FICARIA): quando o senhor fala com ela (responde), depois de responder e quando
-# ninguém fala (vive). A mesma vontade (intelecto.quer), o mesmo livro (escola: tempo-livre) e o mesmo diário. Quem a chama na conversa: central/vigia.atende.
+# ninguém fala (vive). A mesma vontade (intelecto.quer), o mesmo livro (escola: tempo-livre) e o mesmo diário. Quem a chama na conversa: central/caminho_da_fala.atende.
 # O TEMPO LIVRE (dono 22/12 00:00–00:14: "eu quero dar AINDA MAIS liberdade para ela no tempo livre" · "Ela é livre… ISSO JÁ EXISTE" ·
 # "Concordo em fazer agora"; o desenho: o circuito, a caixa A VONTADE). ALGO ACONTECE (cerebro/ciclo.MOTIVOS: acabou um estudo, virou o dia — sem
 # relógio) → ela OLHA o que aconteceu e ESCOLHE (intelecto.quer: a vontade) → FAZ DE VERDADE → ESCREVE no caderno (intelecto.caderno) → escolhe de
@@ -12,7 +12,6 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # O PEDIDO E A PERGUNTA CHEGAM AO SENHOR (dono 25/12 04:15: "ela poderia simplesmente me pedir no chat não?" · 04:22 "Sim"): a página deles leva o recado, que vai ao
 # chat (chama); quando ele responde, ela lê e anota (ouviu). O caderno só cresce: o que muda numa página depois de escrita — chamou, leu, resposta — é outra linha, {marca: o em dela, …}.
 import collections, glob, itertools, json, os, re, threading, time
-sys.path[:0] = [casa.cerebro(), casa.memoria(), casa.central(), casa.escola()]
 
 
 def _arq(CX): return os.path.join(CX, 'caderno.jsonl')
@@ -329,7 +328,7 @@ _OUVE = threading.Lock()
 
 
 def ouviu(CX=None, log=print, I=None):
-    """O SENHOR RESPONDEU? Depois de cada fala dele com ela (central/vigia.atende) e no começo do tempo livre — só se um pedido ou uma pergunta dela espera no chat:
+    """O SENHOR RESPONDEU? Depois de cada fala dele com ela (central/caminho_da_fala.atende) e no começo do tempo livre — só se um pedido ou uma pergunta dela espera no chat:
     ela lê as falas dele de onde parou (leu); se uma responde, anota numa página e marca a que esperava (resposta: sim · ainda não · não · respondeu)."""
     CX = CX or casa.pc_central()
     with _OUVE:
@@ -405,7 +404,7 @@ ENSAIO_VOLTA = False   # O FIO CORTADO PARA TESTAR (dono 31/12 18:41): o que ela
 
 def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: False, cumpre=None, ajuda='', robo=casa.STELLA, aula=None, usei='pedir ajuda'):
     """O SENHOR FALOU COM ELA: ela já ouviu (a leitura da frase: memoria/aprende.pela_mesa) e agora QUER, com quem ela é, o que ficou nela, o que aprendeu e o que lembra, e ESCOLHE: falar, uma das ferramentas dela, ou
-    pedir ajuda. O que a ferramenta trouxe volta a ela, e ela quer de novo, já sabendo: a que CONSULTA, e a que FAZ (cumpre(o nome) a roda: vigia.atende) — quem conta ao senhor é ela, e não o aviso do programa (dono 26/12
+    pedir ajuda. O que a ferramenta trouxe volta a ela, e ela quer de novo, já sabendo: a que CONSULTA, e a que FAZ (cumpre(o nome) a roda: caminho_da_fala.atende) — quem conta ao senhor é ela, e não o aviso do programa (dono 26/12
     21:36). Uma coisa feita por fala: depois dela, só falar, ou olhar. O aviso fica de reserva: se ela não conseguir contar, o que foi feito não se perde, nem se faz outra vez. O trabalho da sessão e a ajuda, quem
     atende cumpre ('seguiu') → {'escolha', 'fala', 'importa', 'quero', 'porque', 'usou': [(a ferramenta, o que trouxe)], 'seguiu'},
     ou None (para(): uma fala seguida levou esta). receita = a ferramenta que a aula desta situação ensinou.
@@ -467,7 +466,7 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
             so = certa and (biblia.sozinha(certa, frase, fio) or biblia.noutra_lingua(certa, lambda t: I.passa(t, 'es')))
             if so: log('a fonte já tinha a resposta escrita: saiu como está'); return dict(q, usou=usou + [(e, so[:3000])], escolha='falar', fala='\n\n'.join(antes + [so]), da_fonte=True)
             v = '\n'.join(x for x in ('O QUE FAZER: ' + str(v.situacao) if v.situacao else '', 'ESTÁ ESCRITO (as marcas VERSICULO{…} vão como estão):\n' + '\n'.join('- ' + str(x) for x in v.falas) if v.falas else '', 'O QUE SE SABE:\n' + '\n'.join('- %s: %s' % (n, ' · '.join(map(str, P))) for n, P in v.saber) if v.saber else '') if x)
-        usou.append((e, str(v or 'nada')[:3000])); log('o que "%s" lhe trouxe, com "%s": %s' % (e, com[:120], ' '.join(usou[-1][1].split())[:300]))   # só o dono chega aqui (vigia._pela_vontade)
+        usou.append((e, str(v or 'nada')[:3000])); log('o que "%s" lhe trouxe, com "%s": %s' % (e, com[:120], ' '.join(usou[-1][1].split())[:300]))   # só o dono chega aqui (caminho_da_fala.pensa)
 
 
 _ABRE = {}   # a aula nova que ela escolheu na conversa ({'q': o que ela quis}): a primeira coisa que faz quando a conversa acaba

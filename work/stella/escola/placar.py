@@ -1,5 +1,4 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-sys.path.insert(0, casa.memoria())   # a memória (aprende…) mora em memoria/; a porta da nuvem (guarda) na base comum
 # O PLACAR DA ESCOLA — UM SÓ (13/12, a arrumação pelo circuito, parte 5: "ensina" é UMA função; os três placares viram um). Um caderno na
 # nuvem (stellaAprendizado/placar), uma linha por resultado, e o campo 'de' diz de onde a nota veio:
 #   'prova'     a prova de raciocínio, por habilidade (abaixo, B6) — as linhas antigas, sem 'de', são desta;
@@ -13,7 +12,6 @@ sys.path.insert(0, casa.memoria())   # a memória (aprende…) mora em memoria/;
 # O placar diz, por robô e por habilidade, quanto ela acerta; a habilidade MAIS FRACA vira EXERCÍCIO no estudo (o caso que falhou, para
 # ela treinar até passar) — e o dono vê a nota subir. Só MEDE: não muda o jeito de responder.
 import os, time
-sys.path.insert(0, casa.cerebro())
 MINIMO = 0.8   # abaixo disto a habilidade vira exercício prioridade 1
 
 
@@ -58,7 +56,7 @@ def placar(robo, rodadas=1):
 
 def exercicios(fila, robo):
     """as habilidades abaixo do mínimo viram EXERCÍCIO no estudo: os casos que falharam na última prova (o mesmo caso não entra duas vezes)."""
-    sys.path.insert(0, casa.memoria()); import estudo   # o estudo da memória (memoria/, 13/12)
+    import estudo   # o estudo da memória (memoria/, 13/12)
     L = [x for x in linhas('prova') if x.get('robo') == robo]
     if not L: return 0
     ult = max(x['em'] for x in L); P = placar(robo); n = 0

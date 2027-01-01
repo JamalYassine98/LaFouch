@@ -1,5 +1,4 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-sys.path[:0] = [casa.memoria(), casa.cerebro()]   # a memória mora em memoria/ (12/12, a casa arrumada); o cérebro ao lado
 # O CADERNO DA STELLA · A BASE DE QUEM CADA ROBÔ É (o texto BASE.md + o que o mapa aprovado diz sobre a pergunta). A parte dos VEREDITOS
 # (C2, 05/12: anota/licoes/exemplos/placar) saiu em 13/12 (a arrumação pelo circuito, parte 3): ninguém nunca a chamou para anotar — a
 # página nunca existiu e a olhada da foto recebia sempre nada. O veredito do dono mora num lugar só: os casos (memoria/aprende.py).

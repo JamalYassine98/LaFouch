@@ -520,7 +520,7 @@ SORTE = __import__('random').random
 
 
 def _placar():   # o placar ÚNICO da escola (13/12, parte 5): o que a escada aprende são as linhas de 'escada'
-    sys.path.insert(0, casa.escola()); import placar as P; return P
+    import placar as P; return P
 def _linhas(): return _placar().linhas('escada')
 def _anota(linha): _placar().anota('escada', 'stella', linha)
 

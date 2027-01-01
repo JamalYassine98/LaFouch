@@ -58,7 +58,7 @@ def fez(f):
     """o que ela FEZ com o pedido, em palavras simples ('' = esta matéria não pede ação)"""
     if not isinstance(f, dict) or 'o_que_fazer' not in f: return ''
     n = str(f.get('o_que_fazer') or '').strip()
-    sys.path.insert(0, casa.cerebro()); from fonte import ferramentas   # como se conta cada uma: o registro dela (ferramentas-ensino.json)
+    from fonte import ferramentas   # como se conta cada uma: o registro dela (ferramentas-ensino.json)
     return {ferramentas.CONVERSAR: 'Só respondeu', ferramentas.OUTRA: 'Pediu ajuda ao motor'}.get(n) or ferramentas.ensino(n).get('fez') or 'Usou "%s"' % n
 
 
@@ -124,7 +124,7 @@ def _agora(): return os.path.join(casa.pc_central(), 'escola-agora.json')   # o 
 
 
 def _poe(lugar, valor):
-    sys.path.insert(0, casa.central()); import ponte_stella
+    import ponte_stella
     u = '%s/%s.json?auth=%s' % (casa.canal_vivo(casa.ESCRITORIO), lugar, ponte_stella.cracha('argus'))
     urllib.request.urlopen(urllib.request.Request(u, data=json.dumps(valor).encode(), method='PUT', headers={'Content-Type': 'application/json'}), timeout=10).read()
 
@@ -287,7 +287,7 @@ def caderno(CX):
     """O QUE ELA ESCREVEU (aprovado 22/12 01:21: work/esbocos/caderno-unico), em ordem, da parte mais velha para a mais nova → [{id, c: em qual caderno da
     biblioteca, t: o título, d: quando, n: quantas páginas, em, paginas}]. É a LEITURA do que já está guardado, sem outra cópia: o tempo livre (cerebro/livre.py: caderno.jsonl; as
     coisas iguais seguidas são uma parte só) e as provas que ela fez (o resultado de cada uma, na escola do PC)."""
-    sys.path.insert(0, casa.cerebro()); import livre
+    import livre
     quando = lambda e: time.strftime('%d/%m, %H:%M', time.localtime(e)); C = []; ERROU = {}   # a pergunta errada → a matéria da prova: o erro revisto fica no caderno dela
     for p in livre.paginas(CX):
         if p['escolha'] == 'desenhar': continue   # os desenhos saíram (dono 30/12): o que ela desenhou fica no que ela viveu, e não é mais mostrado
@@ -316,7 +316,7 @@ def caderno(CX):
 
 def fora(CX):
     """em uma linha, o que ela fez no último tempo livre"""
-    sys.path.insert(0, casa.cerebro()); import livre; P = livre.paginas(CX)
+    import livre; P = livre.paginas(CX)
     U = [p['escolha'] for p in P if p.get('motivo') == P[-1].get('motivo')] if P else []; n = U.count('rever')
     A = list(dict.fromkeys(p['aula'] for p in P if p.get('aula') and p.get('motivo') == P[-1].get('motivo')))
     f = [x for x in ('estudou ' + ', '.join(A[:2]) if A else '', 'reviu %d erro%s' % (n, 's' if n > 1 else '') if n else '', 'releu a conversa' if 'reler' in U else '', 'deixou uma pergunta' if 'perguntar' in U else '', 'deixou um pedido para o senhor' if 'pedir' in U else '', 'riscou um pedido' if 'riscar' in U else '', 'anotou o que o senhor respondeu' if 'anotar' in U else '') if x]
@@ -404,7 +404,7 @@ def material(CX):
     """O MATERIAL DE ESTUDO (22/12 00:41; a folha inteira, 24/12 17:12: work/esbocos/material-na-folha) → (o que a tela lista, as páginas: {id: [a aula]}).
     A lista = {aulas: [{id, t, m: a matéria, c: o caderno da biblioteca em que ela fica, estado: 'ler' (o rascunho dela, que o dono lê antes) | 'folha', de: 'stella' |
     'professor', n: as perguntas da prova}], frases: {cliente, dono: quantas conversas esperam, c: o caderno}, estantes}. O texto da aula vai à parte: o app só o busca quando ela é aberta."""
-    sys.path[:0] = [casa.memoria(), casa.escola(), casa.cerebro()]; import ciclo, estudo; M, P = [], {}
+    import ciclo, estudo; M, P = [], {}
     try: F = estudo.folha(ciclo._copia())
     except Exception: F = []
     def poe(id_, titulo, materia, arquivo, estado, de, diz=''):
@@ -451,7 +451,7 @@ def _conta_o_que_mudou(CX, log, poe):
     """O QUE A CENTRAL MOSTRA E MUDA DEVAGAR — o boletim, o caderno, o material — contado quando o ARQUIVO de cada um mudou, e o caderno quando há página nova (sem relógio): quem chama é a
     ponte, a cada vez que acorda; o fim de um estudo (central/estuda.conta_o_fim); e o tempo livre, a cada página. → o que contou"""
     CX = CX or casa.pc_central(); m = lambda F: tuple((f, os.path.getmtime(f)) for f in sorted(F)); q = lambda *p: m(glob.glob(os.path.join(*p))); foi = []
-    sys.path[:0] = [casa.memoria(), casa.cerebro()]; import livre
+    import livre
     try: import estudo; folha = os.path.getmtime(estudo._arq())
     except Exception: folha = 0
     feito = tuple((f, _hora(f)) for f in sorted(feitas()))

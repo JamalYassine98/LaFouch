@@ -46,7 +46,7 @@ def login():
     if emulador():
         _LOGIN.update(id=_fingido({'user_id': 'robo-argus-pc', 'robo': 'argus', 'onde': 'pc', 'ate': int(time.time() * 1000) + 6 * 3600e3}), onde='pc', ate=time.time() + 3000)
         return _LOGIN['id']
-    sys.path.insert(0, casa.central()); import ponte_stella
+    import ponte_stella
     t = ponte_stella.cracha('argus')
     c = json.loads(base64.urlsafe_b64decode(t.split('.')[1] + '=' * (-len(t.split('.')[1]) % 4)))   # o que o crachá diz (onde: pc ou nuvem)
     _LOGIN.update(id=t, onde=c.get('onde', 'pc'), ate=min(time.time() + 3000, c.get('exp', time.time() + 3000)))
@@ -92,7 +92,7 @@ def grava(caminho, campos, quando=False):
     if quando: w['updateTransforms'] = [{'fieldPath': 'quando', 'setToServerValue': 'REQUEST_TIME'}]
     _post(_base_fs() + ':commit', {'writes': [w]}, cab={'Authorization': 'Bearer ' + login()})
     if not os.environ.get('FIRESTORE_EMULATOR_HOST'):   # O APP LÊ PELO SINAL (dono 21/12 18:57 "Pode tirar" — a sala lia de 2 em 2 s): o mesmo sinal dos pedidos
-        try: sys.path.insert(0, casa.central()); import ponte_stella; ponte_stella.sinal({'para': 'argus'}, ponte_stella.cracha('argus'))
+        try: import ponte_stella; ponte_stella.sinal({'para': 'argus'}, ponte_stella.cracha('argus'))
         except Exception: pass   # sem o sinal, o app vê ao abrir a sala de novo — nunca derruba a conferência
 
 

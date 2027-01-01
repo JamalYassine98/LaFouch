@@ -6,7 +6,6 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # · NÃO RESPONDEU (a memória não soube: vai ao motor). Uso: python3 work/stella/escola/medir.py [pasta do juntado]
 # (Mora na ESCOLA desde 13/12, parte 5 da arrumação: o que ensina e mede fica num lugar só; antes em cerebro/intelecto/.)
 import os, json, glob, zlib, tempfile, collections
-sys.path[:0] = [casa.memoria(), casa.escola(), casa.cerebro()]
 import aprende, guarda
 from bibliotecaria import da_memoria   # A MEMÓRIA LIDA FICHA A FICHA é da bibliotecária da Stella (19/12; morava aqui): a escola lê por ela
 
@@ -85,7 +84,7 @@ def le(frases, robo='argus', aula='', log=print):
         t = time.time(); Q, _ = aprende.pela_mesa(f, robo, casa.mesa('dono'), quem='dono', aula=a); x = aprende.lida(f, Q[0], quem='dono', aula=a); d = intelecto.ultima()
         por, nome = aprende.resolve_de(x, f); r = aprende.pronta(Q[0], f, conta=False, quem='dono', aula=a if Q[0] in casa.SO_DO_DONO else None); fala = (r or {}).get('resposta') or ''
         if not fala and x and ferramentas.so_le((x.get('resolve') or {}).get('passos')):
-            sys.path.insert(0, casa.robo('argus', 'motor')); import pede_stella; K = []; fala = (pede_stella._segue_a_memoria(f, x, None, K, quem='ARGUS') or {}).get('texto') or ''; d += ' | ' + ' | '.join(K); por = por if fala else 'sobe'
+            import pede_stella; K = []; fala = (pede_stella._segue_a_memoria(f, x, None, K, quem='ARGUS') or {}).get('texto') or ''; d += ' | ' + ' | '.join(K); por = por if fala else 'sobe'
         fez = '' if por != 'ferramenta' or fala or ferramentas.so_consulta(nome, Q[0], a) else ('A SESSÃO FAZ, com %s' if ferramentas.da_sessao(nome) else 'FAZ JÁ: %s') % nome
         log('\n"%s"%s → %s · %s · %s · %.1f s\n     %s\n     %s' % (f, ' [%s]' % id_ if id_ else '', ' e '.join(Q).upper(), nome or por or 'sem marca', x['assunto'] if x else 'nenhuma ficha', time.time() - t, d, fez or fala or 'SOBE à cabeça (%s)' % intelecto.ultima()[-160:]))
         C += [{'em': '%06d' % i, 'lugar': 'sala', 'de': q, 'texto': tx, 'caso': {'quem': 'dono', 'degrau': 'Memória' if fala else 'ninguém'}} for q, tx in (('dono', f), (robo, fala or 'Já volto com a resposta, senhor.'))]

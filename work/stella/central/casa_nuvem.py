@@ -7,7 +7,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # CRÉDITOS só com o plano cheio — a mesma trabalho.conta/_fecha. O resultado leva onde="nuvem": o PC,
 # quando volta, não toca nesse pedido. O gasto: o MESMO caderno das cotas de todos (sem teto próprio por dia; dono 13/12 20:52).
 import os, time, json, subprocess
-sys.path.insert(0, casa.central()); import trabalho as T
+import trabalho as T
 
 ESPERA = 6 * 60                                          # s: o PC olha a cada minuto; sem resultado em 6 min = o PC não está
 

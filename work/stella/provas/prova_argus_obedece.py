@@ -1,7 +1,7 @@
 # PROVA (dono 06/12 20:00, mesa 380280: "o Argus não aprendeu nada"): os casos de verdade daquela conversa viram trava.
 import os, sys
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-sys.path.insert(0, os.path.join(R, 'central')); import vigia
+sys.path.insert(0, os.path.join(R, 'central')); import caminho_da_fala
 
 ok_ = tot = 0
 def ok(nome, cond):

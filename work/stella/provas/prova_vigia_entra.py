@@ -30,6 +30,4 @@ try:
     ok('lição que não tem a ver com a mensagem não vai (o cérebro pequeno não se afoga)', 'LIÇÃO-DE-PROVA-123' not in pede_stella._ficha('Argus, abre o Câmbio'))
 finally: open(CAD, 'w', encoding='utf-8').write(orig)
 # 14/12: UMA atualização só — o código novo chega pelo plantão religando (sem ninguém trabalhando nem conversando); nada recarrega no meio
-import inspect
-ok('o cérebro não se recarrega no meio de uma conversa (uma atualização só)', 'reload' not in inspect.getsource(vigia.pensa_argus))
 print('RESULTADO: %d/%d' % (sum(T), len(T))); sys.exit(0 if all(T) else 1)

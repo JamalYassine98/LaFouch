@@ -12,7 +12,7 @@
 # Uso: python3 work/stella/escola/treina.py [piloto|completo] [lingua=pt]   ·   treina.py tudo (pt → es → a prova contra o intelecto de hoje → a entrega e a régua)   ·   treina.py duvida (a régua da dúvida do intelecto do cérebro)   ·   treina.py gavetas (refaz as gavetas do cérebro, sem treinar)   ·   treina.py professor (a escolha do professor)   ·   treina.py gerador (a medida do gerador pequeno, o candidato a Intelecto maior: só mede)   ·   treina.py aula [nome] (a rodada pequena da base linguística: o livro aberto, a prova da aula com o gabarito e as dúvidas)   ·   treina.py destila (o método novo: absorve o professor sem esquecer)   ·   treina.py teste [minutos] [cresce] [claude] (o teste curto: o método antigo + o material novo, antes × depois; cresce = com as camadas novas; claude = estuda só as aulas do Claude)   ·   treina.py aprende [minutos] (o estudo por motivo: juntou aulas da conversa → cresce por dentro, estuda e só vai ao cérebro se a prova de sempre não cair)     (piloto = poucas aulas, para provar o caminho; completo = na placa do PC)
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, json, glob, zlib, random, collections, time, re
-sys.path[:0] = [casa.cerebro(), casa.escola(), casa.memoria()]; import intelecto, medir, bibliotecaria
+import intelecto, medir, bibliotecaria
 from intelecto.maior import GERADOR, ligado as _maior_ligado   # o maior, a ferramenta (o ligar e o usar moram no cérebro: um servidor só para o cérebro e a escola)
 GUARDA = medir.GUARDA   # os 20% guardados: os da medida (um lugar só). O material é a MEMÓRIA (medir.situacoes, 18/12; antes: os arquivos da colheita)
 BASE = os.environ.get('STELLA_BASE') or 'intfloat/multilingual-e5-base'   # STELLA_BASE = um treino anterior (o espanhol continua o português: um intelecto só)
@@ -43,7 +43,7 @@ def _da_conversa(S):
     os nomes das fichas da colheita que a colheita não tem (nem no treino nem na prova: a prova continua justa). F2: e as frases que o dono
     disse que NÃO são daquela gaveta (ficha.nao_e: "você entendeu errado"). Sem a memória: nada. → ({gaveta: [jeitos novos]}, {gaveta: [não é]})"""
     try:
-        sys.path.insert(0, casa.memoria()); import aprende
+        import aprende
         F = {aprende._chave(f['assunto']): f for f in aprende.fichas() if aprende.na_escola(f)}
     except Exception: return {}, {}
     out, nao = {}, {}
@@ -668,7 +668,7 @@ def estudo_curto(minutos=3, log=print, crescer=False, so_claude=False, entregar=
         caiu = [lg for lg in P if DEPOIS[lg][0] < ANTES[lg][0]]
         if caiu: log('a prova de sempre caiu em %s: o cérebro fica com o de hoje (a trava)' % ', '.join(caiu))
         else: log('entregue ao cérebro: %s' % entrega(aluno)); duvida(log=log); R_['entregue'] = True
-        sys.path.insert(0, casa.memoria()); import aprende; aprende.aulas_estudadas()   # entregue ou barrado: estas aulas já foram estudadas
+        import aprende; aprende.aulas_estudadas()   # entregue ou barrado: estas aulas já foram estudadas
     return R_
 
 

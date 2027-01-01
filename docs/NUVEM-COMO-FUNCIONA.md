@@ -212,7 +212,7 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a COFRE publica pelo workflow
   {de:'claude', sessao:'<ROBÔ>', texto:'', pensando:true, em} e liga o trabalho `stella-mesa` (us-central1, conta stella-nuvem) com
   `[robô, código]` (sem prazo: o trabalho sai quando a sala acaba; a cota conta a 1ª hora ao ligar).
   O ESCRITÓRIO (UMA Stella, 07/12): num pedido `conversa` (lugar sala|mesa) com o PC ausente, liga o mesmo trabalho com `[robô, 'escritorio']`
-  (central/lugar.no_escritorio → o MESMO atendimento do PC, ponte_stella.conversa → vigia.atende); a marca `stellaMesaNuvem/escritorio-<robô>`
+  (central/lugar.no_escritorio → o MESMO atendimento do PC, ponte_stella.conversa → caminho_da_fala.atende); a marca `stellaMesaNuvem/escritorio-<robô>`
   (transação) vale 2 min depois da última conversa e o trabalho só sai depois de 3 min parado — um trabalho por robô e nenhuma conversa órfã;
   quem PEGA o pedido primeiro (ponte_stella.pega, commit com a versão lida) atende: o PC e a nuvem nunca respondem o mesmo. Cota cheia →
   o pedido volta 'falhou' com "<Robô> fora…". As chaves do Groq e da Anthropic (no cofre: stella-groq e stella-anthropic): o stella-mesa lê do COFRE do teste (sobe.sh liga só as que

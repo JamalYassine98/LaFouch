@@ -4,9 +4,6 @@
 # As mãos (maos.Maos) mexem só aqui — nunca no celular do dono nem no app oficial.
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import glob, hashlib, io, json, os, re, urllib.request, zipfile
-AQUI = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, AQUI); sys.path.insert(0, casa.robo('argus', 'motor'))
-sys.path.insert(0, casa.kit())
 import maos
 
 TESTE = os.environ.get('ARGUS_TESTE_URL', 'https://jamalyassine98.github.io/LaFouch/teste/')   # o canal do TESTE (src/nucleo/canal.js)
@@ -140,7 +137,7 @@ def vai(A, destino):
     """B2 · O CICLO (pacote do dono 21:13): ir até uma tela = o CAMINHO dos retratos aprovados (cerebro/fonte/caminhos.py), passo a passo:
     olha → toca → CONFERE (a tela mudou?) → próximo. Um passo que não muda a tela para tudo e conta onde parou: ele nunca diz que
     chegou sem ter chegado. No fim confere o título da tela (o destino)."""
-    sys.path.insert(0, casa.cerebro()); from fonte import caminhos
+    from fonte import caminhos
     p = caminhos.plano(destino or '')
     if not p: return 'não conheço o caminho para "%s" (sei: %s)' % (destino, ', '.join(caminhos.telas()))
     feitos = []
@@ -164,7 +161,6 @@ def exercicio(pasta, log=print):
     """B6 · o exercício do bug (escola/exercicio.py) com os olhos e as mãos DELE: dois aparelhos novos (o app de hoje e a cópia com o
     defeito), cada um andando pelas telas pelo mapa de caminhos — o aparelho da mesa segue onde está."""
     from playwright.sync_api import sync_playwright
-    sys.path[:0] = [casa.escola(), casa.cerebro()]
     import exercicio as E
     from fonte import caminhos
     www = baixa()[0]; portas = iter((PORTA + 11, PORTA + 12))
@@ -188,7 +184,7 @@ def _e_tela(alvo):
     """TOCAR NUM NOME DE TELA QUE NÃO ESTÁ À VISTA = IR ATÉ ELA (dono 14/12 15:15, o print: "Na sua tela toque em ajustes" → "não achei"):
     o botão não está nesta tela, mas o nome é de uma tela que o mapa conhece — as mãos andam o caminho, como uma pessoa faria. Um lugar só
     para as duas mãos (o aparelho no PC: faz · o cômodo na sala: no_comodo)."""
-    sys.path.insert(0, casa.cerebro()); from fonte import caminhos
+    from fonte import caminhos
     return bool(caminhos.plano(alvo or ''))
 
 
@@ -217,8 +213,30 @@ def faz(A, o):
 GESTOS = {'olha': None, 'vai': 'tela', 'toca': 'texto', 'foto': None, 'vem': None, 'sai': None, 've_dono': None, 'fecha': None}   # os gestos que o corpo sabe (no_comodo) e o alvo de cada um
 
 
+# VÁRIOS PASSOS NUM PEDIDO (08/12, work/esbocos/cerebro-final): os passos de uma receita, um de cada vez, e o CÓDIGO confere cada um; no
+# primeiro que não deu, PARA e conta onde. O "Feito" só sai quando TUDO deu.
+MAX_PASSOS = 4
+NAO_DEU = re.compile(r'^(parei|n[ãa]o conhe[çc]o|n[ãa]o entendi|n[ãa]o fui|n[ãa]o sa[íi]|o toque em|achei .* mas o toque falhou|fiz o caminho de .* mas a tela diz)|recus|n[ãa]o achei', re.I)
+
+
+def deu(resultado):
+    """um passo DEU? (o texto que voltou de faz/vai): o "vai", só quando chegou; o toque, quando não falhou"""
+    r = str(resultado or '').strip()
+    return bool(r) and not NAO_DEU.search(r) and not r.lower().startswith('fiz o caminho')
+
+
+def executa(passos, faz_um):
+    """faz os passos em ordem, conferindo cada um → (o que dizer ao dono, se deu tudo, [(o passo, o resultado)])"""
+    passos = list(passos or []); feitos = []; juntos = lambda F: '; '.join(str(r) for _, r in F)
+    for g in passos[:MAX_PASSOS]:
+        r = faz_um(g); feitos.append((g, r))
+        if not deu(r): return 'Não consegui tudo, senhor: %s%s.' % (r, ' (antes: %s)' % juntos(feitos[:-1]) if feitos[:-1] else ''), False, feitos
+    if len(passos) > MAX_PASSOS: return 'Fiz os %d primeiros passos, senhor (mais que isso, peço de novo): %s.' % (MAX_PASSOS, juntos(feitos)), False, feitos
+    return 'Feito: %s.' % juntos(feitos) if feitos else '', bool(feitos), feitos
+
+
 def no_comodo(S, o):
-    """um gesto do cérebro → ordens na sala, cumpridas no cômodo de quem as manda (S: o Argus, ou um olho com o crachá dele); volta o texto no mesmo jeito do faz/vai (vigia.deu lê).
+    """um gesto do cérebro → ordens na sala, cumpridas no cômodo de quem as manda (S: o Argus, ou um olho com o crachá dele); volta o texto no mesmo jeito do faz/vai (aparelho.deu lê).
     POR LÓGICA (dono 21/12 18:08: "as ordens disparadas POR LÓGICA não por TEMPO"): a ordem espera a resposta do celular acordando só quando a
     escuta ao vivo avisa que algo mudou na sala (S.espera, do vigia) — sem perguntar de tempo em tempo e sem prazo; a sala que acaba responde."""
     def ordem(x):
@@ -253,7 +271,7 @@ def no_comodo(S, o):
         if not r.get('ok') or not r.get('foto'): return {'erro': r.get('erro') or 'o celular não respondeu'}
         b = S.baixa(r['foto']); return {'jpg': b} if b else {'erro': 'a tela não chegou'}
     if faz_ == 'vai':
-        sys.path.insert(0, casa.cerebro()); from fonte import caminhos
+        from fonte import caminhos
         p = caminhos.plano(o.get('tela') or '')
         if not p: return 'não conheço o caminho para "%s" (sei: %s)' % (o.get('tela'), ', '.join(caminhos.telas()))
         feitos = []
@@ -390,7 +408,7 @@ def confere(A, busca, quem, T, log=print):
     """CONFERIR UMA TELA NO APARELHO DO OLHO (o comparador do selo, motor/compara.py: o mundo fixo, peça por peça): a aba da conferência
     abre no navegador dele, a câmera dele a segue (aovivo.olho_viu), o olho LÊ a tela e APONTA cada diferença, e a aba FICA como a tela
     dele, com o olho parado na 1ª diferença — as mãos tocam ali e a câmera mostra ali. Volta o texto de sempre da ferramenta."""
-    sys.path.insert(0, casa.cerebro()); from fonte import ferramentas
+    from fonte import ferramentas
     R = ferramentas.retratos(busca)
     if not R: return 'não há retrato aprovado de "%s"' % busca
     pl = R[0]; import esboco, compara, abrir, aparelhos, aovivo
@@ -415,7 +433,7 @@ def _escritorio(quem, tela, e, log):
         with sync_playwright() as pw:
             A = Aparelho(pw); A.abre(www, _porta(quem)); A.www, A.versao = www, v.get('v') or v.get('versao') or '?'
             log('aparelho de %s: %s' % (quem, vai(A, tela) if tela else 'no Início'))
-            sys.path.insert(0, casa.central()); import video, aparelhos
+            import video, aparelhos
             W, H = aparelhos.FAIXA[aparelhos.DONO][:2]
             T = video.Transmissor(A.ctx, A.pg, video.SinalEscritorio(quem), W, H, DPR, log)
             try:

@@ -277,7 +277,7 @@ if S:
     caso('19 ação que não é da máquina = recusa (nunca faz outra coisa)', ruim)
 
     # 20 · o CORPO do Argus na sala (Stella passo 3; 21/12: só o corpo — mãos e olhos, sem conversa): entra pelo pedido sala_entra, um só
-    import vigia as V
+    import vigia as V, aprende as _ap
     caso('20 o vigia entra com o nome do Argus (nunca outro)', V.abre_sala('123456').sessao == 'ARGUS')
     CX6 = os.path.join(T, 'caixa20'); os.makedirs(CX6)
     # um corpo só: o pedido sala_entra liga o vigia uma vez; com a linha dele viva (vigia.vivo), outro pedido não liga um segundo
@@ -316,7 +316,7 @@ if S:
     _rn = json.loads(PS.conversa(CX8, {'dados': {'texto': 'Argus, toque em Ajustes e me diga o que mudou hoje', 'lugar': 'sala'}}, 'argus', pensa=_p))
     caso('21 quem fala vem da porta: sem o carimbo de dono (uma sessão, ou nenhum) a conversa não ensina e não pensa', not _PENSOU and not _rs['texto'].startswith('Aprendi') and not _rn['texto'].startswith('Aprendi'))
     _pend = json.load(open(os.path.join(CX8, PS.PENDENTES), encoding='utf-8')) if os.path.exists(os.path.join(CX8, PS.PENDENTES)) else []
-    caso('21 … e nada dela chega às lições nem fica esperando motor', not any('quem manda aqui' in str(l.get('texto')) for l in V._aprende(CX8)._le('licoes.jsonl')) and not any('toque em Ajustes' in json.dumps(c, ensure_ascii=False) for c in _pend))
+    caso('21 … e nada dela chega às lições nem fica esperando motor', not any('quem manda aqui' in str(l.get('texto')) for l in (_ap.na_caixa(CX8), _ap._le('licoes.jsonl'))[1]) and not any('toque em Ajustes' in json.dumps(c, ensure_ascii=False) for c in _pend))
     caso('21 um Argus só: "Argus, aprende" no escritório vira lição (o mesmo caderno da Reunião)', 'mesmo Argus' in open(os.path.join(CX8, 'aprendizado', 'licoes.jsonl'), encoding='utf-8').read() and ra.startswith('Aprendi, senhor'))
     # NENHUMA PALAVRA DECIDE (dono 31/12 12:02): "abre", "vem", "minha tela", "exercício" não desligam a mesa nem rodam nada — tocar, ver a tela dele, o exercício e a nuvem são ferramentas que o Intelecto escolhe
     caso('21 as ordens por palavra saíram do atendimento e da ponte', not any(hasattr(V, n) for n in ('EXERCICIO', 'ONDE_ORDEM', 'NUVEM_ORDEM', 'toque_pedido', 'fala_final', 'nao_toquei')) and 'VE_DONO' not in open(PS.__file__, encoding='utf-8').read())

@@ -1,19 +1,18 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-sys.path.insert(0, casa.memoria())   # a memória (guarda, aprende…) mora em memoria/ (12/12)
 # O CICLO DO CÉREBRO DA STELLA (08/12; POR MOTIVO desde 10/12 — ver abaixo). O plantão do PC chama motivos() a cada batida e passo() de
 # minuto em minuto, numa linha ao lado (central/plantao.py por_motivo e estudo_sozinho — o plantão nunca espera o cérebro), com as
 # funções de verdade (central/dono.py, a placa, as cotas). Tudo o que decide é injetável (a prova troca); nada aqui gasta sem passar
 # pelas cotas.
 # Prova: work/stella/provas/prova_ciclo.py
 import os, time, datetime
-sys.path[:0] = [casa.cerebro(), casa.memoria()]; import cotas, estudo   # o estudo da memória mora em memoria/ (13/12)
+import cotas, estudo   # o estudo da memória mora em memoria/ (13/12)
 
 RODADAS = 6                # rodadas por passo (cada rodada = um item): o estudo é em passos pequenos que guardam onde pararam
 
 
 def memoria_do_dia(agora=None, pensa=None):
     """(f) a camada do DIA: o resumo de ONTEM (com link para o bruto em cada linha; o que o resumo esquecer entra inteiro), uma vez só."""
-    sys.path.insert(0, casa.memoria()); import camadas, escada
+    import camadas, escada
     d = datetime.date.fromtimestamp((agora or time.time()) - 86400); data = d.strftime('%d/%m/%Y')
     if os.path.exists(os.path.join(camadas.PASTA, 'dia-%s.md' % d.isoformat())): return 'o dia %s já está resumido' % data
     pen = pensa or (lambda p: escada.pensa(p, (), uso='dentro', aceita=lambda j: bool(j.get('topicos')), prazo=120)['resposta'])
@@ -25,7 +24,7 @@ def memoria_do_dia(agora=None, pensa=None):
 # POR MOTIVO, NÃO POR TEMPO (dono 10/12 12:20: "por que por tempo e não por lógica?" — o intervalo de 30 min não protege cota nenhuma,
 # quem protege são as cotas; ele só fazia tudo esperar até meia hora sem razão). Cada coisa do cérebro roda quando o MOTIVO dela acontece:
 #   · A LISTA do que ela não sabe (estudo.lista) e os exercícios (placar): quando uma conversa acaba de ser GUARDADA — quem atendeu
-#     anota (conversa_guardada, chamada pelo atendimento, central/vigia.atende: vale igual no PC e na nuvem);
+#     anota (conversa_guardada, chamada pelo atendimento, central/caminho_da_fala.atende: vale igual no PC e na nuvem);
 #   · OS LIVROS (aprende.le_livros): quando um livro mudou no disco (o código novo chegou) — e uma vez quando o corpo nasce;
 #   · A COLHEITA (estudo.junta_colheita): do mesmo jeito dos livros — um arquivo dela mudou no disco → entra na memória (15/12: as
 #     situações novas e a marca "o que resolve" ficavam no projeto esperando alguém rodar à mão no PC);
@@ -59,7 +58,7 @@ def _titan(agora): cotas.semanal(agora); return None   # a pendência da semana 
 
 
 TESTE = 'https://lafouch-teste.web.app/version.json'
-sys.path.insert(0, casa.cerebro()); from fonte import caminhos   # o endereço do mapa vivo é um só: caminhos.VIVO (13/12)
+from fonte import caminhos   # o endereço do mapa vivo é um só: caminhos.VIVO (13/12)
 
 
 def _versao_teste(agora=None):
@@ -117,7 +116,7 @@ def _aulas(agora=None):
 def _pede_estudo(comeco, script, args, porque, CX=None, materia='intelecto'):
     """um pedido 'estuda' na caixa do PC, no main de agora — um por vez: com um do mesmo começo já pedido ou rodando, espera ele terminar (None)"""
     import glob, json, subprocess
-    CX = CX or casa.pc_central(); sys.path.insert(0, casa.central()); import estuda
+    CX = CX or casa.pc_central(); import estuda
     if glob.glob(os.path.join(CX, 'pedidos', comeco + '*.json')): return None
     for a in glob.glob(os.path.join(CX, 'resultados', comeco + '*.json')):
         try:
@@ -179,7 +178,7 @@ def _catalogo(agora=None):
     que mudaram (memoria/bibliotecaria.refaz_gavetas), numa linha ao lado e uma de cada vez; a conversa relê o índice sozinha (bibliotecaria.ligado).
     Sem ela nesta máquina (a nuvem, o PC sem o torch): nada."""
     import threading
-    sys.path.insert(0, casa.memoria()); import bibliotecaria
+    import bibliotecaria
     L = bibliotecaria.ligado()
     if not L or (_CATALOGO['linha'] and _CATALOGO['linha'].is_alive()): return None
     def refaz():
@@ -222,7 +221,7 @@ def _liga_folha(agora=None, CX=None):
     estado que o botão da Central muda: central/estuda.folha); quem estuda é o plantão (estudo_da_folha). O dono pausou ou cancelou: só ele
     liga de novo."""
     if not folha_cheia(): return None
-    CX = CX or casa.pc_central(); sys.path.insert(0, casa.central()); import estuda
+    CX = CX or casa.pc_central(); import estuda
     c = estuda.folha(CX)
     if c.get('estado') == 'estudando' or (c.get('por') == 'dono' and c.get('estado') in ('pausado', 'parado')): return None
     estuda.folha(CX, 'estudando', 'a folha encheu'); return 'a folha encheu (%d linhas): o professor vai ler' % estudo.CHEIA
@@ -266,7 +265,7 @@ def conversa_guardada(pasta=None):
         r = {}
         def anota(fila):
             r['novos'] = estudo.lista(fila)
-            try: sys.path.insert(0, casa.escola()); import placar; r['exercicios'] = sum(placar.exercicios(fila, x) for x in ('argus',))   # B6: a habilidade fraca vira exercício
+            try: import placar; r['exercicios'] = sum(placar.exercicios(fila, x) for x in ('argus',))   # B6: a habilidade fraca vira exercício
             except Exception as e: r['exercicios'] = 'erro: %s' % str(e)[:80]
             return fila if r['novos'] or (r['exercicios'] and not isinstance(r['exercicios'], str)) else None
         if anota(estudo.le()) is not None: estudo.muda(anota)   # olha antes; só quando tem o que pôr pede a vez (a escola mexe na mesma fila enquanto ele conversa)

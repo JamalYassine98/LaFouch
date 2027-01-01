@@ -3,7 +3,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # o que é do Argus: o OFÍCIO dele (conferir telas do app) e o que conta como resposta certa. O programa mede tudo (regra 18); a
 # Stella só OLHA o que o programa já achou suspeito e diz, em palavras, o que parece ser. Nunca dá nem tira o selo.
 import os, json, re, time
-sys.path[:0] = [casa.cerebro(), casa.memoria()]; import escada, caderno
+import escada, caderno
 from fonte import confere   # as palavras da conferência: a regra única da fonte (13/12: aqui havia um atalho para ela)   # o cérebro e o caderno da Stella (um só para os seis)
 import intelecto   # a junção: a fala que é só "Conferido" (so_conferencia)
 
@@ -77,13 +77,13 @@ def _ficha(pergunta=''):
     t = casa.personalidade('argus') or 'Você é o Argus, o fiscal sério e leal da loja LaFouch. Fala pouco, só com fato, chama o dono de "senhor".'   # A FICHA ÚNICA (casa.personalidade, 14/12)
     # O QUE A STELLA TE PASSA (dono 06/12 18:39: um caderno SÓ, o da Stella — a base dela + a seção do Argus), relido a cada mensagem
     try:
-        sys.path.insert(0, casa.memoria()); import caderno
+        import caderno
         b = caderno.base('argus', pergunta, teto=1500)
         # B3 (dono 08/12, work/esbocos/cerebro-final): CONSULTAR, NÃO DECORAR — o caderno vem curto (o mais perto da pergunta) e o time
         # agora saiu daqui: o resto o robô CONSULTA quando precisa (cerebro/fonte/ferramentas.py: memoria, casos, mudou_hoje, tela, botao)
         if b: t += '\n\nO QUE A STELLA TE ENSINOU (o caderno dela, o mais perto desta pergunta; o resto, consulte "memoria"):\n' + b
         # B5 (dono 06/12 23:55): o que o DONO ensinou ("Argus, aprende: …") e os casos parecidos que ele já viveu (deu certo / errado)
-        ap = aprende_().para_o_cerebro('argus', pergunta, quem='dono')   # a escada da conversa é do DONO: o atendimento só chega aqui com o carimbo dele (vigia.atende)
+        ap = aprende_().para_o_cerebro('argus', pergunta, quem='dono')   # a escada da conversa é do DONO: o atendimento só chega aqui com o carimbo dele (caminho_da_fala.atende)
         if ap: t += '\n\n' + ap[:1600]
     except Exception: pass
     # O CORPO É UM FATO DESTE INSTANTE (10/12 11:09: logo depois do atalho dizer "Estou no PC", o cérebro respondeu três vezes "estou na
@@ -136,7 +136,7 @@ PROMETE = re.compile(r'\bvou (pedir|chamar|verificar|conferir|perguntar|avisar)|
 
 def aprende_():
     """a memória da Stella (aprende), pelo endereço da casa"""
-    sys.path.insert(0, casa.memoria()); import aprende; return aprende
+    import aprende; return aprende
 
 
 def _o_que_pede(mensagem):
@@ -192,7 +192,7 @@ def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quem=None, sessao='ARGU
     Claude do plano, com os olhos), pelo "chama" de sempre, já com o comando dela. A DÚVIDA entre situações que só a sessão faz = a sessão decide; a dúvida com
     outra situação segue para a conversa. → o resultado, ou None (o que se consulta, a conversa e o que sobe: a memória e quem pensa).
     UM LUGAR SÓ PARA OS DOIS CAMINHOS (dono 21/12 08:52, work/esbocos/fala-acao parte 2): a conversa (abaixo) e o passo da memória do
-    atendimento (vigia.atende, ANTES da resposta pronta) chamam este — sessao = a cabeça de quem responde (vigia.cabeca). dito = a ferramenta que a STELLA escolheu pela vontade dela
+    atendimento (caminho_da_fala.atende, ANTES da resposta pronta) chamam este — sessao = a cabeça de quem responde (trabalho.cabeca). dito = a ferramenta que a STELLA escolheu pela vontade dela
     (cerebro/livre.responde): é ela que se cumpre, e a marca da ficha não a troca por outra (26/12); a ficha só dá o como fez, se foi com essa ferramenta que ela o aprendeu."""
     ap = aprende_(); r_ = (ficha_ or {}).get('resolve') or {}
     if dito and r_.get('ferramenta') != dito: ficha_, r_ = None, {}
@@ -235,7 +235,7 @@ def pela_memoria(mensagem, quem=None, caminho=None):
 
 def ferramentas_():
     """a Fonte (as ferramentas da casa), pelo endereço da casa"""
-    sys.path.insert(0, casa.cerebro()); from fonte import ferramentas; return ferramentas
+    from fonte import ferramentas; return ferramentas
 
 
 def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lugar='laboratorio', imagens=(), caminho_='conversa', maos_de=None):
@@ -323,7 +323,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
         # ninguém teve certeza (ou os pagos estão sem créditos): fala a melhor resposta que deu para ler — nunca fica mudo por isso
         j = r['resposta'] or ((r.get('ultima') or (None,))[0] if isinstance((r.get('ultima') or (None,))[0], dict) else None)
         if not (j and isinstance(j.get('consulta'), dict)): break
-        if ferramentas.da_sessao(j['consulta'].get('onde')):   # a ferramenta que a SESSÃO dele roda (conferir o app, o selo, o esboço…): o pedido vai a ela, com o nome (vigia.pedido_do_olho)
+        if ferramentas.da_sessao(j['consulta'].get('onde')):   # a ferramenta que a SESSÃO dele roda (conferir o app, o selo, o esboço…): o pedido vai a ela, com o nome (trabalho.pedido_da_conversa)
             j = dict(j, resposta='Recebido, senhor. Minha sessão faz, confere e eu respondo aqui.', chama={'sessao': 'ARGUS', 'tarefa': mensagem, 'ferramenta': j['consulta']['onde']}); j.pop('consulta'); break
         if n_cons[0] >= ferramentas.MAX_CONSULTAS: break
         n_cons[0] += 1; c = j['consulta']; t_ = time.time(); res = ferramentas.consulta(dict(c, quem=maos_de) if c.get('onde') in ferramentas.FAZEM else c, 'argus'); usou.append(str(c.get('onde'))); caminho.append('⏱ consulta %.1f s' % (time.time() - t_))

@@ -303,7 +303,7 @@ def a_conversa(frase, fio, quem):
     primeiro"): as falas de antes que a bibliotecária trouxe (fio = ((quem, o texto), …): memoria/bibliotecaria.fio) e, por último, a fala
     a responder. O mesmo começo para a leitura (_entende) e para a montagem (_monta); sem fio, só a frase — como era até 19/12.
     quem = QUEM FALA a fala a responder ('dono' · 'cliente': o que a porta disse — dono 20/12: "eu sou O DONO, não sou CLIENTE"): cada fala de
-    pessoa chega com quem a disse de verdade; ele só LÊ isso para entender — nunca decide quem é dono nem libera nada (o poder é do carimbo: vigia.atende)."""
+    pessoa chega com quem a disse de verdade; ele só LÊ isso para entender — nunca decide quem é dono nem libera nada (o poder é do carimbo: caminho_da_fala.atende)."""
     return 'CONVERSA:\n' + ''.join('%s: %s\n' % (q, t) for q, t in fio) + ('dono' if quem == 'dono' else 'cliente') + ': ' + frase
 
 
@@ -328,7 +328,7 @@ def cola(pedacos):
 
 def _ao_escrever(degrau, cala='(?!)', antes=''):
     """A FALA APARECE ENQUANTO ELE A ESCREVE (dono 24/12 12:42–12:44, "o que dá para fazer para ela escrever rapidão?"): quem a conversa pôs para ouvir (escada.escrevendo) recebe a fala letra a letra, na
-    montagem e na vontade dela. Só a que serve (cala = o que diz que não vai sair); até a 1ª {lacuna} ou marca (VERSICULO{…}), que é preenchida depois. Se no fim ela não sai (promete, sobe), quem atende limpa o balão (vigia.atende).
+    montagem e na vontade dela. Só a que serve (cala = o que diz que não vai sair); até a 1ª {lacuna} ou marca (VERSICULO{…}), que é preenchida depois. Se no fim ela não sai (promete, sobe), quem atende limpa o balão (caminho_da_fala.atende).
     antes = o que ela já disse nesta mesma resposta, antes de fazer uma coisa: continua no balão, e o de agora vem embaixo."""
     e_ = sys.modules.get('escada'); ouve = e_.ouvinte() if e_ else None
     def ve(t):
@@ -493,7 +493,7 @@ def passa(texto, lingua='es', porta=PORTA):
 
 def _fonte():
     """a Fonte (as ferramentas de cada um e o que elas são), pelo endereço da casa"""
-    sys.path.insert(0, casa.cerebro()); from fonte import ferramentas; return ferramentas
+    from fonte import ferramentas; return ferramentas
 
 
 def _falou(mesa, nomes):
@@ -561,7 +561,7 @@ def gaveta(frase, candidatas, quem_responde='', porta=PORTA, teto=CANDIDATAS, fi
     except Exception as e: u['ultima'] = 'o maior não leu (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
     u['leu'] = f
     u['entendido'] = str(f.get('interpretacao') or '').strip()   # O QUE ELE ENTENDEU SEGUE PARA A MONTAGEM (dono 21/12 08:39: "é como se não interpretasse a própria frase que escreveu"). O que foi CONTADO não vem aqui: é da ficha (bibliotecaria.junta); na frente dela como "o que entendi", ela o devolvia ao dono em toda resposta (28/12)
-    u['decidiu'] = f.get('o_que_fazer') if faz else None   # O QUE FAZER (dono 26/12 00:37): quem o faz é a conversa (vigia.atende), antes de qualquer fala
+    u['decidiu'] = f.get('o_que_fazer') if faz else None   # O QUE FAZER (dono 26/12 00:37): quem o faz é a conversa (caminho_da_fala.atende), antes de qualquer fala
     pediu, acao = f.get('ele') in ('mandou', 'respondeu'), f.get('que_acao')
     u['mandou'] = None if not faz or pediu and acao == 'olhar' else pediu and acao in _fonte().ACAO
     u['anotou'] = {**{x[0]: f.get(x[0]) for x in anota}, **({'volta': 'a quem perguntou'} if f.get('volta') else {})}
@@ -627,7 +627,7 @@ def monta(frase, situacao, respostas, mais=(), quem_responde='', porta=PORTA, fi
 
 def ultima():
     """o que o intelecto fez com a última frase (o registro da conversa: a prova na mesa mostra se foi ele ou as palavras)"""
-    sys.path.insert(0, casa.memoria()); import bibliotecaria; u = _desta()   # o que ela trouxe vai na frente do que ele leu
+    import bibliotecaria; u = _desta()   # o que ela trouxe vai na frente do que ele leu
     return bibliotecaria.ultima() + (u.get('ultima') or 'não leu') + (' [%s]' % u['medida'] if u.get('medida') else '') + (' · o que fazer: %s' % u['decidiu'] if u.get('decidiu') else '') + (' · a fala é para: %s' % (', '.join(u['para']) or 'ninguém em especial') if 'para' in u else '') + (' · o assunto: %s (%s)' % (u['assunto'][0], 'continua' if u['assunto'][1] else 'novo') if 'assunto' in u else '') + ''.join(' · %s: %s' % x for x in (u.get('anotou') or {}).items()) + getattr(_MONTOU, 'diz', '')
 
 

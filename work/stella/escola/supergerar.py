@@ -6,7 +6,7 @@ NÃO é a fala dos clientes (essa é a colheita, o teste final de 40 frases): é
 nome, o que não é nome — com muito mais volume do que qualquer prova escrita à mão."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo (a prova da situação sai da memória)
 import random, re
-sys.path.insert(0, casa.escola()); import medir   # as situações da escola vêm da MEMÓRIA (medir.situacoes)
+import medir   # as situações da escola vêm da MEMÓRIA (medir.situacoes)
 
 # ---------- vocabulário: (singular, plural, gênero) por classe de nome; m, f ou mf ----------
 PT = {
@@ -428,7 +428,7 @@ CONVERSA_DA_ELIA = 5   # (ímpar: na folha o português e o espanhol se alternam
 def gerar_ferramentas(so=None, da_elia=2):
     """as perguntas da prova das ferramentas, como a conversa as põe na mesa (a ficha de quem responde, a fala, as fichas mais próximas da memória) → [{frase, gabarito, o_que_olhar, de: a ferramenta}];
     so = só as destas · da_elia = quantos jeitos de cada situação dela que pede uma ferramenta (das de conversa, um, e só de uma em cada CONVERSA_DA_ELIA: a prova é das ferramentas)"""
-    sys.path[:0] = [casa.cerebro(), casa.memoria()]; from fonte import ferramentas as F; from intelecto import maior; import aprende; M = aprende._mapa_fichas(); P = []
+    from fonte import ferramentas as F; from intelecto import maior; import aprende; M = aprende._mapa_fichas(); P = []
     def mesa(robo, de, fala, certo, mais=''):
         F_ = aprende.mesa(fala, robo, 'dono', M, False)[:maior.DO_CATALOGO]; C = [aprende.candidata(f) for f in F_] or [('cumprir-um-pedido', 'manda fazer alguma coisa'), ('conversar-sobre-uma-ideia', 'conta uma ideia e quer saber o que o robô acha')]
         certo = {'falar': F.CONVERSAR, 'subir': F.OUTRA}.get(certo, certo)   # também a que a SESSÃO roda: ele diz o nome, e quem atende a passa a ela
@@ -525,7 +525,7 @@ def gerar_situacao(n, provas=(), semente=1, livro='', parte=None, quem='dono'):
     """PARTE (_da_parte): a frase vem só das fichas desta parte e nunca é um jeito que também existe do outro lado; no 'treino' as candidatas
     também são só do treino (ela nunca lê o nome de uma situação da prova); na 'prova' a mesa é a da conversa, inteira. Sem parte: a aula de
     sempre. Cada pergunta leva a ficha certa ('certa'), o robô e quem fala."""
-    sys.path.insert(0, casa.memoria()); import aprende; from intelecto import maior
+    import aprende; from intelecto import maior
     R = random.Random(semente); M = aprende._mapa_fichas(); norm = lambda t: re.sub(r'\s+', ' ', t.lower()).strip()
     todas = [x for x in medir.situacoes() if x['jeitos'] and x['respostas'] and aprende._para(x, quem) and aprende._le_o_maior(x)]
     rows = [x for x in todas if _da_parte(x, parte)]; fora = {(x['lingua'], norm(j)) for x in todas if not _da_parte(x, parte) for j in x['jeitos']}

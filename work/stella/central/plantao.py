@@ -26,7 +26,7 @@ os.environ['ARGUS_PAUSA'] = os.path.join(CX, 'pausa.json')   # o ícone escreve 
 os.environ.setdefault('ARGUS_ESTADO', os.path.join(CX, 'rodadas'))   # a fila (itens feitos, olho a olho, progresso) mora na caixa: as sessões e a Sala
                                                                     # veem a rodada AO VIVO, e retomar continua de onde parou mesmo com o Ubuntu novo
 sys.path.insert(0, os.path.join(A, 'motor')); import plantao as P, montagem as M
-sys.path.append(casa.central()); import saude as S   # o sinal de vida honesto: etapa com prazo, busca que nunca fica presa
+import saude as S   # o sinal de vida honesto: etapa com prazo, busca que nunca fica presa
 import trabalho as T   # o pedido "trabalho": o Argus no PC das sessões potenciadas (Fila 140, aprovado 08/12)
 import estuda as E   # o pedido "estuda" (as sessões usam a placa do PC: pedido-estudar, dono 08/12)
 for d in ('pedidos', 'resultados', 'feitos'): os.makedirs(os.path.join(CX, d), exist_ok=True)
@@ -433,7 +433,7 @@ def estudo_sozinho(log=print, passo=None, cada=60):
     """a cada minuto, se não há uma volta rodando: uma volta do ciclo, numa linha ao lado. passo = a prova troca o ciclo."""
     if time.time() - CICLO['olhou'] < cada or estuda_pausada() or (CICLO['linha'] and CICLO['linha'].is_alive()): return None
     CICLO['olhou'] = time.time()
-    sys.path.insert(0, casa.cerebro()); import dono
+    import dono
     if passo is None: import ciclo; passo = ciclo.passo
     def volta():
         try: r = passo(dono_ocupado=lambda: dono.ocupado(CX) or estuda_pausada(), placa_ocupada=placa_ocupada,   # pausada no meio: para entre um item e o outro   # e quem liga conta à Central: o Estuda começou · parou (o mesmo lugar dos estudos pedidos)
@@ -492,7 +492,7 @@ def por_motivo(log=print, motivos=None):
     """a cada batida: o que do cérebro roda por MOTIVO (cerebro/ciclo.motivos — um livro mudou, há caso novo), numa linha ao lado; uma de
     cada vez. motivos = a prova troca."""
     if MOTIVO['linha'] and MOTIVO['linha'].is_alive(): return None
-    if motivos is None: sys.path.insert(0, casa.cerebro()); import ciclo; motivos = ciclo.motivos
+    if motivos is None: import ciclo; motivos = ciclo.motivos
     def volta():
         try: r = motivos()
         except Exception as e: r = {'erro': '%s: %s' % (type(e).__name__, str(e)[:200])}
@@ -522,7 +522,7 @@ def _de_outro_jeito(maior):
 
 
 def maior_de_pe(log=print):   # a cada volta do plantão (ele acorda também quando o Intelecto cai: maior.liga — casa.acorda_quando_sair)
-    sys.path.insert(0, casa.cerebro()); from intelecto import maior
+    from intelecto import maior
     def diz(k, texto):   # cada novidade uma vez
         if MAIOR['disse'] != k: MAIOR['disse'] = k; log(texto); MAIOR['estado'] = time.strftime('%d/%m %H:%M:%S ') + texto; bate()   # também na caixa (estado.json): vê-se sem procurar
     if maior.vivo(prazo=2):
@@ -585,11 +585,11 @@ if __name__ == '__main__':
                 # a PONTE DA STELLA (Fila 124): os pedidos de voz do celular (stellaPedidos) entram na caixa local e voltam com o áudio
                 try:
                     import ponte_stella
-                    try: import vigia; vigia._memoria(CX).fuso()   # nasce falando na HORA DO DONO: o último fuso do celular dele (12/12, casa.fuso)
+                    try: import aprende, conversa; aprende.na_caixa(CX); conversa.fuso()   # nasce falando na HORA DO DONO: o último fuso do celular dele (12/12, casa.fuso)
                     except Exception as e: print('fuso: não li o último (%s) — sigo no relógio da máquina' % e, flush=True)
                     sys.path.insert(0, os.path.join(A, 'motor')); import mundo
                     # o CADERNO ÚNICO das cotas (aprovado 06/12 00:12), na nuvem de testes, com o crachá do Argus (ele cuida das máquinas)
-                    sys.path.insert(0, casa.cerebro()); import cotas; cotas.usar(cotas.CadernoNuvem(lambda projeto: ponte_stella.cracha('argus', projeto)))
+                    import cotas; cotas.usar(cotas.CadernoNuvem(lambda projeto: ponte_stella.cracha('argus', projeto)))
                     threading.Thread(target=ponte_stella.laco, args=(CX, mundo.ffmpeg(), lambda t: print(t, flush=True)), daemon=True).start()
                 except Exception as e: print('ponte da Stella não ligou (segue):', e, flush=True)
         try: batida(); entra('esperando pedidos'); uma()

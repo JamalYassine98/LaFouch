@@ -26,7 +26,7 @@ def _arq(CX, pid, ext): return os.path.join(CX, 'resultados', pid + ext)
 
 
 def _grava(CX, pid, info):
-    sys.path.append(casa.central()); import saude
+    import saude
     saude.grava(_arq(CX, pid, '.json'), info)
 
 
@@ -142,7 +142,7 @@ def conta_o_comeco(materia, nome, faz=None, total=0):
     (aula_ao_vivo.FAZ); sem ela, 'treino'. Numa linha ao lado: quem liga não espera a nuvem."""
     def vai():
         try:
-            sys.path.insert(0, casa.escola()); import aula_ao_vivo
+            import aula_ao_vivo
             a = aula_ao_vivo.Aula(materia, nome, total, faz=faz if faz in aula_ao_vivo.FAZ else 'treino'); a.passo(0); a.fila.put(None)
         except Exception: pass
     threading.Thread(target=vai, daemon=True).start()
@@ -153,7 +153,7 @@ def conta_o_fim():
     justamente fazer outra coisa"; a aula parada no meio não chegava ao próprio fim e a Central Stella ficava presa). Numa linha ao lado:
     o plantão não espera a nuvem."""
     def vai():
-        try: sys.path.insert(0, casa.escola()); import aula_ao_vivo; aula_ao_vivo.fecha(); aula_ao_vivo.conta_tela()   # e o boletim: a última nota de cada matéria (dono 17/12 17:44)
+        try: import aula_ao_vivo; aula_ao_vivo.fecha(); aula_ao_vivo.conta_tela()   # e o boletim: a última nota de cada matéria (dono 17/12 17:44)
         except Exception: pass
     threading.Thread(target=vai, daemon=True).start()
 
@@ -258,7 +258,7 @@ def _aula_de(materia, nn):
 
 def notas():
     """a última nota de cada AULA (o boletim mostra a última da matéria) → [{materia, aula, nota, em}]; a aula sem prova feita vem com nota None."""
-    sys.path.insert(0, casa.escola()); import aula_ao_vivo
+    import aula_ao_vivo
     N = {}
     for m, arq, v, cam in aula_ao_vivo.provas(): N.setdefault((m, aula_ao_vivo.nome_da_aula(arq)), (v, time.strftime('%d/%m %H:%M', time.localtime(os.path.getmtime(cam)))))
     return [{'materia': os.path.basename(os.path.dirname(x)), 'aula': os.path.basename(x)[:2], 'nome': os.path.basename(x)[3:-5], 'nota': N.get((os.path.basename(os.path.dirname(x)), aula_ao_vivo.nome_da_aula(x)), (None, None))[0],
@@ -288,7 +288,7 @@ def nota(pid, CX=None, espera=100):
         time.sleep(5)
     r = {k: info.get(k) for k in ('estado', 'motivo') if info.get(k)}
     if info.get('estado') != 'pronto': return r
-    sys.path.insert(0, casa.escola()); import aula_ao_vivo
+    import aula_ao_vivo
     arq = os.path.basename(_aula_de(m.group(1), m.group(2)))
     P = [(v, cam) for mt, a, v, cam in aula_ao_vivo.provas() if (mt, aula_ao_vivo.nome_da_aula(a)) == (m.group(1), aula_ao_vivo.nome_da_aula(arq))]
     try: desde = time.mktime(time.strptime(str(info.get('comeco')), '%Y-%m-%d %H:%M:%S'))
@@ -311,7 +311,7 @@ def folha(CX, estado=None, por=None, **mais):
     if estado is None:
         try: return json.load(open(arq, encoding='utf-8'))
         except (OSError, ValueError): return {'estado': 'parado'}
-    sys.path.append(casa.central()); import saude
+    import saude
     c = dict(mais, estado=estado, por=por, em=_agora()); saude.grava(arq, c)
     casa.acorda(); return c   # quem estuda é o plantão, que dorme até um aviso: sem este, o estudo ligado pela conversa esperava outra coisa acordá-lo (21/12 23:26: "ela ta estudando?")
 

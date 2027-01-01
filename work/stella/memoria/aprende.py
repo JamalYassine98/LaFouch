@@ -1,5 +1,4 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-sys.path[:0] = [casa.memoria(), casa.cerebro()]   # a memória mora em memoria/ (12/12, a casa arrumada); o cérebro ao lado
 # O APRENDIZADO DA STELLA (B5 do plano aprovado 06/12 20:56; dono 23:55: "sim, imediatamente… se consertarmos todos os bugs ele fica
 # sem coisas para consertar"). É da Stella, não do Argus nem do Groq: MORA NA NUVEM (dono 07/12 04:47, guarda.py — stellaAprendizado);
 # a máquina onde ela está (PC ou nuvem) guarda a cópia em <central>/aprendizado.
@@ -38,7 +37,7 @@ def _soma(nome, x): _muda(nome, lambda L: L + [x])   # pela vez: a linha de outr
 
 # LER A FRASE é do INTELECTO (cerebro/intelecto — dono 12/12: "você pode fazer, esta livre"; as abreviações, o plural, o sem-acento, o erro de uma
 # letra e as palavras vazias moravam aqui até 12/12): a memória só GUARDA e acha a ficha com o que o intelecto leu.
-sys.path.insert(0, casa.cerebro()); from intelecto import lista as _lista, palavras, por_extenso, perto as _perto, chave as _chave
+from intelecto import lista as _lista, palavras, por_extenso, perto as _perto, chave as _chave
 
 
 # O MAPA DA MEMÓRIA (dono 12/12, a colheita valendo — parte 1, o peso: com a colheita, 10.909 fichas e ~100 mil lições, só LER a memória
@@ -120,6 +119,13 @@ def _conversa():
     return conversa
 
 
+def na_caixa(CX):
+    """a memória é a da caixa de quem atende: a central do PC, o trabalho da nuvem, ou a de mentira de uma prova (que nunca escreve no PC). Esta e a
+    das conversas, ao lado (_conversa)"""
+    global PASTA
+    if CX: PASTA = os.path.join(CX, 'aprendizado'); _conversa()
+
+
 def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estranhos=None, degrau=None, juntou=None, lugar='reuniao', consultas=None, gaveta=None, herdou=False, tipo=None, hesitou=None, licao=None, pensou=None, *, quem):
     """um pedido do dono e o que aconteceu, guardado NA CONVERSA (a fala do robô leva o caso). resposta = o que ele disse; resultado = o
     que a mão contou ('toquei em …') ou o 'Não toquei' — a verdade do app. estranhos = o que a conferência não achou na fonte (pensar e
@@ -142,7 +148,7 @@ def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estra
     except Exception: pass
     if gaveta: c['gaveta'] = str(gaveta)[:120]   # a ficha que o intelecto leu no pedido: o veredito do dono ensina a ela o jeito que resolveu   # A JUNÇÃO (12/12): os pedaços que ela juntou — o veredito do dono logo depois é o gabarito dela
     em = em or time.strftime('%Y-%m-%dT%H:%M:%S', time.localtime(agora)) + '.%03d' % (int(agora * 1000) % 1000)   # o momento, em milésimos (como o id): dois casos nunca são o mesmo
-    _conversa().lembra(robo, lugar, em, (pedido or '')[:300], (resposta or '')[:500], caso=c); return c['id']
+    _conversa().lembra(robo, lugar, em, pedido or '', resposta or '', caso=c); return c['id']   # inteiras, numa gravação só (até 31/12 iam cortadas aqui, e a conversa inteira era gravada de novo por cima)
 
 
 NINGUEM = 'ninguém'   # o 'degrau' do caso em que o cérebro não respondeu (estava fora): dito no caso, nunca deduzido (14/12)
@@ -204,7 +210,7 @@ def veredito(robo, texto_do_dono, cita=None):
             ensina_gaveta(sem_nome(robo, c['pedido']), nao=[c['gaveta']], de='dono')
         if v in ('bom', 'ruim') and c.get('degrau') not in (None,) + SEM_MOTOR:   # G3 (dono 14/12: "uma lição da ESCOLA ensina toda a stella"):
             # o MESMO veredito ensina a ESCADA — o dono é o conferente de cima do degrau que pensou (o caderno dela, o placar 'escada')
-            try: sys.path.insert(0, casa.cerebro()); import escada; escada.anota_dono(c['degrau'], c.get('tipo'), v == 'bom')
+            try: import escada; escada.anota_dono(c['degrau'], c.get('tipo'), v == 'bom')
             except Exception: pass   # sem o caderno: o resto do veredito vale (nunca para a conversa)
         if c.get('gaveta') and (c.get('consultas') or c.get('acao')):   # O JEITO QUE RESOLVEU (C, o fim; dono 14/12 08:11 "Sim"): o veredito vai à ficha
             # — com O COMO FEZ (dono 21/12 18:53, work/esbocos/como-fez): o que ele FEZ (as mãos, em ordem) e não só a consulta que leu
@@ -397,7 +403,7 @@ MUDOU = re.compile(r'^\s*(?:argus[\s,:]+)?mudou\s*[:\-–]\s*(.+)$', re.I | re.S
 def _mudou(o_que):
     """'Argus, mudou: o descubra seu formato virou provador virtual' (dono 10/12): todo ASSUNTO estudado cujo nome está inteiro na
     frase cai e volta ao estudo (estudo.mudou) — de todos os robôs, a memória é uma só. Sempre diz o que caiu."""
-    sys.path.insert(0, casa.memoria()); import estudo   # o estudo da memória, ao lado (13/12)
+    import estudo   # o estudo da memória, ao lado (13/12)
     q = palavras(o_que); A = [a for a in estudo.assuntos() if palavras(a) and palavras(a) <= q]
     if not A: return 'Não tenho nada estudado com esse nome, senhor. Os assuntos que estudei: %s.' % (', '.join(estudo.assuntos()[:20]) or 'nenhum ainda')
     R = [(a, estudo.mudou(a, o_que)) for a in A]
@@ -566,7 +572,7 @@ def _achados(pergunta, robo=None, quem=None, aula=None):
 def _a_mesa_do_dono(f):
     """NA CONVERSA COM O DONO, A FICHA DE SITUAÇÃO SÓ VAI À MESA SE PROTEGE OU SE É RECEITA DELE (dono 31/12 08:08: "O Argus, a Elia e a Stella têm um mesmo intelecto. O sistema de como vai utilizar
     as fichas é um só quando falam comigo. A ficha para clientes é o que a Laulinet e a Lulinet vão usar"; o desenho: o circuito, A MEMÓRIA, casa 7): a estante de PERIGO (a fala de perigo não vai à
-    vontade: vigia._pela_vontade) e a que leva a marca dele no que a resolve (a receita que virou ferramenta: ferramentas.ganha_de). As outras são jeitos de dizer e frases prontas, do atendimento:
+    vontade: caminho_da_fala.pensa) e a que leva a marca dele no que a resolve (a receita que virou ferramenta: ferramentas.ganha_de). As outras são jeitos de dizer e frases prontas, do atendimento:
     com elas na mesa, 1.509 leituras de falas dele saíram "O cliente…" (medido em 31/12)."""
     import bibliotecaria; r = f.get('resolve'); return f.get('grupo') == bibliotecaria.PERIGO or isinstance(r, dict) and r.get('de') == 'dono'
 
@@ -806,7 +812,7 @@ def pronta(robo, pergunta, minimo=0.6, conta=True, *, quem, aula=None):
     só conferir (aprender com o uso) — não conta uso nem a última. quem = quem fala ('dono' · 'cliente': o site e o modo visita).
     NENHUMA FALA SAI NO LUGAR DO QUE ELE PEDIU, em nenhum robô (dono 25/12 22:06: "frase pronta mas sem resolver completamente o contexto da frase"; 26/12 00:37): o que o Intelecto disse que se
     faz com a frase (resolve_de) vem antes das palavras. Uma ferramenta que CONSULTA traz o que dizer, com ou sem ficha na memória; a que FAZ e a da sessão, quem atende as põe para rodar
-    (vigia.atende), e aqui não há fala; o que nenhuma faz sobe.
+    (caminho_da_fala.atende), e aqui não há fala; o que nenhuma faz sobe.
     → {'resposta': texto, 'licao', 'consultas': [a ferramenta que trouxe a resposta] | None} · {'resposta': None, 'falta': [fatos que a loja ainda não sabe], 'licao'} · None (não há pronta)"""
     achados = _achados(pergunta, robo, quem, aula)
     lido = lida(pergunta, robo, quem=quem, aula=aula) if len(achados) == 1 else None; montada = {}   # a ficha que o INTELECTO leu na frase inteira (a mesma leitura do _achados: não pergunta de novo)

@@ -6,7 +6,7 @@ Caso real (05/12): a internet de casa caiu, um `git fetch` sem prazo prendeu o p
 SEM RELÓGIO (dono 21/12 19:35: "Prefiro o 2"): não há batida nem prazo de etapa. VIVO = o processo do plantão existe (quem o ligou — o
 escudinho — sabe na hora quando ele sai; no próprio plantão, é ele mesmo); o que ele FAZ e DESDE QUANDO vai à Central, e quem decide
 religar um trabalho que parece preso é o dono."""
-import os, json, time, signal, shutil, subprocess
+import os, sys, json, time, signal, shutil, platform, subprocess
 
 def grava(caminho, dado, tentativas=20, pausa=0.05):
     """o jeito único de gravar um arquivo de estado que outro lê ao mesmo tempo (o plantão escreve, o escudinho lê):
@@ -60,6 +60,23 @@ def busca_codigo(raiz):
     if rc != 0 or not c:
         return {'online': True, 'atualizado': False, 'commit': None, 'motivo': 'buscou, mas não achou o main'}
     return {'online': True, 'atualizado': True, 'commit': c[:10], 'motivo': None}
+
+
+def quem_sou():
+    """O CORPO DIZ QUEM É (dono 10/12, "um Argus só"): onde está (no PC ou na nuvem), a versão do código, desde quando está de pé e — o que denuncia o
+    "atualizou mas usou o antigo" — que partes em uso são mais velhas que o arquivo do disco. Sem cérebro: responde na hora, sempre."""
+    import casa
+    try: versao = open(casa.stella('VERSAO')).read().strip()   # a imagem da nuvem traz a versão escrita (central/nuvem/sobe.sh)
+    except OSError:
+        try: versao = subprocess.run(['git', '-C', casa.stella(), 'rev-parse', '--short', casa.ref(casa.stella())], capture_output=True, text=True, timeout=10).stdout.strip()
+        except Exception: versao = ''
+    def velho(m):
+        f = getattr(m, '__file__', None)
+        try: return bool(f) and os.path.abspath(f).startswith(casa.stella() + os.sep) and os.path.getmtime(f) > casa.NASCEU + 1
+        except OSError: return False
+    velhos = sorted(n for n, m in list(sys.modules.items()) if velho(m))   # o plantão religa assim que ninguém estiver trabalhando nem conversando
+    return ('Estou %s, senhor: versão %s, de pé desde %s. ' % ('na nuvem' if os.environ.get('STELLA_TRABALHO') else 'no PC (%s)' % platform.node(), versao or 'desconhecida', time.strftime('%d/%m %H:%M', time.localtime(casa.NASCEU)))
+            + ('Em uso, mais velho que o arquivo do disco: %s — preciso nascer de novo para ficar inteiro.' % ', '.join(velhos[:12]) if velhos else 'Todo o meu código em uso é o do disco.'))
 
 
 def saude(e, vivo=True):

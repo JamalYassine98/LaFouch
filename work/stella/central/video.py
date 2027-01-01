@@ -68,13 +68,13 @@ class SinalEscritorio:
         threading.Thread(target=faz, daemon=True).start()
     def pedido(self):
         def le():
-            sys.path.insert(0, casa.robo('argus', 'motor')); import aovivo
+            import aovivo
             f = aovivo.le('stellaVideoPede/' + self.quem)
             self.ultimo = {'id': f['id'], 'oferta': f['oferta']} if f and 'id' in f and 'oferta' in f else None
         self._ao_lado(le); return self.ultimo
     def responde(self, id_, resposta):
         def grava():
-            sys.path.insert(0, casa.robo('argus', 'motor')); import aovivo
+            import aovivo
             try: aovivo.grava('stellaVideoResp/' + self.quem, {'id': id_, 'resposta': resposta, 'em': int(time.time() * 1000)})
             except Exception as e: self.erro = 'gravar a resposta do PC: %s: %s' % (type(e).__name__, str(e)[:80])
         threading.Thread(target=grava, daemon=True).start()   # a resposta sempre sai (não espera a leitura)

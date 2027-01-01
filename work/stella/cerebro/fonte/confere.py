@@ -3,7 +3,6 @@
 # ARGUS de cada parte que um olho devolve (parte, abaixo; o trabalho.py exige que ela rode para cada pedido).
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import re
-sys.path.insert(0, casa.cerebro())   # a escada (anota_olho) mora em cerebro/, ao lado da fonte
 
 VAZIAS = set('a o e é de do da dos das que em no na nos nas um uma uns umas para pra por com sem se ao aos à às ele ela isso esse essa este esta '
              'não nao sim mais muito já ja eu você voce senhor tela está esta estão tem há foi ser são sao como mas ou'.split())
@@ -44,7 +43,7 @@ def fonte(f):
     if os.path.isdir(f): return ' '.join(n + ' ' + os.path.splitext(n)[0] for n in sorted(os.listdir(f)))
     if f.startswith('tela:'):   # A TELA É FONTE (15/12 03:12: a resposta boa tirada da tela era reprovada — a conferência só sabia ler arquivo):
         # tela:<OLHO> = o que está agora na tela do aparelho daquele olho (as mesmas mãos de todos: aparelho.pede)
-        sys.path[:0] = [casa.maos(), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
+        import aparelho
         o = aparelho.pede(f[5:].strip().upper(), {'faz': 'olha'})
         return ' '.join([str(o.get('tela') or '')] + list(o.get('textos') or [])) if isinstance(o, dict) else ''
     return open(f, encoding='utf-8', errors='ignore').read() if os.path.isfile(f) else ''

@@ -44,7 +44,7 @@ def so_conferencia(t):
 # O CUMPRIMENTO É PELO RELÓGIO (dono 25/12: "os robôs usarem o relógio, para saber quando dar bom dia, boa tarde, e boa noite"): a hora do dono já
 # chega — o celular manda o fuso em cada fala e a máquina inteira passa a falar nele (casa.fuso) —, mas nenhuma fala a lia: a peça sorteada na memória
 # dizia "Bom dia" às dez da noite. Aqui, um lugar só, para todos os robôs: o que a memória e o motor dizem passa pela junta(). (A cabeça recebe a hora no
-# pedido dela: vigia.pedido_do_olho.) As horas são as do app (chat-unico.js, rbSauda): 5 às 11 bom dia · 12 às 17 boa tarde · depois, boa noite.
+# pedido dela: trabalho.pedido_da_conversa.) As horas são as do app (chat-unico.js, rbSauda): 5 às 11 bom dia · 12 às 17 boa tarde · depois, boa noite.
 _PERIODO = {'pt': ('bom dia', 'boa tarde', 'boa noite'), 'es': ('buenos días', 'buenas tardes', 'buenas noches')}
 _CUMPRIMENTA = re.compile(r'(^\s*|[.!?…,;\n]\s*)(¡?\s*)(bom dia|boa tarde|boa noite|buenos d[ií]as|buen d[ií]a|buenas tardes|buenas noches)'
                           r'(?=\s*(?:[,.!?…;]|$)|\s+(?:%s|e|y|para|pra|a|ao|aos|também|tamb[ié]n|todos|pessoal|equipe|chefe)\b)' % _TRATA, re.I)

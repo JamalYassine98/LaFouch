@@ -20,15 +20,14 @@ def linhas(p, padrao):   # só as linhas que interessam de um arquivo do projeto
 def onde(mod, nuvem):   # onde o cérebro guarda, rodando no PC (casa) ou no corpo da nuvem (lugar.py, STELLA_TRABALHO)
     if nuvem: os.environ['STELLA_TRABALHO'] = '/tmp/stella-mesa'
     else: os.environ.pop('STELLA_TRABALHO', None)
-    import casa, vigia; importlib.reload(casa)
-    CX = os.environ.get('STELLA_TRABALHO') or casa.pc_central()   # a caixa que cada corpo passa ao vigia (lugar.py · ponte/plantão)
-    m = vigia._aprende(CX) if mod == 'aprende' else vigia._memoria(CX)
-    p = m.pasta() if mod == 'aprende' else m._arq('argus'); m.PASTA = None; return p
+    import casa, aprende, conversa; importlib.reload(casa)
+    CX = os.environ.get('STELLA_TRABALHO') or casa.pc_central()   # a caixa de cada corpo (lugar.py · ponte/plantão)
+    aprende.na_caixa(CX); p = aprende.pasta() if mod == 'aprende' else conversa._arq('argus'); aprende.PASTA = conversa.PASTA = None; return p
 
 
 # 1 · o pensar
-caso('o mesmo código pensa nos dois corpos (vigia.atende → pede_stella → escada)',
-     bool(linhas('work/stella/central/lugar.py', r'corpo\.vigia\(')) and bool(linhas('work/stella/central/ponte_stella.py', r'vigia\.atende\(')))
+caso('o mesmo código pensa nos dois corpos (caminho_da_fala.atende)',
+     bool(linhas('work/stella/central/lugar.py', r'P\.conversa\(')) and bool(linhas('work/stella/central/ponte_stella.py', r'caminho\.atende\(')))
 # as chaves vêm do COFRE do teste (Secret Manager): o laço das chaves e o --set-secrets do trabalho (COFRE 07/12)
 env = ''.join(linhas('work/stella/central/nuvem/sobe.sh', r'set-env-vars|for PAR in')) if linhas('work/stella/central/nuvem/sobe.sh', r'--set-secrets') else ''
 caso('a nuvem tem a chave do Groq (a escada grátis pensa com o PC desligado)', 'GROQ' in env,

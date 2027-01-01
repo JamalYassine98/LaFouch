@@ -5,13 +5,16 @@ A raiz do projeto é achada SUBINDO a partir deste arquivo até achar a pasta qu
 Como os outros arquivos chegam até aqui — UMA linha, sempre igual, que sobe até achar a casa (nunca conta pastas):
     import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
 O único endereço fixo do projeto é o da própria casa: work/stella/casa.py."""
-import os, threading
+import os, threading, time
 
 # O PLANTÃO DORME ATÉ UM AVISO (dono 21/12 18:59: "Tire tudo. Precisa ser por lógica"; 19:28 "Pode continuar"): no processo do PC (o plantão, com a
 # ponte dentro), quem deixa trabalho para ele — um pedido na caixa, o aviso do main, um controle do dono — ou vê um processo dele acabar ou
 # dizer algo acende este aviso; o laço do plantão dorme até ele (central/plantao.py), no lugar de olhar de 3 em 3 s. Um lugar só.
 PLANTAO = threading.Event()
 FEITO = threading.Condition()   # o plantão terminou um pedido da caixa: quem espera o resultado dele acorda (ponte_stella.caixa_local)
+
+
+NASCEU = time.time()   # quando ESTE corpo ficou de pé: a casa é a primeira que todo processo abre (saude.quem_sou diz)
 
 
 def acorda():
@@ -33,12 +36,6 @@ def _sobe(de):
 
 try: _RAIZ = _sobe(os.path.dirname(os.path.abspath(__file__)))
 except RuntimeError: _RAIZ = None   # fora do projeto (o escudinho instalado no Windows leva esta casa junto): só os endereços do PC valem
-# A BASE COMUM ENTRA COM A CASA (o circuito, 13/12): quem chega à casa já alcança a base — `import guarda`, `import cotas` — sem caminho
-# próprio; ela vai para o FIM da busca, para nunca passar na frente do que cada um pôs na dele
-if _RAIZ is not None:
-    import sys as _sys
-    _b = os.path.join(_RAIZ, 'work', 'stella', 'base')
-    if _b not in _sys.path: _sys.path.append(_b)
 
 # ── o PROJETO ── (as únicas linhas que dizem onde mora cada coisa)
 LUGAR = {
@@ -164,6 +161,15 @@ def o_a(q):
 def robo(nome, *m):
     if nome not in ROBOS: raise KeyError('robô desconhecido: %s (a casa conhece: %s)' % (nome, ', '.join(ROBOS)))
     return _l('robos', nome, *m)
+# QUEM CHEGA À CASA ALCANÇA TODOS OS CÔMODOS (o circuito; a base desde 13/12, os outros desde 31/12): depois do `import casa`, é só
+# `import aprende`, `import escada`, `import trabalho`… Um lugar só: até 31/12 cada arquivo punha os caminhos por conta própria (470 vezes), e
+# dentro das funções, a cada fala, a lista crescia. Vão para o FIM da busca, nesta ordem: nunca passam na frente do que cada um pôs na dele.
+# Ficam de fora os que repetem nomes (a voz e o setor do site têm a "porta", o "estudo" e o "aprende" deles): quem precisa deles os chama
+# pelo endereço.
+if _RAIZ is not None:
+    import sys as _sys
+    for _c in (base(), central(), memoria(), cerebro(), maos(), escola(), robo('argus', 'motor'), robo('argus', 'setor_app'), kit()):
+        if _c not in _sys.path: _sys.path.append(_c)
 STELLA = 'stella'   # ela mesma: o nome pelo qual o dono a chama na conversa (dono 20/12: "ela é literalmente um claude")
 def quem_le(oficio): return ROBOS[0] if oficio == TODOS else oficio   # quem lê a frase de uma situação deste ofício, na escola: o dono dela (a da Stella, ela); a de todos, o Argus
 def ficha(nome):

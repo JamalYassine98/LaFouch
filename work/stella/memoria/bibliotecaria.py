@@ -28,7 +28,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # SOBRA CONHECIDA (não mexida em 19/12): a RÉGUA DA DÚVIDA (regua.json), do tempo em que este leitor escolhia a ficha sozinho — ninguém a usa
 # na conversa, mas ligado() ainda a exige e a escola ainda a mede (treina.duvida); sai num passo próprio, com a escola.
 import os, re, json, glob, zlib, random, functools, importlib.util
-sys.path.insert(0, casa.cerebro()); from intelecto.porta import lingua   # a língua da frase: do Intelecto (a porta de ler), um lugar só
+from intelecto.porta import lingua   # a língua da frase: do Intelecto (a porta de ler), um lugar só
 
 
 # ── 1) ELA LÊ A BIBLIOTECA ──────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -38,7 +38,7 @@ def da_memoria(lingua=None):
     memória → uma linha no formato das situações da escola {ficha (a chave da memória), oficio, para, lingua, categoria, grupo, situacao,
     assunto (em palavras), dito (o nome em palavras), jeitos, respostas (as que valem), da_escola (é gaveta da escola: aprende.na_escola)}.
     lingua = só as fichas desta língua e as sem língua (as que o dono ensinou); None = todas."""
-    sys.path.insert(0, casa.memoria()); import aprende
+    import aprende
     R = {}
     for l in aprende._le('licoes.jsonl'):
         if l.get('resposta') and l.get('assunto') and l.get('estado') in ('aprovada', 'provada', 'colhida'): R.setdefault(aprende._chave(l['assunto']), []).append(l['resposta'])
@@ -161,7 +161,7 @@ def todas_gavetas(modelo, antes=None):
     estante de cada ficha. antes = o índice que já existe, lido pelo MESMO leitor: só a ficha nova ou mudada é lida de novo (a memória muda a cada conversa;
     o resto é copiado). Sem ele (o intelecto novo, a entrega): tudo."""
     import numpy as np
-    sys.path.insert(0, casa.memoria()); import aprende
+    import aprende
     G = {}
     for lg in sorted(aprende.LINGUAS):
         tr = _fichas(lg); nomes = list(tr); mk = np.array([zlib.crc32(json.dumps([tr[g][1], contexto(tr[g][0])], ensure_ascii=False).encode()) for g in nomes], dtype=np.int64)
@@ -304,7 +304,7 @@ def proximas(frase, robo, quem, n=14, da_conversa=True):
     # leu na fala anterior (guardado no caso: aprende.caso) vai junto — "Tenta de novo" depois de uma foto traz as fichas de repetir E a da foto
     a_ = None
     try:
-        sys.path.insert(0, casa.memoria()); import conversa
+        import conversa
         U = max(((x.get('em') or '', (x.get('caso') or {}).get('assunto')) for r in _cadernos(robo)
                  for x in conversa._todas(r)[-2:] if (x.get('caso') or {}).get('assunto')), default=None)
         a_ = U[1][0] if U and da_conversa else None
@@ -346,7 +346,7 @@ def para_montar(frase, f, R, robo, aula=None, quem='dono'):
       · CONVERSAR: as respostas da ficha. Com a aula da ELIA aberta, a pergunta de hoje que ficou no ar
         volta com elas; quando ele conta o que SENTE (DELICADOS), não: ela ouve; no PERIGO, também: é com gente, agora;
       · o resto sobe: o que nenhuma ferramenta dele faz, e o que está no FIO ("me explica", "repete"; dono 25/12 21:56: "é literalmente o fio da conversa que JÁ EXISTE"), onde as frases prontas só prometem."""
-    sys.path[:0] = [casa.memoria(), casa.cerebro()]; import aprende, intelecto; from fonte import biblia, ferramentas
+    import aprende, intelecto; from fonte import biblia, ferramentas
     sit = f and (f.get('situacao') or f['assunto']); dela = f and f.get('oficio') == robo; por, nome = aprende.resolve_de(f, frase if quem == 'dono' else None)
     if f and f.get('grupo') == PERIGO: return sit, R, [], ''
     if por == 'sobe' or por == 'fio' and quem == 'dono' or por == 'sessao' and robo in casa.SO_DO_DONO: return None
@@ -375,7 +375,13 @@ VAIVEM = 2       # para a STELLA, da conversa crua vai só o último vaivém (a 
 FIO_LETRAS = 5000   # e quanto elas somam: da mais nova para trás, cada uma INTEIRA (dono 21/12 22:25) enquanto couber; a mais velha que não cabe vai pelo começo, como antes (o pedido que sobe à cabeça leva o mesmo fio e tem 8.000)
 
 
-CITOU = {}   # {a fala do dono: a hora da fala que ele arrastou para responder} (vigia.atende põe; as 12 últimas): o fio a traz
+CITOU = {}   # {a fala do dono: a hora da fala que ele arrastou para responder} (as 12 últimas): o fio a traz
+
+
+def arrastou(frase, hora):
+    """ele arrastou a fala daquela hora para responder com esta (central/caminho_da_fala.a_fala_chega)"""
+    CITOU[frase] = hora
+    while len(CITOU) > 12: CITOU.pop(next(iter(CITOU)))
 
 
 def fio(robo, frase=None, aula=None, citou=None):
@@ -392,12 +398,12 @@ def fio(robo, frase=None, aula=None, citou=None):
     try:
         a_ = None
         if frase is not None:
-            sys.path.insert(0, casa.cerebro()); import intelecto
+            import intelecto
             a_ = intelecto.assunto(frase)
         plano = _plano_do_assunto(a_[0]) if a_ and robo not in casa.SO_DO_DONO else ()   # O CARTÃO DO PLANO VEM PRIMEIRO (o ponto 2, item 4)
         fez = aula and aula.get('pergunta') and aula.get('na_pagina') and (('robô', aula['pergunta']),) or ()
         if aula and aula.get('pergunta'): plano = (('a aula de hoje', '%s, "%s"' % (aula['trecho'], aula['titulo']) + ('' if fez else '. A pergunta que a %s faz a ele: "%s"%s' % (robo.capitalize(), aula['pergunta'], ' (ele já respondeu)' if aula.get('respondida') else ''))),)
-        sys.path.insert(0, casa.memoria()); import conversa
+        import conversa
         L, FEZ, PENSOU = [], {}, {}; cit, alvo = CITOU.get(citou or frase), None
         for r in _cadernos(robo):   # só quem já conversou tem caderno
             C = conversa._todas(r)[-4 * FIO:]
@@ -463,14 +469,14 @@ def candidatas(frase):
     """AS FICHAS QUE PODEM SER A DESTA FALA, para o Intelecto escolher VENDO O QUE ESTÁ DENTRO (dono 31/12 06:39–07:24: "é uma desorganização que o próprio intelecto não tem como saber" · "temos que organizar"; o desenho: o
     circuito, LEMBRAR, ORGANIZAR · 1º) → as fichas do que ela viveu (a de uma pessoa não é escolhida aqui: entra-se nela por de_quem e dura): primeiro as mexidas por último — a conversa de agora, para a fala curta que só continua
     ("e a outra?") —, depois as mais parecidas com a fala pelo sentido (perto, que já existia: o nome e as últimas linhas de cada uma). A bibliotecária não decide nada: acha e leva."""
-    sys.path.insert(0, casa.memoria()); import aprende
+    import aprende
     V = sorted((a for a in aprende.fichas() if a.get('de') == VIVEU and not _e_pessoa(a)), key=lambda a: str(a.get('em')), reverse=True)
     return [V[i] for i in dict.fromkeys([*range(min(DE_AGORA, len(V))), *perto(['%s. %s' % (a['assunto'], ' '.join((a.get('contou') or [])[-8:])) for a in V], frase, PARECIDAS)])]
 
 
 def conhecidas():
     """as outras pessoas e os conjuntos de que o dono já contou alguma coisa que dura → os nomes, como ele disse, o mexido por último primeiro"""
-    sys.path.insert(0, casa.memoria()); import aprende
+    import aprende
     return [a['assunto'] for a in sorted((a for a in aprende.fichas() if a.get('de') == VIVEU and a.get('pessoa') in (DE_OUTRA, DE_VARIAS)), key=lambda a: str(a.get('em')), reverse=True)][:CONHECIDAS]
 
 
@@ -503,7 +509,7 @@ def ouve_dela(frase=''):
 
 def grupos():
     """OS GRUPOS QUE JÁ EXISTEM, por categoria, nas fichas de informação (as do que ela viveu; a de uma pessoa mora em "pessoas") → {a categoria: [os grupos]}. É o que o Intelecto vê para escolher: grupo novo, só quando nenhum serve"""
-    sys.path.insert(0, casa.memoria()); import aprende; G = {}
+    import aprende; G = {}
     for a in aprende.fichas():
         if a.get('de') == VIVEU and a.get('categoria') in CATEGORIAS and a.get('grupo') and a['grupo'] not in G.setdefault(a['categoria'], []): G[a['categoria']].append(a['grupo'])
     return G
@@ -516,7 +522,7 @@ def junta(frase, anotou, assunto, ela=True, pessoa=None, com=''):
     Guardar é depois, com o momento inteiro (guarda_momento). Uma vez por fala. anotou = intelecto.anotou(frase)"""
     anotou, P = anotou or {}, pessoa or {}
     if frase in _APONTADA or not (anotou or P): return
-    sys.path.insert(0, casa.memoria()); import aprende
+    import aprende
     limpo = lambda t, k: ' '.join(str(t or '').split())[:k]; V = [a for a in aprende.fichas() if a.get('de') == VIVEU]; fato, dq, K = limpo(P.get('fato'), 300), P.get('de_quem'), conhecidas()
     base = (SENHOR if dq == DELE else limpo(P.get('quem'), 60).strip(' ."').lower() if dq in (DE_OUTRA, DE_VARIAS) else '') if fato and fato.strip(' ."').lower() != 'nada' and P.get('dura') == 'sim' else ''
     if dq in (DE_OUTRA, DE_VARIAS) and P.get('cita') in K: base = P['cita']   # é alguém de quem ele já falou: o nome é o da ficha que já existe (o nome dito de outro jeito faria uma ficha gêmea)
@@ -542,7 +548,7 @@ def da_pessoa(robo=None, frase=''):
     para qualquer robô e qualquer assunto, ou '': a de QUEM FALA (o dono), e a de quem esta fala CITA ou de quem ela conta um fato (outra pessoa, um conjunto). Só os fatos, sem ordem nenhuma dentro. Não depende de busca nem de a
     fala apontar para elas. A linha pedida a UM robô (SO_PARA) só chega a ele: o que o senhor pediu à Stella o Argus não lê. Até 03:20 de 30/12 chegava entre as lembranças do dia, com o título "E VALE SEMPRE": ela leu ao pé da
     letra, como um acontecimento novo a cada fala, e voltava a ele em toda resposta."""
-    sys.path.insert(0, casa.memoria()); import aprende
+    import aprende
     P = {aprende._chave(a['assunto']): a for a in aprende.fichas() if a.get('de') == VIVEU and _e_pessoa(a)}; a_ = _APONTADA.get(frase) or {}; meu = SO_PARA % (robo or casa.STELLA)
     def texto(f, titulo):
         L = list((f or {}).get('contou') or []); T, M = [x for x in L if not x.startswith(SO_PARA.split('%')[0])], [x[len(meu):] for x in L if x.startswith(meu)]   # as de todos · as pedidas a este robô (as pedidas a outro não vão)
@@ -558,7 +564,7 @@ def guarda_momento(frase, robo=None):
     ela dizia voltava como coisa que ele tinha contado. A ficha nova nasce com ENDEREÇO: a categoria e o grupo que ele deu (junta: estante). Uma ficha por nome, as linhas na ordem em que aconteceram. Uma vez por fala."""
     a = _APONTADA.get(frase) or {}; nome, pessoa = a.get('nome'), a.get('pessoa'); contou = a.get('fato') if pessoa else a.get('contou')
     if not nome or not pessoa and (robo or casa.STELLA) != casa.STELLA: return
-    import time; sys.path.insert(0, casa.memoria()); import aprende
+    import time; import aprende
     k = aprende._chave(nome); e = a.get('estante'); nada = not contou or contou.strip(' ."').lower() == 'nada'
     linhas = [] if nada else [(SO_PARA % a['so'] if a.get('so') else '') + contou + (' (o senhor contou)' if pessoa != DELE else '')] if pessoa else [contou]
     def poe(F):
@@ -587,7 +593,7 @@ def o_que_vale(nome, log=print):
     """DEPOIS DA CONVERSA, A SEGUNDA CADEIRA OLHA A FICHA (dono 28/12 15:47 e 29/12 05:48–07:03; o desenho: o circuito, LEMBRAR): o mesmo Intelecto, ligado noutra porta e fora da placa (maior.FORA), lê a ficha que ganhou linhas e diz
     quais deixaram de valer (maior.vale) — e ELAS SAEM DA FICHA (dono 30/12 01:10: "Vamos experimentar. Implementa", depois de o livro reescrito ao pé da letra acertar 10 de 10 fichas inventadas; até ali ela só olhava). Nada se
     perde: o registro da caixa (VALE) guarda a ficha INTEIRA como era antes, e o que saiu. A ficha que ganhou linha enquanto ele lia fica como está e é lida de novo na próxima conversa. Uma por vez; a que chega com outra em curso espera a próxima conversa. Nunca derruba nada."""
-    import time, subprocess; sys.path[:0] = [casa.memoria(), casa.cerebro(), casa.central()]; import aprende; from intelecto import maior
+    import time, subprocess; import aprende; from intelecto import maior
     f = next((a for a in aprende.fichas() if a.get('de') == VIVEU and aprende._chave(a['assunto']) == aprende._chave(nome)), None); L = list((f or {}).get('contou') or [])
     if not _ARRUMA.acquire(blocking=False): _MEXIDAS.append(nome); return
     if len(L) < 2: _ARRUMA.release(); return
@@ -647,7 +653,7 @@ def foi_dito(lembrar, frase='', n=3, robo=casa.STELLA):
     from intelecto.porta import palavras
     wl, wf = palavras(lembrar or ''), palavras(frase or '')
     if not (wl or wf): return []
-    sys.path.insert(0, casa.memoria()); import conversa
+    import conversa
     agora = ' '.join((frase or '').split()); M = {}   # o momento = a hora da fala dele: {em: [a fala dele, a resposta]}
     for r in _cadernos(casa.STELLA):
         for x in conversa._todas(r):
@@ -675,7 +681,7 @@ def _plano_do_assunto(assunto):
     assunto é o da fala (o que o Intelecto leu) → (('o plano', o cartão dele),) ou (). O plano fechado (implementada, publicada, recusada,
     superada) não volta. Quem são os planos e o cartão: memoria/planos.py (mapa, cartao); as palavras: o mesmo corte do índice (indice.palavras)."""
     try:
-        sys.path.insert(0, casa.memoria()); import planos, indice
+        import planos, indice
         import math
         w = set(indice.palavras(assunto)); A = [(m, set(indice.palavras(m['assunto']))) for m in planos.mapa() if m['aberto']]
         if not w or not A: return ()
@@ -699,7 +705,7 @@ def quem_responde(robo, aula=None):
     → o texto, ou '' (o robô ainda não tem essa parte na ficha: a montagem segue como antes)."""
     t = casa.personalidade(robo, falar=True) if robo else ''
     if not t: return ''
-    sys.path.insert(0, casa.cerebro()); from fonte import ferramentas
+    from fonte import ferramentas
     return '%s\n%s%s\n\n### Quais ferramentas pode usar (cada linha: "o nome" = o que ela faz)\n%s' % (
         robo.upper(), t, '\n\n### O cuidado de hoje (só para você ler: nunca diga)\n' + aula['cuidado'] if aula and aula.get('cuidado') else '', ferramentas.lista('\n', robo, aula))
 
@@ -751,7 +757,7 @@ def estante(jeitos, robo, quem, votos=5, minimo=3):
     (a ficha de trabalho sai da mesa do Intelecto maior: errar aqui esconderia uma ficha de conversa) — nesse caso fica sem estante e aparece
     em estantes(). None também sem ela ligada nesta máquina."""
     import numpy as np, collections
-    sys.path.insert(0, casa.memoria()); import aprende
+    import aprende
     L = ligado(); V = (L or {}).get('gavetas', {}).get(lingua(' '.join(jeitos)) or 'pt') if L else None
     if V is None or 'grupo' not in V or not jeitos: return None
     conta = collections.Counter()
@@ -769,7 +775,7 @@ def guarda_frase(x, decisao=None):
     """ONDE UMA SITUAÇÃO DE CONVERSA NOVA ENTRA (x = o item que vai à entrada única da frase, aprende.colhe) → x com o lugar dele. O professor
     disse que é de uma ficha que já existe (decisao = {'ficha': o nome dela}): a nova leva a identidade dessa ficha e a entrada SOMA nela os
     jeitos e as respostas — a ficha CRESCE (a regra 3). Senão é ficha nova (a regra 2) e nasce JÁ com estante, se as vizinhas concordam."""
-    sys.path.insert(0, casa.memoria()); import aprende
+    import aprende
     f = aprende._ficha(aprende.fichas(), (decisao or {}).get('ficha') or '') if (decisao or {}).get('ficha') else None
     if f and f.get('situacao'):
         return dict(x, area=f.get('oficio') or x.get('area'), **{c: f[c] for c in ('lingua', 'para', 'situacao', 'categoria', 'grupo') if f.get(c)})
@@ -781,7 +787,7 @@ def guarda_frase(x, decisao=None):
 
 def lugar(item):
     """O QUE O PROFESSOR VÊ AO LER A FOLHA: onde este item novo se penduraria → {'tipo', 'vizinha' (a regra parecida e de quem é) | 'estante'}."""
-    sys.path.insert(0, casa.memoria()); import aprende
+    import aprende
     novo = item.get('novo') or {}
     if novo.get('tipo') == 'regra':
         v = vizinha(aprende._le('licoes.jsonl'), item.get('area'), novo.get('texto') or '')
@@ -797,14 +803,14 @@ GRANDE = 120   # a estante com mais fichas do que isto é grande demais para ir 
 def _sem_estante():
     """as fichas que nasceram do uso e ainda não têm estante — só as que têm jeito de dizer (sem jeito não há o que medir) e que NÃO são
     capa de livro (dono 19/12, das capas dos livros: "nem mexe nisso")."""
-    sys.path.insert(0, casa.memoria()); import aprende
+    import aprende
     return [f for f in aprende.fichas() if not f.get('grupo') and (f.get('nomes') or []) and not str(f.get('fonte') or '').startswith('livro')]
 
 
 def arruma(log=print):
     """ELA DÁ ESTANTE AO QUE NASCEU DO USO (depois de o índice ser refeito: cerebro/ciclo._catalogo) → quantas fichas ganharam lugar. A que
     as vizinhas não decidem fica como está (aparece em estantes())."""
-    sys.path.insert(0, casa.memoria()); import aprende
+    import aprende
     n = 0
     for f in _sem_estante():
         e = estante(f['nomes'], f.get('oficio') or casa.TODOS, 'dono')
@@ -816,7 +822,7 @@ def estantes():
     """AS ESTANTES COMO ESTÃO (só mostra; mexer é com o dono vendo antes) → {'estantes': quantas, 'grandes': [(a categoria, o grupo, quantas
     fichas)], 'de_uma': [(a categoria, o grupo)], 'sem_lugar': [os nomes das fichas do uso que ela não soube onde pôr]}"""
     import collections
-    sys.path.insert(0, casa.memoria()); import aprende
+    import aprende
     C = collections.Counter((f.get('categoria'), f['grupo']) for f in aprende.fichas() if f.get('grupo'))
     return {'estantes': len(C), 'grandes': sorted(((c, g, n) for (c, g), n in C.items() if n > GRANDE), key=lambda x: -x[2]),
             'de_uma': sorted((c, g) for (c, g), n in C.items() if n == 1), 'sem_lugar': [f['assunto'] for f in _sem_estante()]}

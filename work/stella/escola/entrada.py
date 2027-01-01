@@ -15,7 +15,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # conversa: prova_frases — a caixa "para frase" do desenho, que faltava).
 # Roda no PC (precisa do cérebro de verdade):  python3 entrada.py [--so-ver]      Prova: work/stella/provas/prova_entrada.py
 import os, json, time, zlib, shutil, tempfile, contextlib
-sys.path[:0] = [casa.memoria(), casa.escola(), casa.provas(), casa.base()]
+sys.path[:0] = [casa.provas()]
 import aprende, estudo, placar
 
 DOMINA = 0.9   # a aula de um conceito novo entra com esta parte das perguntas certas
@@ -326,7 +326,7 @@ def prova_ferramentas(faz=None, log=print):
     """ELA SE ADAPTA ÀS FERRAMENTAS NOVAS (dono 24/12 16:40): com a aula de hoje da leitura (a que diz o que fazer), ela responde às falas do registro de cada ferramenta da lista de hoje, às da
     Elia (supergerar.gerar_ferramentas) e às de ferramentas que ainda não existem. Quem pede é o ciclo, quando a lista muda. Fica guardado
     (ferramentas.PROVADAS) quanto ela acertou de cada uma e o que errou: ferramenta fraca = a linha dela não está clara, e é a linha que se conserta."""
-    sys.path.insert(0, casa.cerebro()); import supergerar; from fonte import ferramentas
+    import supergerar; from fonte import ferramentas
     if faz is None: import treina; faz = lambda **k: treina.aula('situacao', log=log, **k)
     m = ferramentas.marca(); arq = _aulas('situacao')[-1]; Q = supergerar.gerar_ferramentas(); N = {}; errou = []
     r = faz(dada={'aula': json.load(open(arq, encoding='utf-8')), 'arquivo': 'as-ferramentas.json', 'prova': Q, 'para': None, 'conta': {'nome': 'as ferramentas que ela tem', 'rodada': 1}})

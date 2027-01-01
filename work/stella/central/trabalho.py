@@ -13,7 +13,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # o olho na mesa também (um por papel, até MAX_JUNTOS pastas);
 # TEMPO_MAX por pedido.
 import os, re, json, glob, time, shutil, subprocess, threading
-sys.path.insert(0, casa.cerebro()); import escada as E   # A HIERARQUIA mora na escada (13/12): o plano da semana (o login, o retrato, o limite) e as chaves que saem
+import escada as E   # A HIERARQUIA mora na escada (13/12): o plano da semana (o login, o retrato, o limite) e as chaves que saem
 
 STELLA = casa.STELLA.upper()   # o dono falou com a STELLA pelo nome (20/12, uma cabeça só): o pedido vai à MESMA conversa do Claude no PC — ela é a Stella; o Argus é o pedaço dela que executa as ordens
 SO_DO_DONO = tuple(r.upper() for r in casa.SO_DO_DONO)   # a ELIA (25/12): a fala que a memória dela não respondeu sobe à mesma cabeça — só conversa, nunca trabalho
@@ -86,7 +86,7 @@ _ID = re.compile(r'^[a-z0-9][a-z0-9-]{3,60}$')
 
 
 def _cotas():
-    sys.path.insert(0, casa.cerebro()); import cotas; return cotas
+    import cotas; return cotas
 
 
 def _chave(): return os.environ.get('ANTHROPIC_API_KEY') or os.environ.get('STELLA_ANTHROPIC_API_KEY')
@@ -128,6 +128,55 @@ def _nos_lugares(): return [(k, e) for k, e in list(_RODANDO.items()) if e.get('
 def _vagas(base): return [base] + ['%s-%d' % (base, n) for n in range(2, MAX_JUNTOS + 2)]   # os lugares de um: <ele>, <ele>-2, <ele>-3…
 def _espera(e): return [x for x in e['P'] if x['id'] not in e['feitos']]   # o que este lugar ainda não respondeu
 def o_que(p): return 'a conversa com o senhor' if _de(p) in casa.SO_DO_DONO else ' '.join(str(p.get('fala') or p.get('tarefa')).split())[:160]   # o que é o pedido, para contar a outro (o que ele diz à Elia é só dele)
+
+
+# ── DA CONVERSA: o pedido que quem responde manda à cabeça, e como a resposta dela chega ao dono ──────────────────────────
+def cabeca(q):
+    """a sessão da cabeça de quem responde (um dos PAPEIS): a da Stella e a da Elia são delas; a dos outros é a do Argus"""
+    return q.upper() if q == casa.STELLA or q in casa.SO_DO_DONO else 'ARGUS'
+
+
+ORDEM = ('O dono escreveu ao Argus (no chat do app LaFouch): "%s".%s É uma ORDEM DE FAZER: faça (repartindo entre os olhos), confira e '
+         'responda ao dono em português simples, sem código.')
+
+
+def pedido_da_conversa(ch, fala, junto=''):
+    """O PEDIDO QUE SOBE: ch = {sessao, ferramenta} (quem respondeu pediu ajuda, ou escolheu uma ferramenta que só a cabeça roda) · junto = o que vai com a
+    fala: a foto (o caminho do arquivo), o fio, a ficha. A HORA DELE vai sempre (dono 25/12: "os robôs usarem o relógio, para saber quando dar bom dia, boa
+    tarde, e boa noite"); à Stella, também ONDE ELE ESTÁ, pelo fuso do celular (20/12): ele acompanha se o dono viajar."""
+    junto += ' (Agora, para ele, são %s: se cumprimentar, é pela hora dele.)' % time.strftime('%H:%M')
+    if ch.get('ferramenta'): junto += ' (Quem respondeu já escolheu a ferramenta: use a "%s", com o comando que está em work/stella/cerebro/fonte/ferramentas.py, e conte o que veio.)' % ch['ferramenta']
+    if ch['sessao'] == STELLA:
+        onde = ' (Onde ele está, pelo celular: o fuso %s — use a cidade desse fuso quando o pedido depender do lugar, como o tempo, e DIGA qual cidade usou; se ele disser outra, vale a dele.)' % casa.fuso() if casa.fuso() else ''
+        return 'O dono falou com a Stella no chat do app LaFouch: "%s".%s%s' % (fala, junto, onde)
+    if ch['sessao'] in SO_DO_DONO: return 'O dono disse à %s, no chat do app LaFouch: "%s".%s' % (ch['sessao'].capitalize(), fala, junto)
+    return ORDEM % (fala, junto)   # a sessão ARGUS: é ela que reparte entre os olhos
+
+
+def para_o_dono(resumo):
+    """O QUE É PARA O SENHOR: a linha "PARA O DONO: …" do resumo, sem o "— TÉCNICO: …" (que fica no registro). Sem a marca, o texto inteiro."""
+    resumo = str(resumo or ''); m = re.search(r'PARA O DONO:\s*(.+?)(?:\s+—\s+TÉCNICO:|$)', resumo, re.S)
+    return (m.group(1) if m else resumo).strip().strip('"')
+
+
+def quem_faz(s):
+    """como o Argus diz ao dono QUEM está fazendo: a sessão dele, ou um olho (sem nome: são oito, iguais — 28/12)"""
+    return 'a minha sessão' if s == 'ARGUS' else 'um olho meu'
+
+
+def fala_da_cabeca(r):
+    """o que o Argus diz quando o trabalho dele termina (r = o resultado): pronto, parado pelo dono, ou não terminou, com o motivo"""
+    if r.get('estado') == 'pronto': return ao_dono(para_o_dono(r.get('resumo')))
+    if r.get('estado') == 'parado' and not r.get('motivo'): return 'Parei, senhor.'   # o dono mandou (para)
+    return ao_dono('não consegui terminar: %s' % str(r.get('motivo') or r.get('resumo') or r.get('estado'))[:300])
+
+
+def ao_dono(frase):
+    """o "senhor" UMA vez por fala (dono 21/12: "o Argus repete o pronome de tratamento"): a frase que já o chama de senhor vai como está; a que não
+    chama ganha o "Senhor, " na frente"""
+    frase = str(frase or '').strip()
+    if re.search(r'\bsenhor\b', frase, re.I): return frase
+    return 'Senhor, ' + frase[:1].lower() + frase[1:]
 
 
 def _reparte(grupo):
@@ -292,7 +341,7 @@ def resultado(raiz, p):
 
 def peso(p):
     """o peso do trabalho de uma parte, pela escada (o mesmo que escolheu o motor): é com ele que a conferência anota na escada."""
-    sys.path.insert(0, casa.cerebro()); import escada
+    import escada
     return escada.modelo_sessao(p['tarefa'], p.get('papel'))[1]
 
 
@@ -301,7 +350,7 @@ def modelo(p):
     (o dono, ou a mesa, que já escolhe pela escada); senão a escada pelo peso do trabalho (escada.modelo_sessao). Vale para cada OLHO (a
     parte dele) e para o ARGUS (o trabalho dele: coordenar e conferir as partes) — nenhuma regra fixa ao lado da escada."""
     if p.get('modelo'): return p['modelo']
-    sys.path.insert(0, casa.cerebro()); import escada
+    import escada
     return escada.modelo_sessao(p['tarefa'], p.get('papel'))[0]
 
 
@@ -784,7 +833,7 @@ def _fecha(pid, estado=None, motivo=None):
     if info['estado'] == 'pronto':
         for x in resto: _confere(e['pasta'], x, por.setdefault(x['id'], {}), saida, juntos)
         try:   # o Argus no motor dele deu conta de conferir todas as partes? → a escada aprende o degrau do Argus (como o de cada olho)
-            sys.path.insert(0, casa.cerebro()); import escada
+            import escada
             escada.anota_olho('ARGUS', info.get('peso') or 'normal', info.get('modelo'), not any('não conferiu' in str(v.get('motivo')) for v in por.values()))
             info['mudou'] = mudou_no_projeto(e['pasta'], e['p'].get('commit'))   # D (o MAPA, item 5): só leu? = este tipo não precisava do PC
             escada.anota_pc(info.get('peso') or 'normal', info.get('modelo'), info['mudou'])

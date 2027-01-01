@@ -3,7 +3,7 @@
 import os, sys
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 sys.path[:0] = [os.path.join(R, 'central'), os.path.join(R)]
-import vigia
+import casa, aparelho
 ok_ = tot = 0
 def ok(n, c, d=''):
     global ok_, tot
@@ -23,21 +23,21 @@ def mentira():
         return 'não achei "%s" na minha tela (%s)' % (alvo, E['tela'])
     return faz, E
 faz, E = mentira()
-t, tudo, F = vigia.executa([{'faz': 'vai', 'tela': 'Despesas'}, {'faz': 'toca', 'texto': 'Nova despesa'}], faz)
+t, tudo, F = aparelho.executa([{'faz': 'vai', 'tela': 'Despesas'}, {'faz': 'toca', 'texto': 'Nova despesa'}], faz)
 ok('dois passos (ir a Despesas e tocar Nova despesa): os dois feitos e conferidos → "Feito"', tudo and t.startswith('Feito') and len(F) == 2, t)
 faz, E = mentira()
-t, tudo, F = vigia.executa([{'faz': 'vai', 'tela': 'Câmbio'}, {'faz': 'toca', 'texto': 'Nova despesa'}, {'faz': 'toca', 'texto': 'Registrar troca'}], faz)
+t, tudo, F = aparelho.executa([{'faz': 'vai', 'tela': 'Câmbio'}, {'faz': 'toca', 'texto': 'Nova despesa'}, {'faz': 'toca', 'texto': 'Registrar troca'}], faz)
 ok('o 2º passo não deu: PARA ali, não faz o 3º e diz onde parou (nunca "Feito")', not tudo and len(F) == 2 and 'Não consegui' in t and 'Feito' not in t and 'Nova despesa' in t, (t, F))
 faz, E = mentira()
-t, tudo, F = vigia.executa([{'faz': 'vai', 'tela': 'Estoque'}], faz)
+t, tudo, F = aparelho.executa([{'faz': 'vai', 'tela': 'Estoque'}], faz)
 ok('o caminho que ele não conhece: "Não consegui", não "Feito: não conheço…" (o defeito de antes)', not tudo and t.startswith('Não consegui') and 'Feito' not in t, t)
-ok('o "vai" que andou mas não chegou não conta como feito', not vigia.deu('fiz o caminho de Despesas (Dinheiro → Despesas), mas a tela diz "Câmbio"') and not vigia.deu('parei: tocar em "X" não mudou a tela'))
-ok('o toque que abriu uma janela (a tela não muda) conta como feito', vigia.deu('toquei em "Registrar troca": fiquei em fx'))
+ok('o "vai" que andou mas não chegou não conta como feito', not aparelho.deu('fiz o caminho de Despesas (Dinheiro → Despesas), mas a tela diz "Câmbio"') and not aparelho.deu('parei: tocar em "X" não mudou a tela'))
+ok('o toque que abriu uma janela (a tela não muda) conta como feito', aparelho.deu('toquei em "Registrar troca": fiquei em fx'))
 faz, E = mentira()
-t, tudo, F = vigia.executa([{'faz': 'toca', 'texto': 'Dinheiro'}] * 6, faz)
-ok('no máximo %d passos por pedido' % vigia.MAX_PASSOS, len(F) <= vigia.MAX_PASSOS, len(F))
-ok('sem gestos: nada a dizer, nada feito', vigia.executa([], faz)[:2] == ('', False))
-ok('"não fui à sua tela" não conta como feito', not vigia.deu('não fui à sua tela: o senhor não tocou em "Pode"'))
+t, tudo, F = aparelho.executa([{'faz': 'toca', 'texto': 'Dinheiro'}] * 6, faz)
+ok('no máximo %d passos por pedido' % aparelho.MAX_PASSOS, len(F) <= aparelho.MAX_PASSOS, len(F))
+ok('sem gestos: nada a dizer, nada feito', aparelho.executa([], faz)[:2] == ('', False))
+ok('"não fui à sua tela" não conta como feito', not aparelho.deu('não fui à sua tela: o senhor não tocou em "Pode"'))
 # 14/12: tocar num NOME DE TELA que não está à vista = ir até ela (aparelho._e_tela, as duas mãos)
 sys.path.insert(0, os.path.join(R, 'cerebro', 'maos')); import aparelho
 ok('"Ajustes" é uma tela que o mapa conhece; "Salvar" não', aparelho._e_tela('Ajustes') and not aparelho._e_tela('Salvar'))

@@ -15,7 +15,7 @@ _CURTAS = {'oi', 'ok', 'no'}   # as palavras de 2 letras que dizem alguma coisa 
 
 def _nomes():   # os nomes de chamar os robôs não são o pedido (o "{robo}" dos jeitos): a lista é a da casa e a do "a quem é" (central/quem.py)
     try:
-        sys.path.insert(0, casa.central()); from quem import OUTROS
+        from quem import OUTROS
         return {n for v in OUTROS.values() for n in v}
     except Exception: return set(casa.ROBOS) | {'stella'}
 

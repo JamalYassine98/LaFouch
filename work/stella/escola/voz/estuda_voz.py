@@ -46,7 +46,7 @@ def _prova(materia, n, nome, pedido, total):
     """A PROVA, CONTADA NA HORA EM QUE ELA ESCUTA (dono 24/12 23:10: ela reage "a cada resposta" — até ali as respostas só chegavam à tela no fim, todas de uma
     vez): pergunta(a frase) antes de ela ouvir · resposta(a frase, o certo, o que ela disse, {campo: certo?}) depois. A vez é dela do começo ao fim (uma prova
     de cada vez: a folha espera). No fim fica guardada com as outras: o boletim e o caderno leem dali (aula_ao_vivo)."""
-    sys.path.insert(0, casa.escola()); import aula_ao_vivo as V
+    import aula_ao_vivo as V
     cartao = next(f for f in sorted(os.listdir(casa.escola('voz', 'base', materia))) if f.startswith('%02d-' % n)); aula = json.load(open(casa.escola('voz', 'base', materia, cartao), encoding='utf-8'))['aula']
     class P:
         L = []
@@ -165,7 +165,7 @@ def _da_lingua(frase, lg):
 
 def ouvir():
     import csv
-    sys.path[:0] = [casa.cerebro(), casa.cerebro('voz')]; import lugares, dito, sons
+    sys.path[:0] = [casa.cerebro('voz')]; import lugares, dito, sons
     csv.field_size_limit(10 ** 8); ja = _le('ouvir.json', {'ja': []}); vistos = set(ja['ja']); pares = []; dono = random.Random(len(vistos))
     F = {}   # as pessoas de cada língua, na ordem sorteada
     for lg in LINGUAS:
