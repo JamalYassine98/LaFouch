@@ -12,7 +12,6 @@ import caminho_da_cabeca, caminho_da_mensagem as caminho, conversas_em_espera, c
 
 CALADA = 180                     # segundos sem conversa nova: ela desliga (a próxima liga outra)
 CPU, GIB = 1, 2                  # o tamanho da máquina (sobe.sh): a cota soma o que ela usa
-PRESENCA = os.environ.get('STELLA_RTDB') or os.environ.get('ARGUS_RTDB') or ''   # onde mora a presença ao vivo (vazio = sem ela)
 CLAUDE = os.path.expanduser('~/.local/bin/claude')                               # onde o instalador oficial põe o programa dos olhos
 O_PROJETO = ('/*', '!/work/obsoletos/', '!/work/ideias/', '!/work/s[0-9]*/',     # o que os olhos abrem do projeto: tudo, menos as pastas velhas, as fotos e os
              *('!*.' + x for x in 'jpg jpeg png webp gif mp4 wav mp3 ogg apk zip'.split()))   # filmes, que não cabem na máquina (uns 2 GB)
@@ -21,8 +20,7 @@ _ABERTO = []
 
 def o_pc_esta(robo='argus'):
     """◇ O PC ESTÁ PRESENTE? É ele mesmo que se marca, e a marca cai na hora em que ele cai. → sim, não, ou None: não deu para ler"""
-    if not PRESENCA: return None
-    try: p = cracha.chama('GET', '%s/presenca/%s/pc.json?auth=%s' % (PRESENCA.rstrip('/'), robo, cracha.de(robo)), prazo=10)
+    try: p = cracha.ao_vivo('presenca/%s/pc' % robo, robo=robo)
     except Exception: return None
     return None if p is None else bool(p.get('on'))
 

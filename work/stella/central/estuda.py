@@ -98,25 +98,19 @@ def _fecha(pid, e, estado=None):
     conta_o_fim()
 
 
-def conta_o_comeco(materia, nome, faz=None, total=0):
-    """TODO ESTUDO QUE COMEÇA diz à tela o que é (dono 18/12, com um treino rodando e a Central em "tempo livre": "pq não vejo ela estudando?" ·
-    "pq não é automático?"): QUEM LIGA conta — no mesmo lugar do fim (conta_o_fim) e pela mesma peça da escola (aula_ao_vivo.Aula: o passo 0).
-    O programa do estudo não precisa lembrar de nada; se tiver perguntas, acrescenta o detalhe depois. faz = uma linha da tabela da tela
-    (aula_ao_vivo.FAZ); sem ela, 'treino'. Numa linha ao lado: quem liga não espera a nuvem."""
+def conta_o_comeco(materia, nome, faz=None):
+    """TODO ESTUDO QUE COMEÇA diz à tela o que é: quem conta é quem o liga, e o programa dele não precisa lembrar de nada. faz = a cena (aula_ao_vivo.FAZ); sem
+    ela, 'treino'. Numa linha ao lado: quem liga não espera a nuvem"""
     def vai():
-        try:
-            import aula_ao_vivo
-            a = aula_ao_vivo.Aula(materia, nome, total, faz=faz if faz in aula_ao_vivo.FAZ else 'treino'); a.passo(0); a.fila.put(None)
+        try: import aula_ao_vivo; a = aula_ao_vivo.Aula(materia, nome, 0, faz=faz if faz in aula_ao_vivo.FAZ else 'treino'); a.passo(0); a.solta()
         except Exception: pass
     threading.Thread(target=vai, daemon=True).start()
 
 
 def conta_o_fim():
-    """TODO ESTUDO QUE TERMINA — pronto, parado ou caído — diz à tela que acabou (dono 17/12 00:48: "quando a aula é parada ela devia
-    justamente fazer outra coisa"; a aula parada no meio não chegava ao próprio fim e a Central Stella ficava presa). Numa linha ao lado:
-    o plantão não espera a nuvem."""
+    """TODO ESTUDO QUE TERMINA, pronto, parado ou caído, diz à tela que acabou, e o boletim ganha a nota. Numa linha ao lado, também"""
     def vai():
-        try: import aula_ao_vivo; aula_ao_vivo.fecha(); aula_ao_vivo.conta_tela()   # e o boletim: a última nota de cada matéria (dono 17/12 17:44)
+        try: import aula_ao_vivo, central_stella; aula_ao_vivo.fecha(); central_stella.conta_a_escola()
         except Exception: pass
     threading.Thread(target=vai, daemon=True).start()
 
@@ -237,11 +231,11 @@ def _aula_de(materia, nn):
 
 def notas():
     """a última nota de cada AULA (o boletim mostra a última da matéria) → [{materia, aula, nota, em}]; a aula sem prova feita vem com nota None."""
-    import aula_ao_vivo
+    import provas_feitas; from materias import nome_da_aula
     N = {}
-    for m, arq, v, cam in aula_ao_vivo.provas(): N.setdefault((m, aula_ao_vivo.nome_da_aula(arq)), (v, time.strftime('%d/%m %H:%M', time.localtime(os.path.getmtime(cam)))))
-    return [{'materia': os.path.basename(os.path.dirname(x)), 'aula': os.path.basename(x)[:2], 'nome': os.path.basename(x)[3:-5], 'nota': N.get((os.path.basename(os.path.dirname(x)), aula_ao_vivo.nome_da_aula(x)), (None, None))[0],
-             'em': N.get((os.path.basename(os.path.dirname(x)), aula_ao_vivo.nome_da_aula(x)), (None, None))[1]} for x in sorted(glob.glob(casa.escola('intelecto', 'base', '*', '*.json')))]
+    for m, arq, v, cam in provas_feitas.da_mais_nova(): N.setdefault((m, nome_da_aula(arq)), (v, time.strftime('%d/%m %H:%M', time.localtime(os.path.getmtime(cam)))))
+    return [{'materia': os.path.basename(os.path.dirname(x)), 'aula': os.path.basename(x)[:2], 'nome': os.path.basename(x)[3:-5], 'nota': N.get((os.path.basename(os.path.dirname(x)), nome_da_aula(x)), (None, None))[0],
+             'em': N.get((os.path.basename(os.path.dirname(x)), nome_da_aula(x)), (None, None))[1]} for x in sorted(glob.glob(casa.escola('intelecto', 'base', '*', '*.json')))]
 
 
 def prova(materia, nn, n=100, quem='a cabeça (conversa)', CX=None):
@@ -265,9 +259,9 @@ def nota(pid, CX=None, espera=100):
         time.sleep(5)
     r = {k: info.get(k) for k in ('estado', 'motivo') if info.get(k)}
     if info.get('estado') != 'pronto': return r
-    import aula_ao_vivo
+    import provas_feitas; from materias import nome_da_aula
     arq = os.path.basename(_aula_de(m.group(1), m.group(2)))
-    P = [(v, cam) for mt, a, v, cam in aula_ao_vivo.provas() if (mt, aula_ao_vivo.nome_da_aula(a)) == (m.group(1), aula_ao_vivo.nome_da_aula(arq))]
+    P = [(v, cam) for mt, a, v, cam in provas_feitas.da_mais_nova() if (mt, nome_da_aula(a)) == (m.group(1), nome_da_aula(arq))]
     try: desde = time.mktime(time.strptime(str(info.get('comeco')), '%Y-%m-%d %H:%M:%S'))
     except ValueError: desde = 0
     if not P or os.path.getmtime(P[0][1]) < desde: return dict(r, motivo='a prova terminou mas não achei o resultado dela (veja %s)' % _arq(CX, pid, '.log'))   # o resultado mais novo é de ANTES desta prova: ela não gravou a nota

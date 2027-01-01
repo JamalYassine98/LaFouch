@@ -494,7 +494,7 @@ def presenca():
                 '$outro': {'.validate': False},
             },
             # O BOLETIM (17/12 17:44; todas as matérias, com o dia e as aulas: a Central nova, aprovada 22/12 00:41), O CADERNO do tempo livre e O
-            # MATERIAL para o dono ler: contados pela escola quando o arquivo de cada um muda (escola/aula_ao_vivo.conta_tela)
+            # MATERIAL para o dono ler: contados pela escola quando o arquivo de cada um muda (central_stella.conta_a_escola)
             'boletim': {
                 '.write': DO_PC,
                 '$i': {

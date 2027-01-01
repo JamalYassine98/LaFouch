@@ -31,7 +31,7 @@ def _escreve(CX, x, log=print):
     """uma linha no caderno — uma página, ou a marca de uma — e a Central a vê na hora"""
     with open(_arq(CX), 'a', encoding='utf-8') as a: a.write(json.dumps(x, ensure_ascii=False) + '\n')
     if 'marca' in x: return
-    try: import aula_ao_vivo; aula_ao_vivo.conta_tela(CX, log)
+    try: import central_stella; central_stella.conta_a_escola(CX, log)
     except Exception as e: log('o caderno na tela (segue): %s' % str(e)[:120])
 
 
@@ -54,7 +54,7 @@ def _simples(campo, v):
 
 def _aula_de(materia, arquivo):
     """a aula que está na escola, pelo resultado de uma prova dela → o que está no arquivo da aula, ou {} (ainda não entrou)"""
-    from aula_ao_vivo import nome_da_aula
+    from materias import nome_da_aula
     for f in glob.glob(casa.escola('intelecto', 'base', str(materia), '*.json')):
         if nome_da_aula(f) == nome_da_aula(arquivo): return json.load(open(f, encoding='utf-8'))
     return {}
@@ -75,11 +75,11 @@ def nome_do_erro(q): return 'erro: ' + _corrigida(q)[0][-120:]   # o nome de um 
 def _erros(P):
     """o que ela errou na última prova e ainda não reviu → (o nome para não repetir, o material), ou None. O material leva O QUE A AULA PERGUNTA e o que ela
     ENSINA (dono 24/12 11:02): até aqui vinha só a frase, e ela escrevia "não entendi o que ela pedia"."""
-    from aula_ao_vivo import dela, pedido
+    import provas_feitas; from pagina import pedido
     for f in sorted(glob.glob(casa.pc_escola('candidatos', '*', 'aula-*.json', materia='intelecto')), key=os.path.getmtime, reverse=True)[:12]:
         try: r = json.load(open(f, encoding='utf-8'))
         except (OSError, ValueError): continue
-        if not dela(r.get('arquivo')): continue
+        if not provas_feitas.vale(r.get('arquivo')): continue
         ja = {p.get('sobre') for p in P}
         for q in r.get('linhas') or []:
             fala, disse, certo = _corrigida(q); nome = nome_do_erro(q)
@@ -114,11 +114,11 @@ def _diz_aulas(A):
 def _aulas(P):
     """AS AULAS QUE ELA PODE ABRIR (dono 24/12 11:02, "Concordo": ela queria focar no pronome e só podia desenhar): as da escola, com prova feita →
     {o título: {materia, arquivo, aula, perguntas: as que ainda não refez desde a última prova, as erradas primeiro, erros, total}} — e, antes delas, as novas (_novas) —, ou None"""
-    from aula_ao_vivo import provas, nome_da_aula, dela
+    import provas_feitas; from materias import nome_da_aula
     A, ja = _novas(), set()
-    for m, arq, _nota, cam in provas():
+    for m, arq, _nota, cam in provas_feitas.da_mais_nova():
         k = (m, nome_da_aula(arq))
-        if not dela(arq) or k in ja: continue
+        if not provas_feitas.vale(arq) or k in ja: continue
         ja.add(k); a = _aula_de(m, arq); Q = list(a.get('prova') or []) + list(a.get('paralela') or [])
         if not Q: continue
         t = a['aula'] if a['aula'] not in A else '%s (%s)' % (a['aula'], k[1].replace('-', ' '))
@@ -197,7 +197,7 @@ def agora(CX=None):
 
 def vivi(CX=None):
     """O QUE ELA VIVEU HOJE, do mais velho ao mais novo, e por último o que está vivendo agora → [uma frase dela por coisa] (dono 26/12 21:59: "você precisa se lembrar do que viu… Ela tem memória"). Nada é guardado de novo:
-    são os registros que já existem — as provas que fez (aula_ao_vivo.provas), o estudo que começou (estuda.folha) — lidos na hora de lembrar. O que ele pediu e ela fez NÃO vem aqui (dono 27/12 05:29): eram 15 linhas de "o senhor disse, eu fiz, está feito",
+    são os registros que já existem — as provas que fez (provas_feitas), o estudo que começou (estuda.folha) — lidos na hora de lembrar. O que ele pediu e ela fez NÃO vem aqui (dono 27/12 05:29): eram 15 linhas de "o senhor disse, eu fiz, está feito",
     lidas antes de querer qualquer coisa, e já estavam na conversa e na memória, onde ela vai buscar (lembra)."""
     CX = CX or casa.pc_central(); hoje = time.strftime('%Y-%m-%d'); L = []
     try:
@@ -205,11 +205,11 @@ def vivi(CX=None):
         if e.get('estado') == 'estudando' and str(e.get('em')).startswith(hoje): L.append((str(e['em'])[11:16], 'comecei a estudar a folha, e ainda estou estudando'))
     except Exception: pass
     try:
-        import aula_ao_vivo; ja = set()
-        for m, arq, nota, cam in aula_ao_vivo.provas(minimo=aula_ao_vivo.ENSAIO):   # da mais nova para a mais velha: de cada aula, a última de hoje
-            t = time.localtime(os.path.getmtime(cam)); n = aula_ao_vivo.nome_da_aula(arq)
+        import provas_feitas; from materias import nome_da_aula; ja = set()
+        for m, arq, nota, cam in provas_feitas.da_mais_nova(provas_feitas.ENSAIO):   # da mais nova para a mais velha: de cada aula, a última de hoje
+            t = time.localtime(os.path.getmtime(cam)); n = nome_da_aula(arq)
             if time.strftime('%Y-%m-%d', t) != hoje or len(ja) >= VIVIDAS: break
-            if aula_ao_vivo.dela(arq) and (m, n) not in ja: ja.add((m, n)); L.append((time.strftime('%H:%M', t), 'terminei a prova da aula "%s", e acertei %d%%' % (n.replace('-', ' '), round(nota))))
+            if provas_feitas.vale(arq) and (m, n) not in ja: ja.add((m, n)); L.append((time.strftime('%H:%M', t), 'terminei a prova da aula "%s", e acertei %d%%' % (n.replace('-', ' '), round(nota))))
     except Exception: pass
     a = agora(CX); return ['hoje às %s, %s' % x for x in sorted(L)] + ([a] if a else [])
 
@@ -267,9 +267,9 @@ def _revela(I, nome):
 
 
 def fotografa_o_boletim():
-    """O BOLETIM DELA NO CHAT (dono 27/12 06:14: "neste caso ela devia mostrar o boletim… é o mesmo quando ela queria mostrar o desenho e não conseguia"): as notas que a Central já mostra (aula_ao_vivo.boletim), numa foto → a
+    """O BOLETIM DELA NO CHAT (dono 27/12 06:14: "neste caso ela devia mostrar o boletim… é o mesmo quando ela queria mostrar o desenho e não conseguia"): as notas que a Central já mostra (boletim.de_hoje), numa foto → a
     marca do arquivo e as notas de hoje em palavras, para ela falar do que está lá; '' = nenhuma prova feita"""
-    import aula_ao_vivo; B = [x for x in aula_ao_vivo.boletim() if x.get('v') is not None]; hoje = time.strftime('%d/%m')
+    import boletim; B = [x for x in boletim.de_hoje() if x.get('v') is not None]; hoje = time.strftime('%d/%m')
     if not B: return ''
     n = (len(B) + 1) // 2; I, d, letra = _papel(1500, 130 + 58 * n); d.text((40, 34), 'Meu boletim', fill='#4d4a44', font=letra); d.text((1460, 34), 'a nota da última prova', fill='#8a7f66', font=letra, anchor='ra')
     for i, x in enumerate(B):

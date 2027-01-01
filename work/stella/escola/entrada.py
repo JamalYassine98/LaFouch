@@ -16,7 +16,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # Roda no PC (precisa do cérebro de verdade):  python3 entrada.py [--so-ver]      Prova: work/stella/provas/prova_entrada.py
 import os, json, time, zlib, shutil, tempfile, contextlib
 sys.path[:0] = [casa.provas()]
-import aprende, estudo, placar
+import aprende, estudo, materias, placar
 
 DOMINA = 0.9   # a aula de um conceito novo entra com esta parte das perguntas certas
 REPETE = 2   # o caso que mudou de certo para errado: mais estas perguntas (com a 1ª, 2 de 3 decide)
@@ -265,7 +265,7 @@ def guarda_aula(novo):
         rel = os.path.relpath(casa.escola('intelecto', 'base', novo['materia']), casa.raiz()).replace(os.sep, '/')
         g('sparse-checkout', 'set', 'tools', rel); g('config', 'user.name', 'Argus PC'); g('config', 'user.email', 'argus-pc@lafouch')
         pasta = os.path.join(d, *rel.split('/')); nasce = not os.path.isdir(pasta); os.makedirs(pasta, exist_ok=True)   # a matéria nova nasce com a primeira aula (e o MATERIA.txt que veio com ela)
-        if nasce: open(os.path.join(pasta, 'MATERIA.txt'), 'w', encoding='utf-8', newline='\n').write(__import__('aula_ao_vivo').diz_a_materia(novo['materia'], novo['arquivo']))
+        if nasce: open(os.path.join(pasta, 'MATERIA.txt'), 'w', encoding='utf-8', newline='\n').write(materias.texto(novo['materia'], novo['arquivo']))
         tem = sorted(x for x in os.listdir(pasta) if x.endswith('.json'))
         igual = next((x for x in tem if x[3:-5] == novo['nome']), None)
         nome = igual or '%02d-%s.json' % (int(tem[-1][:2]) + 1 if tem else 1, novo['nome'])

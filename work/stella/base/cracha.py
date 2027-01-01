@@ -34,6 +34,11 @@ def passe(robo):
     de(robo); return _GUARDADOS[(robo, casa.ESCRITORIO)]['passe']
 
 
+def ao_vivo(lugar, valor=None, robo='argus', prazo=10):
+    """O CANAL AO VIVO do escritório, com o crachá do robô: põe `valor` em `lugar` (o que o app escuta); sem valor, lê o que está lá"""
+    return chama('GET' if valor is None else 'PUT', '%s/%s.json?auth=%s' % (casa.canal_vivo(casa.ESCRITORIO), lugar, de(robo)), valor, prazo=prazo)
+
+
 def _prova_do_pc(porta):
     """a prova do PC: o gcloud do Windows, pela conta casa.conta('pc'). O cmd.exe escreve na página de código dele (não UTF-8) e reclama da pasta
     do Ubuntu: roda a partir do C: e lê os bytes sem quebrar; a prova é a linha que começa com eyJ."""

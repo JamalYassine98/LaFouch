@@ -133,7 +133,7 @@ def sinal(robo=ROBO):
     """O SINAL ACORDA O APP: a hora desta mudança, no canal ao vivo. O app escuta esse número, e só então lê. Vai por fora (nunca atrasa nem
     derruba a resposta), e cada erro aparece uma vez só no registro."""
     def vai():
-        try: cracha.chama('PUT', '%s/conversas/%s.json?auth=%s' % (casa.canal_vivo(casa.ESCRITORIO), robo, cracha.de(robo)), {'.sv': 'timestamp'}, prazo=5); _SINAL['erro'] = None
+        try: cracha.ao_vivo('conversas/' + robo, {'.sv': 'timestamp'}, robo, prazo=5); _SINAL['erro'] = None
         except Exception as e:
             m = '%s: %s' % (type(e).__name__, str(e)[:120])
             if m != _SINAL['erro']: _SINAL['erro'] = m; _SINAL['log']('o sinal do pedido não foi (o app só vê a resposta ao voltar à frente): ' + m)

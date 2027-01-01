@@ -1,17 +1,18 @@
 """A CENTRAL STELLA, do lado do PC: o que ele conta à tela do senhor, e as ordens que vêm dela.
 
-    o PC conta o que faz e desde quando, e as câmeras dos olhos (stellaMaquinas/pc) → os Controles, como estão (escola/controles) → o boletim, o
-    caderno e o material (escola/aula_ao_vivo). Cada um só quando muda.
+    o PC conta o que faz e desde quando, e as câmeras dos olhos (stellaMaquinas/pc) → os Controles, como estão (escola/controles) → a escola: o boletim, a
+    biblioteca e o material (escola/boletim, biblioteca, material_de_estudo). Cada um só quando muda. A aula ao vivo quem conta é ela mesma (escola/aula_ao_vivo).
     a ordem do app (pausar, retomar, religar, a sala do corpo, um controle) → a caixa do PC, o mesmo que o menu do escudinho faz
 
 É a página "A CENTRAL STELLA" do circuito. Se o PC está ligado, quem diz é a presença ao vivo (ponte_stella), e não a hora destas escritas."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-import json, os, time
-import dono, pedido_do_app, saude
+import glob, json, os, threading, time
+import cracha, dono, pausa, pedido_do_app, saude
 from voz import banco_da_voz
 
 ORDENS = ('pausar', 'retomar', 'religar', 'sala_entra', 'controle')
-_CONTOU = {'controles': None}
+_CONTOU = {}                                       # o que já foi à tela
+_UMA_CONTA, _OUTRA = threading.Lock(), threading.Event()   # a escola: uma conta por vez; quem chega durante ela pede outra, e não espera
 
 
 # ── O PC CONTA ────────────────────────────────────────────────────────────────────────────
@@ -55,15 +56,34 @@ def conta_os_controles(CX, log=print):
     """OS CONTROLES, como estão: o estudo da folha, e se as vozes são gravadas. Não deu (sem internet): tenta de novo na próxima volta. → True: contou"""
     import estuda
     agora = {'estudo': estuda.folha(CX).get('estado') or 'parado', 'voz': banco_da_voz.ligada(CX)}
-    if agora == _CONTOU['controles']: return False
-    try: import aula_ao_vivo; aula_ao_vivo._poe('escola/controles', agora); _CONTOU['controles'] = agora; return True
+    if agora == _CONTOU.get('controles'): return False
+    try: cracha.ao_vivo('escola/controles', agora); _CONTOU['controles'] = agora; return True
     except Exception as e: log('os controles (segue): %s' % str(e)[:160]); return False
 
 
-def conta_a_escola(CX, log=print):
-    """o boletim, o caderno e o material"""
-    try: import aula_ao_vivo; aula_ao_vivo.conta_tela(CX, log)
-    except Exception as e: log('a tela da Central (segue): %s' % str(e)[:200])
+def conta_a_escola(CX=None, log=print):
+    """A ESCOLA, no que muda devagar: O BOLETIM, A BIBLIOTECA e O MATERIAL DE ESTUDO, cada um quando os arquivos dele mudam. Quem chama: a ponte, a cada volta; o
+    fim de um estudo (estuda); e o tempo livre dela, a cada página (livre)"""
+    CX = CX or casa.pc_central(); _OUTRA.set()
+    while _OUTRA.is_set() and _UMA_CONTA.acquire(blocking=False):
+        try: _OUTRA.clear(); _a_escola_mudou(CX, log)
+        except Exception as e: log('a tela da escola (segue): %s' % str(e)[:200])
+        finally: _UMA_CONTA.release()
+
+
+def _a_escola_mudou(CX, log):
+    import biblioteca, boletim, estudo, livre, material_de_estudo, materias, provas_feitas
+    de = lambda *onde: tuple((f, os.path.getmtime(f)) for f in sorted(glob.glob(os.path.join(*onde))))
+    provas = tuple((f, provas_feitas.hora(f)) for f in sorted(provas_feitas.todas()))
+    try: folha = os.path.getmtime(estudo._arq())
+    except OSError: folha = 0
+    for o_que, marca, conta in (('o boletim', (provas, [de(d, '*') for d in materias.todas()]), lambda: cracha.ao_vivo('escola/boletim', boletim.de_hoje())),
+                                ('a biblioteca', (provas, len(livre.paginas(CX))), lambda: biblioteca.conta(CX, cracha.ao_vivo)),
+                                ('o material', (folha, de(CX, 'aulas', '*.json'), de(casa.escola('intelecto', 'folha', '*', '*', '*.json'))), lambda: material_de_estudo.conta(CX, cracha.ao_vivo))):
+        if _CONTOU.get(o_que) == marca: continue
+        try: conta(); _CONTOU[o_que] = marca
+        except Exception as e:                        # tenta de novo quando a ponte acordar; o mesmo erro não se repete no registro
+            if _CONTOU.get('erro: ' + o_que) != str(e)[:120]: _CONTOU['erro: ' + o_que] = str(e)[:120]; log('%s não foi ao app: %s' % (o_que, str(e)[:120]))
 
 
 # ── A ORDEM QUE VEM DA CENTRAL ──────────────────────────────────────────────────────────────────────
@@ -76,12 +96,10 @@ def faz(CX, pedido, log=print):
 
 
 def _faz(CX, pedido):
-    ordem, d, pausa = pedido.get('acao'), pedido.get('dados') or {}, os.path.join(CX, 'pausa.json')
+    ordem, d = pedido.get('acao'), pedido.get('dados') or {}
     dono.falou(CX, 'central')                       # ele está trabalhando: o estudo sozinho espera
-    if ordem == 'pausar': json.dump({'desde': int(time.time()), 'ate': None, 'por': 'dono (Central)'}, open(pausa, 'w', encoding='utf-8')); return {'pausado': True}
-    if ordem == 'retomar':
-        if os.path.exists(pausa): os.remove(pausa)
-        return {'pausado': False}
+    if ordem == 'pausar': pausa.pausa(); return {'pausado': True}
+    if ordem == 'retomar': pausa.continua(); return {'pausado': False}
     if ordem == 'religar': print('RELIGAR pedido pelo dono (Central)', flush=True); return {'religar': True}   # o escudinho lê a saída do plantão, e religa na hora
     if ordem == 'sala_entra': return _o_corpo_entra(CX, str(d.get('codigo', '')))
     if ordem == 'controle': return _um_controle(CX, d.get('que'), d.get('faz'), pedido.get('de'))
