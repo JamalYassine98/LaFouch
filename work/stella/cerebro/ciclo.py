@@ -170,12 +170,12 @@ def _a_folha_encheu(agora):
 
 
 def _marca_do_tempo_livre(agora):
-    import livre; return tuple(livre.aconteceu(casa.pc_central()) or ())
+    import vontade; return tuple(vontade.aconteceu(casa.pc_central()) or ())
 
 
 def _o_tempo_e_dela(agora):
-    """O TEMPO É DELA: acabou um estudo, ou virou o dia → ela escolhe o que fazer, faz, e escreve no caderno (livre.vive)"""
-    import livre; r = livre.vive(log=lambda t: print(t, flush=True)); aviso.acorda(); return r      # (os outros motivos esperaram por ela: o plantão olha de novo)
+    """O TEMPO É DELA: acabou um estudo, ou virou o dia → ela escolhe o que fazer, faz, e escreve no caderno (vontade.vive)"""
+    import vontade; r = vontade.vive(log=lambda t: print(t, flush=True)); aviso.acorda(); return r      # (os outros motivos esperaram por ela: o plantão olha de novo)
 
 
 def _pede(comeco, script, args, porque, diz, materia='intelecto'):

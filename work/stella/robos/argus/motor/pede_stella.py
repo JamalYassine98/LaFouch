@@ -193,7 +193,7 @@ def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quem=None, sessao='ARGU
     outra situação segue para a conversa. → o resultado, ou None (o que se consulta, a conversa e o que sobe: a memória e quem pensa).
     UM LUGAR SÓ PARA OS DOIS CAMINHOS (dono 21/12 08:52, work/esbocos/fala-acao parte 2): a conversa (abaixo) e o passo da memória do
     atendimento (caminho_da_fala.atende, ANTES da resposta pronta) chamam este — sessao = a cabeça de quem responde (pedido_a_cabeca.sessao_de). dito = a ferramenta que a STELLA escolheu pela vontade dela
-    (cerebro/livre.responde): é ela que se cumpre, e a marca da ficha não a troca por outra (26/12); a ficha só dá o como fez, se foi com essa ferramenta que ela o aprendeu."""
+    (vontade.responde): é ela que se cumpre, e a marca da ficha não a troca por outra (26/12); a ficha só dá o como fez, se foi com essa ferramenta que ela o aprendeu."""
     ap = aprende_(); r_ = (ficha_ or {}).get('resolve') or {}
     if dito and r_.get('ferramenta') != dito: ficha_, r_ = None, {}
     por, nome = ('ferramenta', dito) if dito else ap.resolve_de(ficha_, mensagem); lido = (ficha_ or {}).get('situacao') or (ficha_ or {}).get('assunto') or mensagem[:60]
@@ -210,7 +210,7 @@ def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quem=None, sessao='ARGU
         if res and not res.startswith(('não achei', 'a ferramenta', 'consulta inválida')) and 'FALHOU' not in res:
             m_ = re.match(r'\s*(ARQUIVO\{[^{}]*\})\s*', res); res = res[m_.end():] if m_ else res   # a foto (a marca) vai na frente
             aviso = ('Senhor, ' if res.startswith(('não ', 'já ')) else 'Feito, senhor: ') + res
-            if dito: return dict(base, texto=aviso, veio=' · '.join([res] + ['%s: %s' % (n, r_[n]) for n in ('regra', 'forma') if r_.get(n)]), foto=m_.group(1) if m_ else '', chama=None, degrau='Ferramenta', caminho=caminho, consultas=[nome])   # quem conta é ela, com o que veio (cerebro/livre.responde); o aviso é a reserva
+            if dito: return dict(base, texto=aviso, veio=' · '.join([res] + ['%s: %s' % (n, r_[n]) for n in ('regra', 'forma') if r_.get(n)]), foto=m_.group(1) if m_ else '', chama=None, degrau='Ferramenta', caminho=caminho, consultas=[nome])   # quem conta é ela, com o que veio (vontade.responde); o aviso é a reserva
             fala_ = _monta_a_receita(mensagem, ficha_, res, quem, sessao, caminho)   # A RECEITA TEM REGRA E FORMA: quem diz o resultado é o Intelecto, não o texto cru
             if fala_ is False: return None
             return dict(base, texto=((m_.group(1) + ' ') if m_ else '') + (fala_ or aviso), chama=None, degrau='Ferramenta', caminho=caminho, consultas=[nome])

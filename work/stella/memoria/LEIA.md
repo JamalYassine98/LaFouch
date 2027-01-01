@@ -26,7 +26,7 @@ O que ainda NÃO está feito fica dito em cada linha. As seções de baixo descr
 **Sete categorias fixas** (só o dono cria outra): pessoas · dia a dia · saber geral · a loja · o app e o site · a Bíblia · os robôs. O grupo ela
 escolhe entre os que existem; novo, só quando nenhum serve. Ainda não está no código: hoje são 216 estantes, com nomes gêmeos.
 
-**Com o dono, no app, Stella, Argus e Elia pensam pelo MESMO caminho** (`caminho_da_fala.pensa` → `livre.responde(robo=)`), cada um com a ficha
+**Com o dono, no app, Stella, Argus e Elia pensam pelo MESMO caminho** (`caminho_da_fala.pensa` → `vontade.responde(robo=)`), cada um com a ficha
 pessoal dele, e falam de tudo. As fichas de SITUAÇÃO (a colheita: uma situação e os jeitos de dizer) não são informação: as `para: cliente`
 são do atendimento; as `para: dono` saem da conversa com ele (guardadas com `aprende.tira_colhida`, que copia os dois cadernos antes; devolve-se
 com `aprende.colhe`), menos a estante de PERIGO (a fala de perigo não vai à vontade) e as RECEITAS que o dono aprovou (as ferramentas ganhas).
@@ -983,7 +983,7 @@ Medido numa fala a todos da mesa às 03:12 (ponte.log + o registro do servidor d
 - **O que havia (lido no código)**: das 37 matérias, só 3 abriam na conversa dele (situacao, tempo-livre, resposta-do-dono): as que ensinam a ler e a escolher. O resto do que ela estudou ficava na escola; o caminho do §9.45 (o campo "conversa") nunca foi usado: nenhuma das 226 aulas o traz.
 - **A bibliotecária lê as aulas** (`bibliotecaria.paginas`): só a explicação (sem casos resolvidos, sem como marcar a resposta), em páginas de até 1.200 letras: 442 páginas de 203 aulas. A aula continua num lugar só (escola/intelecto/base).
 - **O índice** (`refaz_paginas` → `paginas.npz`, ao lado do das fichas): o sentido da página e o de cada linha (~4.150). O mesmo motivo "catálogo" (`ciclo._marca_catalogo`, que agora olha também a escola): aula nova ou mudada = só ela é relida.
-- **Na fala** (`estudou`, chamada por `cerebro/livre.responde` junto das `lembrancas`): até 2 páginas, com número, como lembrança dela. Nota = 0,6 da melhor linha + 0,4 da página + 0,1 da palavra rara em comum, média entre a fala e o que ela entendeu; corte 0,5.
+- **Na fala** (`estudou`, chamada por `vontade.responde` junto das `lembrancas`): até 2 páginas, com número, como lembrança dela. Nota = 0,6 da melhor linha + 0,4 da página + 0,1 da palavra rara em comum, média entre a fala e o que ela entendeu; corte 0,5.
 - **O livro dela** (tempo-livre/02, capítulo 1, "O QUE VOCÊ ESTUDOU"): a página serve para entender; dizer com as próprias palavras; não é do assunto, deixar de lado.
 - **Medido (45 falas inventadas, o leitor do PC)**: a página inteira sozinha escondia o conceito ("astigmatismo" trazia outra aula primeiro); com a linha e a palavra rara vem a certa. Medido com uma nota parecida, e não com a final: o corte se confere nas conversas de verdade.
 - **Falta**: ver no app; procurar no diário inteiro; os fatos da loja fora das frases prontas; os outros robôs.

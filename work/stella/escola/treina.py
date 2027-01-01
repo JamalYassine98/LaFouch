@@ -13,7 +13,7 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, json, glob, zlib, random, collections, time, re
 import intelecto, medir, bibliotecaria
-from intelecto.maior import GERADOR, ligado as _maior_ligado   # o maior, a ferramenta (o ligar e o usar moram no cérebro: um servidor só para o cérebro e a escola)
+from intelecto.modelo import GERADOR, ligado as _maior_ligado   # o ligar e o usar moram no cérebro: um Intelecto só, para a conversa e para a escola
 GUARDA = medir.GUARDA   # os 20% guardados: os da medida (um lugar só). O material é a MEMÓRIA (medir.situacoes, 18/12; antes: os arquivos da colheita)
 BASE = os.environ.get('STELLA_BASE') or 'intfloat/multilingual-e5-base'   # STELLA_BASE = um treino anterior (o espanhol continua o português: um intelecto só)
 SAIDA = os.environ.get('STELLA_INTELECTO') or casa.pc_escola(materia='intelecto')
@@ -337,19 +337,19 @@ def _como_corrige(formulario, prova):
 
 def _a_fala(q, a, materia):
     """A PROVA DA FALA (dono 29/12: "a escola é termômetro, não escola" · "se fizermos um sistema onde a própria escola muda o livro até ir melhorando?"): a pergunta passa
-    pela fala DE VERDADE (cerebro/livre.responde: ela pensa, escolhe e escreve, com quem ela é e o que lembra), com o livro `a` no lugar do de hoje, e para na PRIMEIRA
+    pela fala DE VERDADE (cerebro/vontade: responde: ela pensa, escolhe e escreve, com quem ela é e o que lembra), com o livro `a` no lugar do de hoje, e para na PRIMEIRA
     escolha: nenhuma ferramenta roda (a que ela escolheu fica anotada) e nada é guardado. O que se corrige é CONSEQUÊNCIA do que ela fez, como o tipo no montar-frase:
     'escolha' (a primeira) · 'buscou' (sim = não escolheu falar) · 'marcou' (a forma que ela marcou antes de escrever: conversa ou o livro curto; vazio se não escolheu falar) · 'forma' (linhas = cada item na sua linha · corrida) · 'tem' (o que o gabarito pede que a fala traga:
     veio → o mesmo texto; não veio → vazio) · 'sem' (o que a fala NÃO pode trazer: ficou de fora → o mesmo texto. 29/12: "a chave não está na gaveta azul, está no vaso" trazia
     "gaveta azul" e negava — o vaso era o exemplo do livro, dito como fato). A pergunta: "CONVERSA:\\ndono: …\\nrobô: …\\ndono: a fala" — as de antes são o fio. → (a resposta, os segundos, 0, {})"""
-    import livre; from fonte import ferramentas; from intelecto import maior
+    import vontade; from fonte import ferramentas; from intelecto import livros
     class Escolheu(Exception): pass
     F = [l.split(': ', 1) for l in q['frase'].split('CONVERSA:\n')[-1].split('\n\n')[0].split('\n') if ': ' in l]; fio, frase = [tuple(x) for x in F[:-1]], F[-1][1]
     def para_aqui(nome, *_, **__): raise Escolheu(nome)
     def uma():
         de_verdade, ferramentas.viva = ferramentas.viva, para_aqui
         try:
-            with maior.com_o_livro(materia, a): r = livre.responde(frase, fio, log=lambda *x: None) or {}
+            with livros.com_o_livro(materia, a): r = vontade.responde(frase, fio, log=lambda *x: None) or {}
         except Escolheu as e: r = {'escolha': str(e)}
         finally: ferramentas.viva = de_verdade
         fala = str(r.get('fala') or ''); tem, sem = (str(q['gabarito'].get(k) or '') for k in ('tem', 'sem')); na_fala = lambda x: casa.sem_acento(x).lower() in casa.sem_acento(fala).lower()
@@ -376,7 +376,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):
     `paralela`: a prova é a do campo "paralela". `super_n`: SUPER TESTE — N frases novas geradas por moldes (escola/supergerar.py), gabarito certo por
     construção, fora do livro e das provas escritas; o resultado vem também por molde, por classe de nome e por "o livro cita a palavra".
     `dada` = {'aula': a aula, 'arquivo': o nome dela, 'prova': as perguntas, 'para': mandaram parar?, 'conta': o que a tela diz da prova (aula_ao_vivo.Aula: mais)}: a aula que ainda NÃO está na pasta (o material
-    que espera na folha — entrada.prova_aula): o livro é o DELA, como a conversa o lê (intelecto/maior.aula). Parou no meio = None.
+    que espera na folha — entrada.prova_aula): o livro é o DELA, como a conversa o lê (intelecto/livros.aula). Parou no meio = None.
     Uso: treina.py aula <portugues|espanhol> [NN] [paralela] [super [N]]"""
     lg = {'espanhol': 'es'}.get(materia, 'pt')   # as matérias de língua têm a sua (portugues, espanhol); as outras (contexto, montar-frase…) são em português por enquanto
     A = [dada['arquivo']] if dada else sorted(glob.glob(casa.escola('intelecto', 'base', materia, '*.json')))
@@ -427,7 +427,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):
         provas = [q['frase'] for x in L for k in ('prova', 'paralela') for q in x.get(k) or []]
         prova = [dict(q, lingua=lg) for q in supergerar.gerar(super_n, {lg: livro}, provas, semente=int(time.time()) % 100000 if materia in ('portugues', 'espanhol') else super_n, lg_lista=(lg,), chave=list(a['formulario']['properties'])[0])]; log('o super teste (%s): %d frases novas' % (materia, len(prova)))
     else: prova = [dict(q, lingua=lg) for q in next(x for x in reversed(L) if (paralela if isinstance(paralela, str) else 'paralela' if paralela else 'prova') in x)[paralela if isinstance(paralela, str) else 'paralela' if paralela else 'prova']]   # a prova pedida é a da aula mais nova que a tem: um teste grande (ex.: paralela400) mora numa aula só e vale para o livro de qualquer aula depois dela   # paralela = True (a 'paralela') ou o NOME da prova (ex.: 'paralela2': frases novas, escritas depois de responder as dúvidas)
-    import supergerar; from fonte import calculadora, ferramentas; from intelecto import maior
+    import supergerar; from fonte import calculadora, ferramentas; from intelecto import livros, ouvir
     prova = [dict(q, frase=supergerar.com_a_ficha(q['frase'])) for q in prova]   # a ficha de HOJE de quem responde entra na mesa na hora da prova (24/12: a lista de ferramentas colada nas perguntas já era outra)
     forma, conta_acento, da_conta = _como_corrige(a['formulario'], prova); limpa_ = limpa; limpa = limpa_ if conta_acento else lambda x: casa.sem_acento(limpa_(x))
     R = []
@@ -439,10 +439,10 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):
         for q in prova:
             if dada and dada.get('para') and dada['para'](): vivo.fim(); return None
             vivo.pergunta(q)
-            if materia == 'tempo-livre' or materia in maior.DA_FALA: f, seg, n, tm = _a_fala(q, a, materia)   # a fala não é uma leitura só: passa pelo caminho de verdade (pensar, escolher, escrever)
+            if materia == 'tempo-livre' or materia in livros.DA_FALA: f, seg, n, tm = _a_fala(q, a, materia)   # a fala não é uma leitura só: passa pelo caminho de verdade (pensar, escolher, escrever)
             elif materia == 'montar-frase' and '(nenhuma situação encontrada)' in q['frase']:   # regra de programa: sem situação na memória o montar não é chamado — sobe
                 f, seg, n, tm = {'serve': 'não', 'pecas': [], 'fala': '', 'tipo': 'subir'}, 0.0, 0, {}
-            else: f, seg, n, tm = anota(livro_da_lingua(livro, q['frase']), q['frase'], maior.forma_da_leitura(forma, len(re.findall(r'^\[\d+\] ', q['frase'], re.M)), supergerar.saidas(q['frase'])) if materia == 'situacao' else forma, 80 if materia not in ("montar-frase", "situacao", "limites", "lingua-real", "lingua-certa") else 1100 if dada else 360)   # a dada: o tamanho da conversa (maior._monta)
+            else: f, seg, n, tm = anota(livro_da_lingua(livro, q['frase']), q['frase'], ouvir.forma_da_leitura(forma, len(re.findall(r'^\[\d+\] ', q['frase'], re.M)), supergerar.saidas(q['frase'])) if materia == 'situacao' else forma, 80 if materia not in ("montar-frase", "situacao", "limites", "lingua-real", "lingua-certa") else 1100 if dada else 360)   # a dada: o tamanho da conversa (maior._monta)
             if materia == 'situacao' and isinstance(f, dict) and 'mais_proxima' in f:   # o NÚMERO é consequência: a mais próxima, se bate; senão 0 (nenhuma → sobe)
                 if f.get('bate') == 'sim' and not os.environ.get('STELLA_SEM_CONFERENTE'):   # 2ª LEITURA (STELLA_SEM_CONFERENTE=1 mede o aluno sozinho) (o conferente): a candidata sozinha, uma pergunta só — as MESMAS regras do livro (capítulo 2), sem a lista que tenta o aluno a escolher
                     cand = re.search(r'^\[%s\] (.*)$' % re.escape(str(f.get('mais_proxima'))), q['frase'], flags=re.M); fala = re.search(r'cliente: (.*)', q['frase'])
@@ -452,7 +452,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):
                 f['numero'] = f['mais_proxima'] if f.get('bate') == 'sim' else '0'
             if materia == 'lingua-certa' and isinstance(f, dict) and 'lingua_da_fala' in f:   # a língua final é CONSEQUÊNCIA: a da fala se ela tem sinal; senão a do site (seletor)
                 site = re.search(r'Site em: (\w+)', q['frase']); f['lingua'] = f['lingua_da_fala'] if f.get('lingua_da_fala') in ('português', 'espanhol') else (site.group(1) if site else 'português')
-            if materia == 'situacao': f = ferramentas.conclui(f)   # o que fazer, com a consequência do que ele disse (como na conversa: maior._entende)
+            if materia == 'situacao': f = ferramentas.conclui(f)   # o que fazer, com a consequência do que ele disse (como na conversa: intelecto/ouvir._entende)
             if q.get('fichas') and isinstance(f, dict) and f.get('o_que_fazer'):   # e com a ficha que ele escolheu, também como na conversa (aprende.resolve_de)
                 import aprende; i = int(f.get('numero') or 0); ficha_ = aprende._mapa_fichas()['chave'].get(aprende._chave(q['fichas'][i - 1])) if i else None
                 if ficha_ and not (ficha_.get('resolve') or {}).get('passos'):

@@ -211,7 +211,7 @@ _OUVE = globals().get('_OUVE') or _th.local()   # quem quer ver a resposta enqua
 def escrevendo(ouve):
     """a conversa diz quem recebe a resposta ENQUANTO o motor escreve (dono 14/12 13:22: "ele escrevendo em vez de mandar a mensagem de
     uma vez"): ouve(degrau, texto_até_aqui); None = ninguém. Vale para a conversa desta linha de execução.
-    O Intelecto maior conta por aqui também, enquanto LÊ (21/12): ouve('para', os nomes a quem a pessoa fala) — intelecto/maior._entende."""
+    O Intelecto maior conta por aqui também, enquanto LÊ (21/12): ouve('para', os nomes a quem a pessoa fala) — intelecto/ouvir."""
     _OUVE.f = ouve
 
 
@@ -221,7 +221,7 @@ def ouvinte():
 
 
 def _parcial(t, campo='resposta'):
-    """o valor de um campo ("resposta"; a "fala" do Intelecto: maior._monta) no JSON que o motor ainda está escrevendo (o pedaço até aqui, já sem as barras de escape). '' = ainda não chegou."""
+    """o valor de um campo ("resposta"; a "fala" do Intelecto) no JSON que o motor ainda está escrevendo (o pedaço até aqui, já sem as barras de escape). '' = ainda não chegou."""
     i = t.find('"%s"' % campo)
     if i < 0: return ''
     i = t.find('"', t.find(':', i) + 1)

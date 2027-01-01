@@ -204,7 +204,7 @@ def refaz_gavetas(pasta=None, log=print, ligado=None):
 
 # AS AULAS SÃO LIVROS DELA (dono 26/12 22:19: "a memória devia ajudar ela a entender os fundamentos, conceitos, coisas que aprendemos numa escola"): até aqui o que ela estudava ficava na escola, e à conversa só chegavam os
 # livros com que ela lê a fala e escolhe. A aula mora num lugar só (escola/intelecto/base): daqui sai a EXPLICAÇÃO dela, lida na hora, sem cópia; o treino de marcar a resposta é da prova e fica lá.
-DE_PENSAR = ('situacao', 'tempo-livre', 'montar-frase', 'resposta-do-dono', 'vontade', 'lingua-certa', 'lingua-real')   # as matérias que já são o próprio pensar dela, ou que só leem a fala (intelecto.maior.aula): não são assunto
+DE_PENSAR = ('situacao', 'tempo-livre', 'montar-frase', 'resposta-do-dono', 'vontade', 'lingua-certa', 'lingua-real')   # as matérias que já são o próprio pensar dela, ou que só leem a fala (intelecto.livros.aula): não são assunto
 TITULO = re.compile(r'^[=\s]*[A-ZÀ-Ý¿¡"“][^a-zà-ÿ\n]{4,}')
 DA_PROVA = re.compile(r'^[=\s]*(?:AINDA MAIS CASOS|MAIS (?:CASOS|UM GRUPO)|M[ÁA]S CASOS|CASOS? (?:RESOLVIDOS?|DIF[ÍI]CEIS)|TREINO|ENTRENAMIENTO|SEM ARTIGO|SIN ART[ÍI]CULO|A ORDEM D[EA]|ORDEM PARA|M[ÉE]TODO|C[OÓ]MO (?:RESPONDER|ESCOLHER|DECIDIR)|REGRAS DE OURO|EXEMPLOS|FONTE)', re.I)
 DE_MARCAR = re.compile(r'\b(?:risque|risca|a certa|op[çc](?:ão|ões)|alternativas?|a que sobr(?:a|ou)|não escolha pel|responda (?:só|uma)|escreva em "|nesta aula|nas provas|en esta lección|formulário|fonte da aula)\b', re.I)
@@ -339,7 +339,7 @@ DELICADOS, PERIGO = ('momentos delicados', 'sentimento'), 'perigo, violência e 
 
 
 def para_montar(frase, f, R, robo, aula=None, quem='dono'):
-    """O QUE VAI À MESA DA MONTAGEM (maior.monta), um lugar só, para todos os robôs. f = a ficha que o Intelecto leu na frase (None = nenhuma) · R = as respostas dela · aula = a da Elia
+    """O QUE VAI À MESA DA MONTAGEM (intelecto.monta), um lugar só, para todos os robôs. f = a ficha que o Intelecto leu na frase (None = nenhuma) · R = as respostas dela · aula = a da Elia
     aberta na tela dele → (a situação, as falas, o saber, a fala que responde sozinha, ou ''), ou None: não há o que montar, sobe. QUEM DIZ O QUE FAZER É A LEITURA (aprende.resolve_de; dono 26/12 00:37):
       · UMA FERRAMENTA: o que ela trouxe agora, com a frase do dono (ferramentas.viva), vai à mesa, e as respostas da ficha dão o jeito — é o saber que a memória tem além delas (dono 19/12). A fonte da ELIA (a Bíblia, a aula) já traz as falas escritas (biblia.Mesa);
       · AS RESPOSTAS DA FICHA só vão à mesa quando a fala é a pergunta para a qual foram escritas (parecida) e elas não são só promessa (a marca 'fio' ou 'sobe'): escrita para outra, uma frase pronta corta o
@@ -351,7 +351,7 @@ def para_montar(frase, f, R, robo, aula=None, quem='dono'):
     sit = f and (f.get('situacao') or f['assunto']); dela = f and f.get('oficio') == robo; por, nome = aprende.resolve_de(f, frase if quem == 'dono' else None)
     if f and f.get('grupo') == PERIGO: return sit, R, [], ''
     if por == 'sobe' or por == 'fio' and quem == 'dono' or por == 'sessao' and robo in casa.SO_DO_DONO: return None
-    if f and R and ((f.get('resolve') or {}).get('por') in ('fio', 'sobe') or not parecida(frase, f, robo)): R = []; intelecto.maior._MONTOU.diz = ' · as frases prontas de %s não são para esta fala' % sit
+    if f and R and ((f.get('resolve') or {}).get('por') in ('fio', 'sobe') or not parecida(frase, f, robo)): R = []; intelecto.ouvir.conta_a_montagem(' · as frases prontas de %s não são para esta fala' % sit)
     if por == 'ferramenta':
         if not ferramentas.so_consulta(nome, robo, aula): return None   # a que FAZ e a da sessão, quem atende as põe para rodar (pede_stella._segue_a_memoria)
         v = ferramentas.viva(nome, robo, frase, aula); so_dela = dela and f.get('categoria') in biblia.DIA_A_DIA and sit not in biblia.FAZ and nome not in biblia.A_RESPOSTA   # (à pergunta da aula, "os que choram" é resposta, e não choro)
@@ -392,7 +392,7 @@ def fio(robo, frase=None, aula=None, citou=None):
     A conversa é uma só: os cadernos de quem já conversou (conversa._todas) são lidos juntos, pela hora; nada muda de lugar nem é copiado.
     A fala que chega agora ainda não está guardada (a conversa a lembra depois de responder). frase = a fala de agora já lida pelo Intelecto:
     só para achar o plano aberto do assunto dela. aula = a da Elia, aberta na tela dele: vai na frente, com a pergunta de hoje, para a resposta dele ser lida como
-    resposta; enquanto ela só a fez na página (biblia.aula: 'na_pagina'), a pergunta é a última fala dela. Ela só traz; quem lê é o Intelecto (maior.a_conversa).
+    resposta; enquanto ela só a fez na página (biblia.aula: 'na_pagina'), a pergunta é a última fala dela. Ela só traz; quem lê é o Intelecto (intelecto.a_conversa).
     → (('o plano', o cartão)? | ('a aula de hoje', …)?, (quem, o texto), …) ou () — quem = QUEM FALOU DE VERDADE: 'dono' ou 'cliente' (a pessoa: o que a porta disse
     daquela fala e o caso guardou — aprende.caso, quem=; fala sem caso: 'cliente', ninguém vira dono por esquecimento) · 'robô' (quem vai
     responder: `robo`) · o NOME de outro da mesa ('Stella', 'Argus')."""
@@ -448,7 +448,7 @@ def perto(T, frase, n, corte=.5):
 # é a bibliotecária e ela leva até a mesa dele"). O que o dono conta à Stella fica na ficha do assunto, na mesma memória das outras fichas (aprende.fichas: de = VIVEU, oficio = a Stella): ao ouvir, o Intelecto anota o que foi
 # contado e aponta de qual ficha é, ou dá o nome de uma nova; ela guarda ali e leva a ficha inteira a quem pensa. Quem sabe que duas falas são do mesmo assunto é quem entende: a bibliotecária só ACHA as fichas que podem ser e as leva, com o que
 # está escrito dentro (candidatas, 31/12). Até 31/12 ele escolhia num catálogo só de NOMES (os 60 mais novos), sem ver o conteúdo: em três dias nasceram 216 fichas, umas 150 com uma fala só, e gêmeas ("gosta de chuva" e "gostar de chuva").
-# Até 28/12 as conversas de outras horas voltavam pela nota (lembrancas, daqui, e livre.lembra): no teste das cinco falas, 0 de 3; pelas fichas, 3 de 3 (work/esbocos/o-que-fazer/cerebro.py).
+# Até 28/12 as conversas de outras horas voltavam pela nota (lembrancas, daqui, e a de então): no teste das cinco falas, 0 de 3; pelas fichas, 3 de 3 (work/esbocos/o-que-fazer/cerebro.py).
 # A FICHA DA PESSOA (dono 30/12 01:35: "saber informações importantes que a pessoa compartilha, e guardar na ficha da pessoa" · 01:47: "falar de outra pessoa" · o desenho: o circuito, LEMBRAR, COMO TEM DE FICAR · 1): o que a pessoa
 # conta DE SI e que DURA não fica na ficha da conversa em que foi dito: fica na ficha DELA, que vai sempre ao lado da ficha de quem responde (da_pessoa). É uma ficha comum do que ela viveu, com o nome da pessoa. 1ª etapa: só o senhor.
 # A ficha guarda o que a pessoa é e gosta, e como quer ser tratada — NUNCA poder: quem é dono vem só do carimbo (casa.ve).
@@ -545,7 +545,7 @@ def apontada(frase):
 
 
 def da_pessoa(robo=None, frase=''):
-    """A FICHA DE COM QUEM SE FALA, COMO FICHA (dono 30/12 03:20: "a ficha é para saber sobre a pessoa"; como se comportar com o que está nela é dos livros) → o texto que vai ao lado da ficha de quem responde (livre.responde),
+    """A FICHA DE COM QUEM SE FALA, COMO FICHA (dono 30/12 03:20: "a ficha é para saber sobre a pessoa"; como se comportar com o que está nela é dos livros) → o texto que vai ao lado da ficha de quem responde (vontade.responde),
     para qualquer robô e qualquer assunto, ou '': a de QUEM FALA (o dono), e a de quem esta fala CITA ou de quem ela conta um fato (outra pessoa, um conjunto). Só os fatos, sem ordem nenhuma dentro. Não depende de busca nem de a
     fala apontar para elas. A linha pedida a UM robô (SO_PARA) só chega a ele: o que o senhor pediu à Stella o Argus não lê. Até 03:20 de 30/12 chegava entre as lembranças do dia, com o título "E VALE SEMPRE": ela leu ao pé da
     letra, como um acontecimento novo a cada fala, e voltava a ele em toda resposta."""
@@ -591,17 +591,17 @@ def mexidas():
 
 
 def o_que_vale(nome, log=print):
-    """DEPOIS DA CONVERSA, A SEGUNDA CADEIRA OLHA A FICHA (dono 28/12 15:47 e 29/12 05:48–07:03; o desenho: o circuito, LEMBRAR): o mesmo Intelecto, ligado noutra porta e fora da placa (maior.FORA), lê a ficha que ganhou linhas e diz
-    quais deixaram de valer (maior.vale) — e ELAS SAEM DA FICHA (dono 30/12 01:10: "Vamos experimentar. Implementa", depois de o livro reescrito ao pé da letra acertar 10 de 10 fichas inventadas; até ali ela só olhava). Nada se
+    """DEPOIS DA CONVERSA, A SEGUNDA CADEIRA OLHA A FICHA (dono 28/12 15:47 e 29/12 05:48–07:03; o desenho: o circuito, LEMBRAR): o mesmo Intelecto, ligado noutra porta e fora da placa (modelo.FORA), lê a ficha que ganhou linhas e diz
+    quais deixaram de valer (curtos.vale) — e ELAS SAEM DA FICHA (dono 30/12 01:10: "Vamos experimentar. Implementa", depois de o livro reescrito ao pé da letra acertar 10 de 10 fichas inventadas; até ali ela só olhava). Nada se
     perde: o registro da caixa (VALE) guarda a ficha INTEIRA como era antes, e o que saiu. A ficha que ganhou linha enquanto ele lia fica como está e é lida de novo na próxima conversa. Uma por vez; a que chega com outra em curso espera a próxima conversa. Nunca derruba nada."""
-    import time; import aprende; from intelecto import maior
+    import time; import aprende; from intelecto import curtos, modelo
     f = next((a for a in aprende.fichas() if a.get('de') == VIVEU and aprende._chave(a['assunto']) == aprende._chave(nome)), None); L = list((f or {}).get('contou') or [])
     if not _ARRUMA.acquire(blocking=False): _MEXIDAS.append(nome); return
     if len(L) < 2: _ARRUMA.release(); return
     c = _CORRIGIU.pop(aprende._chave(nome), '')   # a linha que a leitura da fala disse ser uma correção: só na página que ele lê; a ficha guarda o fato, como sempre
-    porta, t = maior.PORTA + 2, time.time()
+    porta, t = modelo.PORTA + 2, time.time()
     try:
-        with maior.ligado(log=lambda *_: None, porta=porta, camadas=maior.FORA): r = maior.vale(f['assunto'], ['O senhor corrigiu: ' + x if x == c else x for x in L], porta)
+        with modelo.ligado(log=lambda *_: None, porta=porta, camadas=modelo.FORA): r = curtos.vale(f['assunto'], ['O senhor corrigiu: ' + x if x == c else x for x in L], porta)
         N = sorted({int(i) for i in r.get('nao_valem') or [] if 1 <= int(i) <= len(L)}) if r.get('corrigiu') == 'sim' else []
         with open(casa.pc_central(VALE), 'a', encoding='utf-8') as a: a.write(json.dumps({'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'ficha': f['assunto'], 'linhas': L, **({'ele_corrigiu': c} if c else {}), 'corrigiu': r.get('corrigiu'), 'o_que_vale': r.get('o_que_vale'), 'sairam': N, 's': round(time.time() - t, 1)}, ensure_ascii=False) + '\n')
         def tira(F):
@@ -619,7 +619,7 @@ ESTUDADA = 0.5   # medido em 45 falas (26/12): cumprimento, carinho e conversa f
 
 def estudou(frase, entendi='', n=2):
     """O QUE ELA ESTUDOU VEM JUNTO (dono 26/12 22:35: os estudos dela "não estão ajudando ela em nada agora, e é isso que precisamos resolver"): as páginas das aulas que servem ao que foi dito → [uma frase por página], a
-    mais perto primeiro: vão à vontade da Stella com as lembranças (cerebro/livre.responde). A nota: a melhor linha da página, a página inteira, e a palavra rara que as duas têm; pela fala e pelo que ela entendeu, em
+    mais perto primeiro: vão à vontade da Stella com as lembranças (vontade.responde). A nota: a melhor linha da página, a página inteira, e a palavra rara que as duas têm; pela fala e pelo que ela entendeu, em
     média. O que não chega a ESTUDADA não vem: num bom-dia não há aula. Sem ela nesta máquina, ou sem o índice das aulas: nada."""
     import collections, numpy as np
     from intelecto.porta import palavras
@@ -666,7 +666,7 @@ def foi_dito(lembrar, frase='', n=3, robo=casa.STELLA):
         try: return time.strftime('%d/%m às %H:%M', time.localtime(calendar.timegm(time.strptime(str(em)[:19], '%Y-%m-%dT%H:%M:%S'))))
         except ValueError: return str(em)[:16]
     # DE QUEM É CADA FRASE (dono 31/12 06:18–06:22: "Ele já me contou? Ele quem?" — o gosto que ELA tinha dito em 29/12, "o suco de laranja traz alegria e leveza", voltou nesta linha e ela o deu como coisa que ELE contou; e era desta
-    # mesma linha que saía a fala recontada e a frase copiada): o momento vem como foi dito, e a linha DIZ de quem é cada parte. O começo de cada parte não muda (o livro de pensar e livre.tem_isso leem "e eu respondi:")
+    # mesma linha que saía a fala recontada e a frase copiada): o momento vem como foi dito, e a linha DIZ de quem é cada parte. O começo de cada parte não muda (o livro de pensar e a leitura "saber ou imaginar" leem "e eu respondi:")
     def dela(i): return L[i][0][0] == robo
     return ['no histórico da conversa, em %s, %s%s' % (quando(L[i][0][1]), ' e '.join(x for x in ('o senhor disse: "%s"' % L[i][1][0][:600] if L[i][1][0] else '', '%s: "%s"' % ('eu respondi' if dela(i) else '%s respondeu' % L[i][0][0].capitalize(), L[i][1][1][:250]) if L[i][1][1] else '') if x),
             ' (a primeira fala é DELE; a segunda é %s)' % ('MINHA: fui eu que disse, com palavras minhas, e ele já leu' if dela(i) else 'de %s, e não minha nem dele' % L[i][0][0].capitalize()) if L[i][1][0] and L[i][1][1] else '') for _, _, i in N]
@@ -707,7 +707,7 @@ def quem_responde(robo, aula=None):
 
 
 def ultima():
-    """o que ela fez com a última frase (vai ao registro da conversa, na frente do que o Intelecto maior leu: maior.ultima)"""
+    """o que ela fez com a última frase (vai ao registro da conversa, na frente do que o Intelecto maior leu: ouvir.ultima)"""
     return _VIVO.get('ultima') or ''
 
 

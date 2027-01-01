@@ -1,6 +1,14 @@
-from .porta import (VAZIAS, lista, palavras, chave, inteira, por_extenso, girias, perto, MESMA, semelhanca, mesma_coisa, as_palavras, lingua)   # o intelecto da frase: a porta única (porta.py) — a ENTRADA do sistema de comunicação (os nomes, sem '*': 13/12)
-from .porta import _CURTAS   # a lista, para quem precisa ler o que o intelecto considera (as gírias e abreviações: inteira)
-from .juncao import junta, so_conferencia, pela_hora   # a SAÍDA: a junção monta a resposta, e o cumprimento é pela hora do dono (juncao.py)
-from .maior import gaveta, monta, ultima, hesitou, quer, sabe, vale, de_quem, com_quem, olha, aprendi, a_conversa, caderno, respondeu, passa, para_quem, assunto, entendeu, decidiu, mandou, anotou   # o intelecto ENTENDE a frase da conversa e MONTA a fala: o MAIOR (maior.py) lê primeiro (interpreta), escolhe a situação entre o que a memória trouxe para o que ele entendeu (gaveta) e monta com as respostas dela (monta)
-from .formas import unidades, forma, sentidos   # as formas e os sentidos das palavras (a colheita junta as situações repetidas por eles). O "menor" (o leitor treinado, o catálogo) é a BIBLIOTECÁRIA DA STELLA: memoria/bibliotecaria.py (19/12)
-from .regua import peso, ficha   # A RÉGUA DA FRASE (13/12): o que a frase É
+"""O INTELECTO: entende o que se diz, e escreve o que ela responde. É um só, para todos os robôs; nada é guardado aqui (quem guarda é a memória). Cada arquivo é uma parte da página dele no circuito:
+
+    ouvir: a leitura da fala, com quem ele fala, de quem é o fato · querer: a vontade, escolher, e saber ou imaginar · escrever: a fala · montar: a reserva, com frases prontas ·
+    curtos: um livro e um assunto só · modelo: o programa na placa de vídeo · livros: o de cada trabalho · o_que_leu: fica guardado · de_pe: o plantão o mantém ligado
+
+    porta: as palavras e a língua de uma frase, sem ele · juncao: a fala pronta, arrumada na saída · regua: o peso de um pedido · formas: as formas e os sentidos das palavras (a escola)"""
+from .porta import VAZIAS, lista, palavras, chave, inteira, por_extenso, girias, perto, MESMA, semelhanca, mesma_coisa, as_palavras, lingua, _CURTAS
+from .juncao import junta, so_conferencia, pela_hora
+from .ouvir import gaveta, com_quem, de_quem, a_conversa, entendeu, assunto, mandou, decidiu, anotou, hesitou, para_quem, ultima
+from .querer import quer, sabe, aprendi
+from .montar import monta
+from .curtos import vale, respondeu, caderno, passa, olha
+from .formas import unidades, forma, sentidos
+from .regua import peso, ficha

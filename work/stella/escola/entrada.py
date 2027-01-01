@@ -123,9 +123,9 @@ VIZINHAS = 2     # de cada situação nova, as fichas de hoje mais perto dela: u
 
 def _le_a_mesa(frase, fichas, robo, quem):
     """o Intelecto lê a frase com estas fichas na mesa, como na conversa (aprende._do_intelecto) → a ficha que ele escolheu, ou None (nenhuma, ou dúvida)"""
-    import bibliotecaria; from intelecto import maior
-    from fonte import ferramentas; i = maior.gaveta(frase, [aprende.candidata(f) for f in fichas], quem_responde=bibliotecaria.quem_responde(robo), teto=maior.DO_CATALOGO, faz=ferramentas.saidas(robo) if quem == 'dono' else (), quem=quem)   # (cliente não tem ferramentas: só a situação dele)
-    if i is None: raise RuntimeError('o Intelecto não leu (%s)' % maior.ultima())
+    import bibliotecaria; from intelecto import ouvir
+    from fonte import ferramentas; i = ouvir.gaveta(frase, [aprende.candidata(f) for f in fichas], quem_responde=bibliotecaria.quem_responde(robo), teto=ouvir.DO_CATALOGO, faz=ferramentas.saidas(robo) if quem == 'dono' else (), quem=quem)   # (cliente não tem ferramentas: só a situação dele)
+    if i is None: raise RuntimeError('o Intelecto não leu (%s)' % ouvir.ultima())
     return None if i is False else fichas[i]
 
 
@@ -157,10 +157,10 @@ def prova_frases(linhas, le=_le_a_mesa, para=None, log=print):
     ensaio_ = dict(M['chave'], **{chave(v['ficha']['assunto']): v['ficha'] for v in novas.values()}); sorteia = random.Random(24)
     def de_todos(f, C): return aprende._gemea(f, casa.TODOS, {'chave': C}) or f   # a situação que ele diz do jeito dele (aprende.a_dele): na mesa vai a de todos, e reconhecê-la é acertar
     def mesa(frase, V, C, robo, quem, trabalho):
-        from intelecto import maior
+        from intelecto import ouvir
         s = B.notas(V, L['m'].encode([B.cl(frase)], normalize_embeddings=True, show_progress_bar=False)[0], robo, quem)
-        F = [C.get(chave(str(V['nomes'][i]))) for i in np.argsort(-s)[:2 * maior.DO_CATALOGO] if s[i] > -9]
-        F = [f for f in F if f and (trabalho or aprende._le_o_maior(f)) and aprende._de_quem(f, robo) and aprende._para(f, quem) and (f['oficio'] == casa.TODOS or de_todos(f, C) is f)][:maior.DO_CATALOGO]
+        F = [C.get(chave(str(V['nomes'][i]))) for i in np.argsort(-s)[:2 * ouvir.DO_CATALOGO] if s[i] > -9]
+        F = [f for f in F if f and (trabalho or aprende._le_o_maior(f)) and aprende._de_quem(f, robo) and aprende._para(f, quem) and (f['oficio'] == casa.TODOS or de_todos(f, C) is f)][:ouvir.DO_CATALOGO]
         sorteia.shuffle(F); return F
     vistas = {}
     for v in novas.values():
@@ -198,9 +198,9 @@ LEVA = 40   # as situações são provadas e entram de tantas em tantas: parar n
 def _entram_frases(linhas, le, para, log):
     """as situações da folha, de LEVA em LEVA: a prova → as que passaram entram JUNTAS na memória (estudo.entra_frases: uma gravação só) e saem da
     folha; as outras ficam com o que ela errou → a conta de todas, ou None se mandaram parar no meio (o que já entrou fica)"""
-    from intelecto import maior
+    from intelecto import modelo
     T = {'linhas': len(linhas), 'entram': 0, 'voltam': 0, 'certas': 0, 'de': 0, 'perguntas': 0, 'fichas': 0, 'licoes': 0}
-    with maior.ligado(log) if le is _le_a_mesa else contextlib.nullcontext():
+    with modelo.ligado(log) if le is _le_a_mesa else contextlib.nullcontext():
         for a in range(0, len(linhas), LEVA):
             with __import__('aula_ao_vivo').a_vez(para, log) if le is _le_a_mesa else contextlib.nullcontext(True) as minha: p = prova_frases(linhas[a:a + LEVA], le, para, log) if minha else None
             if p is None: return None

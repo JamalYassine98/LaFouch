@@ -7,7 +7,7 @@
 É o "A CABEÇA TERMINOU" da página A SAÍDA e o "A CONVERSA ESPERA" da página O CAMINHO DA MENSAGEM do circuito."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import json, os, subprocess, threading, time, urllib.error
-import aprende, aula_da_fala, bibliotecaria, caminho_da_cabeca, conversa, escada, livre, pedido_do_app, registro_da_cabeca, saida
+import aprende, aula_da_fala, bibliotecaria, caminho_da_cabeca, conversa, escada, pedido_do_app, registro_da_cabeca, saida, vontade
 import caminho_da_fala as caminho, pedido_a_cabeca as pedido, resposta_da_cabeca as resposta_dela
 from fonte import biblia
 
@@ -142,7 +142,7 @@ def _mexeu_no_projeto(c, r, ela_conta, log):
 
 def a_stella_conta(CX, fala, explicou, cartao, log=print):
     """A STELLA CONTA, com as palavras dela, o que a cabeça lhe explicou ou fez. Num texto comprido, o que ele pediu vai também inteiro"""
-    ferramenta = fala.get('ferramenta'); contou = livre.aprendeu(fala['texto'], explicou, bibliotecaria.fio(casa.STELLA, fala['texto']), CX, log, ferramenta=ferramenta)
+    ferramenta = fala.get('ferramenta'); contou = vontade.aprendeu(fala['texto'], explicou, bibliotecaria.fio(casa.STELLA, fala['texto']), CX, log, ferramenta=ferramenta)
     texto = explicou if not contou else contou if cartao or len(explicou) <= 700 else contou + '\n\n' + explicou
     threading.Thread(target=_ela_guarda_e_segue, args=(CX, fala['texto'], explicou, texto, ferramenta, log), daemon=True).start()
     return texto
@@ -153,7 +153,7 @@ def _ela_guarda_e_segue(CX, frase, explicou, disse, ferramenta, log):
     if ferramenta: veio = 'ele disse "%s"; eu escolhi a ferramenta "%s", e veio: %s' % (frase[:300], ferramenta, explicou[:600])
     else:
         veio = 'ele disse "%s"; eu não sabia, pedi ajuda, e me explicaram: %s' % (frase[:300], explicou[:600])
-        try: livre.guarda(frase, explicou, CX, log)
+        try: vontade.guarda(frase, explicou, CX, log)
         except Exception as e: log('o que ela aprendeu não foi ao diário (segue): %s' % str(e)[:160])
     caminho.ela_segue(CX, log, (veio, disse))
 

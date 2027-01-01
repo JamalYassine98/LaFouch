@@ -12,7 +12,7 @@ mesma ordem, e cada pergunta é um `if` de `atende`.
 Quem chama é o caminho da mensagem (caminho_da_mensagem.o_atendimento), com a fala que chegou do app. No PC e na nuvem é o mesmo."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import copy, io, re, threading, time
-import guarda, aprende, conversa, bibliotecaria, intelecto, livre, escada, ciclo, pedido_a_cabeca, pede_stella, personalidade
+import guarda, aprende, conversa, bibliotecaria, intelecto, vontade, escada, ciclo, pedido_a_cabeca, pede_stella, personalidade
 from fonte import ferramentas, biblia
 
 ARGUS = casa.ROBOS[0]                    # as mãos e os olhos são dele: um corpo só, qualquer que seja o robô que responde
@@ -39,7 +39,7 @@ class Fala:
         self.leu = None               # a quem ele fala (o Intelecto diz); None = não leu
         self.q, self.tambem = com, []  # quem responde, e os outros a quem ele falou
         self.elogio = None            # (o que ele disse, a hora da fala elogiada): ensina depois da resposta
-        self.ela, self.caminho = None, []   # o que quem responde quis (livre.responde; None = não pensou), e por onde a fala andou (o registro)
+        self.ela, self.caminho = None, []   # o que quem responde quis (vontade.responde; None = não pensou), e por onde a fala andou (o registro)
         self.r = {}                   # a resposta de quem pensou: o texto, de onde veio (degrau), o caminho, e o mais que trouxer
         self.soube = False            # a resposta veio com palavras? (o que não veio é o que a folha estuda)
         self.disse = ''               # o que foi dito a ele
@@ -165,7 +165,7 @@ def quem_responde(F):
 # ── 3 · QUEM RESPONDE, PENSA ────────────────────────────────────────────────────────────────────────────────────────
 
 def pensa(F, sozinho=False):
-    """3 · QUEM RESPONDE, PENSA: a Stella, o Argus e a Elia do mesmo jeito (livre.responde), cada um com a sua ficha, as suas ferramentas e o
+    """3 · QUEM RESPONDE, PENSA: a Stella, o Argus e a Elia do mesmo jeito (vontade.responde), cada um com a sua ficha, as suas ferramentas e o
     que lembra. sozinho = é outro da mesa respondendo junto: só fala, não faz (tambem).
     → o que ele quis, ou None (NÃO PENSOU): não é o dono, veio foto, o Intelecto não leu esta fala, ela é de PERIGO (aí vale o que já está
     escrito, com quem chamar), ou o versículo da Elia não passou pela trava."""
@@ -175,7 +175,7 @@ def pensa(F, sozinho=False):
         if not intelecto.entendeu(F.texto): return None
         ficha = aprende.lida(F.texto, F.q, quem=F.quem, aula=aula)
         if ficha and ficha.get('grupo') == bibliotecaria.PERIGO: return None
-        ela = livre.responde(F.texto, bibliotecaria.fio(F.q, F.texto), a_receita(ficha), log=F.log, robo=F.q, aula=aula,
+        ela = vontade.responde(F.texto, bibliotecaria.fio(F.q, F.texto), a_receita(ficha), log=F.log, robo=F.q, aula=aula,
                              para=(lambda: False) if sozinho else F.foi_levada, cumpre=None if sozinho else lambda ferramenta: faz(F, ficha, F.caminho, ferramenta))
         if ela and F.q in casa.SO_DO_DONO and ela.get('escolha') == 'falar' and not ela.get('da_fonte'):   # (a que a fonte já tinha escrita sai como está)
             certa = biblia.trava(ela.get('fala'), F.texto, a=aula, segue=True)
@@ -351,11 +351,11 @@ def a_stella_segue(F):
 
 
 def ela_segue(CX, log, conversou=None):
-    """ELA VÊ SE ELE ATENDEU o que ela pediu ou perguntou (livre.ouviu). NA CONVERSA, UMA BOCA SÓ: ela só segue livre (livre.vive) quando há
+    """ELA VÊ SE ELE ATENDEU o que ela pediu ou perguntou (vontade.ouviu). NA CONVERSA, UMA BOCA SÓ: ela só segue livre (vontade.vive) quando há
     motivo, a aula que ela mesma escolheu abrir nesta conversa. conversou = (o que ela entendeu, o que respondeu); None = não foi a vontade
     dela que respondeu. Depois, A ARRUMAÇÃO: a ficha que ganhou linha é relida, sem ocupar a placa da conversa."""
     try:
-        r = livre.vive(CX, log, conversa=conversou) if conversou and livre._ABRE.get('q') else livre.ouviu(CX, log)
+        r = vontade.vive(CX, log, conversa=conversou) if conversou and vontade.vai_abrir() else vontade.ouviu(CX, log)
         if r: log(r)
     except Exception as e: log('o que ela faz depois da conversa (segue): %s' % str(e)[:160])
     try:

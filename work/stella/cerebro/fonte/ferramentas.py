@@ -271,9 +271,9 @@ def _andamento(busca, robo):
         elif e.get('resumo'): fim.insert(0, 'o último estudo da Stella terminou às %s: %s' % (str(e.get('em'))[11:16], json.loads(e['resumo']).get('conta') or 'nada para estudar'))
     except Exception: pass
     try:
-        import livre; a_ = livre.agora()   # a prova que ela faz agora, com ou sem a folha
+        import vontade; a_ = vontade.agora()   # a prova que ela faz agora, com ou sem a folha
         if a_: agora.append('a Stella diz: "%s"' % a_)
-        fim += livre.conta(casa.pc_central())   # o que a Stella quis fazer no tempo livre (o caderno dela)
+        fim += vontade.conta(casa.pc_central())   # o que a Stella quis fazer no tempo livre (o caderno dela)
     except Exception: pass
     return ' | '.join((agora or ['agora não há nenhum trabalho rodando no PC']) + fim)
 
@@ -290,7 +290,7 @@ def _estudos(faz):
     """OS ESTUDOS PELA CONVERSA (dono 21/12 21:17–21:18: "eu pedi para a stella iniciar os estudos, acredita que a coitada NÃO consegue iniciar
     os próprios estudos?" · "faça essa ligação"): o MESMO estudo da folha que os Controles da Stella ligam (central/estuda.folha — o plantão
     estuda: estuda.estuda_a_folha) e a mesma parada de antes (estuda.pede_parar: a placa livre). Quem decide que a frase pede isso é o
-    Intelecto (a ferramenta que ele determina, maior.monta) ou a ficha — nunca uma palavra fixa (a ordem "Stella, para os estudos" saiu).
+    Intelecto (a ferramenta que ele determina) ou a ficha — nunca uma palavra fixa (a ordem "Stella, para os estudos" saiu).
     Só no PC (é lá que se estuda); só com as mãos do dono (quem)."""
     def f(busca, robo, quem=None):
         if not quem: return ''
@@ -311,9 +311,9 @@ def _estudos(faz):
 
 
 def _foto_do_boletim(busca, robo, quem=None):
-    """as notas dela, no balão (cerebro/livre.fotografa_o_boletim). Só o dono pede (quem)."""
+    """as notas dela, no balão (escola/boletim.fotografa). Só o dono pede (quem)."""
     if not quem: return ''
-    import livre; return livre.fotografa_o_boletim()
+    import boletim; return boletim.fotografa()
 
 
 def _parar_trabalho(busca, robo, quem=None):
@@ -384,7 +384,7 @@ FERRAMENTAS = {
     'estudar': ('COMEÇAR os estudos da folha agora (o professor lê o que espera nela — o material aprovado e o que você não soube — e a escola prova) — é o que fazer quando o dono pede para estudar; nunca só dizer que vai estudar', _estudos('estudar'), 'python3 work/stella/central/estuda.py (o mesmo estudo da folha dos Controles da Stella)'),
     'parar_estudos': ('PARAR os estudos agora (a placa fica livre; a folha pausada continua de onde ficou)', _estudos('parar'), 'python3 work/stella/central/estuda.py (o mesmo parar dos Controles da Stella)'),
     'parar_trabalho': ('PARAR NA HORA o que está sendo FEITO para o dono, por você ou pelos outros: o trabalho que ele mandou, a resposta que ainda estão pensando', _parar_trabalho, 'python3 tools/status.py para-pc <id>'),
-    'foto_do_boletim': ('TIRAR UMA FOTO do BOLETIM da Stella e mandar no chat, para o dono ver as notas das provas dela, de todas as matérias', _foto_do_boletim, 'python3 work/stella/cerebro/livre.py (a foto sai no PC, pela conversa)'),
+    'foto_do_boletim': ('TIRAR UMA FOTO do BOLETIM da Stella e mandar no chat, para o dono ver as notas das provas dela, de todas as matérias', _foto_do_boletim, 'python3 work/stella/escola/boletim.py (as notas; a foto sai no PC, pela conversa)'),
     'confere_tela': ('CONFERIR uma tela do app de hoje (o Teste publicado) com o retrato aprovado: abre, compara peça por peça e diz o que está diferente (a busca = o nome da tela; demora uns 20 s) — é o que fazer quando o dono pede para conferir/checar uma tela, nunca responder de memória', _confere_tela, 'python3 work/stella/cerebro/maos/olho.py <OLHO> ' + 'confere "<tela>"'),
     'confere_app': ('CONFERIR O APP e dar o SELO: a rápida (o que mudou), a inteligente (a força da completa só nas telas do pedido; dá o selo inteligente, sobre o último completo) e a completa (tudo; ~30 min) — a sua sessão roda', None,
                     'python3 work/stella/robos/argus/setor_app/porta.py rapida [--pedido <item> | --telas "A, B"] | inteligente --pedido <item> | completa  ·  o selo: python3 work/stella/robos/argus/motor/selo.py app'),
@@ -417,8 +417,8 @@ PROVADAS = 'ferramentas-provadas.json'   # na caixa do PC: a prova das ferrament
 
 def marca():
     """o que a prova das ferramentas mede, num número: a lista de cada um, o ensino e a aula que ele usa (a leitura: 'situacao'). Mudou = ela faz a prova de novo (cerebro/ciclo)."""
-    import zlib; from intelecto import maior
-    return '%08x' % zlib.crc32((''.join(lista(robo=r) for r in casa.CONVERSAM) + json.dumps({n: {k: v for k, v in x.items() if k not in DO_BALAO} for n, x in ensino().items()}, ensure_ascii=False, sort_keys=True) + maior.aula('situacao')[0]).encode('utf-8'))   # o que o balão mostra (DO_BALAO) não é da prova
+    import zlib; from intelecto import livros
+    return '%08x' % zlib.crc32((''.join(lista(robo=r) for r in casa.CONVERSAM) + json.dumps({n: {k: v for k, v in x.items() if k not in DO_BALAO} for n, x in ensino().items()}, ensure_ascii=False, sort_keys=True) + livros.aula('situacao')[0]).encode('utf-8'))   # o que o balão mostra (DO_BALAO) não é da prova
 
 
 FAZEM = ('maos', 'exercicio_do_bug', 'ir_para_a_nuvem', 'confere_tela', 'estudar', 'parar_estudos', 'parar_trabalho', 'foto_do_boletim'); DO_CADERNO = ('foto_do_boletim',)   # as que FAZEM: o que devolvem já é a resposta ao dono, sem motor (pede_stella._segue_a_memoria); as
@@ -426,7 +426,7 @@ FAZEM = ('maos', 'exercicio_do_bug', 'ir_para_a_nuvem', 'confere_tela', 'estudar
 
 
 # O QUE FAZER COM UMA FALA (dono 26/12 00:37: "Quero que TODOS os robôs tenham essa idéia"; work/esbocos/o-que-fazer): na MESMA leitura em que entende, o Intelecto diz qual das três saídas é
-# a dela (maior.gaveta → intelecto.decidiu) — o NOME de uma ferramenta de quem responde · CONVERSAR (basta falar) · OUTRA (quer uma coisa que nenhuma delas faz: sobe a quem pensa). Assim uma
+# a dela (intelecto.gaveta → decidiu) — o NOME de uma ferramenta de quem responde · CONVERSAR (basta falar) · OUTRA (quer uma coisa que nenhuma delas faz: sobe a quem pensa). Assim uma
 # fala bonita nunca passa por feito: ou uma ferramenta rodou, ou era só conversa, ou subiu.
 CONVERSAR, OUTRA = 'conversar', 'outra coisa'
 ACAO = ('mexer', 'criar', 'entregar')   # as ações que mudam alguma coisa ("que_acao" da leitura): olhar e nenhuma não são trabalho (intelecto.mandou)
@@ -501,7 +501,7 @@ def no_balao(nome=None):
 
 
 def linha(nome, robo='argus', aula=None):
-    """o que uma ferramenta faz e o que ela NÃO faz (o ensino dela), como quem escolhe a lê: na ficha (lista) e na vontade da Stella (livre.responde)"""
+    """o que uma ferramenta faz e o que ela NÃO faz (o ensino dela), como quem escolhe a lê: na ficha (lista) e na vontade da Stella (vontade.responde)"""
     nao = ensino(nome).get('nao'); return de_quem(robo, aula)[nome][0] + (' · NÃO FAZ: ' + nao if nao else '')
 
 
@@ -535,7 +535,7 @@ def conclui(f, pensada=''):
     A RESPOSTA VOLTA A QUEM PERGUNTOU ("volta": ele respondeu, ou quem pensa deixou uma pergunta e a fala dele continua o assunto): não é para a mesa inteira (aprende.pela_mesa), e, se quem falou foi
     quem pensa (pensada: a última fala do robô, quando foi a cabeça), sobe a ela, e não a uma frase pronta (26/12 15:26: "o fio da conversa não adianta nada, pq ela simplesmente corta o assunto") · com a aula da ELIA no ar, o que ele anotou da resposta diz o que ela pede: acolher, ou ajudar (biblia.ouviu) · só COMENTOU (cumprimentou, agradeceu, contou o que sente) = nenhum
     versículo que ele não pediu. O tipo de cada ferramenta é do registro dela (ensino: "acao").
-    Um lugar só, para a conversa (intelecto/maior._entende) e para a prova da escola (treina.aula)."""
+    Um lugar só, para a conversa (intelecto/ouvir._entende) e para a prova da escola (treina.aula)."""
     if not isinstance(f, dict): return f
     from fonte import biblia
     if biblia.ouviu(f): return f

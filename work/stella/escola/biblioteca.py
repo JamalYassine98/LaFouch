@@ -1,12 +1,12 @@
 """A BIBLIOTECA DELA: o que ela lê e o que ela escreve, em cadernos, nas estantes. Nada aqui é cópia: é a leitura do que já está guardado.
 
-    os livros: de cada matéria, o que ela lê hoje, inteiro · os cadernos dela: o Diário (o tempo livre: livre.paginas), os Estudos, e o de voz e ouvido (as
+    os livros: de cada matéria, o que ela lê hoje, inteiro · os cadernos dela: o Diário (o tempo livre: vontade.paginas), os Estudos, e o de voz e ouvido (as
     provas do que ela escutou) → conta: as páginas que mudaram, e depois o índice, vão à Central
 
 Um caderno por matéria (o cartão dela diz qual: materias). A matéria nova ganha o dela sozinha."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import glob, json, os, re, time, zlib
-import boletim, livre, materias, pagina, provas_feitas
+import boletim, materias, pagina, provas_feitas, vontade
 
 DIARIO, ESTUDOS, CONVERSA = 'Diário', 'Estudos', 'Conversa'      # os dela: o que fez sem aula · o que anotou ao estudar e ao rever · onde moram as conversas da folha
 FOLHA = 800                      # letras por página de livro: impressa, cabe mais do que a escrita à mão (pagina.TETO)
@@ -61,7 +61,7 @@ def _quando(e): return time.strftime('%d/%m, %H:%M', time.localtime(e))
 def _do_tempo_livre(CX):
     """O DIÁRIO E OS ESTUDOS: o que ela fez quando o tempo era dela. Coisas iguais seguidas são uma parte só. A aula de uma matéria que saiu da escola não fica"""
     C = []
-    for p in livre.paginas(CX):
+    for p in vontade.paginas(CX):
         fez = p['escolha']
         if fez == 'desenhar': continue                                     # (os desenhos saíram da biblioteca: dono 30/12)
         e = time.mktime(time.strptime(p['em'], '%Y-%m-%dT%H:%M:%S')); pg = {'faz': fez, 'h': p['em'][11:16], **{k: pagina.texto(p[k]) for k in ('quero', 'porque', 'lapis', 'tinta') if p.get(k)}, **({'s': p['s']} if p.get('s') else {})}
@@ -111,7 +111,7 @@ def partes(CX):
 
 def o_ultimo_tempo_livre(CX):
     """o que ela fez no último, numa linha"""
-    P = livre.paginas(CX); U = [p for p in P if p.get('motivo') == P[-1].get('motivo')] if P else []; fez = [p['escolha'] for p in U]; n = fez.count('rever'); A = list(dict.fromkeys(p['aula'] for p in U if p.get('aula')))
+    P = vontade.paginas(CX); U = [p for p in P if p.get('motivo') == P[-1].get('motivo')] if P else []; fez = [p['escolha'] for p in U]; n = fez.count('rever'); A = list(dict.fromkeys(p['aula'] for p in U if p.get('aula')))
     L = ['estudou ' + ', '.join(A[:2])] * bool(A) + ['reviu %d erro%s' % (n, 's' if n > 1 else '')] * bool(n) + [diz for o_que, diz in (('reler', 'releu a conversa'), ('perguntar', 'deixou uma pergunta'), ('pedir', 'deixou um pedido para o senhor'),
         ('riscar', 'riscou um pedido'), ('anotar', 'anotou o que o senhor respondeu')) if o_que in fez]
     linha = lambda: ' e '.join([', '.join(L[:-1]), L[-1]] if len(L) > 1 else L)

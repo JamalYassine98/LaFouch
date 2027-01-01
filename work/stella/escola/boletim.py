@@ -28,4 +28,22 @@ def de_hoje():
     return [dict({'n': n}, **x) for _, n, x in sorted(B, key=lambda b: b[:2])]
 
 
+def fotografa():
+    """A FOTO DO BOLETIM, para ela mostrar no chat: as notas que a Central já mostra → a marca do arquivo e as de hoje em palavras, para ela falar do que está lá; '' = nenhuma prova feita"""
+    from PIL import Image, ImageDraw, ImageFont
+    from resposta_da_cabeca import FOTOS
+    B = [x for x in de_hoje() if x.get('v') is not None]; hoje = time.strftime('%d/%m')
+    if not B: return ''
+    n = (len(B) + 1) // 2; I = Image.new('RGB', (1500, 130 + 58 * n), '#ebdec0'); d = ImageDraw.Draw(I); letra = ImageFont.load_default()   # (a letra que vem com ele não tem "ç")
+    for f in ('georgia.ttf', 'arial.ttf', 'DejaVuSans.ttf'):
+        try: letra = ImageFont.truetype(f, 30); break
+        except OSError: pass
+    escreve = lambda x, y, t, cor, **k: d.text((x, y), t, fill=cor, font=letra, **k); escreve(40, 34, 'Meu boletim', '#4d4a44'); escreve(1460, 34, 'a nota da última prova', '#8a7f66', anchor='ra')
+    for i, x in enumerate(B):
+        a, y = 40 + i // n * 740, 110 + i % n * 58; d.line([(a, y + 46), (a + 680, y + 46)], fill='#d6c8a6', width=2)
+        escreve(a, y, x['n'][:26], '#4d4a44'); escreve(a + 600, y, x['d'], '#8a7f66', anchor='ra'); escreve(a + 680, y, str(x['v']), '#2f7d4f' if x['v'] >= 90 else '#a3392f' if x['v'] < 75 else '#4d4a44', anchor='ra')
+    nome = 'boletim-%d.jpg' % int(time.time() * 1000); os.makedirs(FOTOS, exist_ok=True); I.save(os.path.join(FOTOS, nome), quality=90); H = [x for x in B if x['d'] == hoje]
+    return 'ARQUIVO{fotos/%s} tirei a foto do meu boletim e ela já está no chat, com a nota da última prova de %d matérias%s' % (nome, len(B), '. As de hoje: ' + ', '.join('%s %d' % (x['n'], x['v']) for x in H) if H else '; hoje não fiz prova')
+
+
 if __name__ == '__main__': print(de_hoje())

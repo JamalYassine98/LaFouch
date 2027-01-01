@@ -63,7 +63,7 @@ def conta_os_controles(CX, log=print):
 
 def conta_a_escola(CX=None, log=print):
     """A ESCOLA, no que muda devagar: O BOLETIM, A BIBLIOTECA e O MATERIAL DE ESTUDO, cada um quando os arquivos dele mudam. Quem chama: a ponte, a cada volta; o
-    fim de um estudo (estuda); e o tempo livre dela, a cada página (livre)"""
+    fim de um estudo (estuda); e o tempo livre dela, a cada página (vontade/diario)"""
     CX = CX or casa.pc_central(); _OUTRA.set()
     while _OUTRA.is_set() and _UMA_CONTA.acquire(blocking=False):
         try: _OUTRA.clear(); _a_escola_mudou(CX, log)
@@ -72,13 +72,13 @@ def conta_a_escola(CX=None, log=print):
 
 
 def _a_escola_mudou(CX, log):
-    import biblioteca, boletim, estudo, livre, material_de_estudo, materias, provas_feitas
+    import biblioteca, boletim, estudo, material_de_estudo, materias, provas_feitas, vontade
     de = lambda *onde: tuple((f, os.path.getmtime(f)) for f in sorted(glob.glob(os.path.join(*onde))))
     provas = tuple((f, provas_feitas.hora(f)) for f in sorted(provas_feitas.todas()))
     try: folha = os.path.getmtime(estudo._arq())
     except OSError: folha = 0
     for o_que, marca, conta in (('o boletim', (provas, [de(d, '*') for d in materias.todas()]), lambda: cracha.ao_vivo('escola/boletim', boletim.de_hoje())),
-                                ('a biblioteca', (provas, len(livre.paginas(CX))), lambda: biblioteca.conta(CX, cracha.ao_vivo)),
+                                ('a biblioteca', (provas, len(vontade.paginas(CX))), lambda: biblioteca.conta(CX, cracha.ao_vivo)),
                                 ('o material', (folha, de(CX, 'aulas', '*.json'), de(casa.escola('intelecto', 'folha', '*', '*', '*.json'))), lambda: material_de_estudo.conta(CX, cracha.ao_vivo))):
         if _CONTOU.get(o_que) == marca: continue
         try: conta(); _CONTOU[o_que] = marca

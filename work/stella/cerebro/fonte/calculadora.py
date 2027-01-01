@@ -126,8 +126,8 @@ def responde(frase, robo='', monta=None):
     """a ferramenta da conversa: a frase da pessoa → "a conta = o resultado", o que falta para fazê-la, ou '' (não é conta). monta = a prova troca quem a monta."""
     if len(re.findall(r'\d', frase or '')) < 1: return ''
     if monta is None:
-        from intelecto import maior
-        monta = lambda f: maior.usa(maior.PORTA, prazo=15)(LIVRO, f, FORMA, 120)[0]
+        from intelecto import modelo
+        monta = lambda f: modelo.usa(modelo.PORTA, prazo=15)(LIVRO, f, FORMA, 120)[0]
     g = monta(frase) or {}; r = faz(g.get('conta'), frase)
     if r: return 'a calculadora fez: %s = %s' % (r['conta'], escreve(r))
     falta = str(g.get('falta') or '').strip(); return 'para fazer a conta falta saber: %s' % falta if falta else ''

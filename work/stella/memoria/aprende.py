@@ -140,7 +140,7 @@ def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estra
     if gaveta and herdou: c['herdou'] = True   # F3: a gaveta veio da conversa de antes (a frase não é um jeito de dizê-la)
     if hesitou: c['hesitou'] = [str(x)[:120] for x in hesitou][:2]   # as fichas da dúvida do intelecto (uma = "é esta ou nenhuma?"): vira o estudo "é a X ou a Y?" (estudo.lista)
     c['quem'] = str(quem)[:20]   # O CARIMBO DA PORTA (dono 18/12): por onde a fala chegou ('dono' = o app dele; 'cliente' = o site) — dito por quem recebeu a mensagem, nunca tirado do texto
-    if pensou: c['pensou'] = str(pensou)[:700]   # o que a Stella pensou antes de falar (livre.responde): volta com a fala, só para ela (bibliotecaria.fio)
+    if pensou: c['pensou'] = str(pensou)[:700]   # o que a Stella pensou antes de falar (vontade.responde): volta com a fala, só para ela (bibliotecaria.fio)
     if licao: c['licao'] = _chave_licao(licao)   # a lição que RESPONDEU (a memória): a reclamação do dono desfaz ESTA (desaprende) — fica no caso, vale depois de religar e nos dois corpos
     try:   # O ASSUNTO DA CONVERSA (dono 21/12 16:11–16:24, ponto 2: o fio é o assunto): o que o Intelecto leu NESTA fala — o assunto e se ela o
         import intelecto   # continua (intelecto.assunto, a aula 05 da situação). É com ele que a bibliotecária faz o fio (bibliotecaria.fio)
@@ -585,7 +585,7 @@ def mesa(pergunta, robo, quem, M=None, da_conversa=True):
     (quem chama corta). NA CONVERSA COM O DONO só vão as que protegem ou são receita dele (_a_mesa_do_dono); a escola (da_conversa = False) e o cliente recebem todas as suas. [] = sem a bibliotecária nesta máquina ou nenhuma por perto. UMA SITUAÇÃO, UMA FICHA: a que um robô diz do jeito dele (a_dele)
     não vai — vai a de todos, com o mesmo nome. da_conversa = False: a escola (bibliotecaria.proximas)."""
     import intelecto, bibliotecaria; M = M or _mapa_fichas()
-    return [f for f in (M['chave'].get(_chave(a)) for a in bibliotecaria.proximas(pergunta, robo, quem, 2 * intelecto.maior.DO_CATALOGO, da_conversa) or ())
+    return [f for f in (M['chave'].get(_chave(a)) for a in bibliotecaria.proximas(pergunta, robo, quem, 2 * intelecto.ouvir.DO_CATALOGO, da_conversa) or ())
             if f and f.get('de') != bibliotecaria.VIVEU and _le_o_maior(f) and _de_quem(f, robo) and _para(f, quem) and (f.get('oficio') == TODOS or _gemea(f, TODOS, M) is None)
             and (quem != 'dono' or not da_conversa or _a_mesa_do_dono(f))]   # a ficha do que ela viveu não é candidata: a bibliotecária a acha para a fala (bibliotecaria.candidatas)
 
@@ -663,8 +663,8 @@ def _do_intelecto(pergunta, robo, quem, M, de=None, aula=None):
     try:
         ela_ = casa.STELLA in (de or (robo,))   # o que ela viveu vai pelas fichas que a bibliotecária acha para a fala (bibliotecaria.candidatas)
         # UM JEITO SÓ PARA OS TRÊS (dono 31/12): até aqui a Stella sozinha ouvia sem ficha nenhuma (nem a de perigo) e, com o Argus ou a Elia, vinham 14 de situação. Agora, para todos, só as que protegem e as receitas dele (mesa)
-        C = mesa(pergunta, de or robo, quem, M)[:intelecto.maior.DO_CATALOGO]; fio = bibliotecaria.fio(robo, aula=aula, citou=pergunta); u = (casos(robo) or [{}])[-1]
-        import livre   # UM CÉREBRO SÓ (dono 27/12 03:52): a Stella entende com o que viveu e com o que lhe importa
+        C = mesa(pergunta, de or robo, quem, M)[:intelecto.ouvir.DO_CATALOGO]; fio = bibliotecaria.fio(robo, aula=aula, citou=pergunta); u = (casos(robo) or [{}])[-1]
+        import vontade   # UM CÉREBRO SÓ (dono 27/12 03:52): a Stella entende com o que viveu e com o que lhe importa
         P_ = {}   # DE QUEM É O FATO desta fala (a ficha da pessoa, 30/12): uma leitura curta, ao mesmo tempo que a leitura da fala (o servidor lê as duas juntas); a Elia fica de fora, com a leitura dela
         def _pessoa():
             try: P_.update(intelecto.de_quem(pergunta, bibliotecaria.conhecidas()) or {})
@@ -684,7 +684,7 @@ def _do_intelecto(pergunta, robo, quem, M, de=None, aula=None):
         # deles; ninguém em especial = quem estava falando, como sempre. A Elia fica no caminho dela (lê de novo com as dela, abaixo)
         le = next((x.lower() for x in cq_), robo); le = robo if dela or le in casa.SO_DO_DONO else le
         if le != robo: fio = bibliotecaria.fio(le, aula=aula, citou=pergunta); u = (casos(le) or [{}])[-1]
-        dela_ = livre.para_entender() if le == casa.STELLA else ''   # a Stella entende com o que viveu e com o que lhe importa (27/12 03:52): só quando quem lê é ela
+        dela_ = vontade.para_entender() if le == casa.STELLA else ''   # a Stella entende com o que viveu e com o que lhe importa (27/12 03:52): só quando quem lê é ela
         i = intelecto.gaveta(pergunta, [candidata(f) for f in C], quem_responde=bibliotecaria.quem_responde(le, aula) + dela_, teto=len(C), fio=fio, mesa=ms_, para=cq_,
                              faz=ferramentas.saidas(le, aula), anota=(tuple(biblia.leitura(aula, fio)) if dela else ()) + (bibliotecaria.ouve_dela(pergunta) if ela_ else ()), pensada=u['resposta'] if u.get('degrau') not in (None, 'Memória', 'Ferramenta') else '', quem=quem)   # a ficha do robô chega com as fichas da situação, antes de ele ler (19/12)   # sem candidata (só trabalho por perto): ele não leu
         if t_: t_.join(90); a_ = intelecto.assunto(pergunta); c_ = [str(x).lower() for x in cq_]; bibliotecaria.junta(pergunta, intelecto.anotou(pergunta), a_[0] if a_ else '', ela_, dict(P_), com=c_[0] if len(c_) == 1 else '' if c_ else robo)   # com quem ele fala: quem ele chamou; ninguém em especial = quem estava falando; vários = todos   # ele juntou: a bibliotecária acha a ficha e a separa para quem pensa
@@ -782,7 +782,7 @@ def _intelecto_monta(pergunta, f, licoes, robo=None, *, quem, aula=None):
     """a fala que o INTELECTO monta com o que a bibliotecária põe na mesa (bibliotecaria.para_montar: o que a ferramenta que ele disse trouxe agora, e as respostas da
     ficha que ele leu — as palavras que a memória tem, 19/12) E sabendo quem ele é (bibliotecaria.quem_responde: a ficha completa do robô que vai responder — 19/12)
     → (a fala, o tipo) · False (subir) · None (sem o maior).
-    quem = quem fala ('dono' · 'cliente'): ele monta sabendo a quem responde (a conversa na mesa dele diz: maior.a_conversa).
+    quem = quem fala ('dono' · 'cliente'): ele monta sabendo a quem responde (a conversa na mesa dele diz: intelecto.a_conversa).
     A ELIA (casa.SO_DO_DONO): a fala dela passa pela TRAVA do versículo antes de sair (biblia.trava). O QUE A FONTE JÁ TEM ESCRITO E INTEIRO
     (o versículo, a pergunta que a aula espera, a ajuda, a palavra do dia) SAI COMO ESTÁ: montada de novo, "intercede: pede por outra pessoa" virou "Deus pede
     por outra pessoa" (a conferência de 25/12, 20:16). Ele lê e escolhe; e monta a conversa, que é onde as palavras são dela. aula = a que está aberta na tela dele."""
@@ -793,13 +793,13 @@ def _intelecto_monta(pergunta, f, licoes, robo=None, *, quem, aula=None):
         sit, R, mais, certa = P; dela = robo in casa.SO_DO_DONO; fio = bibliotecaria.fio(robo, pergunta, aula)
         if dela: from fonte import biblia
         so = certa and biblia.sozinha(certa, pergunta, fio)
-        if so: intelecto.maior._MONTOU.diz = ' · a fonte já tinha a resposta escrita: saiu como está'; return so, 'resposta'
+        if so: intelecto.ouvir.conta_a_montagem(' · a fonte já tinha a resposta escrita: saiu como está'); return so, 'resposta'
         if certa and dela: return biblia.noutra_lingua(certa, lambda t: intelecto.passa(t, 'es')), 'resposta'   # está escrita, e em português: em espanhol, a mesma, sem montar de novo
         m = intelecto.monta(pergunta, sit, R, mais=mais, quem_responde=ficha, fio=fio, quem=quem)
         if not dela or not m: return m
         t = biblia.trava(m[0], pergunta, a=aula, segue=True)
         return (t, m[1]) if t else False   # não sobrou nada da fala: sobe
-    except Exception as e: intelecto.maior._MONTOU.diz = ' · não montou (%s: %s)' % (type(e).__name__, str(e)[:120]); return None
+    except Exception as e: intelecto.ouvir.conta_a_montagem(' · não montou (%s: %s)' % (type(e).__name__, str(e)[:120])); return None
 
 
 def pronta(robo, pergunta, minimo=0.6, conta=True, *, quem, aula=None):
@@ -842,7 +842,7 @@ def pronta(robo, pergunta, minimo=0.6, conta=True, *, quem, aula=None):
         random.shuffle(suas)
         if suas and conta:
             import intelecto
-            with _PEGA: J = _DA_MESA.setdefault(pergunta, {}).setdefault('pegas', set()); suas.sort(key=lambda l: l['resposta'] in J); J.update(l['resposta'] for l in suas[:intelecto.maior.PECAS])
+            with _PEGA: J = _DA_MESA.setdefault(pergunta, {}).setdefault('pegas', set()); suas.sort(key=lambda l: l['resposta'] in J); J.update(l['resposta'] for l in suas[:intelecto.montar.PECAS])
         m = _intelecto_monta(pergunta, lido, suas, robo, quem=quem, aula=aula) if suas else None
         if m is False or por == 'ferramenta' and not m: return None   # SUBIR: a memória tem a situação mas não as palavras DESTA frase — vai pensar (a escada)
         l = suas[0] if m else random.choice([b[1] for b in boas if b[1].get('resposta') != ult] or [b[1] for b in boas])   # sem o maior: o sorteio de sempre

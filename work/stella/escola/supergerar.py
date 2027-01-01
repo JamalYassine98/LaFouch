@@ -428,9 +428,9 @@ CONVERSA_DA_ELIA = 5   # (ímpar: na folha o português e o espanhol se alternam
 def gerar_ferramentas(so=None, da_elia=2):
     """as perguntas da prova das ferramentas, como a conversa as põe na mesa (a ficha de quem responde, a fala, as fichas mais próximas da memória) → [{frase, gabarito, o_que_olhar, de: a ferramenta}];
     so = só as destas · da_elia = quantos jeitos de cada situação dela que pede uma ferramenta (das de conversa, um, e só de uma em cada CONVERSA_DA_ELIA: a prova é das ferramentas)"""
-    from fonte import ferramentas as F; from intelecto import maior; import aprende; M = aprende._mapa_fichas(); P = []
+    from fonte import ferramentas as F; from intelecto import ouvir; import aprende; M = aprende._mapa_fichas(); P = []
     def mesa(robo, de, fala, certo, mais=''):
-        F_ = aprende.mesa(fala, robo, 'dono', M, False)[:maior.DO_CATALOGO]; C = [aprende.candidata(f) for f in F_] or [('cumprir-um-pedido', 'manda fazer alguma coisa'), ('conversar-sobre-uma-ideia', 'conta uma ideia e quer saber o que o robô acha')]
+        F_ = aprende.mesa(fala, robo, 'dono', M, False)[:ouvir.DO_CATALOGO]; C = [aprende.candidata(f) for f in F_] or [('cumprir-um-pedido', 'manda fazer alguma coisa'), ('conversar-sobre-uma-ideia', 'conta uma ideia e quer saber o que o robô acha')]
         certo = {'falar': F.CONVERSAR, 'subir': F.OUTRA}.get(certo, certo)   # também a que a SESSÃO roda: ele diz o nome, e quem atende a passa a ela
         P.append({'frase': 'QUEM RESPONDE:\n%s%s\n\nCONVERSA:\ndono: %s\n\nSITUAÇÕES CANDIDATAS:\n%s' % (FICHA_DE_HOJE % robo, mais, fala, '\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(C))),
                   'gabarito': {'o_que_fazer': certo}, 'fichas': [f['assunto'] for f in F_], 'o_que_olhar': {F.CONVERSAR: 'só responder', F.OUTRA: 'nenhuma faz: sobe'}.get(certo, 'a ferramenta ' + certo), 'de': de})
@@ -517,7 +517,7 @@ def _da_parte(r, parte):
 # SAI DA MEMÓRIA, MONTADO COMO A CONVERSA (dono 18/12: "a colheita é só nossa folha para alimentar em grande quantidade a memória, os testes
 # deviam ser da própria memória"). A fala é um JEITO REAL de uma ficha da memória (medir.da_memoria: as que são gaveta da escola), de quem
 # fala (quem) ao robô que responde; a lista de candidatas é a MESA que a conversa põe na frente dela para essa fala (aprende.mesa: o catálogo
-# traz as mais próximas pelo sentido, até maior.DO_CATALOGO; na prova, em ordem sorteada). Em 1/3 a ficha da fala sai da mesa (como se a memória
+# traz as mais próximas pelo sentido, até ouvir.DO_CATALOGO; na prova, em ordem sorteada). Em 1/3 a ficha da fala sai da mesa (como se a memória
 # não a tivesse: o certo é "0" = nenhuma, sobe a escada). O gabarito é por construção — e por isso pode errar onde outra ficha da mesa também
 # serve: quem confere é o professor, lendo as discordâncias. (Até 18/12 saía dos ARQUIVOS da colheita: só a Lulinet, para cliente, em
 # português, 6 candidatas sorteadas de outros grupos — o que ela estudava não era o que ela usava.)
@@ -525,7 +525,7 @@ def gerar_situacao(n, provas=(), semente=1, livro='', parte=None, quem='dono'):
     """PARTE (_da_parte): a frase vem só das fichas desta parte e nunca é um jeito que também existe do outro lado; no 'treino' as candidatas
     também são só do treino (ela nunca lê o nome de uma situação da prova); na 'prova' a mesa é a da conversa, inteira. Sem parte: a aula de
     sempre. Cada pergunta leva a ficha certa ('certa'), o robô e quem fala."""
-    import aprende; from intelecto import maior
+    import aprende; from intelecto import ouvir
     R = random.Random(semente); M = aprende._mapa_fichas(); norm = lambda t: re.sub(r'\s+', ' ', t.lower()).strip()
     todas = [x for x in medir.situacoes() if x['jeitos'] and x['respostas'] and aprende._para(x, quem) and aprende._le_o_maior(x)]
     rows = [x for x in todas if _da_parte(x, parte)]; fora = {(x['lingua'], norm(j)) for x in todas if not _da_parte(x, parte) for j in x['jeitos']}
@@ -540,8 +540,8 @@ def gerar_situacao(n, provas=(), semente=1, livro='', parte=None, quem='dono'):
         if parte == 'treino': mesa = [f for f in mesa if _da_parte(f, 'treino')]
         ach = R.random() < 2 / 3
         if not ach: mesa = [f for f in mesa if f['assunto'] != r['ficha']]
-        mesa = mesa[:maior.DO_CATALOGO]; R.shuffle(mesa)   # as fichas da mesa em ordem SORTEADA (dono 18/12: "é só sortear as fichas na hora da prova"): o catálogo põe a mais perto primeiro, e a certa no começo da lista facilitaria a prova
-        if len(mesa) < maior.CANDIDATAS: falhas += 1; continue   # mesa pequena demais para ser prova
+        mesa = mesa[:ouvir.DO_CATALOGO]; R.shuffle(mesa)   # as fichas da mesa em ordem SORTEADA (dono 18/12: "é só sortear as fichas na hora da prova"): o catálogo põe a mais perto primeiro, e a certa no começo da lista facilitaria a prova
+        if len(mesa) < ouvir.CANDIDATAS: falhas += 1; continue   # mesa pequena demais para ser prova
         corpo = 'CONVERSA:\ncliente: ' + jeito + '\n\nSITUAÇÕES CANDIDATAS:\n' + '\n'.join('[%d] %s — %s' % ((i + 1,) + aprende.candidata(f)) for i, f in enumerate(mesa))
         if norm(corpo) in visto or norm(corpo) in usadas: falhas += 1; continue
         visto.add(norm(corpo)); onde = [f['assunto'] for f in mesa]; num = str(1 + onde.index(r['ficha'])) if r['ficha'] in onde else '0'
