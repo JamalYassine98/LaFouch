@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a conferidora sabe o que só mudou de casa",
- "arquivos": [
-  "work/stella/robos/argus/setor_codigo/conferidora.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798803252.3468964,
+   "r": "a casa do conferidor do app arrumada, e a conferidora sabe o que so mudou de casa (so local)"
+  },
   {
    "t": 1798796863.92159,
    "r": "a conferidora vê o nome escondido (só local)"
@@ -40,10 +42,6 @@
   {
    "t": 1798749999.2459862,
    "r": "o caminho velho das palavras saiu; o circuito arrumado: 53 caixas repetidas a menos, linhas retas"
-  },
-  {
-   "t": 1798745536.8657794,
-   "r": "passagem anotada: cerca do celular desfeita; próximo passo = eliminar o caminho velho das palavras (ver a tela do dono vira ferramenta)"
   }
  ],
  "bateria": {

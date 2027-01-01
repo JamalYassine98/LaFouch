@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a conferidora sabe o que só mudou de casa | work/stella/robos/argus/setor_codigo/conferidora.py |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 01/01 08:34 — CLAUDINHO: a casa do conferidor do app arrumada, e a conferidora sabe o que so mudou de casa (so local)
 - 01/01 06:47 — CLAUDINHO: a conferidora vê o nome escondido (só local)
 - 01/01 06:37 — CLAUDINHO: a conferidora tranca o que já tem o selo (só local)
 - 01/01 06:36 — CLAUDINHO: parte 1: a conferidora do código, inteira (só local)
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 20:22 — CLAUDINHO: circuito inteiro no padrão de fluxograma (local e no artefato)
 - 31/12 17:48 — CLAUDINHO: a ferramenta que ela escolhe chega à cabeça com o nome; o resultado não vira aula; saiu o recado que ninguém lia
 - 31/12 17:46 — CLAUDINHO: o caminho velho das palavras saiu; o circuito arrumado: 53 caixas repetidas a menos, linhas retas
-- 31/12 16:32 — CLAUDINHO: passagem anotada: cerca do celular desfeita; próximo passo = eliminar o caminho velho das palavras (ver a tela do dono vira ferramenta)
