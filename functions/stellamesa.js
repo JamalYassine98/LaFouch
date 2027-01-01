@@ -1,10 +1,10 @@
 // O MOLDE DA STELLA — o escritório na nuvem (B8 aprovada 05/12 23:54; dono 06/12 11:28: "isso é a Stella, não o Argus"; só no lafouch-teste):
 // a conversa do dono com o robô (pedido 'conversa', sala|mesa) — ou o relatório do gravador de bordo — com o PC ausente liga o trabalho
-// stella-mesa (Cloud Run, 1 vCPU / 2 GiB) com [robô, 'escritorio']: o MESMO atendimento do PC (lugar.no_escritorio → caminho_da_fala.atende). Um
+// stella-mesa (Cloud Run, 1 vCPU / 2 GiB) com [robô, 'escritorio']: o MESMO atendimento do PC (conversa_na_nuvem.atende → caminho_da_mensagem.atende). Um
 // trabalho de escritório por robô: a marca escritorio-<robô> vale JANELA depois da última conversa (o trabalho espera mais que isso antes
 // de sair, e quem pega o pedido primeiro — PC ou nuvem — atende: pedido_do_app.pega, de uma vez).
 // A SALA NÃO LIGA MAIS A NUVEM (dono 21/12 16:50, work/esbocos/vigia): o sala_entra é o corpo do Argus no app; na nuvem ele vai junto com o
-// escritório quando ele acorda (lugar.no_escritorio), sem ligar máquina só para ele.
+// escritório quando ele acorda (conversa_na_nuvem), sem ligar máquina só para ele.
 // TRAVA DAS COTAS (dono 06/12 00:12): antes de ligar, pergunta ao livro único (stellaCotas/<AAAA-MM>) se cabe no grátis.
 'use strict';
 

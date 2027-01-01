@@ -83,8 +83,7 @@ class SoCopia:   # uma caixa de PROVA (fora do cérebro de verdade) nunca escrev
 
 
 def _de_verdade(arq):   # o arquivo é do cérebro de verdade? (a central do PC ou o trabalho da nuvem) — só ele fala com a nuvem
-    raiz = os.environ.get('STELLA_TRABALHO') or casa.pc_central()
-    return os.path.abspath(arq).startswith(os.path.abspath(raiz) + os.sep)
+    return os.path.abspath(arq).startswith(os.path.abspath(casa.caixa()) + os.sep)
 
 
 def _nuvem(arq=''): return NUVEM if NUVEM is not None else (Firestore() if _de_verdade(arq) else SoCopia())

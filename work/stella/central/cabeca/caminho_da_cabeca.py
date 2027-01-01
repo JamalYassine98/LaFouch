@@ -8,7 +8,7 @@
     → O QUE É PARA O SENHOR: cada pedido sai assim que a linha dele fica pronta, e a resposta fica guardada (resposta_da_cabeca)
     MANDOU PARAR, PARA NA HORA · 1 HORA SEM NOTÍCIA, OU RELIGOU: o motivo volta à conversa, nunca o silêncio
 
-É a página "A CABEÇA" do circuito, e se lê como ela. Quem a faz andar é o plantão, no PC; na nuvem, lugar e casa_nuvem."""
+É a página "A CABEÇA" do circuito, e se lê como ela. Quem a faz andar é o plantão, no PC; na nuvem, conversa_na_nuvem e trabalho_na_nuvem."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import json, os, re, subprocess, threading, time
 import cotas, escada, instrucao, travas, vagas
@@ -112,7 +112,7 @@ def comeca(raiz, P, claude=None, sessoes=SESSOES):
     → o estado"""
     p = P[0]; claude = claude or escada.claude_bin(); pasta = vagas.pasta(p, sessoes)
     info = {'id': p['id'], 'papel': p['papel'], 'quem': p.get('quem'), 'commit': p['commit'], 'ramo': resposta.ramo(p), 'pedido_em': p.get('em'), 'comeco': agora(),
-            'onde': os.environ.get('STELLA_ONDE') or 'pc', 'argus': [x['id'] for x in P]}   # 'argus' = os pedidos desta conversa
+            'onde': 'nuvem' if casa.na_nuvem() else 'pc', 'argus': [x['id'] for x in P]}   # 'argus' = os pedidos desta conversa
     r = vagas.monta(raiz, pasta, 'lf-' + resposta.ramo(p), p['commit'])
     if r.returncode: raise ValueError('não montei o commit %s: %s' % (p['commit'][:12], r.stderr[-200:]))
     if not claude:

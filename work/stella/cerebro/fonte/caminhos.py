@@ -45,7 +45,7 @@ def mapa(pasta=None):
 VIVO = ('stellaAprendizado', 'mapa')
 
 
-def _vivo_arq(): return os.path.join(os.environ.get('STELLA_TRABALHO') or casa.pc_central(), 'aprendizado', 'mapa.jsonl')   # a cópia desta máquina
+def _vivo_arq(): return casa.caixa('aprendizado', 'mapa.jsonl')   # a cópia desta máquina
 
 
 def _vivo_linhas():

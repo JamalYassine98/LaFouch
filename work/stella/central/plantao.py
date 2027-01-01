@@ -45,7 +45,7 @@ if __name__ == '__main__':       # O CÓDIGO DE HOJE CHEGA ANTES DE O RESTO SE A
     atualiza.RECOMECA[0] = lambda: os.execv(sys.executable, [sys.executable, os.path.abspath(__file__)])
     parte('a atualização', lambda: atualiza.atualiza(CX, pausa.pausado(), lambda: ''))
 
-import caixa_do_pc, caminho_da_cabeca, ciclo, conversa_de_mesa, estuda, ponte_stella, vagas
+import caixa_do_pc, caminho_da_cabeca, caminho_da_mensagem, ciclo, conversa_de_mesa, estuda, ponte_stella, vagas
 from intelecto import de_pe
 from voz import motor_quente
 
@@ -59,10 +59,8 @@ def se_atualiza(): atualiza.atualiza(CX, pausa.pausado(), quem_trabalha)
 
 
 def liga_a_ponte():
-    """A PONTE mora aqui dentro, na linha dela: nasce na hora do dono (o último fuso do celular dele), e com o caderno único das cotas, na nuvem de testes"""
-    import aprende, conversa, cotas, cracha
-    parte('o fuso do dono', lambda: (aprende.na_caixa(CX), conversa.fuso()))
-    cotas.usar(cotas.CadernoNuvem(lambda projeto: cracha.de('argus', projeto)))
+    """A PONTE mora aqui dentro, na linha dela"""
+    caminho_da_mensagem.nasce(CX, log=diz)
     threading.Thread(target=ponte_stella.laco, args=(CX, diz), daemon=True).start()
 
 

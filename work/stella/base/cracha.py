@@ -23,7 +23,7 @@ def de(robo, projeto=None):
     projeto = projeto or casa.ESCRITORIO; c = _GUARDADOS.get((robo, projeto))
     if c and c['ate'] > time.time() + 120: return c['id']
     porta = casa.porta_passe(projeto)
-    passe = chama('POST', porta, {'robo': robo, 'token': _prova_da_nuvem(porta) if na_nuvem() else _prova_do_pc(porta)})['token']
+    passe = chama('POST', porta, {'robo': robo, 'token': _prova_da_nuvem(porta) if casa.na_nuvem() else _prova_do_pc(porta)})['token']
     s = chama('POST', 'https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key=' + casa.CHAVE_PUBLICA[projeto], {'token': passe, 'returnSecureToken': True})
     _GUARDADOS[(robo, projeto)] = {'id': s['idToken'], 'passe': passe, 'ate': time.time() + 3300}
     return s['idToken']
@@ -32,11 +32,6 @@ def de(robo, projeto=None):
 def passe(robo):
     """o crachá na forma que a escuta ao vivo aceita (central/presenca.mjs); renova junto com ele"""
     de(robo); return _GUARDADOS[(robo, casa.ESCRITORIO)]['passe']
-
-
-def na_nuvem():
-    """esta máquina é a da nuvem? A marca é posta por quem nasce lá: o corpo (central/nuvem/mesa.py), ou a máquina do GitHub, que já traz a prova"""
-    return bool(os.environ.get('STELLA_TRABALHO') or os.environ.get('STELLA_PROVA'))
 
 
 def _prova_do_pc(porta):

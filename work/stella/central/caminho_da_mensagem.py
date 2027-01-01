@@ -6,7 +6,7 @@
     → ◇ pediu ajuda?             → sobe à cabeça, e a resposta chega depois
     → a fala está pronta → a resposta volta ao pedido
 
-É a página "O CAMINHO DA MENSAGEM" do circuito, e se lê como ela. Quem chama é a ponte, no PC (ponte_stella) e na nuvem (lugar): o mesmo caminho."""
+É a página "O CAMINHO DA MENSAGEM" do circuito, e se lê como ela. Quem chama é a ponte, no PC (ponte_stella), ou a máquina da nuvem (conversa_na_nuvem): o mesmo caminho."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import datetime, os, re, threading, urllib.parse, urllib.request
 import aprende, balao, bibliotecaria, caminho_da_cabeca, conversa_de_mesa, conversas_em_espera, cracha, dono, escada, intelecto, pedido_a_cabeca, pedido_do_app, resposta_da_cabeca, saida
@@ -26,6 +26,15 @@ class Mensagem:
         self.mesa = conversa_de_mesa.Mesa(str(d.get('texto') or '')[:500], self.lugar, doc.get('_id') or 'outra', log)   # já conta como aberta: o plantão não recomeça no meio dela
         self.fala = None                         # a fala atendida (caminho_da_fala.Fala): quem respondeu, e o quê
         self.outros = None                       # as falas dos outros que responderam junto
+
+
+def nasce(CX, robo='argus', log=print):
+    """O MESMO NASCIMENTO, no PC e na nuvem: a memória é a da caixa deste corpo; a hora, a do dono (o último fuso do celular dele); e o caderno das cotas é um
+    só para todos, na nuvem, com o crachá do robô"""
+    import conversa, cotas
+    aprende.na_caixa(CX); cotas.usar(cotas.CadernoNuvem(lambda projeto: cracha.de(robo, projeto)))
+    try: conversa.fuso()
+    except Exception as e: log('o fuso do dono (sigo no relógio da máquina): %s' % str(e)[:160])
 
 
 # ── CADA CONVERSA NA SUA LINHA ────────────────────────────────────────────────────────────────────
@@ -96,7 +105,7 @@ def a_foto(CX, onde, log=print):
 def o_atendimento(M):
     """O ATENDIMENTO ÚNICO: lê, pensa e responde (caminho_da_fala). Enquanto isso, O BALÃO CONTA AO VIVO"""
     d = M.dados
-    na_escada = M.quem == 'dono' and M.com in casa.CORPOS and bool(M.motor or os.environ.get('STELLA_TRABALHO'))   # só na nuvem: lá não há Intelecto, e a cabeça é paga (regra 23). Nenhuma palavra da frase decide isso
+    na_escada = M.quem == 'dono' and M.com in casa.CORPOS and bool(M.motor or casa.na_nuvem())   # só na nuvem: lá não há Intelecto, e a cabeça é paga (regra 23). Nenhuma palavra da frase decide isso
     M.balao = M.mesa.balao = balao.Balao(M.doc, M.com, lambda: bool(M.mesa.levada_por), M.log)
     if 'com' in d and not na_escada: M.mesa.senta(M.quem, arrastou=bool(d.get('responde')))
     em = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.%f')[:-3] + 'Z'

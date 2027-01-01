@@ -242,7 +242,7 @@ def _andamento(busca, robo):
     O FORMATO É O DO SABER (bibliotecaria.sabe: as peças separadas por " | "): cada peça é UMA frase que se lê sozinha — o último pedido
     primeiro (21/12 09:14, na mesa: com tudo numa peça só, em linhas, o Intelecto copiava a 1ª linha, "nenhum trabalho rodando", e
     respondia isso a "o último pedido deu certo?")."""
-    if 'caminho_da_cabeca' not in sys.modules or os.environ.get('STELLA_TRABALHO'): return None
+    if 'caminho_da_cabeca' not in sys.modules or casa.na_nuvem(): return None
     import time, vagas, pedido_a_cabeca, registro_da_cabeca, resposta_da_cabeca
     so = lambda t, n: ' '.join(str(t or '').split())[:n]
     agora = []
@@ -344,7 +344,7 @@ def _onde_estou(busca, robo):   # o corpo que está respondendo AGORA (10/12: o 
 def _exercicio_do_bug(busca, robo, quem=None):
     """o exercício do bug (dono 07/12 00:00) com os olhos e as mãos do Argus: dois aparelhos novos no PC, uns 2 minutos (aparelho.exercicio). Só o dono pede (quem)."""
     if not quem: return ''
-    if os.environ.get('STELLA_TRABALHO'): return 'não dá daqui: o exercício é no PC, e agora eu estou na nuvem'
+    if casa.na_nuvem(): return 'não dá daqui: o exercício é no PC, e agora eu estou na nuvem'
     import aparelho
     r = aparelho.exercicio(casa.pc_central('aprendizado')); return r[:1].lower() + r[1:]
 
@@ -352,7 +352,7 @@ def _exercicio_do_bug(busca, robo, quem=None):
 def _ir_para_a_nuvem(busca, robo, quem=None):
     """o PC sai da conversa pelo prazo que o dono disse, ou 15 minutos (ponte_stella.sai_da_conversa), e a nuvem atende. Só o dono pede (quem)."""
     if not quem: return ''
-    if os.environ.get('STELLA_TRABALHO'): return 'já estou na nuvem, senhor. O PC volta sozinho quando o prazo dele acabar.'
+    if casa.na_nuvem(): return 'já estou na nuvem, senhor. O PC volta sozinho quando o prazo dele acabar.'
     import ponte_stella; m = re.search(r'(\d{1,3})\s*min', busca); ate = ponte_stella.sai_da_conversa(casa.pc_central(), int(m.group(1)) if m else 15)
     return ('saindo da conversa, senhor: até as %s quem atende é a nuvem (a primeira resposta demora um pouco, ela precisa acordar). '
             'Volto sozinho nessa hora.' % time.strftime('%H:%M', time.localtime(ate)))

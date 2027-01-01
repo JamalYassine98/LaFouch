@@ -60,7 +60,7 @@ def quem_sou():
         try: return bool(f) and os.path.abspath(f).startswith(casa.stella() + os.sep) and os.path.getmtime(f) > casa.NASCEU + 1
         except OSError: return False
     velhos = sorted(n for n, m in list(sys.modules.items()) if velho(m))   # o plantão religa assim que ninguém estiver trabalhando nem conversando
-    return ('Estou %s, senhor: versão %s, de pé desde %s. ' % ('na nuvem' if os.environ.get('STELLA_TRABALHO') else 'no PC (%s)' % platform.node(), versao or 'desconhecida', time.strftime('%d/%m %H:%M', time.localtime(casa.NASCEU)))
+    return ('Estou %s, senhor: versão %s, de pé desde %s. ' % ('na nuvem' if casa.na_nuvem() else 'no PC (%s)' % platform.node(), versao or 'desconhecida', time.strftime('%d/%m %H:%M', time.localtime(casa.NASCEU)))
             + ('Em uso, mais velho que o arquivo do disco: %s — preciso nascer de novo para ficar inteiro.' % ', '.join(velhos[:12]) if velhos else 'Todo o meu código em uso é o do disco.'))
 
 

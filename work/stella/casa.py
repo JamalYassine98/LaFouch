@@ -256,6 +256,10 @@ def pc_lafouch(*m):
     if os.environ.get('LF_PC'): return os.path.join(os.environ['LF_PC'], *m)
     return os.path.join(LAFOUCH_WIN if os.name == 'nt' else LAFOUCH_WSL, *m)
 def pc_central(*m): return _pc('central', *m)                       # a caixa: pedidos, feitos, estado, sinal de vida
+# ONDE ESTE CORPO ESTÁ: no PC, ou na nuvem, com o PC desligado. A marca é posta por quem nasce lá, e nunca aqui: a máquina que atende a conversa
+# (central/nuvem/mesa.py: STELLA_TRABALHO, a pasta dela) e a do GitHub, que faz um trabalho do Claudinho (trabalho_na_nuvem.py: STELLA_ONDE).
+def na_nuvem(): return bool(os.environ.get('STELLA_TRABALHO') or os.environ.get('STELLA_ONDE') == 'nuvem')
+def caixa(*m): return os.path.join(os.environ['STELLA_TRABALHO'], *m) if os.environ.get('STELLA_TRABALHO') else pc_central(*m)   # a caixa deste corpo: a memória, a conversa e os pedidos dele
 def pc_aprendizado_voz(*m): return _pc('ferramentas', 'voz', 'aprendizado', *m)   # o banco de erros da voz
 def pc_ferramenta(nome, *m): return _pc('ferramentas', nome, *m)    # voz: qwen-tts, dados\vozes-paraguai · gesto: LivePortrait
 PC_PYTHON310 = '/mnt/c/Users/jamal/AppData/Local/Programs/Python/Python310/python.exe'   # o python do Windows com que o plantão monta o venv de uma ferramenta (no_windows.venv)

@@ -35,7 +35,7 @@ def monta(commit):
     return d, git('rev-parse', 'HEAD', cwd=d).stdout.strip()
 
 
-# A MESA na nuvem não é do Argus: é o molde da Stella (central/lugar.py + central/nuvem/mesa.py, dono 06/12 11:28).
+# A MESA na nuvem não é do Argus: é o molde da Stella (central/nuvem: mesa.py e conversa_na_nuvem.py, dono 06/12 11:28).
 
 
 if __name__ == '__main__':

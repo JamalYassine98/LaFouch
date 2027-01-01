@@ -34,7 +34,7 @@ jobs:
         with: { fetch-depth: 0, ref: main }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      # POR MOTIVO, não por relógio (dono 12/12 12:13): o olho lê a PRESENÇA do PC (casa_nuvem.pc_ligado) — saiu o "dormir 6,5 min"
+      # POR MOTIVO, não por relógio (dono 12/12 12:13): o olho lê a PRESENÇA do PC (conversa_na_nuvem.o_pc_esta) — saiu o "dormir 6,5 min"
       - name: A porta do crachá e a presença (os endereços da casa, um lugar só)
         id: porta
         run: |
@@ -82,4 +82,4 @@ jobs:
         env:
           GH_TOKEN: '${{ github.token }}'
           STELLA_PROVA: '${{ steps.prova.outputs.id_token }}'
-        run: python3 work/stella/central/casa_nuvem.py
+        run: python3 work/stella/central/nuvem/trabalho_na_nuvem.py

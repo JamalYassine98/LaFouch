@@ -1062,7 +1062,7 @@ if (Ambiente.TESTE) {
         return !valia;
       }),
       recusa: (texto) => ev.data.ref.update({ estado: 'falhou', resposta: JSON.stringify({ erro: texto }), respondido: admin.firestore.FieldValue.serverTimestamp() }),
-      // [robô, 'escritorio']: o trabalho sai depois de 3 min sem conversa (lugar.no_escritorio)
+      // [robô, 'escritorio']: o trabalho sai depois de 3 min sem conversa (conversa_na_nuvem.atende)
       liga: async (robo, c) => (await google.getClient()).request({ url: TRABALHO, method: 'POST',
         data: { overrides: { containerOverrides: [{ args: [robo, c] }] } } }),
   });

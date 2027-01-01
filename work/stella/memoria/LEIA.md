@@ -744,7 +744,7 @@ pelas matérias da Stella → "não sei de qual ícone o senhor fala".
 - A lista dos poderes (work/esbocos/stella-fala/PODERES.md): 16 "tarefas agendadas e lembretes" = NÃO · 17 "avisar o dono" = parcial.
 
 **O que faltava ler — lido em 20/12, mais tarde (dono: "as coisas que ainda não leu, quero que leia também"):**
-- **A NUVEM (o PC desligado):** é o MESMO código (`lugar.escritorio_volta` → `caminho_da_mensagem.atende` → `caminho_da_fala.atende`) e o mesmo caderno (ele
+- **A NUVEM (o PC desligado):** é o MESMO código (`conversa_na_nuvem.volta` → `caminho_da_mensagem.atende` → `caminho_da_fala.atende`) e o mesmo caderno (ele
   mora na nuvem). Então os recortes são os mesmos. A diferença é quem responde: lá não há o Intelecto maior (a memória vai pela reserva das
   palavras) e a cabeça é paga, então a fala "fica na escada" (`_conversa`: `fica_na_escada`) — o recorte que vale é o da escada (5 falas do robô, sem prazo).
 - **A REUNIÃO (a mesa ao vivo, `vigia.vigia`):** é um QUARTO recorte — `hist` = TODAS as mensagens daquela mesa antes da fala (`S.mensagens()`),
