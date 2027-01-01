@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | as regras da casa da Stella | firestore.stella.rules |
+| CLAUDINHO | o app do Teste: a tela ao vivo e o mapa vivo | ../lafouch-app/src/nucleo/relatorio.js, ../lafouch-app/src/nucleo/teste-ao-vivo.js |
 
 ## Fila
 

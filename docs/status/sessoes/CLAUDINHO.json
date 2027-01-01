@@ -1,8 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "as regras da casa da Stella",
+ "agora": "o app do Teste: a tela ao vivo e o mapa vivo",
  "arquivos": [
-  "firestore.stella.rules"
+  "../lafouch-app/src/nucleo/relatorio.js",
+  "../lafouch-app/src/nucleo/teste-ao-vivo.js"
  ],
  "ultimas": [
   {
