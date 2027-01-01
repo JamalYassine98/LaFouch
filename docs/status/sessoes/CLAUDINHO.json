@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "o app do Teste: o filme",
- "arquivos": [
-  "../lafouch-app/src/nucleo/filme.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798822957.2778704,
+   "r": "instalado no PC e no Teste: pontos 1 a 6, memória por dia e hora, app v822 e o APK do Teste"
+  },
   {
    "t": 1798803252.3468964,
    "r": "a casa do conferidor do app arrumada, e a conferidora sabe o que so mudou de casa (so local)"
@@ -40,10 +42,6 @@
   {
    "t": 1798750120.22464,
    "r": "a ferramenta que ela escolhe chega à cabeça com o nome; o resultado não vira aula; saiu o recado que ninguém lia"
-  },
-  {
-   "t": 1798749999.2459862,
-   "r": "o caminho velho das palavras saiu; o circuito arrumado: 53 caixas repetidas a menos, linhas retas"
   }
  ],
  "bateria": {

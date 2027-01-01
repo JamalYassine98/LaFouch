@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | o app do Teste: o filme | ../lafouch-app/src/nucleo/filme.js |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 01/01 14:02 — CLAUDINHO: instalado no PC e no Teste: pontos 1 a 6, memória por dia e hora, app v822 e o APK do Teste
 - 01/01 08:34 — CLAUDINHO: a casa do conferidor do app arrumada, e a conferidora sabe o que so mudou de casa (so local)
 - 01/01 06:47 — CLAUDINHO: a conferidora vê o nome escondido (só local)
 - 01/01 06:37 — CLAUDINHO: a conferidora tranca o que já tem o selo (só local)
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 22:29 — CLAUDINHO: o código igual ao circuito: página O PLANTÃO (o plantão repartido nas caixas dele; 3dc881ead)
 - 31/12 20:22 — CLAUDINHO: circuito inteiro no padrão de fluxograma (local e no artefato)
 - 31/12 17:48 — CLAUDINHO: a ferramenta que ela escolhe chega à cabeça com o nome; o resultado não vira aula; saiu o recado que ninguém lia
-- 31/12 17:46 — CLAUDINHO: o caminho velho das palavras saiu; o circuito arrumado: 53 caixas repetidas a menos, linhas retas
