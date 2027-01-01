@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "parte 1: a conferidora do código, inteira",
- "arquivos": [
-  "work/stella/robos/argus/setor_codigo/conferidora.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798796175.717914,
+   "r": "parte 1: a conferidora do código, inteira (só local)"
+  },
   {
    "t": 1798792256.9240623,
    "r": "o circuito pronto (104 desenhos), e a conferidora: olha a tela, entrega o mapa do arquivo, confere o código e tranca os arquivos da Stella no computador. Nada do código da Stella mudou"
@@ -40,10 +42,6 @@
   {
    "t": 1798743465.1225374,
    "r": "v820 no Teste (a câmera do balão sem ligação pendente), esperando o teste do dono; a cerca no celular e a frase repetida enviadas e testadas"
-  },
-  {
-   "t": 1798740937.2716744,
-   "r": "circuito fechado: 69 de 69 páginas relidas contra o código, sem caixa solta; ficam as setas dos quadros densos"
   }
  ],
  "bateria": {
