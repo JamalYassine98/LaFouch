@@ -1,0 +1,9 @@
+{
+ "id": "argus-1231-221515-263",
+ "papel": "ARGUS",
+ "tarefa": "SÓ LEITURA, sem olho, sem commit e sem mudar nada: rode um por um estes três comandos e devolva no TÉCNICO a saída exata de cada um: (1) cat ~/.argus/plantao.json  (2) ls -la ~/.argus  (3) ls ~/.argus/conferir ~/.stella/estudos ~/.stella/sessoes",
+ "commit": "2173cb4d11df8a86f9432429a27906f47babee47",
+ "quem": "ARGUS",
+ "em": "2026-12-31 22:15:15",
+ "modelo": "haiku"
+}
