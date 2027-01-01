@@ -611,7 +611,7 @@ if __name__ == '__main__':   # python3 estudo.py limpa-fila "o porquê"  (roda n
         for p in sorted(glob.glob(de + '/*/*.json'), key=lambda p: (json.load(open(p, encoding='utf-8')).get('_ordem', 99), p)):   # na ordem em que se ensina
             m, nome = os.path.basename(os.path.dirname(p)), os.path.basename(p)[:-5]; arq = casa.pc_central('aulas', 'material', '%s-%s.json' % (m, nome)); os.makedirs(os.path.dirname(arq), exist_ok=True); shutil.copy2(p, arq); arq = re.sub(r'^([A-Za-z]):', lambda d: '/mnt/' + d[1].lower(), arq).replace('\\', '/')   # quem lê é o professor, no Ubuntu do PC
             r['aulas'].append((m, nome, poe_aula('claude-%s-%s-%08x' % (m, nome, zlib.crc32(open(p, 'rb').read())), json.load(open(p, encoding='utf-8'))['aula'], {'materia': m, 'nome': nome, 'arquivo': arq}, de='stella')))
-        if sys.argv[3:4] == ['estuda']: import estuda; r['estudo'] = estuda.folha(casa.pc_central(), 'estudando', 'dono').get('estado'); casa.acorda()
+        if sys.argv[3:4] == ['estuda']: import estuda; r['estudo'] = estuda.folha(casa.pc_central(), 'estudando', 'dono').get('estado')
         r['folha'] = len(folha()); print(json.dumps(r, ensure_ascii=False))
     elif sys.argv[1:2] == ['na-memoria'] and len(sys.argv) > 2:   # as situações que o programa cumpre (na_memoria), com cópia antes
         c_ = copia('antes-de-entrar'); L_ = [json.loads(l) for l in open(casa.raiz() + '/' + sys.argv[2], encoding='utf-8') if l.strip()]; print(json.dumps(dict(na_memoria(L_), copia=c_), ensure_ascii=False)[:1500])

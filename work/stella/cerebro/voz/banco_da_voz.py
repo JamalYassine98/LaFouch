@@ -7,7 +7,7 @@ O texto vai na hora: a conversa não espera a voz. O app toca as frases uma atr�
 conversa" do circuito."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import hashlib, json, os, re, shutil, subprocess, threading, time, urllib.error, urllib.parse
-import cracha, intelecto
+import aviso, cracha, intelecto
 
 VERSAO = {}            # a versão da voz de cada robô que já fala: sobe quando a voz melhora, e o banco regrava sozinho. DESLIGADA desde 17/12 (dono: "Vamos desativar a voz por enquanto"): sem robô aqui, a resposta fica só no texto. Para religar: {'argus': 1}
 FALA_MAX = 240         # letras: frase maior fica só no texto
@@ -103,10 +103,10 @@ def _som(robo, et): return urllib.parse.quote('stellaVozes/%s/%s.mp3' % (robo, e
 
 
 def no_estudio(CX, pedido):
-    """o pedido vai à caixa do PC, o plantão o faz, e avisa quando termina (casa.FEITO): ninguém olha de tempo em tempo"""
-    json.dump(pedido, open(os.path.join(CX, 'pedidos', pedido['id'] + '.json'), 'w', encoding='utf-8'), ensure_ascii=False); casa.acorda()
+    """o pedido vai à caixa do PC, o plantão o faz, e avisa quando termina (aviso.FEITO): ninguém olha de tempo em tempo"""
+    json.dump(pedido, open(os.path.join(CX, 'pedidos', pedido['id'] + '.json'), 'w', encoding='utf-8'), ensure_ascii=False); aviso.acorda()
     r = os.path.join(CX, 'resultados', pedido['id'], 'resultado.json')
-    with casa.FEITO: casa.FEITO.wait_for(lambda: os.path.exists(r))
+    with aviso.FEITO: aviso.FEITO.wait_for(lambda: os.path.exists(r))
     return json.load(open(r, encoding='utf-8')).get('voz') or {}
 
 

@@ -6,7 +6,7 @@
 # Prova: work/stella/provas/prova_casos.py
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import re, hashlib
-import firestore
+import valores
 
 URGENTE_VEZES = 3   # repetiu 3 vezes = urgente (um erro que volta não é acaso); no app OFICIAL, urgente desde a 1ª (é a loja de verdade)
 NOMES = {'inicio': 'Início', 'vendas': 'Vendas', 'estoque': 'Peças', 'caixa': 'Caixa', 'clientes': 'Clientes', 'ajustes': 'Ajustes',
@@ -113,7 +113,7 @@ def traz(cad):
     while True:
         j = cad._http('GET', cad.FS_PEND + '/relatorios?pageSize=300' + ('&pageToken=' + tok if tok else ''))
         for d in j.get('documents', []):
-            r = firestore.do_documento(d, hora=str)
+            r = valores.do_documento(d, hora=str)
             out += [r] * max(1, int(r.get('vezes') or 1))   # o caso repetido na hora: cada vez conta (agrupa soma as vezes)
         tok = j.get('nextPageToken')
         if not tok: return out
@@ -128,7 +128,7 @@ def ja(cad):
     out = {}
     for x in cad._http('POST', base, q) or []:
         d = x.get('document') if isinstance(x, dict) else None
-        c = firestore.do_documento(d)
+        c = valores.do_documento(d)
         if d and d['name'].split('/')[-1].startswith('caso-') and c.get('quem') == QUEM_CONSERTA:
             try: out[d['name'].split('/')[-1]] = int(c.get('vezes') or 0)
             except (TypeError, ValueError): pass

@@ -6,7 +6,7 @@
 quando termina (conversas_em_espera), e a Stella, quando é ela quem chama (chama_o_dono)."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, re, shutil, subprocess, time, urllib.error, urllib.parse
-import aprende, conversa, cracha, firestore, pedido_do_app, resposta_da_cabeca
+import aprende, conversa, cracha, pedido_do_app, personalidade, resposta_da_cabeca, valores
 from fonte import biblia
 from voz import banco_da_voz
 
@@ -23,7 +23,7 @@ DOC_TIPO = {'pdf': 'application/pdf', 'docx': 'application/vnd.openxmlformats-of
 
 def a_fala_pronta(F, pid):
     """A FALA ESTÁ PRONTA (F = a fala que o atendimento respondeu): o texto, quem respondeu, a língua, e o arquivo, se as mãos tiraram uma foto"""
-    texto = F.disse or casa.sem_motor(F.q)
+    texto = F.disse or personalidade.sem_motor(F.q)
     lingua = F.r['lingua'] if F.r.get('lingua') in ('pt', 'es') and texto == F.r.get('texto') else banco_da_voz.lingua_da(texto)   # A LÍNGUA: quem escreveu a resposta a diz; a que não veio de um motor, ou mudou depois, é lida
     texto, anexo = arquivo(texto, pid, F.CX, F.log)
     return dict(de_quem(F.q, texto, lingua), degrau=F.r.get('degrau'), lingua=lingua, **({'arquivo': anexo} if anexo else {}))
@@ -103,7 +103,7 @@ def chama_o_dono(quem, texto, id_, CX=None):
     conversa; e fica no histórico de quem falou, para o que ele responder ter o fio. id_ = o nome dela na nuvem: a mesma não vai duas vezes.
     → a hora em que foi (a da nuvem, a mesma que o app mostra)"""
     w = {'update': {'name': '%s/stellaEntrada/%s' % (pedido_do_app.FS.split('/v1/', 1)[1], id_),
-                    'fields': {**firestore.campos({'robo': pedido_do_app.ROBO, 'tipo': 'normal', 'assunto': quem, 'texto': texto[:500], 'de_onde': 'pc'}),
+                    'fields': {**valores.campos({'robo': pedido_do_app.ROBO, 'tipo': 'normal', 'assunto': quem, 'texto': texto[:500], 'de_onde': 'pc'}),
                                'expira': {'timestampValue': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(time.time() + 90 * 86400))}}},
          'currentDocument': {'exists': False}, 'updateTransforms': [{'fieldPath': 'quando', 'setToServerValue': 'REQUEST_TIME'}]}
     try: em = pedido_do_app.escreve(w)['writeResults'][0]['transformResults'][0]['timestampValue']

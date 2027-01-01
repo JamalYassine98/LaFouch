@@ -1,24 +1,20 @@
 name: Olho na nuvem (o PC desligado)
-# (o NOME deste robô, o arquivo e a conta olho-nuvem@ ficam como estão: a ponte de login do Google exige este nome exato
-#  — tools/configura-olho-nuvem.sh; trocar pede o dono rodar o configura de novo. O que roda aqui é o ARGUS na casa nuvem: 13/12.)
-
-# OS O ARGUS NA NUVEM (dono 09/12: "Sim use o github actions"; work/esbocos/olhos-nuvem): o pedido às sessões (docs/status/pc/<id>.json
-# no main) que o PC não pegou em 6 min (desligado) roda AQUI pelos CRÉDITOS da API — a mesma cabeça (central/cabeca), o mesmo ramo pc/<papel>/<id>.
-# Só o TESTE (a lista do que o olho pode — central/cabeca/travas.py — vale igual; o oficial continua fechado). A CHAVE da API é LIDA na hora
-# do COFRE DA CASA (Secret Manager do lafouch-stella; dono 09/12: "eu criei uma chave versão nuvem") por uma ponte só deste robô
-# (tools/configura-olho-nuvem.sh, uma vez no Cloud Shell) — nunca copiada para o GitHub. Sem a ponte, não faz nada. UMA hierarquia só e
-# POR MOTIVO (dono 12/12 12:13): o PLANO primeiro (stella-claude-plano no cofre), os créditos depois; e a presença do PC decide quem faz.
+# UM TRABALHO DO CLAUDINHO, NA NUVEM: o PC está desligado, e ele mandou um pedido à cabeça (docs/status/pc/<id>.json, no main) → esta máquina do GitHub o faz, com a mesma cabeça
+# (central/nuvem/trabalho_na_nuvem.py), no ramo só dele. Quem decide se faz é a PRESENÇA do PC. Só no Teste (central/cabeca/travas.py); o oficial continua fechado.
+# As chaves moram no cofre da casa dela (Secret Manager do lafouch-stella): são lidas na hora, por uma ponte só deste robô, e nunca copiadas para cá. Uma hierarquia só: o plano da
+# semana primeiro, os créditos depois. Sem a ponte, não faz nada. O NOME deste robô, o deste arquivo e a conta olho-nuvem@ não mudam: a ponte do Google exige estes, exatos
+# (tools/configura-olho-nuvem.sh).
 on:
   push:
     branches: [main]
     paths: ['docs/status/pc/*.json']
   schedule:
-    - cron: '7,22,37,52 * * * *'   # a rede de segurança: pedido que ficou para trás (de 15 em 15 min)
+    - cron: '7,22,37,52 * * * *'   # a rede de segurança: o pedido que ficou para trás
   workflow_dispatch:
 
 permissions:
   id-token: write   # a ponte para o cofre da casa (sem chave guardada no GitHub)
-  contents: write   # empurrar só os ramos pc/* (e o que o papel publica no Teste)
+  contents: write   # enviar só os ramos pc/*, e o que publica no Teste
   actions: write    # o robô do Teste (publicar-app) por dispatch
 
 concurrency:
@@ -34,12 +30,10 @@ jobs:
         with: { fetch-depth: 0, ref: main }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      # POR MOTIVO, não por relógio (dono 12/12 12:13): o olho lê a PRESENÇA do PC (conversa_na_nuvem.o_pc_esta) — saiu o "dormir 6,5 min"
-      - name: A porta do crachá e a presença (os endereços da casa, um lugar só)
+      - name: A porta do crachá (o endereço vem da casa)
         id: porta
         run: |
           echo "url=$(python3 -c "import sys; sys.path.insert(0,'work/stella'); import casa; print(casa.porta_passe(casa.ESCRITORIO))")" >> "$GITHUB_OUTPUT"
-          echo "STELLA_RTDB=$(python3 -c "import sys; sys.path.insert(0,'work/stella'); import casa; print('https://%s-default-rtdb.firebaseio.com' % casa.ESCRITORIO)")" >> "$GITHUB_ENV"
       - name: A chave, lida do cofre da casa
         id: chave
         uses: google-github-actions/auth@v2
@@ -47,7 +41,7 @@ jobs:
         with:
           workload_identity_provider: projects/${{ vars.CASA_NUMERO || '484074878739' }}/locations/global/workloadIdentityPools/github/providers/olho
           service_account: olho-nuvem@lafouch-stella.iam.gserviceaccount.com
-      - name: A prova de quem é (a conta olho-nuvem, para a porta do crachá — o Argus na nuvem lê a presença do PC)
+      - name: A prova de quem é (com ela, o crachá; com o crachá, ele vê se o PC está ligado)
         id: prova
         if: steps.chave.outcome == 'success'
         uses: google-github-actions/auth@v2
@@ -63,15 +57,15 @@ jobs:
       - name: O Claude Code
         if: steps.chave.outcome == 'success'
         run: |
-          # UMA hierarquia só (dono 12/12 12:13): o PLANO primeiro (o `claude setup-token` do dono, guardado no cofre) e os CRÉDITOS depois
-          L=$(gcloud secrets versions access latest --secret="${{ vars.OLHO_PLANO || 'stella-claude-plano' }}" --project=lafouch-stella 2>/dev/null || true)   # a chave que ainda não está no cofre não derruba o passo
-          K=$(gcloud secrets versions access latest --secret="${{ vars.OLHO_CHAVE || 'stella-anthropic' }}" --project=lafouch-stella 2>/dev/null || true)   # a chave que ainda não está no cofre não derruba o passo
+          # L = o plano da semana (o `claude setup-token` do dono) · K = os créditos. O que ainda não está no cofre não derruba o passo
+          L=$(gcloud secrets versions access latest --secret="${{ vars.OLHO_PLANO || 'stella-claude-plano' }}" --project=lafouch-stella 2>/dev/null || true)
+          K=$(gcloud secrets versions access latest --secret="${{ vars.OLHO_CHAVE || 'stella-anthropic' }}" --project=lafouch-stella 2>/dev/null || true)
           if [ -z "$L$K" ]; then echo "sem o plano nem a chave no cofre da casa: o Argus na nuvem não liga (tools/configura-olho-nuvem.sh)"; exit 0; fi
           if [ -n "$L" ]; then echo "::add-mask::$L"; echo "CLAUDE_CODE_OAUTH_TOKEN=$L" >> "$GITHUB_ENV"; echo "o plano: sim"; else echo "o plano: não está no cofre (só os créditos)"; fi
           if [ -n "$K" ]; then echo "::add-mask::$K"; echo "ANTHROPIC_API_KEY=$K" >> "$GITHUB_ENV"; fi
           npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 && claude --version
           git config --global user.name "Argus nuvem"; git config --global user.email "argus-nuvem@lafouch"
-      - name: O navegador das provas (Playwright + Chromium, como no PC — o olho não instala nada sozinho)
+      - name: O navegador (o mesmo do PC)
         if: steps.chave.outcome == 'success'
         run: |
           pip install -q playwright pillow --break-system-packages

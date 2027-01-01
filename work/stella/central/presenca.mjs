@@ -22,7 +22,7 @@ const diz = (o) => process.stdout.write(JSON.stringify(o) + '\n');
 const app = initializeApp({
   apiKey: 'AIzaSyDifvgzljzelUrabP903Z0F1m9m6snC_kU',   // a chave PÚBLICA de web do projeto de teste (a mesma do app e da ponte)
   authDomain: 'lafouch-teste.firebaseapp.com', projectId: 'lafouch-teste',
-  databaseURL: process.env.ARGUS_RTDB || 'https://lafouch-teste-default-rtdb.firebaseio.com',
+  databaseURL: 'https://lafouch-teste-default-rtdb.firebaseio.com',
 });
 const auth = getAuth(app), db = getDatabase(app), fs = getFirestore(app);
 if (process.env.FIREBASE_AUTH_EMULATOR_HOST) connectAuthEmulator(auth, 'http://' + process.env.FIREBASE_AUTH_EMULATOR_HOST, { disableWarnings: true });

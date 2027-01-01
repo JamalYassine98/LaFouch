@@ -7,7 +7,7 @@
 Ela mora dentro do plantão e dorme até um aviso: nada é olhado de tempo em tempo. É a primeira metade da página "O CAMINHO DA MENSAGEM" do circuito."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import json, os, subprocess, threading, time
-import caminho_da_mensagem, central_stella, conversas_em_espera, cracha, pedido_do_app, vigia
+import aviso, caminho_da_mensagem, central_stella, conversas_em_espera, cracha, pedido_do_app, vigia
 
 CONVERSA = ('conversa',)
 ACORDA = threading.Event()                 # alguém tem trabalho para a ponte: a volta dela começa agora
@@ -56,7 +56,7 @@ def _ouve(p, E, log):
         if 'presente' in o:
             sim = o['presente'] is True
             if sim != E['presente']: log('presença: ' + ('o PC está presente' if sim else 'o PC saiu'))
-            if sim and not E['presente']: casa.acorda()              # a internet voltou: o plantão tenta de novo o que falhou sem ela
+            if sim and not E['presente']: aviso.acorda()              # a internet voltou: o plantão tenta de novo o que falhou sem ela
             E['presente'] = sim
         if 'ouvindo' in o:
             sim = o['ouvindo'] is True
@@ -66,7 +66,7 @@ def _ouve(p, E, log):
         if 'erro' in o:
             if o['erro'] != E['erro']: E['erro'] = o['erro']; log('presença: ' + o['erro'][:200])
             ACORDA.set()                                                # (o crachá vencido é renovado na volta)
-        if 'main' in o and o['main'] != AVISO['main']: AVISO['main'] = o['main']; casa.acorda()
+        if 'main' in o and o['main'] != AVISO['main']: AVISO['main'] = o['main']; aviso.acorda()
         if o.get('sala') == MAOS['sala']:
             if 'ordens' in o: pedido_do_app.sinal()                     # há ordem nova na sala: o app do dono a lê agora
             if 'respostas' in o or 'sala_fim' in o: _a_sala_mudou(o.get('sala_fim'), log)

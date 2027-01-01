@@ -3,7 +3,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # o que é do Argus: o OFÍCIO dele (conferir telas do app) e o que conta como resposta certa. O programa mede tudo (regra 18); a
 # Stella só OLHA o que o programa já achou suspeito e diz, em palavras, o que parece ser. Nunca dá nem tira o selo.
 import os, json, re, time
-import escada, caderno
+import escada, caderno, personalidade
 from fonte import confere   # as palavras da conferência: a regra única da fonte (13/12: aqui havia um atalho para ela)   # o cérebro e o caderno da Stella (um só para os seis)
 import intelecto   # a junção: a fala que é só "Conferido" (so_conferencia)
 
@@ -74,7 +74,7 @@ if __name__ == '__main__':   # testar a Stella com uma foto marcada de verdade: 
 # manda a mensagem do dono, a tela que ele vê e a conversa recente; a Stella pensa com a FICHA DE PERSONALIDADE do Argus (identidade/)
 # e responde no jeito dele. O que as ferramentas daqui não resolvem vai à sessão dele (dono 15/12); o selo vem da conferência.
 def _ficha(pergunta=''):
-    t = casa.personalidade('argus') or 'Você é o Argus, o fiscal sério e leal da loja LaFouch. Fala pouco, só com fato, chama o dono de "senhor".'   # A FICHA ÚNICA (casa.personalidade, 14/12)
+    t = personalidade.jeito('argus') or 'Você é o Argus, o fiscal sério e leal da loja LaFouch. Fala pouco, só com fato, chama o dono de "senhor".'
     # O QUE A STELLA TE PASSA (dono 06/12 18:39: um caderno SÓ, o da Stella — a base dela + a seção do Argus), relido a cada mensagem
     try:
         import caderno

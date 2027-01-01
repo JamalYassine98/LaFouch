@@ -393,11 +393,11 @@ FERRAMENTAS = {
     'esboco_montavel': ('fazer um ESBOÇO montável: a mudança aplicada numa cópia do app (o src/ real não muda), Hoje × Proposta — a sua sessão faz, com o olho Traço', None,
                         'work/stella/robos/argus/motor/esboco.py (prepara) · na mesa: python3 tools/esbocos_mesa.py'),
     'olho_com_motor': ('um trabalho PESADO ou MECÂNICO num olho (mudar o app, o site, a nuvem; rodar algo longo) — a sua sessão reparte, cada parte com o motor que a escada der', None,
-                       'python3 tools/status.py pede-pc <PAPEL> "<a tarefa completa>" [haiku|sonnet|opus]  ·  pc <id>  ·  para-pc <id>  ·  nota-pc <id> certo|corrigido ["o quê"]  ·  notas'),
+                       'python3 tools/status.py pede-pc <PAPEL> "<a tarefa completa>" [haiku|sonnet|opus]  ·  pc <id>  ·  para-pc <id>'),
     'confere_parte': ('conferir a parte que um olho devolveu (OBRIGATÓRIO na sessão: o app/site pela porta, a resposta pela fonte e os números medidos; a escada aprende com o resultado)', None,
                       'python3 work/stella/cerebro/fonte/confere.py parte <pedido> <OLHO> <motor> <peso> --resposta "<o que o olho disse>" --fonte <arquivos que ele leu; a tela do aparelho dele: tela:<OLHO>>  ·  "subir" → a mesma parte no motor de cima e de novo com --compara "<a resposta de cima>" --modelo-cima <motor>'),
-    'status': ('quem faz o quê, a Fila e os recados; marcar antes de mexer (a sua sessão)', None, 'python3 tools/status.py ler|comeco|fim|fila|recado <SESSÃO> …'),
-    'bateria': ('o peso da conversa da sua sessão: diz quando recarregar e por quê', None, 'python3 work/stella/robos/argus/bateria.py'),
+    'status': ('quem faz o quê, a Fila e os recados; marcar antes de mexer (a sua sessão)', None, 'python3 tools/status.py ler|comeco|fim|fila <SESSÃO> …'),
+    'bateria': ('o peso da conversa da sua sessão: diz quando recarregar e por quê', None, 'python3 work/stella/central/cabeca/bateria.py'),
 }
 
 _ENSINO = [None, {}]   # (quando o arquivo mudou, o que ele diz)

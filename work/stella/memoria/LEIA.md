@@ -18,7 +18,7 @@ O que ainda NÃO está feito fica dito em cada linha. As seções de baixo descr
 | LIVROS | como se comportar | escola/intelecto/base |
 | PLANOS | o que o dono planeja: assunto, estado, e onde está a fala | memoria/planos (hoje copia as palavras: repete o histórico) |
 | FOLHA | o que ela ainda NÃO sabe: entra, a escola ensina e prova, e sai como ficha ou como livro | hoje em quatro lugares: a fila do estudo, as dúvidas do caderno, as vontades em aberto do diário, as fichas da dúvida |
-| FICHA PESSOAL DO ROBÔ | quem ele é | `casa.personalidade` |
+| FICHA PESSOAL DO ROBÔ | quem ele é | `personalidade.jeito` · `personalidade.para_falar` |
 | ATENDIMENTO | o que é só para cliente (Lulinet e Laulinet): as fichas de situação `para: cliente` | `assuntos` (de = colheita) |
 
 **Três marcas em tudo, que toda ficha e todo plano já têm:** o OFÍCIO (de qual robô é o trabalho; nos planos, `toca` = quem mais mexe) · PARA QUEM
@@ -561,7 +561,7 @@ Não inventou nada: toda a informação veio da mesa; as palavras de ligação s
 - **O plano maior, dito por ele e NÃO construído:** quem atende é a memória; o motor só traz a informação e ensina (o que falta vai à folha; aos 100 o professor ensina pela escola); com o PC desligado, o motor fala sozinho por crédito de API (gasto: só com a autorização dele) e isso alimenta a memória.
 - **A parte A, montada (5 mudanças, nenhuma função repetida):**
   1. A ficha do Argus ORGANIZADA: nenhuma palavra mudou, só o lugar (conferido linha a linha: 59 de antes, as 59 lá). "## Para falar" (quem ele é · o que ele faz · a personalidade: 701 letras) · "## Freios do motor" (a base, como fala, o que nunca faz, com os colegas) · o resto igual.
-  2. `casa.personalidade(nome, falar=True)`: o mesmo lugar de sempre entrega só a parte de falar. Sem `falar`, o motor recebe o mesmo conteúdo de antes.
+  2. `personalidade.para_falar(nome)`: o mesmo lugar de sempre entrega só a parte de falar. `personalidade.jeito(nome)`: o motor recebe o mesmo conteúdo de antes.
   3. `bibliotecaria.quem_responde(robo)`: ela leva essa parte à mesa em toda fala ('' = o robô não tem a parte: monta como antes — hoje os outros quatro).
   4. `maior.monta(…, quem=)`: a mesa ganha "QUEM FALA:" antes da conversa; o registro diz "com a ficha de quem fala".
   5. A aula 03 de montar (`03-quem-fala.json`): a 02 com DUAS frases trocadas — "Você é o robô" aponta para QUEM FALA; a regra 3 diz que quem ele é e o que faz só vêm de lá, e a fala em que outro se apresenta fica de fora. Voltar = tirar o arquivo.
@@ -727,7 +727,7 @@ pelas matérias da Stella → "não sei de qual ícone o senhor fala".
 **A cabeça e a bateria:**
 - A cabeça é UMA conversa que continua entre pedidos, a mesma para a Stella e o Argus (`vagas.continua`, `--resume`, desde 13/12). Em 20/12
   18:47–19:09 foram 16 vezes na mesma conversa. Ela só lembra do que PASSOU POR ELA: o que a memória, o Groq ou o Haiku responderam, ela não viu.
-- A bateria (`robos/argus/bateria.py`) decide só pelo gasto: os passos que faltam × o que custa nascer; a única guarda é "nunca no meio de um
+- A bateria (`central/cabeca/bateria.py`) decide só pelo gasto: os passos que faltam × o que custa nascer; a única guarda é "nunca no meio de um
   passo". 19:34: "os ~8 passos que faltam custam aqui 91k a mais; nascer custa 80k" → nasceu no meio do assunto do ícone. A conta não inclui
   o que o dono apontou: a ida perdida à cabeça e ele repetindo tudo.
 - A cabeça que nasce lê "a memória" (`instrucao.texto`: "VOCÊ NASCE LEVE… busque na memória SÓ o assunto dele": `indice.py`, `planos.py`) — os

@@ -7,7 +7,7 @@ Cada pedido é um documento de stellaPedidos: {para: o robô, acao, dados, de: q
 ele lê: nada aqui olha de tempo em tempo. Quem escreve é o robô do pedido, com o crachá dele."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import json, os, threading, urllib.error
-import cracha, firestore
+import cracha, valores
 
 FS = casa.firestore(casa.ESCRITORIO)
 ROBO = casa.ROBOS[0]   # a caixa de pedidos é uma só, a do Argus: é ele quem cuida do PC
@@ -27,7 +27,7 @@ def _de(doc): return doc.get('para') or ROBO
 
 def _muda(doc, campos, com_hora=False, se=None):
     """muda só estes campos do pedido, e o sinal acorda o app · com_hora = anota quando foi · se = só se ninguém mexeu nele desde esta versão"""
-    w = {'update': {'name': doc['_nome'], 'fields': firestore.campos(campos)}, 'updateMask': {'fieldPaths': list(campos)}}
+    w = {'update': {'name': doc['_nome'], 'fields': valores.campos(campos)}, 'updateMask': {'fieldPaths': list(campos)}}
     if com_hora: w['updateTransforms'] = [{'fieldPath': 'respondido', 'setToServerValue': 'REQUEST_TIME'}]
     if se: w['currentDocument'] = {'updateTime': se}
     escreve(w, _de(doc)); sinal(_de(doc))
@@ -42,7 +42,7 @@ def novos(robo, acoes):
     L = []
     for d in cracha.chama('POST', FS + ':runQuery', q, robo=robo):
         if 'document' not in d: continue
-        doc = d['document']; p = firestore.do_documento(doc)
+        doc = d['document']; p = valores.do_documento(doc)
         if p.get('acao') in acoes: L.append(dict(p, _nome=doc['name'], _id=doc['name'].rsplit('/', 1)[1], _versao=doc.get('updateTime')))
     return L
 

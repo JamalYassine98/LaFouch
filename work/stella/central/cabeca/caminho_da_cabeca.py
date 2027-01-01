@@ -11,7 +11,7 @@
 É a página "A CABEÇA" do circuito, e se lê como ela. Quem a faz andar é o plantão, no PC; na nuvem, conversa_na_nuvem e trabalho_na_nuvem."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import json, os, re, subprocess, threading, time
-import cotas, escada, instrucao, travas, vagas
+import aviso, cotas, escada, instrucao, travas, vagas
 import pedido_a_cabeca as pedido, registro_da_cabeca as registro, resposta_da_cabeca as resposta
 from pedido_a_cabeca import PASTA, SESSOES, agora
 
@@ -159,8 +159,8 @@ def _pensa(v, conta):
 def _ouve(proc, escreve):
     for l in proc.stdout:
         escreve.write(l); escreve.flush()
-        if re.search(r'"type":\s*"(assistant|result)"', l): casa.acorda()
-    casa.acorda()
+        if re.search(r'"type":\s*"(assistant|result)"', l): aviso.acorda()
+    aviso.acorda()
 
 
 # ── O QUE É PARA O SENHOR ────────────────────────────────────────────────────────────────────────
@@ -272,7 +272,7 @@ def para_tudo(de=()):
     with _UMA_POR_VEZ:
         L = [(v.p['id'], pedido.de_quem(p), pedido.o_que_pede(p)) for v in vagas.RODANDO.values() for p in v.espera()]; sai = [x for x in L if not de or x[1] in de]
         for pid in dict.fromkeys(x[0] for x in sai): para(pid)
-    casa.acorda(); return [x[1:] for x in sai], [x[1:] for x in L if x not in sai]
+    aviso.acorda(); return [x[1:] for x in sai], [x[1:] for x in L if x not in sai]
 
 
 def _o_pc_religou(raiz, p, r, sessoes):

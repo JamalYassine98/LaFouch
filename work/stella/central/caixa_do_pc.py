@@ -7,7 +7,7 @@
 PARADOS, e guardados: criar a voz de um robô (07/12) e o gesto (03/12). É a caixa OS PEDIDOS DA CAIXA da página "O PLANTÃO" do circuito."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import glob, json, os, shutil, subprocess, time
-import commit_a_parte, estuda, montagem, no_windows, pausa, saude
+import aviso, commit_a_parte, estuda, montagem, no_windows, pausa, saude
 from voz import banco_da_voz, motor_quente
 
 CONFERIR = os.path.join(os.path.expanduser('~'), '.argus', 'conferir')      # onde o commit a conferir é montado
@@ -31,7 +31,7 @@ def faz_os_pedidos(CX, atualiza, log=print):
         if qual in vistos: _vai(CX, arq, 'repetidos'); log('pedido %s → repetido' % os.path.basename(arq)); continue
         if qual: vistos.add(qual)
         log('pedido %s → %s' % (os.path.basename(arq), faz(CX, arq, atualiza)['estado']))
-        with casa.FEITO: casa.FEITO.notify_all()
+        with aviso.FEITO: aviso.FEITO.notify_all()
 
 
 def _o_estudo(CX, log):

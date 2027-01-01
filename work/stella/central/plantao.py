@@ -1,7 +1,7 @@
 """O PLANTÃO: o coração do PC. A cada aviso, uma volta: olha tudo, e dorme de novo. É um só: o segundo que abrir, sai.
 
     nasce → o código de hoje chega primeiro (atualiza) → só então o resto se abre, e a ponte liga
-    um aviso (casa.acorda: um pedido na caixa, envio ao main, um controle, a cabeça que disse algo, um estudo ou o Intelecto que acabou)
+    um aviso (aviso.acorda: um pedido na caixa, envio ao main, um controle, a cabeça que disse algo, um estudo ou o Intelecto que acabou)
     → houve envio ao main? o PC se atualiza · os pedidos da caixa (caixa_do_pc) · a cabeça trabalha (caminho_da_cabeca) · o Intelecto fica de pé
     → ◇ o que mudou? (ciclo) · o estudo da lista (ciclo) · a folha (estuda) → a ponte faz a volta dela → dorme, sem relógio
 
@@ -45,7 +45,7 @@ if __name__ == '__main__':       # O CÓDIGO DE HOJE CHEGA ANTES DE O RESTO SE A
     atualiza.RECOMECA[0] = lambda: os.execv(sys.executable, [sys.executable, os.path.abspath(__file__)])
     parte('a atualização', lambda: atualiza.atualiza(CX, pausa.pausado(), lambda: ''))
 
-import caixa_do_pc, caminho_da_cabeca, caminho_da_mensagem, ciclo, conversa_de_mesa, estuda, ponte_stella, vagas
+import aviso, caixa_do_pc, caminho_da_cabeca, caminho_da_mensagem, ciclo, conversa_de_mesa, estuda, ponte_stella, vagas
 from intelecto import de_pe
 from voz import motor_quente
 
@@ -94,11 +94,11 @@ def laco():
     """A CADA AVISO, UMA VOLTA; e dorme até o próximo"""
     parte('os estudos de antes', lambda: estuda.arruma(CX)); parte('a ponte', liga_a_ponte); visto, do_main = None, True
     while True:
-        casa.PLANTAO.clear()     # o que avisar daqui em diante acorda a próxima volta: nada se perde no meio desta
-        aviso = ponte_stella.AVISO['main']
-        if aviso != visto or (atualiza.ESPERA[0] and not quem_trabalha()): visto, do_main = aviso, True; parte('a atualização', se_atualiza)
+        aviso.PLANTAO.clear()     # o que avisar daqui em diante acorda a próxima volta: nada se perde no meio desta
+        novo = ponte_stella.AVISO['main']
+        if novo != visto or (atualiza.ESPERA[0] and not quem_trabalha()): visto, do_main = novo, True; parte('a atualização', se_atualiza)
         volta(do_main); do_main = False
-        casa.PLANTAO.wait()
+        aviso.PLANTAO.wait()
 
 
 if __name__ == '__main__': laco()

@@ -9,7 +9,7 @@ Cada um entra com o nome dele, e tem a fila dele. Quem usa: o corpo do Argus (ce
 tela é o Argus (motor/compara.py): o celular só junta as peças."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import calendar, json, os, re, time, urllib.error, urllib.parse, urllib.request
-import firestore
+import valores
 
 PROJETO, REGIAO = 'lafouch-teste', 'southamerica-east1'          # só o projeto de teste: a loja de verdade nunca tem salas
 FOTOS = PROJETO + '.firebasestorage.app'
@@ -133,14 +133,14 @@ class SalaNuvem:
     # a ordem, e a resposta dela
     def _id(self, n): return '%s-%04d' % (self.sessao, n)
 
-    def sala(self): return firestore.do_documento(self._pede('GET', self._doc()))
+    def sala(self): return valores.do_documento(self._pede('GET', self._doc()))
 
     def manda(self, n, ordem):
         """a ordem nasce com a hora do servidor: o celular as cumpre na ordem de chegada"""
-        self._pede('POST', self._doc().split('/documents/')[0] + '/documents:commit', {'writes': [{'update': {'name': self._doc('/ordens/' + self._id(n)).split('/v1/', 1)[1], 'fields': firestore.campos(dict(ordem, n=n))},
+        self._pede('POST', self._doc().split('/documents/')[0] + '/documents:commit', {'writes': [{'update': {'name': self._doc('/ordens/' + self._id(n)).split('/v1/', 1)[1], 'fields': valores.campos(dict(ordem, n=n))},
             'currentDocument': {'exists': False}, 'updateTransforms': [{'fieldPath': 'criada', 'setToServerValue': 'REQUEST_TIME'}]}]})
 
-    def resposta(self, n): r = self._pede('GET', self._doc('/respostas/' + self._id(n))); return firestore.do_documento(r) if r else None
+    def resposta(self, n): r = self._pede('GET', self._doc('/respostas/' + self._id(n))); return valores.do_documento(r) if r else None
 
     def baixa(self, caminho):
         """uma foto da sala → os bytes, ou None"""
@@ -151,7 +151,7 @@ class SalaNuvem:
     # as falas da mesa
     def fala(self, texto):
         for i, parte in enumerate(partes(texto)):
-            t = time.time() + i / 1000; self._pede('POST', self._doc('/mensagens'), {'fields': firestore.campos({'de': 'claude', 'sessao': self.sessao, 'texto': parte, 'em': time.strftime('%Y-%m-%dT%H:%M:%S', time.gmtime(t)) + '.%03dZ' % int(t % 1 * 1000)})})
+            t = time.time() + i / 1000; self._pede('POST', self._doc('/mensagens'), {'fields': valores.campos({'de': 'claude', 'sessao': self.sessao, 'texto': parte, 'em': time.strftime('%Y-%m-%dT%H:%M:%S', time.gmtime(t)) + '.%03dZ' % int(t % 1 * 1000)})})
 
     def mensagens(self):
         """todas, em ordem → [{de, sessao, texto, em}]. LÊ SÓ O QUE É NOVO: a primeira vez traz a conversa; as outras, só o que veio depois da última, menos a
@@ -160,9 +160,9 @@ class SalaNuvem:
         if self._falas:
             try: desde = calendar.timegm(time.strptime(max(m.get('em', '') for m in self._falas.values())[:19], '%Y-%m-%dT%H:%M:%S')) - self.FOLGA
             except ValueError: desde = None
-            if desde is not None: D = self._pergunta('mensagens', {'fieldFilter': {'field': {'fieldPath': 'em'}, 'op': 'GREATER_THAN', 'value': firestore.para(time.strftime('%Y-%m-%dT%H:%M:%S', time.gmtime(desde)))}}, orderBy=[{'field': {'fieldPath': 'em'}}])
+            if desde is not None: D = self._pergunta('mensagens', {'fieldFilter': {'field': {'fieldPath': 'em'}, 'op': 'GREATER_THAN', 'value': valores.para_a_nuvem(time.strftime('%Y-%m-%dT%H:%M:%S', time.gmtime(desde)))}}, orderBy=[{'field': {'fieldPath': 'em'}}])
         if D is None: D = (self._pede('GET', self._doc('/mensagens?pageSize=300&orderBy=em')) or {}).get('documents', []); self._falas = {}
-        for d in D: self._falas[d['name']] = firestore.do_documento(d)
+        for d in D: self._falas[d['name']] = valores.do_documento(d)
         return sorted(self._falas.values(), key=lambda m: m.get('em', ''))
 
 

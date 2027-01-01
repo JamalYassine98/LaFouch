@@ -10,7 +10,7 @@ Tudo corre numa linha ao lado: a conversa e o plantão nunca esperam por isto, e
 "O PLANTÃO" do circuito."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import datetime, glob, json, os, subprocess, threading, time, urllib.request
-import cotas, estudo
+import aviso, cotas, estudo
 from fonte import caminhos
 
 AULAS_PARA_ESTUDAR = 30                 # quantas aulas da conversa (o veredito do dono, a dúvida respondida) ela junta para o Intelecto estudar
@@ -175,7 +175,7 @@ def _marca_do_tempo_livre(agora):
 
 def _o_tempo_e_dela(agora):
     """O TEMPO É DELA: acabou um estudo, ou virou o dia → ela escolhe o que fazer, faz, e escreve no caderno (livre.vive)"""
-    import livre; r = livre.vive(log=lambda t: print(t, flush=True)); casa.acorda(); return r      # (os outros motivos esperaram por ela: o plantão olha de novo)
+    import livre; r = livre.vive(log=lambda t: print(t, flush=True)); aviso.acorda(); return r      # (os outros motivos esperaram por ela: o plantão olha de novo)
 
 
 def _pede(comeco, script, args, porque, diz, materia='intelecto'):

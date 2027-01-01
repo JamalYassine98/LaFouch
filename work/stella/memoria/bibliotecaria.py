@@ -28,6 +28,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # SOBRA CONHECIDA (não mexida em 19/12): a RÉGUA DA DÚVIDA (regua.json), do tempo em que este leitor escolhia a ficha sozinho — ninguém a usa
 # na conversa, mas ligado() ainda a exige e a escola ainda a mede (treina.duvida); sai num passo próprio, com a escola.
 import os, re, json, glob, zlib, random, functools, importlib.util
+import personalidade
 from intelecto.porta import lingua   # a língua da frase: do Intelecto (a porta de ler), um lugar só
 
 
@@ -692,13 +693,13 @@ def _plano_do_assunto(assunto):
 
 def quem_responde(robo, aula=None):
     """QUEM VAI RESPONDER (dono 19/12: "a bibliotecária pega essas fichas, o intelecto sabe qual a ficha do robô, e monta as palavras de acordo
-    com o que a ficha diz"): a parte de FALAR da ficha do robô — as regras dele, poucas linhas (casa.personalidade, um lugar só) —, levada à
+    com o que a ficha diz"): a parte de FALAR da ficha do robô — as regras dele, poucas linhas (personalidade.para_falar) —, levada à
     mesa do Intelecto maior em TODA fala, com o nome dele na frente — COMPLETA (dono 19/12: "a bibliotecária traz a ficha completinha. Ela
     é instantânea"): ela não lê nem escolhe; quem pega só o que precisa, e diz o que fazer, é o Intelecto. As ferramentas não são
     escritas na ficha: vêm da Fonte, as de cada um, cada uma na sua linha (ferramentas.lista — o lugar delas). As palavras continuam vindo da memória. Com uma aula aberta,
     a Elia leva o CUIDADO dela, que é só para ela ler.
     → o texto, ou '' (o robô ainda não tem essa parte na ficha: a montagem segue como antes)."""
-    t = casa.personalidade(robo, falar=True) if robo else ''
+    t = personalidade.para_falar(robo) if robo else ''
     if not t: return ''
     from fonte import ferramentas
     return '%s\n%s%s\n\n### Quais ferramentas pode usar (cada linha: "o nome" = o que ela faz)\n%s' % (

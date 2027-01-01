@@ -1,7 +1,7 @@
 # PROVA · Fila 123 Teste ao vivo: a conversa da sessão com a sala, contra um APARELHO DE MENTIRA (sem nuvem, sem celular).
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'setor_app'))
 import ao_vivo as A
-import firestore
+import valores
 
 
 class SalaMemoria:
@@ -42,7 +42,7 @@ class Parada(SalaMemoria):
 r = A.roda(Parada('123456', aparelho), [{'faz': 'foto'}, {'faz': 'foto'}], espera=3, log=cal)
 def_('"Parar o teste" do dono para a sessão no passo', r.get('parada') == 1)
 def_('o projeto é só o de teste', A.PROJETO == 'lafouch-teste')
-def_('a conversão do Firestore vai e volta', firestore.de(firestore.para({'a': [1, 'x', True, None], 'b': 2.5})) == {'a': [1, 'x', True, None], 'b': 2.5})
+def_('a conversão do Firestore vai e volta', valores.da_nuvem(valores.para_a_nuvem({'a': [1, 'x', True, None], 'b': 2.5})) == {'a': [1, 'x', True, None], 'b': 2.5})
 # a faxina da mesa (COFRE f128) passa ordens sem resposta para a sala nova com o mesmo nome: a sessão continua DEPOIS delas
 _s = A.SalaNuvem('123456', sessao='OBRA'); _vistos = []
 def _pede(m, u, c=None, auth=True):

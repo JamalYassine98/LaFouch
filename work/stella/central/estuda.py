@@ -14,7 +14,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # com a placa livre (o dono jogando/vendo vídeo = placa ocupada → espera); enquanto roda, o plantão nunca espera por ele (a voz e a
 # conversa seguem) e ele roda com prioridade baixa no Windows. a conversa (a ferramenta parar_estudos, que o Intelecto determina) / acao 'para_estudos' = para na hora.
 import os, json, time, glob, shutil, subprocess, re, threading
-import commit_a_parte, no_windows, saude
+import aviso, commit_a_parte, no_windows, saude
 
 ESTADOS_FIM = ('pronto', 'erro', 'parado')
 COPIAS = os.path.join(os.path.expanduser('~'), '.stella', 'estudos')
@@ -141,7 +141,7 @@ def comeca(CX, arq, python, raiz=None, pasta=COPIAS):
     if win: env['WSLENV'] = ':'.join(x for x in (os.environ.get('WSLENV', ''), 'ESTUDO_ID', 'ESTUDO_DADOS/p', 'PYTHONUNBUFFERED', 'PYTHONIOENCODING') + tuple(esp) if x)
     log = open(_arq(CX, pid, '.log'), 'w', encoding='utf-8')
     log.write('# estudo %s · %s · commit %s · %s\n' % (pid, script, c[:12], _agora())); log.flush()
-    pr = casa.acorda_quando_sair(subprocess.Popen([python, cam(alvo)] + args, cwd=os.path.dirname(alvo), env=env, stdout=log, stderr=subprocess.STDOUT))   # acabou: o plantão fecha o estudo já
+    pr = aviso.acorda_quando_sair(subprocess.Popen([python, cam(alvo)] + args, cwd=os.path.dirname(alvo), env=env, stdout=log, stderr=subprocess.STDOUT))   # acabou: o plantão fecha o estudo já
     pl = placa()
     info.update({'estado': 'rodando', 'commit': c, 'comeco': _agora(), '_t': time.time(), 'python': python, 'args': args, 'dados_de': dados_de,
                  'placa': pl and {'nome': pl[0], 'memoria_usada_mib': pl[2], 'memoria_total_mib': pl[3]}})
@@ -191,14 +191,14 @@ def para(CX, motivo='o dono mandou parar', volta=False):
 def pede_parar(CX, por='dono'):
     """o pedido de parar na caixa (a conversa e a ponte usam isto; o plantão acorda e atende já)."""
     pid = 'para-estudos-%d' % int(time.time() * 1000); os.makedirs(os.path.join(CX, 'pedidos'), exist_ok=True)
-    json.dump({'id': pid, 'acao': 'para_estudos', 'por': por}, open(os.path.join(CX, 'pedidos', pid + '.json'), 'w', encoding='utf-8')); casa.acorda()
+    json.dump({'id': pid, 'acao': 'para_estudos', 'por': por}, open(os.path.join(CX, 'pedidos', pid + '.json'), 'w', encoding='utf-8')); aviso.acorda()
     return pid
 
 
 def pede(CX, dados, pid=None):
     """o pedido de estudo na caixa (a ponte usa isto para os pedidos da nuvem). Devolve o id."""
     pid = pid or 'estudo-%d' % int(time.time() * 1000); os.makedirs(os.path.join(CX, 'pedidos'), exist_ok=True)
-    json.dump({'id': pid, 'acao': 'estuda', 'dados': dados}, open(os.path.join(CX, 'pedidos', pid + '.json'), 'w', encoding='utf-8'), ensure_ascii=False); casa.acorda()
+    json.dump({'id': pid, 'acao': 'estuda', 'dados': dados}, open(os.path.join(CX, 'pedidos', pid + '.json'), 'w', encoding='utf-8'), ensure_ascii=False); aviso.acorda()
     return pid
 
 
@@ -283,7 +283,7 @@ def folha(CX, estado=None, por=None, **mais):
         try: return json.load(open(arq, encoding='utf-8'))
         except (OSError, ValueError): return {'estado': 'parado'}
     c = dict(mais, estado=estado, por=por, em=_agora()); saude.grava(arq, c)
-    casa.acorda(); return c   # quem estuda é o plantão, que dorme até um aviso: sem este, o estudo ligado pela conversa esperava outra coisa acordá-lo (21/12 23:26: "ela ta estudando?")
+    aviso.acorda(); return c   # quem estuda é o plantão, que dorme até um aviso: sem este, o estudo ligado pela conversa esperava outra coisa acordá-lo (21/12 23:26: "ela ta estudando?")
 
 
 # ── ESTUDA A FOLHA ─────────────────────────────────────────────────────────────────────────
@@ -294,7 +294,7 @@ _PROFESSOR = {'proc': None}      # o professor que ESTE plantão ligou
 def _liga_o_professor(CX):
     """o professor é um programa AO LADO (escola/professor.py): a prova da escola troca a memória pela de ensaio enquanto dura, e dentro do plantão a
     conversa leria o ensaio"""
-    return casa.acorda_quando_sair(subprocess.Popen([sys.executable, casa.escola('professor.py')], stdout=open(os.path.join(CX, 'estudo-da-folha.log'), 'a', encoding='utf-8'), stderr=subprocess.STDOUT))
+    return aviso.acorda_quando_sair(subprocess.Popen([sys.executable, casa.escola('professor.py')], stdout=open(os.path.join(CX, 'estudo-da-folha.log'), 'a', encoding='utf-8'), stderr=subprocess.STDOUT))
 
 
 def _ainda_vive(pid):

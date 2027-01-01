@@ -7,7 +7,7 @@
 É a página "A CENTRAL STELLA" do circuito. Se o PC está ligado, quem diz é a presença ao vivo (ponte_stella), e não a hora destas escritas."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import glob, json, os, threading, time
-import cracha, dono, firestore, pausa, pedido_do_app, saude
+import aviso, cracha, dono, pausa, pedido_do_app, saude, valores
 from voz import banco_da_voz
 
 ORDENS = ('pausar', 'retomar', 'religar', 'sala_entra', 'controle')
@@ -36,7 +36,7 @@ def _escrita(faz):
     def valor(v):
         if isinstance(v, dict) and '_hora' in v: return {'timestampValue': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(v['_hora']))}
         if isinstance(v, dict): return {'mapValue': {'fields': {k: valor(x) for k, x in v.items()}}}
-        return firestore.para(v)
+        return valores.para_a_nuvem(v)
     return {'update': {'name': pedido_do_app.FS.split('/v1/', 1)[1] + '/stellaMaquinas/pc', 'fields': {k: valor(v) for k, v in faz.items()}}, 'updateTransforms': [{'fieldPath': 'vivo', 'setToServerValue': 'REQUEST_TIME'}]}
 
 
@@ -92,7 +92,7 @@ def faz(CX, pedido, log=print):
     """A CAIXA DE PEDIDOS: a ordem do app é feita, a resposta volta ao pedido, e o plantão acorda"""
     try: pedido_do_app.responde(pedido, _faz(CX, pedido))
     except Exception as e: pedido_do_app.falhou(pedido, e, log); log('a ordem da Central falhou: %s' % e)
-    finally: casa.acorda(); pedido_do_app.terminou(CX, pedido)
+    finally: aviso.acorda(); pedido_do_app.terminou(CX, pedido)
 
 
 def _faz(CX, pedido):

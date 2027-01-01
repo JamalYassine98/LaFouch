@@ -7,7 +7,7 @@ Cada assunto tem um nome, e é dito uma vez só: muda-se aqui. O que ela roda se
 lado dela, da página "A CABEÇA" do circuito."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import time
-import registro_da_cabeca as registro, travas, vagas
+import personalidade, registro_da_cabeca as registro, travas, vagas
 from pedido_a_cabeca import STELLA, de_quem, o_que_pede
 from resposta_da_cabeca import ramo
 
@@ -178,7 +178,7 @@ def dos_pedidos(P):
     """cada pedido, com o que só ele precisa: a cabeça é uma só, e responde como quem a chamou (à Stella e à Elia, vai a ficha delas)"""
     def um(p):
         if p['papel'] == 'ARGUS': return DO_ARGUS % (p['id'], p['tarefa'])
-        ficha = casa.personalidade(p['papel'].lower())
+        ficha = personalidade.jeito(p['papel'].lower())
         if p['papel'] == STELLA: return DA_STELLA % (p['id'], ficha or '(a ficha não foi achada: identidade/PERSONALIDADE-STELLA.md)', p['tarefa'])
         return DA_ELIA % (p['id'], ficha, p['tarefa'])
     return '\n\n'.join(um(p) for p in P)

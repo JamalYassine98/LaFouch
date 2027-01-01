@@ -9,7 +9,7 @@
 É a página "O CAMINHO DA MENSAGEM" do circuito, e se lê como ela. Quem chama é a ponte, no PC (ponte_stella), ou a máquina da nuvem (conversa_na_nuvem): o mesmo caminho."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import datetime, os, re, threading, urllib.parse, urllib.request
-import aprende, balao, bibliotecaria, caminho_da_cabeca, conversa_de_mesa, conversas_em_espera, cracha, dono, escada, intelecto, pedido_a_cabeca, pedido_do_app, resposta_da_cabeca, saida
+import aprende, balao, bibliotecaria, caminho_da_cabeca, conversa_de_mesa, conversas_em_espera, cracha, dono, escada, intelecto, pedido_a_cabeca, pedido_do_app, personalidade, resposta_da_cabeca, saida
 import caminho_da_fala as caminho
 from fonte import biblia
 from voz import banco_da_voz
@@ -121,7 +121,7 @@ def o_atendimento(M):
 
 def a_conversa_espera(M):
     """A CONVERSA ESPERA: fica guardada, o balão avisa, e ela é pensada de novo quando um motor voltar"""
-    conversas_em_espera.espera_um_motor(M.CX, M.doc); M.balao.passo(casa.sem_motor(M.fala.q)); M.log('conversa → esperando um motor: %s' % M.doc.get('_id'))
+    conversas_em_espera.espera_um_motor(M.CX, M.doc); M.balao.passo(personalidade.sem_motor(M.fala.q)); M.log('conversa → esperando um motor: %s' % M.doc.get('_id'))
 
 
 def sobe_a_cabeca(M):

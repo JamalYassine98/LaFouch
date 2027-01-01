@@ -20,7 +20,7 @@ ACAB = {'silencio_comeco_ms': (0, 60), 'silencio_fim_ms': (30, 250), 'pico': (0.
 # as vozes de referência ficam em verdade/vozes; a de cada robô (e a origem dela) na pasta voz/ dele
 VOZES = {f[:-4]: os.path.join(AQUI, 'vozes', f) for f in sorted(os.listdir(os.path.join(AQUI, 'vozes'))) if f.endswith('.wav')}
 import casa
-for _r in casa.robos():
+for _r in casa.ROBOS:
     if os.path.isdir(casa.robo_voz(_r)): VOZES.update({f[:-4]: casa.robo_voz(_r, f) for f in sorted(os.listdir(casa.robo_voz(_r))) if f.endswith('.wav')})
 SEMELHANCA_MIN = 0.85                                                # por frase, como a Mochi (resemblyzer)
 _ENC = {}

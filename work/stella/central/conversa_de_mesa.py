@@ -8,7 +8,7 @@
 É a página "A CONVERSA DE MESA" do circuito. Uma Mesa nasce com cada fala e vive até a resposta sair."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import concurrent.futures, threading
-import aprende, intelecto, vigia
+import aprende, aviso, intelecto, vigia
 import caminho_da_fala as caminho
 
 ABERTAS = []                 # as falas que estão sendo atendidas agora
@@ -74,7 +74,7 @@ class Mesa:
         with _TRAVA:
             if self in ABERTAS: ABERTAS.remove(self)
             vazia = not ABERTAS
-        if vazia: casa.acorda()
+        if vazia: aviso.acorda()
 
 
 def tambem(F, q, vale=lambda: True):

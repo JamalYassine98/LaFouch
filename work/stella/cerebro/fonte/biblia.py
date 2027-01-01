@@ -15,6 +15,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #                certo, o que não está no texto não sai · baloes(fala) → os balões do app: o texto, o cartão do versículo, a pergunta que continua no ar
 # Na mão:  python3 work/stella/cerebro/fonte/biblia.py "<um endereço, um pedaço lembrado ou um assunto>"
 import re, glob, json, math, os, random, time, functools, collections, unicodedata
+import personalidade
 from intelecto import lista, lingua   # as palavras de uma frase e a língua dela: a porta de ler, uma só
 
 TRECHO = 12   # quantos versículos cabem numa marca (as aulas têm de 5 a 12)
@@ -779,7 +780,7 @@ def _quem_escreveu(c):
 
 def _oracao(c):
     """ELE PEDE, OU ACEITA, UMA ORAÇÃO: as que ela já tem na ficha dão o jeito"""
-    O = casa.da_ficha('elia', 'Orações'); O = [x for x in O if lingua(x) == c.lg] or O; return Mesa(ORAR, random.sample(O, min(3, len(O))), [], False)
+    O = personalidade.falas('elia', 'Orações'); O = [x for x in O if lingua(x) == c.lg] or O; return Mesa(ORAR, random.sample(O, min(3, len(O))), [], False)
 
 
 # AS FERRAMENTAS DELA → (o que cada uma faz: a linha que o Intelecto lê · a função). O nome é o da ficha da memória que fala da mesma coisa. Quem escolhe é ele, na leitura (dono 26/12 00:37: a Elia

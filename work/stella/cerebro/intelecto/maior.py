@@ -5,7 +5,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # ligado na porta USA esse e não o desliga; quem não acha liga um e, ao sair, desliga o que ligou (a aula sozinha, como sempre foi).
 # (Até 16/12 isto era o _gerador_ligado da escola, escola/treina.py: ligava e desligava um servidor a cada aula.)
 import os, re, json, time, glob, base64, functools, contextlib, subprocess, threading, urllib.request, urllib.error
-import no_windows
+import aviso, no_windows
 from .porta import lingua
 
 VISAO = 'mmproj-gemma-4-E4B-it-Q8_0.gguf'   # A VISÃO DELE (dono 29/12 11:41: "olhos pro Argus; o que a Stella usa, visão é mais apropriado" · 08:05: "o próximo upgrade dela: olhos para ver o navegador" · 08:09: "pq não pode ser o mesmo intelecto mas com olhos?"): o arquivo de visão do MESMO modelo, na pasta dele (baixado com o "Aprovado" do dono; medido no PC: descreveu certo a página, +~1 GB de placa) — quem liga o da conversa o leva junto (liga), e quem olha é ele (olha)
@@ -139,7 +139,7 @@ def liga(porta=PORTA, camadas=INTEIRO, visao=False):
     saida = open(os.path.join(pasta, 'llama-server.log' if porta == PORTA else 'llama-server-%d.log' % porta), 'w', encoding='utf-8')   # cada porta com o seu registro: a segunda cadeira não apaga o da conversa
     # a visão (o arquivo dela) só vai com quem a pede (`visao`); o da conversa ainda não os leva: falta medir se, com ela, o servidor continua a dar o contexto inteiro às vagas
     V = ['--mmproj', win(os.path.join(pasta, VISAO))] if visao and os.path.isfile(os.path.join(pasta, VISAO)) else []
-    return casa.acorda_quando_sair(subprocess.Popen([exe, '-m', win(os.path.join(pasta, GERADOR[1]))] + V + ['-ngl', str(camadas), '-c', '24576', '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off'], stdout=saida, stderr=subprocess.STDOUT)), saida   # caiu: o plantão acorda e o põe de pé
+    return aviso.acorda_quando_sair(subprocess.Popen([exe, '-m', win(os.path.join(pasta, GERADOR[1]))] + V + ['-ngl', str(camadas), '-c', '24576', '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off'], stdout=saida, stderr=subprocess.STDOUT)), saida   # caiu: o plantão acorda e o põe de pé
 
 
 def desliga(porta=PORTA):

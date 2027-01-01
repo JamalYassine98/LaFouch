@@ -12,7 +12,7 @@ mesma ordem, e cada pergunta é um `if` de `atende`.
 Quem chama é o caminho da mensagem (caminho_da_mensagem.o_atendimento), com a fala que chegou do app. No PC e na nuvem é o mesmo."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import copy, io, re, threading, time
-import guarda, aprende, conversa, bibliotecaria, intelecto, livre, escada, ciclo, pedido_a_cabeca, pede_stella
+import guarda, aprende, conversa, bibliotecaria, intelecto, livre, escada, ciclo, pedido_a_cabeca, pede_stella, personalidade
 from fonte import ferramentas, biblia
 
 ARGUS = casa.ROBOS[0]                    # as mãos e os olhos são dele: um corpo só, qualquer que seja o robô que responde
@@ -299,7 +299,7 @@ def a_resposta_sai(F):
         if certo != r['texto']: r.pop('lingua', None)                   # a fala mudou: a língua que o motor disse não é a dela
         r['texto'] = certo
     if r.get('texto'): F.disse = r['texto']
-    elif not r.get('chama'): F.disse = casa.sem_motor(F.q); F.espera_motor = F.do_dono
+    elif not r.get('chama'): F.disse = personalidade.sem_motor(F.q); F.espera_motor = F.do_dono
 
 
 def no_registro(q, t):

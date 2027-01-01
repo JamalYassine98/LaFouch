@@ -327,7 +327,7 @@ if S:
     r4 = PS.conversa(CX8, {'_id': 'conv-semmotor', 'de': 'dono', 'dados': {'texto': 'oi', 'lugar': 'sala'}}, 'argus', pensa=lambda m, h: (_ for _ in ()).throw(ValueError('Groq fora')))
     _pd = json.load(open(os.path.join(CX8, PS.PENDENTES), encoding='utf-8'))
     caso('21 a Stella fora do ar: a conversa ESPERA um motor (a ficha única, 14/12) — fica "recebido" com a mensagem guardada para pensar de novo',
-         r4 is None and any(c.get('motor') and c['doc'].get('_id') == 'conv-semmotor' and c['doc']['dados']['texto'] == 'oi' for c in _pd) and PS.casa.sem_motor('argus') == 'Vou confirmar e já respondo, senhor.')
+         r4 is None and any(c.get('motor') and c['doc'].get('_id') == 'conv-semmotor' and c['doc']['dados']['texto'] == 'oi' for c in _pd) and PS.personalidade.sem_motor('argus') == 'Vou confirmar e já respondo, senhor.')
     try: PS.conversa(CX8, {'de': 'dono', 'dados': {'texto': '  '}}, 'argus', pensa=ST); vazio = False
     except ValueError: vazio = True
     caso('21 conversa sem texto é recusada', vazio)

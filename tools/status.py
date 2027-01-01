@@ -110,12 +110,10 @@ def pedido(pid):
 
 
 def bateria(s):
-    """A BATERIA: a cada começo e a cada fim, quanto pesa esta conversa (robos/argus/bateria.py) fica com ela → o conselho, se é hora de recarregar"""
+    """A BATERIA: a cada começo e a cada fim, quanto pesa esta conversa (central/cabeca/bateria.py) → o conselho, se é hora de recarregar"""
     try:
-        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'work', 'stella', 'robos', 'argus')); import bateria as B
-        registro = B.conversa(); m = B.agora(registro) if registro else B.sem_medida(max([u.get('t', 0) for u in s.get('ultimas') or []] + [0]))
-        if m: s['bateria'] = dict(m, em=time.time())
-        return B.linha(m) + ' — work/esbocos/BATERIA.md' if m and m.get('recarregar') else ''
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'work', 'stella', 'central', 'cabeca')); import bateria as B
+        m = B.do_claudinho(B.registro(), ultimo=max((u.get('t', 0) for u in s['ultimas']), default=0)); return B.conta(m) if m and m['motivo'] else ''
     except Exception: return ''
 
 

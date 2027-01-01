@@ -8,6 +8,7 @@
 São as caixas A VAGA DE QUEM RESPONDE, a pergunta "já está aberta?" e A BATERIA DECIDE da página "A CABEÇA" do circuito."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import glob, json, os, shutil, time
+import bateria
 from pedido_a_cabeca import SESSOES, agora, de_quem, git, veio_da_conversa
 
 QUANTAS = 6                     # as vagas de cada um
@@ -105,14 +106,13 @@ def conversa_de_antes(sessoes, lugar):
 
 def continua(sessoes, lugar):
     """A BATERIA DECIDE → (o id da conversa de antes, para seguir nela; ou None: nasce outra, e lê a memória, e o porquê). Nasce quando não há
-    conversa de antes, quando ela não está nesta máquina, ou quando seguir custa mais que recarregar (robos/argus/bateria.py)"""
+    conversa de antes, quando ela não está nesta máquina, ou quando seguir custa mais que recarregar (bateria.py)"""
     antes = conversa_de_antes(sessoes, lugar)
     if not antes or not antes.get('id'): return None, 'primeira vez'
     arq = next(iter(glob.glob(os.path.join(os.path.expanduser('~/.claude/projects'), '*', antes['id'] + '.jsonl'))), None)   # o que o Claude Code guarda dela
     if not arq: return None, 'a conversa de antes não está nesta máquina'
-    sys.path.insert(0, casa.robo('argus')); import bateria
-    m = bateria.mede(bateria.passos(arq), None, parada=bateria.pausa(arq), faltam=bateria.por_fala(arq))
-    if m and m['recarregar']: return None, 'a bateria mandou recarregar: ' + m['motivo']
+    m = bateria.da_cabeca(arq)
+    if m and m['motivo']: return None, 'a bateria mandou recarregar: ' + m['motivo']
     return antes['id'], 'continua (%d vezes nesta conversa)' % int(antes.get('vezes') or 1)
 
 

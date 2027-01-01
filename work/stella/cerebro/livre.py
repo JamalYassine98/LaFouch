@@ -12,6 +12,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # O PEDIDO E A PERGUNTA CHEGAM AO SENHOR (dono 25/12 04:15: "ela poderia simplesmente me pedir no chat não?" · 04:22 "Sim"): a página deles leva o recado, que vai ao
 # chat (chama); quando ele responde, ela lê e anota (ouviu). O caderno só cresce: o que muda numa página depois de escrita — chamou, leu, resposta — é outra linha, {marca: o em dela, …}.
 import collections, glob, itertools, json, os, re, threading, time
+import personalidade
 
 
 def _arq(CX): return os.path.join(CX, 'caderno.jsonl')
@@ -290,7 +291,7 @@ def guarda(frase, explicou, CX=None, log=print, I=None):
     """o que ela aprendeu com quem pensa mais fundo fica no diário: o que lhe explicaram, como foi explicado, e o que ficou para ela, escrito por ela. Da próxima vez, lembra (aprendido)"""
     if I is None: import intelecto as I
     CX = CX or casa.pc_central(); P = paginas(CX); t = time.time()
-    c = I.caderno(casa.personalidade(casa.STELLA, falar=True), 'escrever: não sabia, pedi ajuda, e aprendi isto', 'O SENHOR DISSE: %s\nO QUE ME EXPLICARAM: %s' % (frase, explicou[:3000]))
+    c = I.caderno(personalidade.para_falar(casa.STELLA), 'escrever: não sabia, pedi ajuda, e aprendi isto', 'O SENHOR DISSE: %s\nO QUE ME EXPLICARAM: %s' % (frase, explicou[:3000]))
     _escreve(CX, {'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'motivo': P[-1].get('motivo') if P else None, 'escolha': 'escrever', 'quero': 'guardar o que aprendi', 'porque': 'eu não sabia, e pedi ajuda', 'sobre': 'aprendi: ' + frase[:120], 'explicaram': ' '.join(explicou.split())[:900], 'lapis': c.get('lapis'), 'tinta': c.get('tinta'), 's': round(time.time() - t, 1)})
     log('ela guardou o que aprendeu: "%s"' % c.get('tinta'))
 
@@ -343,7 +344,7 @@ def ouviu(CX=None, log=print, I=None):
                 if r in ('outra coisa', p.get('resposta')): r = None   # o mesmo "ainda não" outra vez já está no caderno
                 if r: break
             if r:
-                t = time.time(); c = I.caderno(casa.personalidade(casa.STELLA, falar=True), 'anotar o que o senhor respondeu', 'O QUE VOCÊ %s NO CHAT: %s\n\nA CONVERSA:\n%s\n\nO QUE ELE RESPONDEU: %s' % (
+                t = time.time(); c = I.caderno(personalidade.para_falar(casa.STELLA), 'anotar o que o senhor respondeu', 'O QUE VOCÊ %s NO CHAT: %s\n\nA CONVERSA:\n%s\n\nO QUE ELE RESPONDEU: %s' % (
                     'PEDIU' if p['escolha'] == 'pedir' else 'PERGUNTOU', p['recado'], '\n'.join('%s: %s' % x for x in fio + [('dono', fala)]), fala if r == 'respondeu' else r))
                 _escreve(CX, {'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'motivo': paginas(CX)[-1].get('motivo'), 'escolha': 'anotar', 'sobre': 'resposta: ' + p['em'], 'lapis': c.get('lapis'), 'tinta': c.get('tinta'), 's': round(time.time() - t, 1)}, log)
                 log('o senhor respondeu ao que ela %s: %s — ela anotou: "%s"' % ('pediu' if p['escolha'] == 'pedir' else 'perguntou', r, c.get('tinta')))
@@ -418,7 +419,7 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
     import bibliotecaria; D = bibliotecaria.foi_dito('', frase, robo=r) + (aprendido(frase, CX) if ela else []); V = '\n'.join(map(poe, [x for x in (bibliotecaria.apontada(frase),) if x] + D + (vivi(CX) if ela else []))); veio_ = {}; busca = lambda q: [veio_.get(x) or veio_.setdefault(x, poe(x)) for x in _busca(q, ela, r) if x not in D]; quis = None   # o que ela for buscar também ganha número · D = O QUE A FALA DELE PEDE DO HISTÓRICO CHEGA ANTES DE ELA PENSAR (28/12 19:09: chegava depois do 1º tempo, ela já tinha pensado "não tenho isso", e respondia as duas coisas)
     try: import estuda; N = {} if ajuda or not ela or estuda.folha(CX).get('estado') == 'estudando' else _novas()   # a fila já rodando: quem estuda é ela, e não há o que abrir
     except Exception as x: N = {}; log('as aulas novas (segue sem elas): %s' % str(x)[:120])
-    _ABRE.clear(); ficha, T, usou, fez, veio = '\n\n'.join(x for x in (casa.personalidade(r, falar=True), 'OS MEUS COLEGAS (os outros da casa e o que cada um faz):\n' + '\n'.join('- %s: %s' % (casa.o_a(c), o) for c, o in casa.colegas(r).items()), bibliotecaria.da_pessoa(r, frase)) if x), ferramentas.de_quem(r, aula), [(usei, ajuda[:3000])] if ajuda else [], {}, {}   # ajuda = o que lhe explicaram (aprendeu): já sabe, e agora só conta
+    _ABRE.clear(); ficha, T, usou, fez, veio = '\n\n'.join(x for x in (personalidade.para_falar(r), 'OS MEUS COLEGAS (os outros da casa e o que cada um faz):\n' + '\n'.join('- %s: %s' % (casa.o_a(c), o) for c, o in personalidade.colegas(r).items()), bibliotecaria.da_pessoa(r, frase)) if x), ferramentas.de_quem(r, aula), [(usei, ajuda[:3000])] if ajuda else [], {}, {}   # ajuda = o que lhe explicaram (aprendeu): já sabe, e agora só conta
     ainda = '\n'.join('"%s" (guardei para quando o senhor falasse comigo, e ele falou agora)' % p['tinta'] for p in (esperam(paginas(CX)) if ela else ()))   # o que esperava por ele chega com a fala dele
     def tem_isso(qs):
         """SABER OU IMAGINAR (dono 29/12 05:03–05:20), entre o pensar e o escolher: o Intelecto LÊ se o que ela pensou saber está escrito no que ela tem — quem ela é, o que ELE e os outros disseram, o que lembrou, aprendeu ou viveu.
@@ -483,7 +484,7 @@ def vive(CX=None, log=print, I=None, conversa=None):
 def _vive(CX, log, I, conversa, t0):   # t0 = a hora da última fala dele quando ela ficou livre
     P = paginas(CX); antes = P[-1].get('motivo') if P else None; m = antes if conversa else aconteceu(CX)
     if not m and not conversa: return None
-    ficha = casa.personalidade(casa.STELLA, falar=True)
+    ficha = personalidade.para_falar(casa.STELLA)
     if antes == m and not conversa: return None                       # o PC só religou: nada mudou no mundo dela
     if I is None: import intelecto as I; from intelecto import maior
     else: maior = I
