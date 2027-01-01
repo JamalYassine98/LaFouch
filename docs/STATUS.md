@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a conferidora tranca o que já tem o selo | work/stella/robos/argus/setor_codigo/conferidora.py |
 
 ## Fila
 
