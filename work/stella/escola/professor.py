@@ -43,7 +43,7 @@ def _material(v):
 
 
 def _conta(r):
-    """o estudo contado em palavras: o que ela responde quando o dono pergunta como foi (ferramentas._andamento)"""
+    """o estudo contado em palavras: o que ela responde quando o dono pergunta como foi (fonte/agora.andamento)"""
     E = r.get('escola') or {}; T = []
     for a in E.get('aulas') or []:
         if not a: continue

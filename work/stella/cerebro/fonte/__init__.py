@@ -1,8 +1,6 @@
-# ACHA A FONTE — uma das cinco funções do cérebro da Stella (o circuito, 13/12; a arrumação, parte 4): onde o robô vai buscar o
-# FATO em vez de inventar, e como confere o que diz contra ele. Num lugar só:
-#   ferramentas.py  as CONSULTAS (só leitura: memória, casos, o que mudou hoje — o STATUS do time —, tela, botão, onde estou) e a lista
-#                   dos olhos-ferramenta do Argus;   python3 work/stella/cerebro/fonte/ferramentas.py
-#   caminhos.py     o caminho até cada tela (o MAPA VIVO primeiro, os retratos aprovados de reserva) — o endereço do mapa vivo é um só: VIVO;
-#   confere.py      a CONFERÊNCIA: o que se afirma tem de estar na fonte (palavras e números medidos pelo código);
-#                   python3 work/stella/cerebro/fonte/confere.py parte …
-# Quem usa: sys.path com casa.cerebro() e  from fonte import ferramentas | caminhos | confere
+"""A FONTE: onde quem responde busca um fato, em vez de inventar, e com que faz alguma coisa. É a página "A FONTE · o que ela procura, e o que ela faz" do circuito.
+
+    ferramentas: ▤ a lista, uma só, e uma consulta · o_que_fazer: a saída de cada fala, e a consequência do que o Intelecto leu
+    PROCURAR: agora · o_que_a_casa_sabe · como_o_app_e · calculadora · pesquisa · a da Elia: biblia
+    FAZER: as_maos · comeca_e_para · programa: o passo de uma receita, debaixo da trava
+    caminhos: o caminho até cada tela · confere: o que se afirma tem de estar na fonte"""

@@ -2,7 +2,7 @@
 o motor: o que fazer é de quem pensa. São as páginas "QUANDO A MEMÓRIA NÃO SABE" e "QUEM PAGA" do circuito.
 
     motores: quem são, quanto custam, quem serve a cada uso · quem_paga: ◈ o plano, os créditos do mês, a reserva · peso e rota: A ESCADA ESCOLHE O MOTOR
-    uma_pergunta: sobe a escada · na_conversa: o Groq responde, e o Claude decide · pergunta e claude_do_plano: falar com cada um · foto: a que vai junto
+    uma_pergunta: sobe a escada · groq_e_claude: o Groq responde, e o Claude decide · pergunta e claude_do_plano: falar com cada um · foto: a que vai junto
     saude_dos_motores: quem está de fora · o_que_deu_certo: ▤ o placar, o que as conferências e o dono ensinaram
 
 O livro das cotas, que soma o que o PC e a nuvem gastam, é de toda a casa: base/cotas.py."""
@@ -13,4 +13,4 @@ from .claude_do_plano import deixa_aberta
 from .o_que_deu_certo import anota_dono, anota_olho, anota_pc
 from .rota import decide, modelo_sessao
 from .uma_pergunta import pensa
-from .na_conversa import conversa, quem_ensina
+from .groq_e_claude import conversa, quem_ensina

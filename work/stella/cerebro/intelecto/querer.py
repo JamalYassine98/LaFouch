@@ -83,8 +83,8 @@ def agora_e():
 
 def aprendi(frase, pode, lembra=(), receita=''):
     """O QUE O INTELECTO LHE DISSE, para a hora de querer: a ferramenta que lhe pareceu servir, ao ouvir. É só uma dica: quem escolhe é ela. receita = a ferramenta que a aula desta situação ensinou"""
-    from fonte import ferramentas; f = ouvir.leu(frase); n = str(f.get('o_que_fazer') or ''); D = []
+    from fonte import ferramentas, o_que_fazer; f = ouvir.leu(frase); n = str(f.get('o_que_fazer') or ''); D = []
     if receita in pode: D.append('já aprendi a fazer isto: com "%s".' % receita)
     elif n in pode: D.append('ele %s: %s. Ao ouvir, a ferramenta que me pareceu servir foi "%s" (é uma primeira impressão: quem escolhe sou eu, olhando a lista).' % (f.get('ele'), f.get('acao'), n))
-    elif n == ferramentas.OUTRA and f.get('ele') != 'comentou': D.append('ele %s: %s. Ao ouvir, nenhuma ferramenta me pareceu servir (é uma primeira impressão: a lista do que eu posso está logo abaixo, e se uma delas serve, é ela). O que se faz com as minhas próprias palavras, ou já está em mim, eu mesma faço, inteiro, na minha fala; o que não está ao meu alcance, eu peço ajuda.' % (f.get('ele'), f.get('acao')))
+    elif n == o_que_fazer.OUTRA and f.get('ele') != 'comentou': D.append('ele %s: %s. Ao ouvir, nenhuma ferramenta me pareceu servir (é uma primeira impressão: a lista do que eu posso está logo abaixo, e se uma delas serve, é ela). O que se faz com as minhas próprias palavras, ou já está em mim, eu mesma faço, inteiro, na minha fala; o que não está ao meu alcance, eu peço ajuda.' % (f.get('ele'), f.get('acao')))
     return '\n'.join('- ' + x for x in D + ['eu lembro: ' + x for x in lembra])

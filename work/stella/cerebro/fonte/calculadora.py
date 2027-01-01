@@ -1,10 +1,9 @@
-# A CALCULADORA DA STELLA (dono 24/12 20:36: "Esses exercícios matemática ela não devia usar a calculadora para saber?" · 20:39 "Aprovado sua proposta").
-# As provas do dia mostraram a divisão certa do trabalho: ela MONTAVA a conta certa em 66 de 66 (as parcelas) e errava ao fazê-la de cabeça ("10 x 85 - 810"
-# → 400). Então ela monta e o PROGRAMA faz: nenhum número da resposta sai da cabeça dela.
-#   faz(conta, frase) → a conta que ela escreveu, feita · na escola (escola/treina.aula) o número da resposta é o daqui
-#   responde(frase)   → a ferramenta "calculadora" da conversa (fonte/ferramentas.FERRAMENTAS): o Intelecto monta (a aula A CONTA QUE A PERGUNTA PEDE), daqui sai o resultado
-# O MIL: na loja o preço se diz em mil ("150 mil") e ela escreve ora 150, ora 150000. Cada número da conta leva a sua unidade (em mil ou não), como na escola:
-# mil × parcelas = mil; mil ÷ mil = quantos. Assim "660 mil a 6 mil" dá 110 dólares, e não 110 mil.
+"""A CONTA: ela monta, o programa faz; nenhum número da resposta sai da cabeça dela (dono 24/12). É uma caixa da página "A FONTE · procurar" do circuito.
+
+    responde(a frase) → a ferramenta da conversa: o Intelecto monta a conta com o livro daqui, e volta o resultado · faz(a conta) → a escola também usa
+
+O MIL: na loja o preço se diz em mil (“150 mil”), e ela escreve ora 150, ora 150000. Cada número da conta leva a unidade dele: mil × parcelas = mil; mil ÷ mil = quantos. Assim “660
+mil a 6 mil” dá 110 dólares, e não 110 mil."""
 import re
 
 _TOKEN = re.compile(r'\s*(?:(\d+(?:\.\d{3})+(?![\d])|\d+(?:[.,]\d+)?)\s*(%?)\s*(mil(?![a-zà-ú]))?|([-+*/()]))', re.I)
@@ -18,13 +17,13 @@ def _numero(t): return float(t.replace('.', '')) if re.fullmatch(r'\d+(\.\d{3})+
 
 
 def _unidade(n, disse_mil, frase):
-    """(o número, 1 se está em mil): pelo que ela escreveu ("150 mil") e pelo que a pessoa disse (na frase, 150 vem sempre com "mil"?)"""
+    """→ (o número, 1 se está em mil): pelo que ela escreveu, e pelo que a pessoa disse"""
     if disse_mil: return n, 1
-    def na_frase(v):   # as vezes em que este número aparece na frase: com "mil" ou sem
+    def na_frase(v):      # cada vez que este número aparece nela: com “mil”?
         return [bool(m.group(2)) for m in re.finditer(r'(?<![\d.,])(\d+(?:\.\d{3})*(?:,\d+)?)(\s*mil(?![a-zà-ú]))?', frase, re.I) if _numero(m.group(1)) == v]
     A = na_frase(n)
     if A: return n, int(all(A))
-    if n >= 1000 and n % 1000 == 0 and (any(na_frase(n / 1000)) or n >= 10000): return n / 1000, 1   # 150000 escrito inteiro, ou o resultado de um passo antes
+    if n >= 1000 and n % 1000 == 0 and (any(na_frase(n / 1000)) or n >= 10000): return n / 1000, 1      # 150000 escrito inteiro, ou o resultado de um passo antes
     return n, 0
 
 
@@ -57,7 +56,7 @@ def _anda(T, i, frase):
             try: b, j = termo(i + 1)
             except Nao: break
             s = 1 if T[i] == '+' else -1
-            a = (a[0] * (1 + s * b[0]), a[1], False) if b[2] else (a[0] + s * b[0], max(a[1], b[1]), False); i = j; ops[0] += 1   # 240 mil - 10% = tira a parte
+            a = (a[0] * (1 + s * b[0]), a[1], False) if b[2] else (a[0] + s * b[0], max(a[1], b[1]), False); i = j; ops[0] += 1      # 240 mil - 10%: tira a parte
         return a, i
     v, j = soma(i); return v, j, ops[0]
 
@@ -68,20 +67,19 @@ _SEMANA = re.compile(r'\b(%s)(?:-feira)?\s*([-+−–])\s*(\d+)' % '|'.join(_DIA
 
 
 def _semana(s):
-    """a conta de DIAS DA SEMANA ("quinta - 6 dias"): ela sabe de que dia parte e para que lado vai; contar para trás de cabeça ela errava em 1 de cada 4"""
+    """a conta de dias da semana: “quinta - 6 dias”"""
     m = _SEMANA.search(s)
     return m and {'conta': s.strip(), 'valor': DIAS[(_DIA[m.group(1).lower()] + (1 if m.group(2) == '+' else -1) * int(m.group(3))) % 7], 'mil': False}
 
 
 def faz(conta, frase=''):
-    """a conta escrita por ela → {'conta', 'valor', 'mil': o valor está em mil?}, ou None se não há conta para fazer. Com mais de uma ("400 x 15% = 60; 400 - 60"),
-    vale a última: é a que responde."""
+    """a conta que ela escreveu → {'conta', 'valor', 'mil': o valor está em mil?}, ou None: não há conta. De várias (“400 x 15% = 60; 400 - 60”), vale a última: é a que responde"""
     d = _semana(str(conta or ''))
     if d: return d
     s = str(conta or '').translate(_TROCA); T, onde = [], 0; fim = None
     while onde < len(s):
         m = _TOKEN.match(s, onde)
-        if not m: T.append('|'); onde += 1; continue   # texto, "=", ";": separa uma conta da outra
+        if not m: T.append('|'); onde += 1; continue      # texto, “=” ou “;”: separa uma conta da outra
         T.append(m.group(4) if m.group(4) else (_numero(m.group(1)), bool(m.group(2)), bool(m.group(3)))); onde = m.end()
     i = 0
     while i < len(T):
@@ -123,7 +121,7 @@ FORMA = {'type': 'object', 'required': ['conta', 'falta'], 'additionalProperties
 
 
 def responde(frase, robo='', monta=None):
-    """a ferramenta da conversa: a frase da pessoa → "a conta = o resultado", o que falta para fazê-la, ou '' (não é conta). monta = a prova troca quem a monta."""
+    """→ a conta e o resultado · o que falta saber para fazê-la · '' = não é uma conta"""
     if len(re.findall(r'\d', frase or '')) < 1: return ''
     if monta is None:
         from intelecto import modelo

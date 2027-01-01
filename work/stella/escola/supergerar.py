@@ -393,7 +393,7 @@ def com_a_ficha(frase):
 
 def saidas(frase):
     """o que se pode fazer com a fala desta pergunta: as ferramentas que estão na ficha dela e as outras duas saídas (() = sem ficha na mesa)"""
-    from fonte import ferramentas; N = re.findall(r'^"([^"\n]+)" = ', frase.split('CONVERSA:')[0], re.M); return (*N, ferramentas.CONVERSAR, ferramentas.OUTRA) if N else ()
+    from fonte import o_que_fazer; N = re.findall(r'^"([^"\n]+)" = ', frase.split('CONVERSA:')[0], re.M); return (*N, o_que_fazer.CONVERSAR, o_que_fazer.OUTRA) if N else ()
 
 
 AINDA_NAO_EXISTEM = {
@@ -411,7 +411,7 @@ AINDA_NAO_EXISTEM = {
 
 def _da_folha_da_elia():
     """os jeitos de dizer que o professor escreveu para a Elia (escola/intelecto/folha/*/elia-*.jsonl; de cada situação, a versão mais nova) → [(a situação, a língua, os jeitos, o que se faz)]"""
-    import glob, json; from fonte import biblia, ferramentas as F; S = {}
+    import glob, json; from fonte import biblia, o_que_fazer; S = {}
     for p in sorted(glob.glob(casa.escola('intelecto', 'folha', '*', 'elia-*.jsonl'))):
         for l in open(p, encoding='utf-8'):
             x = json.loads(l) if l.strip() else {}
@@ -419,7 +419,7 @@ def _da_folha_da_elia():
     for (n, lg), x in S.items():
         r = x.get('resolve') or {}; J = [j for j in x['jeitos'] if len(j.split()) >= 3]
         if n == 'biblia-noutra-lingua': yield from (('biblia-em-' + q, lg, [j for j in J if w in j.lower()], 'biblia-em-' + q) for q, w in (('espanhol', 'espa'), ('portugues', 'portug')))
-        elif not r.get('ferramenta') or n in biblia.FAZ: yield n, lg, J, n if n in biblia.FAZ else F.OUTRA if r.get('por') in ('sessao', 'sobe') else F.CONVERSAR   # (a situação que uma mais nova substituiu fica fora)
+        elif not r.get('ferramenta') or n in biblia.FAZ: yield n, lg, J, n if n in biblia.FAZ else o_que_fazer.OUTRA if r.get('por') in ('sessao', 'sobe') else o_que_fazer.CONVERSAR   # (a situação que uma mais nova substituiu fica fora)
 
 
 CONVERSA_DA_ELIA = 5   # (ímpar: na folha o português e o espanhol se alternam, e assim entram os dois)
@@ -428,12 +428,12 @@ CONVERSA_DA_ELIA = 5   # (ímpar: na folha o português e o espanhol se alternam
 def gerar_ferramentas(so=None, da_elia=2):
     """as perguntas da prova das ferramentas, como a conversa as põe na mesa (a ficha de quem responde, a fala, as fichas mais próximas da memória) → [{frase, gabarito, o_que_olhar, de: a ferramenta}];
     so = só as destas · da_elia = quantos jeitos de cada situação dela que pede uma ferramenta (das de conversa, um, e só de uma em cada CONVERSA_DA_ELIA: a prova é das ferramentas)"""
-    from fonte import ferramentas as F; from intelecto import ouvir; import aprende; M = aprende._mapa_fichas(); P = []
+    from fonte import ferramentas as F, o_que_fazer; from intelecto import ouvir; import aprende; M = aprende._mapa_fichas(); P = []
     def mesa(robo, de, fala, certo, mais=''):
         F_ = aprende.mesa(fala, robo, 'dono', M, False)[:ouvir.DO_CATALOGO]; C = [aprende.candidata(f) for f in F_] or [('cumprir-um-pedido', 'manda fazer alguma coisa'), ('conversar-sobre-uma-ideia', 'conta uma ideia e quer saber o que o robô acha')]
-        certo = {'falar': F.CONVERSAR, 'subir': F.OUTRA}.get(certo, certo)   # também a que a SESSÃO roda: ele diz o nome, e quem atende a passa a ela
+        certo = {'falar': o_que_fazer.CONVERSAR, 'subir': o_que_fazer.OUTRA}.get(certo, certo)   # também a que a SESSÃO roda: ele diz o nome, e quem atende a passa a ela
         P.append({'frase': 'QUEM RESPONDE:\n%s%s\n\nCONVERSA:\ndono: %s\n\nSITUAÇÕES CANDIDATAS:\n%s' % (FICHA_DE_HOJE % robo, mais, fala, '\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(C))),
-                  'gabarito': {'o_que_fazer': certo}, 'fichas': [f['assunto'] for f in F_], 'o_que_olhar': {F.CONVERSAR: 'só responder', F.OUTRA: 'nenhuma faz: sobe'}.get(certo, 'a ferramenta ' + certo), 'de': de})
+                  'gabarito': {'o_que_fazer': certo}, 'fichas': [f['assunto'] for f in F_], 'o_que_olhar': {o_que_fazer.CONVERSAR: 'só responder', o_que_fazer.OUTRA: 'nenhuma faz: sobe'}.get(certo, 'a ferramenta ' + certo), 'de': de})
     for n in F.FERRAMENTAS:
         if so and n not in so: continue
         for f in F.ensino(n).get('usa') or []: mesa(casa.STELLA, n, f, n)
@@ -443,8 +443,8 @@ def gerar_ferramentas(so=None, da_elia=2):
         linha = '\n"%s" = %s · NÃO FAZ: %s' % (n, faz, nao)
         for f, c in [[f, n] for f in usa] + nao_usa: mesa(casa.STELLA, n + ' (ainda não existe)', f, c, linha)
     for i, (n, lg, J, certo) in enumerate(_da_folha_da_elia()):
-        if n not in so if so else certo == F.CONVERSAR and i % CONVERSA_DA_ELIA: continue
-        k = 1 if certo == F.CONVERSAR else da_elia
+        if n not in so if so else certo == o_que_fazer.CONVERSAR and i % CONVERSA_DA_ELIA: continue
+        k = 1 if certo == o_que_fazer.CONVERSAR else da_elia
         for f in J[::max(1, len(J) // k)][:k]: mesa('elia', 'elia: ' + n, f.replace('{robo}', 'Elia'), certo)
     return P
 

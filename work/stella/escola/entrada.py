@@ -124,7 +124,7 @@ VIZINHAS = 2     # de cada situação nova, as fichas de hoje mais perto dela: u
 def _le_a_mesa(frase, fichas, robo, quem):
     """o Intelecto lê a frase com estas fichas na mesa, como na conversa (aprende._do_intelecto) → a ficha que ele escolheu, ou None (nenhuma, ou dúvida)"""
     import bibliotecaria; from intelecto import ouvir
-    from fonte import ferramentas; i = ouvir.gaveta(frase, [aprende.candidata(f) for f in fichas], quem_responde=bibliotecaria.quem_responde(robo), teto=ouvir.DO_CATALOGO, faz=ferramentas.saidas(robo) if quem == 'dono' else (), quem=quem)   # (cliente não tem ferramentas: só a situação dele)
+    from fonte import o_que_fazer; i = ouvir.gaveta(frase, [aprende.candidata(f) for f in fichas], quem_responde=bibliotecaria.quem_responde(robo), teto=ouvir.DO_CATALOGO, faz=o_que_fazer.saidas(robo) if quem == 'dono' else (), quem=quem)   # (cliente não tem ferramentas: só a situação dele)
     if i is None: raise RuntimeError('o Intelecto não leu (%s)' % ouvir.ultima())
     return None if i is False else fichas[i]
 

@@ -408,8 +408,8 @@ def confere(A, busca, quem, T, log=print):
     """CONFERIR UMA TELA NO APARELHO DO OLHO (o comparador do selo, motor/compara.py: o mundo fixo, peça por peça): a aba da conferência
     abre no navegador dele, a câmera dele a segue (aovivo.olho_viu), o olho LÊ a tela e APONTA cada diferença, e a aba FICA como a tela
     dele, com o olho parado na 1ª diferença — as mãos tocam ali e a câmera mostra ali. Volta o texto de sempre da ferramenta."""
-    from fonte import ferramentas
-    R = ferramentas.retratos(busca)
+    from fonte import como_o_app_e
+    R = como_o_app_e.retratos(busca)
     if not R: return 'não há retrato aprovado de "%s"' % busca
     pl = R[0]; import esboco, compara, abrir, aparelhos, aovivo
     porta = esboco.serve(A.www, _porta(quem, True))

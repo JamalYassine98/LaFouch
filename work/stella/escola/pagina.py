@@ -36,8 +36,8 @@ def pedido(aula):
 def _fez(R):
     """o que ela fez com o pedido, em palavras simples ('' = esta matéria não pede que ela faça nada)"""
     if 'o_que_fazer' not in R: return ''
-    from fonte import ferramentas; n = str(R.get('o_que_fazer') or '').strip()
-    return {ferramentas.CONVERSAR: 'Só respondeu', ferramentas.OUTRA: 'Pediu ajuda ao motor'}.get(n) or ferramentas.ensino(n).get('fez') or 'Usou "%s"' % n
+    from fonte import ferramentas, o_que_fazer; n = str(R.get('o_que_fazer') or '').strip()
+    return {o_que_fazer.CONVERSAR: 'Só respondeu', o_que_fazer.OUTRA: 'Pediu ajuda ao motor'}.get(n) or ferramentas.ensino(n).get('fez') or 'Usou "%s"' % n
 
 
 def opcoes(q, aula=None, R=None):

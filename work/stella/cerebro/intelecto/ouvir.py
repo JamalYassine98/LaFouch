@@ -18,7 +18,7 @@ DO_FAZER = ('ele', 'acao', 'que_acao', 'a_linha', 'o_que_fazer')            # as
 DA_FICHA = ('mais_proxima', 'assunto_da_candidata', 'mesmo_assunto', 'bate')      # e as em que diz qual situação é esta: só quando a memória trouxe alguma
 
 
-def _fonte(): from fonte import ferramentas; return ferramentas
+def _o_que_fazer(): from fonte import o_que_fazer; return o_que_fazer
 
 
 # ── A PÁGINA QUE ELE LÊ ─────────────────────────────────────────────────────────────────────────
@@ -75,7 +75,7 @@ def _entende(frase, cands, ficha, fio, porta, mesa, quem, faz, anota, pensada, p
     pagina += ''.join('\n\nANOTE TAMBÉM "%s" (logo depois d%s %s): %s' % (n, 'a' if onde.endswith('cao') else 'o', onde, t) for n, _, t, onde in sorted(_onde(anota, faz), key=lambda x: [*forma['properties']].index(x[0])))
     f, seg, _, t = modelo.usa(porta, prazo=modelo.da_conversa())(livro, pagina, forma, 360 + sum(E // 2 for _, E, *_ in anota if isinstance(E, int)), forcas={'mais_proxima': r'\d'})
     tempos = ' · '.join('%s %.1f s (%s pedaços)' % (nome, t[c + '_ms'] / 1000, t.get(c + '_n', '?')) for nome, c in (('ler o pedido', 'prompt'), ('escrever a ficha', 'predicted')) if t.get(c + '_ms') is not None)
-    f = _fonte().conclui(f, pensada); o_que_leu.guarda('ler', frase, dict(f, para=list(para)) if mesa else f, cands, ficha, quem, fio); return f, seg, tempos
+    f = _o_que_fazer().conclui(f, pensada); o_que_leu.guarda('ler', frase, dict(f, para=list(para)) if mesa else f, cands, ficha, quem, fio); return f, seg, tempos
 
 
 def gaveta(frase, candidatas, quem_responde='', porta=modelo.PORTA, teto=CANDIDATAS, fio=(), mesa=(), faz=(), anota=(), pensada='', para=(), *, quem):
@@ -96,7 +96,7 @@ def gaveta(frase, candidatas, quem_responde='', porta=modelo.PORTA, teto=CANDIDA
 def _anota_o_que_disse(u, f, faz, anota):
     """1 O QUE ELE QUIS DIZER · 2 CONTOU, PERGUNTOU OU MANDOU, e o assunto · 3 O QUE SE FAZ · O QUE MAIS ELE ANOTA"""
     pediu, acao = f.get('ele') in ('mandou', 'respondeu'), f.get('que_acao')
-    u.update(leu=f, entendeu=str(f.get('interpretacao') or '').strip(), decidiu=f.get('o_que_fazer') if faz else None, mandou=None if not faz or pediu and acao == 'olhar' else pediu and acao in _fonte().ACAO,
+    u.update(leu=f, entendeu=str(f.get('interpretacao') or '').strip(), decidiu=f.get('o_que_fazer') if faz else None, mandou=None if not faz or pediu and acao == 'olhar' else pediu and acao in _o_que_fazer().TRABALHO,
              anotou={**{x[0]: f.get(x[0]) for x in anota}, **({'volta': 'a quem perguntou'} if f.get('volta') else {})})
     if f.get('assunto_do_pedido'): u['assunto'] = (' '.join(str(f['assunto_do_pedido']).split()), f.get('continua') != 'novo')
 

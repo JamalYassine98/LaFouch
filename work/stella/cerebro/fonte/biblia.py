@@ -526,16 +526,16 @@ def leitura(a=None, fio=()):
 
 
 def ouviu(f):
-    """o que ele anotou da pergunta da aula tem consequência (ferramentas.conclui): o dono respondeu = acolher; pediu ajuda = ajudar; não era com ela = nenhuma das duas. O que ele escreveu que o
+    """o que ele anotou da pergunta da aula tem consequência (o_que_fazer.conclui): o dono respondeu = acolher; pediu ajuda = ajudar; não era com ela = nenhuma das duas. O que ele escreveu que o
     dono respondeu vale mais do que o nome que deu ("a Orfa", e "não respondeu"). E uma resposta que não é a certa só é resposta se, na mesma leitura, ele disse que o dono RESPONDEU: "não concordo com
     isso" e "eu me sinto como esse filho" ele leu como comentário, e recebiam "a resposta da aula é esta" (26/12) · escolheu uma das partes que ela ofereceu = explicar essa → era com ela?"""
     if f.get('a_parte', NENHUMA) != NENHUMA: f['o_que_fazer'] = 'biblia-explicar-um-versiculo'; return True
-    from fonte import ferramentas; foi = f.get('a_resposta_da_aula')
+    from fonte import o_que_fazer; foi = f.get('a_resposta_da_aula')
     if foi == 'não respondeu' and _tudo(f.get('o_que_ele_respondeu')) not in ([], ['vazio']): foi = 'errada'   # (às vezes ele escreve a palavra "Vazio" em vez de deixar vazio)
     if foi in ('errada', 'só um pedaço') and f.get('ele') not in ('respondeu', None): foi = 'não respondeu'
     if foi: f['a_resposta_da_aula'] = foi
     faz = COMO_FOI.get(foi)
-    if faz or f.get('o_que_fazer') in A_RESPOSTA: f['o_que_fazer'] = faz or ferramentas.OUTRA
+    if faz or f.get('o_que_fazer') in A_RESPOSTA: f['o_que_fazer'] = faz or o_que_fazer.OUTRA
     return bool(faz)
 
 

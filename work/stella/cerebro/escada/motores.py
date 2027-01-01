@@ -24,7 +24,7 @@ PADRAO = {
 ESCREVE, LE = 1.25, 0.10         # a memória rápida do Claude tem preço próprio: escrever nela, e ler dela, sobre o preço do que entra
 
 # QUEM SERVE A CADA USO. Quem precisa de um motor diz o que aquilo É, nunca o nome do motor (dono 11/12)
-USO = {'conversa': (GRATIS,),               # quem fala com o dono: o Claude entra por cima (na_conversa)
+USO = {'conversa': (GRATIS,),               # quem fala com o dono: o Claude entra por cima (groq_e_claude)
        'dentro': ('Haiku', GRATIS),         # o trabalho de dentro: o resumo do dia, a leitura de um erro. O Groq só com o Claude fora
        'estudo': CLAUDE,                    # nunca o Groq: a cota dele é a dos clientes
        'estudo difícil': CLAUDE[1:]}        # o que o estudo marcou difícil começa um degrau acima
