@@ -1388,6 +1388,128 @@
   function bfToque(m) { var id = bfId(m); if (BF.tocando === id || BF.st[id] === 'preparando') { BF.st[id] = 'pronta'; bfPara(); } else bfFala(m); }   // o alto-falante do balão: ouvir de novo / parar
   function bfChave() { S.somRobos = !bfLigada(); if (!bfLigada()) { bfPara(); if (window.speechSynthesis) speechSynthesis.cancel(); } saveSoon(); chatDesenha(); }
   if (/(^|[#&])test\b/.test(location.hash)) window.__falaEsboco = function (id, st) { BF.tocando = st === 'falando' ? id : ''; BF.st[id] = st === 'falando' ? 'pronta' : st; chatDesenha(); };
+  // ===== A TELA AO VIVO: O FILME DA TELA DO DONO (01/01/2027; circuito: visao.seuapp) =====
+  // Enquanto alguém está com o dono na tela dele (a faixa do LaFouch Teste), o APK copia cada quadro dela (android-extra/LfFilme.java), e esta página
+  // guarda os pedaços do filme aqui, no celular. Nada sai sozinho: quem quer ver pede (a ordem 'olhar', teste-ao-vivo.js), e recebe só o que é novo.
+  // Parada, nada se gasta; ninguém pediu, nada sobe; o app oficial nunca (tvLigado, e o próprio APK se recusa).
+  // AQUI NÃO SE JULGA NADA: o que piscou, travou, pulou ou apagou quem diz é a visão, a mesma de todos (work/stella/cerebro/visao.py). Com cada pedaço
+  // vai só o que a página sabe e o filme não mostra: onde o dedo tocou, e o que se mexe sem parar de propósito.
+  var FIL = null, FIL_MEDE = false;   // o filme que corre: {M: os pedaços · anda: desde quando a tela se mexe (0 = parada) · toques: os que ainda não foram · quer: quem espera o próximo pedaço · esperam: quem espera ela parar} · mede = a tela é da medida
+
+  // ---------- CORRE ENQUANTO HÁ ALGUÉM ----------
+  function filme() {   // a faixa (tvFaixa) chama a cada mudança: é ela que sabe quem está com o dono
+    var sim = tvLigado() && !document.hidden && !FIL_MEDE && !!TV.codigo && !!(TV_VEZ.de || (TV.sessoes || []).indexOf('CLAUDINHO') >= 0);
+    if (sim && !FIL) filAnda(); else if (!sim && FIL) filPara();
+  }
+  function filAnda() {
+    var f = FIL = { M: [], n: 0, anda: 0, longo: false, toques: [], quer: [], esperam: [], fecha: [] };
+    var ouve = function (ev, faz) { document.addEventListener(ev, faz, { capture: true, passive: true }); f.fecha.push(function () { document.removeEventListener(ev, faz, { capture: true }); }); };
+    var o = new MutationObserver(function (L) { if (L.some(function (m) { var e = filPeca(m.target); return e && !e.closest('#comodos,#canalFaixa'); })) filMexeu(); });   // (as câmeras dos olhos e a faixa do teste não são a tela dele)
+    o.observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true }); f.fecha.push(function () { o.disconnect(); });
+    ['scroll', 'transitionrun', 'animationstart'].forEach(function (ev) { ouve(ev, filMexeu); });
+    ouve('pointerdown', filTocou);
+    filAbre(f, filPedaco).then(function () { f.corre = true; }, function () {});   // (o APK de antes não filma: fica a foto, quando alguém pedir)
+  }
+  function filPara() {
+    var f = FIL; FIL = null; clearTimeout(f.t);
+    f.fecha.forEach(function (x) { x(); });
+    f.esperam.concat(f.quer).forEach(function (ok) { ok(); });   // quem esperava não fica esperando
+  }
+  // f.escala = quantos pontos da tela vale um ponto do quadro; f.topo = onde ele começa (a faixa do teste fica de fora: tela apagada é a que não mostra nada)
+  function filAbre(f, chega, escala) {
+    var F = tvLfFoto(), c = document.getElementById('canalFaixa'), e = escala === undefined ? Math.max(1, Math.round(devicePixelRatio / 1.5)) : escala;
+    if (!F.assiste) return Promise.reject(new Error('este APK ainda não filma'));
+    f.topo = c ? Math.ceil(c.getBoundingClientRect().bottom) : 0; var o = F.addListener('pedaco', chega);
+    f.fechaFilme = function () { Promise.resolve(o).then(function (k) { if (k && k.remove) k.remove(); }); return F.para(); };   // → o que o celular aguentou
+    f.fecha.push(function () { f.fechaFilme().catch(function () {}); });
+    return F.assiste({ escala: e, topo: f.topo, altura: telaCheia().h });
+  }
+
+  // ---------- QUANDO A TELA PARA ----------
+  // O movimento começou, ou continua. Acabou = nada muda por 150 ms, e nenhuma animação com fim ainda corre
+  function filPeca(x) { return x && (x.nodeType === 1 ? x : x.parentElement); }
+  function filEspera(f) { clearTimeout(f.t); f.t = setTimeout(filParou, 150); }
+  function filMexeu() {
+    var f = FIL, q = Date.now(); if (!f) return;
+    if (!f.anda && !f.longo) f.anda = q;
+    filEspera(f); if (f.anda && q - f.anda > 4000) { f.longo = true; filAssentou(); }   // não para: ninguém fica esperando por ela
+  }
+  function filParou() {
+    var f = FIL, resta = f && f.anda ? 4000 - (Date.now() - f.anda) : 0; if (!f) return;
+    var A = document.getAnimations().filter(function (a) { return a.playState === 'running' && filFim(a) !== Infinity; });
+    if (!A.length || resta <= 0) { f.longo = false; return filAssentou(); }
+    Promise.race([Promise.all(A.map(function (a) { return a.finished.catch(function () {}); })), filDorme(resta)]).then(function () { if (FIL === f) filEspera(f); });
+  }
+  function filFim(a) { return a.effect ? a.effect.getComputedTiming().endTime : 0; }   // Infinity = repete sem fim
+  function filDorme(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+  function filAssentou() {
+    var f = FIL; f.anda = 0; f.esperam.splice(0).forEach(function (ok) { ok(); });
+  }
+  function filAssenta() {   // → quando o movimento acabar. Sem o filme, dois quadros: a tela já desenhou o que a ordem mudou
+    return new Promise(function (ok) {
+      var f = FIL; if (!f || f.longo) return requestAnimationFrame(function () { requestAnimationFrame(ok); });
+      f.esperam.push(ok); if (!f.anda) filEspera(f);
+    });
+  }
+
+  // ---------- O FILME ----------
+  function filHora(t) { return Math.round(Date.now() - (performance.now() - t)); }   // do relógio da página (que para quando o celular dorme) para a hora de verdade
+  function filOnde(r, topo) { return [r.left, r.top - topo, r.width, r.height].map(Math.round); }   // em pontos da tela, a partir de onde o filme começa
+  function filTocou(e) {   // o dedo do dono, ou o do olho que tem a vez: é a causa do que vier depois
+    var f = FIL; if (!f) return; tvArgus();
+    var A = window.__argus, b = e.target && e.target.closest && e.target.closest(A.TOC);
+    f.toques.push({ em: filHora(e.timeStamp), o: (b ? 'tocou em ' + A.nome(b) : 'tocou na tela').slice(0, 80), onde: b ? filOnde(b.getBoundingClientRect(), f.topo) : [Math.round(e.clientX), Math.round(e.clientY - f.topo), 1, 1] });
+  }
+  function filVivos(f) {   // o que se mexe sem parar, e de propósito: a animação sem fim, o desenho 3D, o filme, o ponteiro de quem testa, e o tracinho de onde se escreve
+    var c = document.activeElement, E = document.getAnimations().filter(function (a) { return a.playState === 'running' && filFim(a) === Infinity && a.effect.target; }).map(function (a) { return a.effect.target; })
+      .concat([].slice.call(document.querySelectorAll('canvas,video,.tvOlho')), c && /^(INPUT|TEXTAREA)$/.test(c.tagName) ? [c] : []);
+    return E.map(function (e) { return filOnde(e.getBoundingClientRect(), f.topo); }).filter(function (r) { return r[2] && r[3]; }).slice(0, 40);
+  }
+  function filPedaco(p) {   // o APK o entrega no instante em que o movimento acaba, ou de segundo em segundo enquanto a tela anda. O último quadro dele é a tela como ficou
+    var f = FIL; if (!f) return;
+    f.M = f.M.concat([{ n: ++f.n, h264: p.h264, quando: p.quando, repete: !!p.repete, tela: tvTela(), toques: f.toques.splice(0), vivos: filVivos(f), foi: {} }]).slice(-20);   // (os pedaços pesam: ficam os 20 últimos)
+    f.quer.splice(0).forEach(function (ok) { ok(); });
+  }
+  function filEntrega(L, ses) {   // cada pedaço sobe (sempre nos mesmos 100 nomes), e vai a quem pediu. Sem internet: fica para a próxima
+    return Promise.all(L.map(function (m) {
+      var x = { n: m.n, quando: m.quando, repete: !!m.repete, tela: m.tela.slice(0, 80), largura: innerWidth, toques: m.toques, vivos: m.vivos.map(function (r) { return { onde: r }; }), foto: 'salas/' + TV.codigo + '/fotos/dono-viu-' + m.n % 100 + (m.h264 ? '.h264' : '.jpg') };
+      return tvSobeFoto(x.foto, m.h264 || m.jpg).then(function () { return x; });
+    })).then(function (V) { L.forEach(function (m) { m.foi[ses] = 1; }); return { viu: V }; });
+  }
+
+  // ---------- ELE AGUENTA? ----------
+  // A ordem 'mede', só de quem tem a vez na tela do dono; uns 15 s, com um véu quase invisível que obriga a tela inteira a mudar a cada quadro: quantos o
+  // app faz sozinho, e com o filme aberto, em cada tamanho (quanto custa copiar cada quadro, e quantos se perdem) → {coleta: {linhas}}. Depois, com o filme
+  // de sempre já correndo, um ponto de 12 some por um quadro, 5 vezes: a visão, do outro lado, tem de achar as 5
+  function filMede() {
+    var v = document.createElement('div'), L = [], poe = function (t) { L.push(t); }, devolve = function () { v.remove(); FIL_MEDE = false; filme(); };
+    FIL_MEDE = true; filme(); v.style.cssText = 'position:fixed;inset:0;z-index:99999;pointer-events:none;background:#fff;opacity:0'; document.body.appendChild(v);
+    return filMedeApp(v).then(function (app) { poe('sozinho, ' + app); return [3, 2, 1].reduce(function (p, e) { return p.then(function () { return filMedeFilme(v, e); }).then(poe); }, Promise.resolve()); })
+      .then(function () { devolve(); return filPisca(5); }, function (e) { devolve(); throw e; })
+      .then(function () { return { coleta: { titulo: 'a medida do celular', linhas: L, pontos: devicePixelRatio, tela: innerWidth + ' x ' + innerHeight } }; });
+  }
+  function filNum(x) { return String(Math.round(x * 10) / 10).replace('.', ','); }
+  function filMedeApp(v) {   // 3 s: o véu muda a cada quadro → quantos foram
+    return new Promise(function (ok) {
+      var n = 0, t0 = performance.now(), ult = t0, pior = 0;
+      requestAnimationFrame(function passo(t) {
+        n++; pior = Math.max(pior, t - ult); ult = t; v.style.opacity = n % 2 ? '.02' : '.04'; if (t - t0 < 3000) return requestAnimationFrame(passo);
+        v.style.opacity = '0'; ok('o app fez ' + Math.round(n * 1000 / (t - t0)) + ' quadros por segundo (o pior levou ' + Math.round(pior) + ' ms)');
+      });
+    });
+  }
+  function filMedeFilme(v, escala) {
+    var f = { fecha: [] }, tam = '', kb = 0;
+    return filAbre(f, function (p) { kb += p.h264.length * 0.75 / 1024; }, escala).then(function (r) { tam = r.largura + ' x ' + r.altura; return filDorme(300); }).then(function () { return filMedeApp(v); }).then(function (app) {
+      return f.fechaFilme().then(function (c) { return 'o filme em ' + tam + ': pegou ' + c.vistos + ' e perdeu ' + c.perdidos + ' dos ' + c.desenhados + ' quadros; copiar leva ' + filNum(c.copiou) + ' ms (até ' + filNum(c.copiou_pior) + '), comprimir ' + filNum(c.filmou) + ' (até ' + filNum(c.filmou_pior) + '); ' + Math.round(kb / 3) + ' KB por segundo; ' + app + (c.mA ? '; a bateria entrega ' + c.mA + ' mA' : ''); });
+    });
+  }
+  function filPisca(vezes) {
+    var p = document.createElement('div'); p.style.cssText = 'position:fixed;left:48%;top:40%;z-index:99999;pointer-events:none;width:12px;height:12px;border-radius:3px;background:#c2185b'; document.body.appendChild(p);
+    var de_novo = function (n) { return filDorme(900).then(function () { return n ? filUmQuadro(p, 'visibility', 'hidden').then(function () { return de_novo(n - 1); }) : p.remove(); }); };
+    return de_novo(vezes);
+  }
+  function filUmQuadro(e, prop, val) { return new Promise(function (ok) { requestAnimationFrame(function () { var era = e.style[prop]; e.style[prop] = val; requestAnimationFrame(function () { e.style[prop] = era; ok(); }); }); }); }
   // ===== O GRAVADOR DE BORDO (06/12, aprovado pelo dono 00:32; esboço work/esbocos/gravador/ESBOCO.md) =====
   // Cresceu do RELATÓRIO DE ERRO do Teste (28/11) — um lugar só (regra 7). Vale nos DOIS canais (decisão do dono 06/12 00:20, que
   // trocou a de 28/11 "o oficial nunca liga"): grava SEMPRE os últimos minutos, só na memória do aparelho (um anel: o mais velho sai):
@@ -1437,6 +1559,8 @@
         return n;
       });
   }
+  // o próprio app, como texto: o nome de uma tela ou de um botão está escrito nele; o nome de um cliente, não (o mapa vivo, aqui embaixo)
+  var APP_FUNCAO = arguments.callee;
   // a sincronização conta o que fez a cada ciclo (src/97-sync.js) — o gravador decide sozinho quando ela está PRESA
   var gravSync = function () {};
   // o PACOTE dos últimos minutos, pedido (parte 2 do gravador: a ordem 'diagnostico' da mesa, src/nucleo/teste-ao-vivo.js) — o
@@ -1507,6 +1631,73 @@
         if (v && v !== R.tela) { R.tela = v; grava('tela', { v: corta(v, 30) }); quadros(); }
       }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-view'] });
     } catch (e) {}
+    // ---- O MAPA VIVO (dono 01/01/2027 08:47: "é possível ele se atualizar sozinho ao vivo"): quem anda pelo app desenha o mapa do Argus. Cada
+    // toque novo conta de que tela foi, que botão, e aonde levou; o PC junta (work/stella/robos/argus/setor_app/mapa_do_app.py, junta). Só no
+    // Teste, uma vez por versão, e só o que está escrito no próprio código do app: o nome de um cliente não está. Nada corre no toque: ele olha
+    // de onde foi quando o dedo encosta, e aonde levou depois que a tela assentou. Sem internet, guarda e conta quando ela voltar
+    function mapaLiga() {
+      if (APP_CANAL !== 'teste') return;
+      var ja = le('lf_mapa_ja'), novas = le('lf_mapa_novas') || [], antes = null, espera = 0, codigo = '';
+      if (!ja || ja.v !== APP_BUILD) { ja = { v: APP_BUILD, k: {} }; novas = []; }
+      function onde() { var A = window.__argus, j = A.janela(); return A.chaveNome(A.titulo() + (j && j.titulo ? ' | janela: ' + j.titulo : '')); }
+      function textos(e) {   // cada pedaço escrito no botão
+        var r = e.getAttribute('aria-label'), L = [], w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+        if (r) return [r];
+        while (w.nextNode()) L.push(w.currentNode.textContent);
+        return L;
+      }
+      function doCodigo(T) {
+        codigo = codigo || String(APP_FUNCAO);
+        return T.every(function (t) { return t.split(/[\d#\u00b7\u203a\u2039\u2304:,.|()%+[\]]+|G\$|US\$|R\$/).every(function (p) { p = p.replace(/\s+/g, ' ').trim(); return !p || inteiro(p); }); });
+      }
+      function inteiro(p) {   // escrito assim, inteiro, entre aspas ou entre marcas: "Ana" dentro de outra palavra não conta
+        var JUNTO = /[\s\d#\u00b7\u203a\u2039\u2304:,.|()%+[\]]/, i = -1, a, b;
+        while ((i = codigo.indexOf(p, i + 1)) >= 0) {
+          for (a = i - 1; JUNTO.test(codigo[a]); a--);
+          for (b = i + p.length; JUNTO.test(codigo[b]); b++);
+          if (/["'`>}]/.test(codigo[a]) && /["'`<$]/.test(codigo[b])) return true;
+        }
+        return false;
+      }
+      function encosta(e) {
+        antes = null; tvArgus();
+        var A = window.__argus, b = e.target && e.target.closest && e.target.closest(A.TOC), p;
+        while (b && b.parentElement && (p = b.parentElement.closest('button,a[href],[data-act],[role=button]'))) b = p;   // um botão dentro de outro é um só
+        if (!b || A.nav(b)) return;
+        var n = A.chaveNome(A.nome(b)), a = b.getAttribute('data-act') || '', k = S.view + '|' + a + '|' + n;
+        if (n && !ja.k[k]) antes = { b: b, k: k, de: onde(), nome: n, act: a, escrito: textos(b) };
+      }
+      document.addEventListener('pointerdown', encosta, { capture: true, passive: true });
+      document.addEventListener('click', function (e) {
+        if (!antes || !antes.b.contains(e.target)) encosta(e);
+        var x = antes; antes = null;
+        if (!x) return;
+        ja.k[x.k] = 1;
+        setTimeout(function () {
+          try {
+            var para = onde();
+            if (doCodigo(x.escrito.concat(x.de, para))) { novas.push({ v: APP_BUILD, de: x.de, nome: x.nome, act: x.act, para: para }); guarda('lf_mapa_novas', novas); }
+            guarda('lf_mapa_ja', ja); clearTimeout(espera); espera = setTimeout(conta, 15000);
+          } catch (er) {}
+        }, 1000);
+      }, true);
+      function conta() {
+        codigo = '';
+        if (!novas.length || navigator.onLine === false) return;
+        var L = novas.slice(0, 100);
+        R.fila = R.fila.then(relConta).then(function (c) {
+          return commit(c, {
+            update: { name: 'projects/' + P + '/databases/(default)/documents/mapaVivo/' + c.uid, fields: {} }, updateMask: { fieldPaths: [] },
+            updateTransforms: [{ fieldPath: 'novas', appendMissingElements: { values: L.map(function (x) { return { stringValue: JSON.stringify(x) }; }) } }, { fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }]
+          });
+        }).then(function (r) { if (r && r.ok) { novas = novas.slice(L.length); guarda('lf_mapa_novas', novas); } }).catch(function () {});
+      }
+      setTimeout(tvArgus, 4000);   // as peças que dizem o nome da tela e do botão se abrem com o app parado, e não no primeiro toque
+      window.addEventListener('online', conta);
+      document.addEventListener('visibilitychange', function () { if (document.hidden) conta(); });
+      if (/#test/.test(location.hash)) window.__mapa = { novas: function () { return novas.slice(); }, conta: conta };
+    }
+    mapaLiga();
     // ---- quadros/s: 1 s medido pelo navegador depois de cada toque e troca de tela (sem laço parado gastando bateria)
     function quadros() {
       if (R.medindo || document.hidden || !window.requestAnimationFrame) return;
@@ -1695,7 +1886,7 @@
     // Ajustes; o cartão "Abrir mesa", 12/12) e sobrou só o pedido no chat. O toque chama o mesmo tvTeste de sempre: sala fechada ou
     // terminada → abre a sala e a janela da Mesa; esperando ou testando → a janela. (21/12: a sala é do corpo e abre sozinha; a janela chama o Claudinho)
     f.setAttribute('aria-hidden', 'false'); f.setAttribute('role', 'button'); f.setAttribute('data-act', 'tvTeste'); f.classList.add('tvBt');
-    cmdFaixa();
+    cmdFaixa(); filme();
   }
   // A MESA SOBREVIVE AO REINÍCIO (dono 06/12 22:06: "toda vez que meu celular reinicia o app, a mesa fecha, isso não pode acontecer"):
   // a mesa aberta fica guardada (S.tvMesa: o código, até quando vale e o estado) a cada mudança; ao abrir de novo, o app volta para ela
@@ -1907,17 +2098,19 @@
     }).then(function () { e.blur(); return tvOlhoJeito(''); });   // escreveu, solta o campo: com o cursor lá o teclado do dono subia a cada fala que chegava (09/12)
   }
   // SOBE UMA FOTO DA SALA (as ordens 'foto' e 'olhar'): do jeito do próprio Firebase (multipart: os dados da foto + a foto) —
-  // só o cabeçalho não leva o tipo, e a regra pede image/jpeg (o mesmo jeito do Argus no PC, motor/aovivo.py, já provado na nuvem de teste)
+  // só o cabeçalho não leva o tipo, e a regra o pede (o mesmo jeito do Argus no PC, motor/aovivo.py, já provado na nuvem de teste)
   function tvSobeFoto(cam, b64) {
+    var tipo = { png: 'image/png', h264: 'video/h264' }[cam.split('.').pop()] || 'image/jpeg';   // png = as três fotos do que aconteceu, sem perda · h264 = um pedaço do filme
     var bin = atob(b64), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-    var f = 'lffoto' + Date.now(), corpo = new Blob(['--' + f + '\r\nContent-Type: application/json; charset=utf-8\r\n\r\n' + JSON.stringify({ name: cam, contentType: 'image/jpeg' }) +
-      '\r\n--' + f + '\r\nContent-Type: image/jpeg\r\n\r\n', u, '\r\n--' + f + '--']);
+    var f = 'lffoto' + Date.now(), corpo = new Blob(['--' + f + '\r\nContent-Type: application/json; charset=utf-8\r\n\r\n' + JSON.stringify({ name: cam, contentType: tipo }) +
+      '\r\n--' + f + '\r\nContent-Type: ' + tipo + '\r\n\r\n', u, '\r\n--' + f + '--']);
     return relConta().then(function (c) {
       return fetch('https://firebasestorage.googleapis.com/v0/b/' + CANAL.nuvem.balde + '/o?name=' + encodeURIComponent(cam), {
         method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + f, 'X-Goog-Upload-Protocol': 'multipart', Authorization: 'Firebase ' + c.tok }, body: corpo });
     }).then(relResposta);
   }
-  function tvMinhaTela() { var C = window.Capacitor, F = C && C.Plugins && C.Plugins.LfFoto; return F && F.tela ? F.tela() : cmdRetrata(); }   // a tela do dono como ela está → {jpg}: um lugar só (foto · olhar)
+  function tvLfFoto() { var C = window.Capacitor; return (C && C.Plugins && C.Plugins.LfFoto) || {}; }   // a câmera do APK (android-extra/LfFotoPlugin.java)
+  function tvMinhaTela() { var F = tvLfFoto(); return F.tela ? F.tela({ largura: 610 }) : cmdRetrata(); }   // a tela do dono como ela está → {jpg}: um lugar só (foto · olhar). 610 = ponto e meio por ponto da tela: lê-se tudo, e pesa um quarto
   var TV_FAZ = {
     // a aba de baixo é um botão como os outros: o mesmo tocar (o olho anda, vira seta, a onda, e só então toca)
     aba: function (o) {
@@ -1962,10 +2155,18 @@
       var cam = 'salas/' + TV.codigo + '/fotos/' + (o.doc || tvN4(o.n)) + '.jpg';   // o mesmo nome da ordem ({SESSÃO}-{nnnn})
       return p.then(function (r) { return tvSobeFoto(cam, r.jpg); }).then(function () { return { foto: cam }; });
     },
-    // A SUA TELA: o dono pede para olhar ("olha a minha tela") e o app se fotografa, como na FOTO — sem pedir nada e sem mudar a tela dele.
-    // (Até a v820 a ordem também abria a janela do Android de compartilhar a tela, para gravar 20 s em vídeo: "esse era um método ANTIGO
-    // que não funcionou", dono 31/12 17:00.) O que se vê é o app LaFouch; outro app aberto não aparece
-    olhar: function () { var cam = 'salas/' + TV.codigo + '/fotos/dono-tela.jpg'; return tvMinhaTela().then(function (r) { return tvSobeFoto(cam, r.jpg); }).then(function () { return { foto: cam }; }); },
+    // A SUA TELA, EM FILME: o que aconteceu nela desde a última vez que quem pede olhou (src/nucleo/filme.js), sem pedir nada e sem mudar a tela dele.
+    // espera = nada de novo? só responde quando acontecer, ou nesses milésimos. Ninguém com o dono (o filme parado): a foto de agora, porque ele pediu
+    // (o método de antes, a janela do Android de compartilhar a tela, "não funcionou", dono 31/12 17:00). Outro app aberto não aparece
+    olhar: function (o) {
+      var f = FIL, novos = function () { return f.M.filter(function (m) { return !m.foi[o.sessao]; }); };
+      if (!f || !f.corre) return tvMinhaTela().then(function (r) { return filEntrega([{ n: 0, jpg: r.jpg, quando: [Date.now()], tela: tvTela(), toques: [], vivos: [], foi: {} }], o.sessao); });
+      return Promise.resolve(f.anda ? filAssenta() : 0).then(function () {
+        if (novos().length) return;
+        return o.espera ? new Promise(function (ok) { f.quer.push(ok); setTimeout(ok, Math.min(60000, +o.espera || 0)); }) : 0;
+      }).then(function () { var L = novos(); return filEntrega(L.length || o.espera ? L : f.M.slice(-1), o.sessao); }).then(function (r) { return o.pecas && !f.anda ? Object.assign(r, { coleta: { titulo: (tvArgus(), window.__argus.titulo()), pecas: tvArgus().retrato() } }) : r; });   // pecas = e cada peça dela, medida, para o conferidor do app
+    },
+    mede: function (o) { if (TV_VEZ.de !== o.sessao) throw new Error('a medida mexe na tela do dono: peça a vez (puxa)'); return filMede(); },
     // PUXA · SOLTA (a vez da tela do dono, acima): 'puxa' = pegar a vez (ou entrar na fila); 'solta' = devolvê-la — a sessão volta
     // ao cômodo dela, o olho dela sai da tela dele e o primeiro da fila entra
     puxa: function (o) {
@@ -2052,9 +2253,11 @@
     if (f) TV_QUEM = o.sessao || TV_QUEM;   // o ponteiro que anda é o de quem mandou a ordem
     if (o.sessao && o.sessao === TV_VEZ.de) TV_VEZ.em = Date.now();
     var p = f ? Promise.resolve().then(function () { return f(o); }) : Promise.reject(new Error('fora do vocabulário'));
-    return p.then(function (r) { return Object.assign({ n: o.n, ok: true }, r && r.coleta ? { coleta: r.coleta } : {}, r && r.foto ? { foto: r.foto } : {}, r && r.fim ? { fim: r.fim } : {}, r && r.diagnostico ? { diagnostico: r.diagnostico } : {}); },
+    return p.then(function (r) { return Object.assign({ n: o.n, ok: true }, r && r.coleta ? { coleta: r.coleta } : {}, r && r.foto ? { foto: r.foto } : {}, r && r.fim ? { fim: r.fim } : {}, r && r.diagnostico ? { diagnostico: r.diagnostico } : {}, r && r.viu ? { viu: r.viu } : {}); },
       function (e) { return { n: o.n, ok: false, erro: String(e && e.message || e).slice(0, 200) }; })
-      .then(function (res) { return new Promise(function (ok) { requestAnimationFrame(function () { requestAnimationFrame(ok); }); }).then(function () { res.tela = S.view || ''; res.ms = Date.now() - t0; return res; }); });   // a tela já desenhou o que a ordem mudou (dois quadros), sem relógio
+      .then(function (res) { return filAssenta().then(function () {   // o movimento acabou
+        res.tela = S.view || ''; res.ms = Date.now() - t0; return res;
+      }); });
   }
   // "Agora: …" = o nome da tela, do mesmo jeito que o Argus a chama (o título visível; sem título, o nome interno)
   function tvTela() { tvArgus(); return window.__argus.titulo().replace(/ \[[^\]]*\]$/, '').trim() || S.view || ''; }
@@ -2063,7 +2266,7 @@
   // e cumpre UMA por vez; a resposta leva o MESMO nome da ordem. Ordem antiga sem prefixo (0001…) continua valendo (sessão '').
   // O NOME da ordem (o documento) mora em o.doc — nunca num campo do vocabulário: como o.id ele apagava o 'id' da ordem view, que
   // respondia "tela não existe" no celular (achado na mesa em 09/12, v671; as provas chamavam o tvCumpre direto e não viam)
-  var tvLido = {}, tvOcupado = false, tvDenovo = false;
+  var tvLido = {}, tvIndo = {}, tvOcupado = false, tvDenovo = false;   // lido = cumpridas · indo = as que esperam por algo (a vez, o próximo momento da tela): não se fazem de novo a cada ronda
   function tvSessao(id) { var m = /^([A-Z]+[1-8]?)-\d{4,9}$/.exec(id); return m ? m[1] : ''; }   // o número passa de 9999 (21/12: a sala é uma só e dura)
   function tvResponde(res) {
     var id = res.id; delete res.id;
@@ -2080,7 +2283,7 @@
       if (!d) return tvNovaSala();   // a sala sumiu: o corpo abre outra (o Claudinho, se estava, saiu com ela)
       // quem está na mesa = quem entrou pela porta da sala (sessoes: {CLAUDINHO: geração, ARGUS: …}); a Reunião desenha as cadeiras daqui
       var ses = d.fields.sessoes ? Object.keys(tvJs(d.fields.sessoes)).sort().join(',') : '';
-      if (ses !== (TV.sessoes || []).join(',')) { TV.sessoes = ses ? ses.split(',') : []; if (S.view === 'mesa' || S.view === 'argus' || S.view === 'inicio') render(); }
+      if (ses !== (TV.sessoes || []).join(',')) { TV.sessoes = ses ? ses.split(',') : []; tvFaixa(); if (S.view === 'mesa' || S.view === 'argus' || S.view === 'inicio') render(); }
       cmdSegue();   // um cômodo por quem está na mesa; a câmera de cada um é o cômodo dele, ao vivo
       tvVezConfere();
       if (est === 'esperando') return;
@@ -2093,28 +2296,28 @@
         D.forEach(function (x) { var o = tvDoc(x); o.doc = x.name.split('/').pop(); o.sessao = tvSessao(o.doc); ja.ord[o.doc] = o; });
         var todas = Object.keys(ja.ord).map(function (k) { return ja.ord[k]; });
         if (!tvLido) { tvLido = {}; todas.forEach(function (o) { tvLido[o.doc] = 1; }); tvGuarda(); }   // (tvVolta: mesa de antes da lista)
-        var ords = todas.filter(function (o) { return !tvLido[o.doc]; })
+        var ords = todas.filter(function (o) { return !tvLido[o.doc] && !tvIndo[o.doc]; })
           .sort(function (a, b) { return String(a.criada || '') < String(b.criada || '') ? -1 : String(a.criada || '') > String(b.criada || '') ? 1 : a.doc < b.doc ? -1 : 1; });
         var vai = Promise.resolve();
         ords.forEach(function (o) {
           vai = vai.then(function () {
             if (cod !== TV.codigo || TV.estado !== 'testando') return;
             var feitas = Object.keys(tvLido).length;
-            tvMuda({ passo: feitas + 1, total: Math.max(todas.length, o.faz === 'fim' && o.total ? o.total : 0), agora: tvSozinha(o.sessao) ? cmdTela(o.sessao) : tvTela() });
+            if (o.faz !== 'olhar') tvMuda({ passo: feitas + 1, total: Math.max(todas.length, o.faz === 'fim' && o.total ? o.total : 0), agora: tvSozinha(o.sessao) ? cmdTela(o.sessao) : tvTela() });   // (quem só olha não mexe em nada)
             var feita = tvCumpre(o).then(function (res) {
-              var fim = res.fim; delete res.fim; tvLido[o.doc] = 1; tvGuarda(); res.id = o.doc;   // cumprida = guardada na hora (o reinício não a refaz)
+              var fim = res.fim; delete res.fim; delete tvIndo[o.doc]; tvLido[o.doc] = 1; tvGuarda(); res.id = o.doc;   // cumprida = guardada na hora (o reinício não a refaz)
               return tvResponde(res).then(function () {
                 if (fim) {   // o teste do Claudinho terminou: o resultado no aviso (a sala é a mesma: a mesa fecha quando o senhor a fechar)
                   lfToast(fim.difs ? fim.difs + (fim.difs === 1 ? ' diferença foi' : ' diferenças foram') + ' para a conversa, com a foto' : 'Teste terminado: tudo igual ao aprovado', fim.difs ? 'atencao' : 'ok');
                   return tvPainel({ passo: TV.passo, difs: +fim.difs || 0, total: +fim.total || TV.total });
                 }
-                if (TV.estado === 'testando') return tvPainel({ passo: TV.passo, total: TV.total, agora: String(TV.agora).slice(0, 80) });
+                if (TV.estado === 'testando' && o.faz !== 'olhar') return tvPainel({ passo: TV.passo, total: TV.total, agora: String(TV.agora).slice(0, 80) });
               });
             });
             // O PEDIDO DE VEZ NÃO SEGURA A FILA (29/12 00:50, visto pelo dono: o Argus pediu para ir à tela dele, ele não deu o "Pode" e TODAS as
             // ordens seguintes — as do Argus, as dos olhos, as do Claudinho — ficaram sem resposta, com o robô "pensando" sem fim): a ordem
             // puxa só responde quando o dono dá a vez (TV_FAZ.puxa); enquanto ela espera, as ordens dos outros seguem
-            if (o.faz === 'puxa') { feita.catch(function () {}); return; }
+            if (o.faz === 'puxa' || o.faz === 'olhar' && o.espera) { tvIndo[o.doc] = 1; feita.catch(function () { delete tvIndo[o.doc]; }); return; }   // (e quem espera algo acontecer na tela também não)
             return feita;
           });
         });
@@ -2143,7 +2346,7 @@
   }
   function tvNovaSala(chama) {
     var velho = TV.codigo, cod = tvCodigo(), vence = Date.now() + 55 * 60000;
-    tvLido = {}; tvApaga(velho); // abrir de novo apaga a sala velha: o código de dentro antigo morre na hora
+    tvLido = {}; tvIndo = {}; tvApaga(velho); // abrir de novo apaga a sala velha: o código de dentro antigo morre na hora
     // OS CHAMADOS SÃO DESTA MESA (19/12): a lista nasce com quem a abriu — vazia pela faixa. Até a v744 só o pedido do chat a escrevia
     // (reuAbre) e ninguém a limpava: a mesa aberta pela faixa herdava os chamados de mesas de dias atrás
     S.reuChama = (chama || []).slice(); saveSoon();
@@ -2170,7 +2373,7 @@
     // para a conversa dele — os dois que já existiam (reuChamaNaTela, ACT.reuChama), num toque
     ACT.tvChama = function () { reuChamaNaTela(['CLAUDINHO']); ACT.reuChama('CLAUDINHO'); if (tvJn) tvJanela(); if (typeof pedidoVivo === 'function') pedidoVivo(); };   // a mesa abriu: a escuta do sinal abre (as ordens dele)
     if (!tvVolta()) tvNovaSala([]);   // O CORPO, SEMPRE: reiniciou com a sala → volta para ela (dono 06/12 22:06); sem sala → abre uma
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) tvRonda(); });   // de volta à frente: a sala ainda vive? (e as ordens que chegaram)
+    document.addEventListener('visibilitychange', function () { filme(); if (!document.hidden) tvRonda(); });   // de volta à frente: a sala ainda vive? (e as ordens que chegaram)
     tvFaixa();   // a faixa nasce botão (19/12): com a sala fechada é por ela que o dono abre a Mesa
     ACT.tvVezTira = function () { tvVezTira(); };
     ACT.tvVezChama = function (id) { tvVezChama(id); };
@@ -3973,9 +4176,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 821;
+  var APP_BUILD = 822;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.93.10'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.94.0'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado

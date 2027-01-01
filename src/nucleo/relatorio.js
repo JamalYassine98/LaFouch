@@ -47,6 +47,8 @@
         return n;
       });
   }
+  // o próprio app, como texto: o nome de uma tela ou de um botão está escrito nele; o nome de um cliente, não (o mapa vivo, aqui embaixo)
+  var APP_FUNCAO = arguments.callee;
   // a sincronização conta o que fez a cada ciclo (src/97-sync.js) — o gravador decide sozinho quando ela está PRESA
   var gravSync = function () {};
   // o PACOTE dos últimos minutos, pedido (parte 2 do gravador: a ordem 'diagnostico' da mesa, src/nucleo/teste-ao-vivo.js) — o
@@ -117,6 +119,73 @@
         if (v && v !== R.tela) { R.tela = v; grava('tela', { v: corta(v, 30) }); quadros(); }
       }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-view'] });
     } catch (e) {}
+    // ---- O MAPA VIVO (dono 01/01/2027 08:47: "é possível ele se atualizar sozinho ao vivo"): quem anda pelo app desenha o mapa do Argus. Cada
+    // toque novo conta de que tela foi, que botão, e aonde levou; o PC junta (work/stella/robos/argus/setor_app/mapa_do_app.py, junta). Só no
+    // Teste, uma vez por versão, e só o que está escrito no próprio código do app: o nome de um cliente não está. Nada corre no toque: ele olha
+    // de onde foi quando o dedo encosta, e aonde levou depois que a tela assentou. Sem internet, guarda e conta quando ela voltar
+    function mapaLiga() {
+      if (APP_CANAL !== 'teste') return;
+      var ja = le('lf_mapa_ja'), novas = le('lf_mapa_novas') || [], antes = null, espera = 0, codigo = '';
+      if (!ja || ja.v !== APP_BUILD) { ja = { v: APP_BUILD, k: {} }; novas = []; }
+      function onde() { var A = window.__argus, j = A.janela(); return A.chaveNome(A.titulo() + (j && j.titulo ? ' | janela: ' + j.titulo : '')); }
+      function textos(e) {   // cada pedaço escrito no botão
+        var r = e.getAttribute('aria-label'), L = [], w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+        if (r) return [r];
+        while (w.nextNode()) L.push(w.currentNode.textContent);
+        return L;
+      }
+      function doCodigo(T) {
+        codigo = codigo || String(APP_FUNCAO);
+        return T.every(function (t) { return t.split(/[\d#\u00b7\u203a\u2039\u2304:,.|()%+[\]]+|G\$|US\$|R\$/).every(function (p) { p = p.replace(/\s+/g, ' ').trim(); return !p || inteiro(p); }); });
+      }
+      function inteiro(p) {   // escrito assim, inteiro, entre aspas ou entre marcas: "Ana" dentro de outra palavra não conta
+        var JUNTO = /[\s\d#\u00b7\u203a\u2039\u2304:,.|()%+[\]]/, i = -1, a, b;
+        while ((i = codigo.indexOf(p, i + 1)) >= 0) {
+          for (a = i - 1; JUNTO.test(codigo[a]); a--);
+          for (b = i + p.length; JUNTO.test(codigo[b]); b++);
+          if (/["'`>}]/.test(codigo[a]) && /["'`<$]/.test(codigo[b])) return true;
+        }
+        return false;
+      }
+      function encosta(e) {
+        antes = null; tvArgus();
+        var A = window.__argus, b = e.target && e.target.closest && e.target.closest(A.TOC), p;
+        while (b && b.parentElement && (p = b.parentElement.closest('button,a[href],[data-act],[role=button]'))) b = p;   // um botão dentro de outro é um só
+        if (!b || A.nav(b)) return;
+        var n = A.chaveNome(A.nome(b)), a = b.getAttribute('data-act') || '', k = S.view + '|' + a + '|' + n;
+        if (n && !ja.k[k]) antes = { b: b, k: k, de: onde(), nome: n, act: a, escrito: textos(b) };
+      }
+      document.addEventListener('pointerdown', encosta, { capture: true, passive: true });
+      document.addEventListener('click', function (e) {
+        if (!antes || !antes.b.contains(e.target)) encosta(e);
+        var x = antes; antes = null;
+        if (!x) return;
+        ja.k[x.k] = 1;
+        setTimeout(function () {
+          try {
+            var para = onde();
+            if (doCodigo(x.escrito.concat(x.de, para))) { novas.push({ v: APP_BUILD, de: x.de, nome: x.nome, act: x.act, para: para }); guarda('lf_mapa_novas', novas); }
+            guarda('lf_mapa_ja', ja); clearTimeout(espera); espera = setTimeout(conta, 15000);
+          } catch (er) {}
+        }, 1000);
+      }, true);
+      function conta() {
+        codigo = '';
+        if (!novas.length || navigator.onLine === false) return;
+        var L = novas.slice(0, 100);
+        R.fila = R.fila.then(relConta).then(function (c) {
+          return commit(c, {
+            update: { name: 'projects/' + P + '/databases/(default)/documents/mapaVivo/' + c.uid, fields: {} }, updateMask: { fieldPaths: [] },
+            updateTransforms: [{ fieldPath: 'novas', appendMissingElements: { values: L.map(function (x) { return { stringValue: JSON.stringify(x) }; }) } }, { fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }]
+          });
+        }).then(function (r) { if (r && r.ok) { novas = novas.slice(L.length); guarda('lf_mapa_novas', novas); } }).catch(function () {});
+      }
+      setTimeout(tvArgus, 4000);   // as peças que dizem o nome da tela e do botão se abrem com o app parado, e não no primeiro toque
+      window.addEventListener('online', conta);
+      document.addEventListener('visibilitychange', function () { if (document.hidden) conta(); });
+      if (/#test/.test(location.hash)) window.__mapa = { novas: function () { return novas.slice(); }, conta: conta };
+    }
+    mapaLiga();
     // ---- quadros/s: 1 s medido pelo navegador depois de cada toque e troca de tela (sem laço parado gastando bateria)
     function quadros() {
       if (R.medindo || document.hidden || !window.requestAnimationFrame) return;

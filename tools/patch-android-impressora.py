@@ -12,7 +12,7 @@ os.makedirs(pkg, exist_ok=True)
 shutil.copy('android-extra/LfPrinterPlugin.java', os.path.join(pkg, 'LfPrinterPlugin.java'))
 shutil.copy('android-extra/LfSharePlugin.java', os.path.join(pkg, 'LfSharePlugin.java'))  # v427: compartilhar direto no app
 shutil.copy('android-extra/LfInstallPlugin.java', os.path.join(pkg, 'LfInstallPlugin.java'))  # S334: instalar o APK novo de dentro do app
-for f in ('LfBarsPlugin.java', 'LfFotoPlugin.java', 'LfOuvePlugin.java', 'LfMesaPlugin.java', 'LfMesaServico.java'):  # v464: barras do Android no tema (o LfNotif do PIX pelo Nubank saiu na v633) · v647: a foto da tela do Teste ao vivo
+for f in ('LfBarsPlugin.java', 'LfFotoPlugin.java', 'LfFilme.java', 'LfOuvePlugin.java', 'LfMesaPlugin.java', 'LfMesaServico.java'):  # v464: barras do Android no tema (o LfNotif do PIX pelo Nubank saiu na v633) · v647: a foto da tela do Teste ao vivo
     shutil.copy('android-extra/' + f, os.path.join(pkg, f))
 
 # MainActivity: registerPlugin antes do super.onCreate
