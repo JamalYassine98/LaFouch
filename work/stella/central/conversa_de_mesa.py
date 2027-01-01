@@ -16,7 +16,7 @@ _TRAVA = threading.Lock()
 
 
 def alguem_conversa():
-    """há uma fala sendo atendida? (o plantão não recomeça no meio de uma: plantao.conversa_em_curso)"""
+    """há uma fala sendo atendida? (o plantão não recomeça no meio de uma: plantao.quem_trabalha)"""
     return bool(ABERTAS)
 
 

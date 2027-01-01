@@ -6,7 +6,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #                                             "dados_de": "<opcional; sem ele, a pasta da matéria: casa.pc_escola(materia=…)>", "quem": "CLAUDINHO", "porque": "..."}}
 # A ESCOLA COM UM MÉTODO SÓ (G2, dono 14/12): todo estudo é de uma MATÉRIA (casa.MATERIAS) — ela escolhe o python (o venv dela) e a pasta.
 # e o plantão roda o script Python do projeto (só debaixo de work/, nunca src/ www/ functions/), no commit pedido do main, numa cópia
-# só dos estudos (~/.stella/estudos/<commit>), com o python das vozes do PC (o que já usa a placa: torch com CUDA). Sem shell solto:
+# só dos estudos (~/.stella/estudos/<commit>: commit_a_parte), com o python das vozes do PC (o que já usa a placa: torch com CUDA). Sem shell solto:
 # só [python, script, *args].
 # A RESPOSTA: resultados/<id>.log (a saída inteira, ao vivo) + resultados/<id>.json (estado esperando|rodando|pronto|erro|parado,
 # começo, fim, a placa). O REGISTRO: estudos/registro.jsonl (quem, o script, o commit, quanto durou — "o que a Stella estudou").
@@ -14,20 +14,19 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # com a placa livre (o dono jogando/vendo vídeo = placa ocupada → espera); enquanto roda, o plantão nunca espera por ele (a voz e a
 # conversa seguem) e ele roda com prioridade baixa no Windows. a conversa (a ferramenta parar_estudos, que o Intelecto determina) / acao 'para_estudos' = para na hora.
 import os, json, time, glob, shutil, subprocess, re, threading
+import commit_a_parte, no_windows, saude
 
 ESTADOS_FIM = ('pronto', 'erro', 'parado')
 COPIAS = os.path.join(os.path.expanduser('~'), '.stella', 'estudos')
 PLACA_OCUPADA = 60   # % de uso da placa por outro programa (jogo, vídeo) acima do qual o estudo não começa
-_RODANDO = globals().get('_RODANDO') or {}   # id -> {'proc', 'log', 'info'} do estudo que ESTE plantão ligou (a ponte recarrega o código: o dicionário fica)
+_RODANDO = {}   # id -> {'proc', 'log', 'info'} do estudo que ESTE plantão ligou
 
 
 def _agora(): return time.strftime('%Y-%m-%d %H:%M:%S')
 def _arq(CX, pid, ext): return os.path.join(CX, 'resultados', pid + ext)
 
 
-def _grava(CX, pid, info):
-    import saude
-    saude.grava(_arq(CX, pid, '.json'), info)
+def _grava(CX, pid, info): saude.grava(_arq(CX, pid, '.json'), info)
 
 
 def valida(p):
@@ -43,27 +42,8 @@ def valida(p):
     mt = str(d.get('materia') or '').strip()   # G2 (a escola com um método só, dono 14/12): TODO estudo é de uma MATÉRIA — ela diz o python e a pasta
     if mt not in casa.MATERIAS: raise ValueError('falta a matéria do estudo (%s)' % ' · '.join(casa.MATERIAS))
     dados_de = str(d.get('dados_de') or casa.pc_escola(materia=mt))   # a pasta dos dados: a da matéria na escola da casa, se o pedido não disser outra
-    if re.match(r'^[A-Za-z]:[\\/]', dados_de) and os.path.exists('/usr/bin/wslpath'):   # D:\... vindo da ponte, visto do Ubuntu
-        dados_de = subprocess.run(['wslpath', '-u', dados_de], capture_output=True, text=True).stdout.strip() or dados_de
+    if re.match(r'^[A-Za-z]:[\\/]', dados_de) and os.path.exists('/usr/bin/wslpath'): dados_de = no_windows.do_ubuntu(dados_de)   # D:\… visto do Ubuntu
     return commit, script, [str(a) for a in args], dados_de
-
-
-def copia(commit, raiz=None, pasta=COPIAS):
-    """a cópia só dos estudos no commit pedido (git worktree, como as conferências). O commit precisa estar no main."""
-    raiz = raiz or casa.raiz()
-    g = lambda *a: subprocess.run(['git', '-C', raiz] + list(a), capture_output=True, text=True)
-    g('fetch', '-q', 'origin')
-    c = g('rev-parse', '--verify', commit + '^{commit}').stdout.strip()
-    if not c: raise ValueError('o commit %s não existe' % commit)
-    if g('merge-base', '--is-ancestor', c, 'origin/main').returncode: raise ValueError('o commit %s não está no main' % commit[:12])
-    d = os.path.join(pasta, c[:12])
-    velhas = sorted((x for x in glob.glob(os.path.join(pasta, '*')) if x != d), key=os.path.getmtime)[:-2]   # ficam as 3 mais novas
-    for v in velhas: g('worktree', 'remove', '--force', v); shutil.rmtree(v, ignore_errors=True)
-    g('worktree', 'prune')
-    if not os.path.isdir(d):
-        os.makedirs(pasta, exist_ok=True); r = g('worktree', 'add', '-f', '--detach', d, c)
-        if r.returncode: raise ValueError('não montei o commit: ' + r.stderr[-300:])
-    return d, c
 
 
 def placa():
@@ -73,23 +53,6 @@ def placa():
                            capture_output=True, text=True, timeout=10).stdout.strip().splitlines()[0]
         n, u, m, t = [x.strip() for x in o.split(',')]; return n, int(u), int(m), int(t)
     except Exception: return None
-
-
-def _ps(cmd):
-    return subprocess.run(['powershell.exe', '-NoProfile', '-Command', cmd], capture_output=True, text=True, timeout=30).stdout
-
-
-def _pids_windows(marca):
-    """os processos do Windows cujo comando tem a marca (a pasta da cópia dos estudos)."""
-    m = marca.replace("'", "''")
-    o = _ps("Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*%s*' } | ForEach-Object { $_.ProcessId }" % m)
-    return [int(x) for x in o.split() if x.strip().isdigit()]
-
-
-def _no_windows(python): return python.endswith('.exe') and os.path.exists('/usr/bin/wslpath')   # o python do Windows chamado do Ubuntu
-
-
-def _win(x): return subprocess.run(['wslpath', '-w', x], capture_output=True, text=True).stdout.strip()
 
 
 def ocupado(CX):
@@ -169,7 +132,7 @@ def comeca(CX, arq, python, raiz=None, pasta=COPIAS):
         espera = rodando() and 'outro estudo está rodando (%s)' % rodando() or ocupado(CX)
         if espera:
             info.update({'estado': 'esperando', 'motivo': espera}); _grava(CX, pid, info); return 'esperando'
-        cop, c = copia(commit, raiz, pasta)
+        cop, c = commit_a_parte.monta(commit, pasta, raiz or casa.raiz(), so_do_main=True)
         alvo = os.path.join(cop, script)
         if not os.path.isfile(alvo): raise ValueError('o script %s não existe no commit %s' % (script, c[:12]))
     except Exception as e:
@@ -177,7 +140,7 @@ def comeca(CX, arq, python, raiz=None, pasta=COPIAS):
         shutil.move(arq, os.path.join(CX, 'feitos', os.path.basename(arq))); return 'erro'
     px = casa.pc_ferramenta(str(d.get('materia')), 'venv', 'Scripts', 'python.exe')   # G2: o estudo roda no python da MATÉRIA (D:\LaFouch\Stella\ferramentas\<matéria>\venv:
     if os.path.exists(px): python = px                                                 # o intelecto tem o sentence-transformers; a voz, o Whisper); sem venv próprio, o das vozes
-    win = _no_windows(python); cam = _win if win else (lambda x: x)
+    win = no_windows.e_de_la(python); cam = no_windows.caminho if win else (lambda x: x)
     env = dict(os.environ, ESTUDO_ID=pid, ESTUDO_DADOS=dados_de, PYTHONUNBUFFERED='1', PYTHONIOENCODING='utf-8')
     esp = casa.pc_espeak() if (win or os.name == 'nt') else {}   # o eSpeak NG do PC para o python das vozes (o phonemizer não o acha sozinho)
     env.update(esp)
@@ -195,8 +158,7 @@ def comeca(CX, arq, python, raiz=None, pasta=COPIAS):
     shutil.move(arq, os.path.join(CX, 'feitos', os.path.basename(arq)))
     if win:   # prioridade baixa no Windows: o dono usando o PC não sente o estudo
         time.sleep(1)
-        for w in _pids_windows(cam(cop)):
-            _ps('$p = Get-Process -Id %d -ErrorAction SilentlyContinue; if ($p) { $p.PriorityClass = "BelowNormal" }' % w)
+        for w in no_windows.processos(cam(cop)): no_windows.sem_pressa(w)
     return 'rodando'
 
 
@@ -213,8 +175,8 @@ def para(CX, motivo='o dono mandou parar', volta=False):
     n = 0
     for pid, e in list(_RODANDO.items()):
         if e['proc'].poll() is None:
-            if _no_windows(e['info'].get('python', '')):
-                for w in _pids_windows(e['marca']): subprocess.run(['taskkill.exe', '/T', '/F', '/PID', str(w)], capture_output=True)
+            if no_windows.e_de_la(e['info'].get('python', '')):
+                for w in no_windows.processos(e['marca']): no_windows.desliga(w)
             e['proc'].kill()
             try: e['proc'].wait(10)
             except subprocess.TimeoutExpired: pass
@@ -246,6 +208,23 @@ def pede(CX, dados, pid=None):
     return pid
 
 
+def _main_de_agora():
+    g = lambda *a: subprocess.run(['git', '-C', casa.raiz(), *a], capture_output=True, text=True); g('fetch', '-q', 'origin'); return g('rev-parse', 'origin/main').stdout.strip()
+
+
+def pede_um(CX, comeco, script, args, materia, porque):
+    """um estudo que ela mesma pede (ciclo), no main de agora, um de cada vez: com outro do mesmo começo já na caixa, ou rodando, espera (None). script = o
+    programa, a partir de work/stella/"""
+    if glob.glob(os.path.join(CX, 'pedidos', comeco + '*.json')): return None
+    for a in glob.glob(os.path.join(CX, 'resultados', comeco + '*.json')):
+        try:
+            if json.load(open(a, encoding='utf-8')).get('estado') not in ESTADOS_FIM: return None
+        except (OSError, ValueError): pass
+    commit = _main_de_agora()
+    if not commit: raise RuntimeError('sem o main de agora')
+    return pede(CX, {'commit': commit, 'materia': materia, 'script': 'work/stella/' + script, 'args': args, 'quem': 'STELLA', 'porque': porque}, comeco + str(int(time.time())))
+
+
 # A PROVA DA ESCOLA PELA CONVERSA (dono 20/12: "eu posso pedir isso a ela agora?" — o boletim era de 15–17/12 e ele não sabia se ainda valia;
 # work/esbocos/stella-fala/ESBOCO.md §H): a cabeça (a Stella, o Argus, quem nascer) PEDE a prova de uma aula à escola e lê a nota — pelo que já
 # existe: o pedido "estuda" (acima: a placa, um por vez, ao vivo na Central, o boletim no fim) e a prova da aula (escola/treina.py aula … super N:
@@ -267,10 +246,8 @@ def notas():
 
 def prova(materia, nn, n=100, quem='a cabeça (conversa)', CX=None):
     """pede à escola a prova da aula NN da matéria (n perguntas novas). Devolve o id do pedido — a nota: nota(id)."""
-    arq = _aula_de(materia, nn); raiz = casa.raiz()
-    subprocess.run(['git', '-C', raiz, 'fetch', '-q', 'origin'], capture_output=True)
-    commit = subprocess.run(['git', '-C', raiz, 'rev-parse', 'origin/main'], capture_output=True, text=True).stdout.strip()
-    return pede(CX or casa.pc_central(), {'commit': commit, 'materia': 'intelecto', 'script': 'work/stella/escola/treina.py', 'args': ['aula', str(materia), os.path.basename(arq)[:2], 'super', str(int(n))],
+    arq = _aula_de(materia, nn)
+    return pede(CX or casa.pc_central(), {'commit': _main_de_agora(), 'materia': 'intelecto', 'script': 'work/stella/escola/treina.py', 'args': ['aula', str(materia), os.path.basename(arq)[:2], 'super', str(int(n))],
                                          'nome': 'a prova de %s, aula %s' % (materia, os.path.basename(arq)[:2]), 'faz': 'prova', 'quem': quem, 'porque': 'o dono pediu refazer a prova (a nota do boletim ainda vale?)'},
                 'prova-%s-%s-%s' % (materia, os.path.basename(arq)[:2], time.strftime('%m%d-%H%M%S')))
 
@@ -306,21 +283,58 @@ CONTROLE = {'inicia': 'estudando', 'continua': 'estudando', 'pausa': 'pausado', 
 def folha(CX, estado=None, por=None, **mais):
     """O ESTUDO DA FOLHA, LIGADO OU NÃO (<caixa>/estudo-da-folha.json): {'estado': 'estudando' | 'pausado' | 'parado', 'por': 'dono' | 'a folha
     encheu' | 'a escola' (terminou), 'em', 'pid' (o professor rodando), 'resumo'}. Sem estado = só lê. Um lugar só: o botão da Central (central_stella.faz 'controle'), a folha
-    cheia (cerebro/ciclo._liga_folha) e quem estuda (plantao.estudo_da_folha)."""
+    cheia (ciclo.a_folha_encheu) e quem estuda (estuda_a_folha)."""
     arq = os.path.join(CX, 'estudo-da-folha.json')
     if estado is None:
         try: return json.load(open(arq, encoding='utf-8'))
         except (OSError, ValueError): return {'estado': 'parado'}
-    import saude
     c = dict(mais, estado=estado, por=por, em=_agora()); saude.grava(arq, c)
     casa.acorda(); return c   # quem estuda é o plantão, que dorme até um aviso: sem este, o estudo ligado pela conversa esperava outra coisa acordá-lo (21/12 23:26: "ela ta estudando?")
+
+
+# ── ESTUDA A FOLHA ─────────────────────────────────────────────────────────────────────────
+
+_PROFESSOR = {'proc': None}      # o professor que ESTE plantão ligou
+
+
+def _liga_o_professor(CX):
+    """o professor é um programa AO LADO (escola/professor.py): a prova da escola troca a memória pela de ensaio enquanto dura, e dentro do plantão a
+    conversa leria o ensaio"""
+    return casa.acorda_quando_sair(subprocess.Popen([sys.executable, casa.escola('professor.py')], stdout=open(os.path.join(CX, 'estudo-da-folha.log'), 'a', encoding='utf-8'), stderr=subprocess.STDOUT))
+
+
+def _ainda_vive(pid):
+    """o professor ligado antes de o plantão recomeçar com código novo ainda trabalha? (é o mesmo processo: ele continua filho, e morto só some depois de
+    recolhido)"""
+    try:
+        if os.waitpid(int(pid), os.WNOHANG)[0]: return False
+    except ChildProcessError: pass
+    except (OSError, ValueError, TypeError): return False
+    try: os.kill(int(pid), 0); return True
+    except OSError: return False
+
+
+def estuda_a_folha(CX, log=print, liga=_liga_o_professor):
+    """ESTUDA A FOLHA (dono 19/12; parado por ordem dele): ligado nos Controles, ou porque ela encheu (folha) → o professor lê e a escola prova. Pausado
+    ou cancelado, o próprio professor para entre um passo e o outro, e o que já leu está marcado. Acabou: o estado diz como"""
+    p, c = _PROFESSOR['proc'], folha(CX)
+    if p is not None:
+        if p.poll() is None: return
+        _PROFESSOR['proc'] = None; conta_o_fim()
+        try: fim = open(os.path.join(CX, 'estudo-da-folha.log'), encoding='utf-8').read().strip().split('\n')[-1]   # a última linha é o resultado: a conversa o lê
+        except OSError: fim = ''
+        log('o estudo da folha acabou (saiu %s): %s' % (p.returncode, fim[:600]))
+        if c.get('estado') == 'estudando': folha(CX, 'parado', 'a escola', resumo=fim)    # (pausado ou cancelado: fica o que o dono pôs)
+    elif c.get('estado') == 'estudando' and not _ainda_vive(c.get('pid')):
+        conta_o_comeco('estuda', 'A folha: o professor lê e a escola prova', 'aula'); _PROFESSOR['proc'] = liga(CX); folha(CX, 'estudando', c.get('por'), pid=_PROFESSOR['proc'].pid)
+        log('o estudo da folha começou (%s)' % (c.get('por') or '?'))
 
 
 def arruma(CX, pasta=COPIAS):
     """o plantão ligou de novo: um estudo que ficou 'rodando' de antes não tem mais quem o acompanhe — para o processo que sobrou
     (a placa fica livre) e marca o estado com o motivo. Nada se apaga."""
     if os.path.isdir(pasta) and os.path.exists('/usr/bin/wslpath'):
-        for w in _pids_windows(_win(pasta)): subprocess.run(['taskkill.exe', '/T', '/F', '/PID', str(w)], capture_output=True)
+        for w in no_windows.processos(no_windows.caminho(pasta)): no_windows.desliga(w)
     for j in glob.glob(os.path.join(CX, 'resultados', '*.json')):
         try: v = json.load(open(j, encoding='utf-8'))
         except Exception: continue

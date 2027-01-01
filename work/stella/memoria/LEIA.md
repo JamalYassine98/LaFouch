@@ -87,7 +87,7 @@ Medido (17–18/12, 49 casos): a Memória respondeu 38 · motores 9 (Groq 5, Hai
   hesitou · repetiu · estranho) e devolve uma REGRA, uma FRASE ou a resposta de uma dúvida. Desde 19/12 o que ele acha ESPERA NA FOLHA
   (o item em `'folha'` com o `novo`); o professor lê (`estudo.leu`) e a entrada da escola (`escola/entrada.py`) prova antes de entrar —
   feita para a REGRA; a prova da FRASE ainda não existe. Detalhes: work/esbocos/colheita-fila-de-entrada/ESBOCO.md.
-- **O catálogo** (o menor) relê sozinho as fichas que mudaram (`ciclo._catalogo` → `treina.refaz_gavetas`). O maior não treina.
+- **O catálogo** (o menor) relê sozinho as fichas que mudaram (`ciclo._rele_as_fichas` → `bibliotecaria.refaz_gavetas`). O maior não treina.
 
 ## 4. O que a reação do dono faz (`aprende.veredito`)
 - **bom** + a ficha lida → a frase vira JEITO daquela ficha (`ensina_gaveta`) · bom + resposta de motor (elogio lido pelo Intelecto) → a
@@ -674,7 +674,7 @@ O defeito, o mesmo em todos os casos: a leitura entendia certo e a ação se per
 ### 9.25 · O estudo da folha (19/12 noite)
 A folha (`estudo.folha`) → a limpeza (`estudo.limpa`: o repetido sai) → encheu 100 (`estudo.CHEIA`; o motivo 'folha' de `cerebro/ciclo`) ou o dono
 tocou (o pedido `controle` da ponte) → o estado vira 'estudando' (`central/estuda.folha`, um lugar só) → o plantão liga o professor
-(`plantao.estudo_da_folha` → `escola/professor.py`, programa ao lado) → ele lê de uma vez e marca (`estudo.leu`) → a escola prova e põe na memória
+(`estuda.estuda_a_folha` → `escola/professor.py`, programa ao lado) → ele lê de uma vez e marca (`estudo.leu`) → a escola prova e põe na memória
 (`escola/entrada.entrada`). Pausar = para entre um passo e o outro; cancelar = para e a leitura que não entrou volta (`estudo.desle`). As
 orientações do dono: `professor.orientacoes` (stellaAprendizado/orientacoes — ninguém escreve ainda). Nunca rodado.
 
@@ -740,7 +740,7 @@ pelas matérias da Stella → "não sei de qual ícone o senhor fala".
   passarem a nascer no app… quem grava é a Stella, por esta mesma porta; o caminho dela até aqui (a nuvem) ainda não existe". Não têm "para quando".
 - As PENDÊNCIAS (`stellaPendencias`, `base/cotas.pendencia`): avisos do robô PARA o dono (uma cota, um caso repetido). Não são o que o dono pediu ao robô.
 - As ATAS (`memoria/ata.py`): SAÍRAM em 21/12 (o dono: "essa ata é LIXO"; ver 9.40).
-- O plantão já tem onde acordar algo: `ciclo.motivos`, chamado a cada batida, age quando um estado muda (o dia virou, a semana virou).
+- O plantão já tem onde acordar algo: `ciclo.olha`, chamado a cada volta do plantão, age quando um estado muda (o dia virou, a semana virou).
 - A lista dos poderes (work/esbocos/stella-fala/PODERES.md): 16 "tarefas agendadas e lembretes" = NÃO · 17 "avisar o dono" = parcial.
 
 **O que faltava ler — lido em 20/12, mais tarde (dono: "as coisas que ainda não leu, quero que leia também"):**

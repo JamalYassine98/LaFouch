@@ -289,7 +289,7 @@ def _material_sem_aprovar(CX):   # o rascunho de material mais novo que o dono a
 def _estudos(faz):
     """OS ESTUDOS PELA CONVERSA (dono 21/12 21:17–21:18: "eu pedi para a stella iniciar os estudos, acredita que a coitada NÃO consegue iniciar
     os próprios estudos?" · "faça essa ligação"): o MESMO estudo da folha que os Controles da Stella ligam (central/estuda.folha — o plantão
-    estuda: plantao.estudo_da_folha) e a mesma parada de antes (estuda.pede_parar: a placa livre). Quem decide que a frase pede isso é o
+    estuda: estuda.estuda_a_folha) e a mesma parada de antes (estuda.pede_parar: a placa livre). Quem decide que a frase pede isso é o
     Intelecto (a ferramenta que ele determina, maior.monta) ou a ficha — nunca uma palavra fixa (a ordem "Stella, para os estudos" saiu).
     Só no PC (é lá que se estuda); só com as mãos do dono (quem)."""
     def f(busca, robo, quem=None):

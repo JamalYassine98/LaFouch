@@ -5,6 +5,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # ligado na porta USA esse e não o desliga; quem não acha liga um e, ao sair, desliga o que ligou (a aula sozinha, como sempre foi).
 # (Até 16/12 isto era o _gerador_ligado da escola, escola/treina.py: ligava e desligava um servidor a cada aula.)
 import os, re, json, time, glob, base64, functools, contextlib, subprocess, threading, urllib.request, urllib.error
+import no_windows
 from .porta import lingua
 
 VISAO = 'mmproj-gemma-4-E4B-it-Q8_0.gguf'   # A VISÃO DELE (dono 29/12 11:41: "olhos pro Argus; o que a Stella usa, visão é mais apropriado" · 08:05: "o próximo upgrade dela: olhos para ver o navegador" · 08:09: "pq não pode ser o mesmo intelecto mas com olhos?"): o arquivo de visão do MESMO modelo, na pasta dele (baixado com o "Aprovado" do dono; medido no PC: descreveu certo a página, +~1 GB de placa) — quem liga o da conversa o leva junto (liga), e quem olha é ele (olha)
@@ -14,15 +15,18 @@ PORTA = 8137
 # para a placa" — "Sim"; troca a decisão de 00:43, o compacto de 24 camadas, que com o treino da situação só cabia no limite da placa). INTEIRO =
 # todo na placa (3.471 MiB, 1,4 s por leitura); FORA = todo no processador e na memória do PC (748 MiB na placa, 17 s por leitura; a medida
 # de 16/12). É o MESMO modelo: a resposta é a mesma, só demora mais — por isso o prazo de cada leitura acompanha
-# (PRAZO). Quem o mantém de pé é o plantão (central/plantao.maior_de_pe), sempre inteiro; aqui moram os números e o tamanho de pé.
+# (PRAZO). Quem o mantém de pé é o plantão (intelecto/de_pe.py), sempre inteiro; aqui moram os números e o tamanho de pé.
 INTEIRO, FORA = 99, 0        # camadas do modelo na placa
 PRAZO = {INTEIRO: 20, FORA: 30}   # segundos que a conversa espera UMA leitura, conforme onde ele roda (dono 17/12 07:21: "por que não aumenta o prazo para 30?")
 DE_PE = {'camadas': None}    # o tamanho do que está de pé (quem liga ou confere anota aqui; None = ainda não lido)
 
 
+MARCA = 'llama-server.exe*--port %d'   # como se acha, entre os programas do Windows, o que atende numa porta
+
+
 def _comando(porta):
     """o comando com que o maior desta porta foi ligado, lido do próprio servidor, ou None"""
-    try: return subprocess.run(['powershell.exe', '-NoProfile', '-Command', "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*llama-server.exe*--port %d*' } | ForEach-Object { $_.CommandLine }" % porta], capture_output=True, text=True, timeout=30).stdout or None
+    try: return no_windows.comandos(MARCA % porta) or None
     except Exception: return None
 
 
@@ -32,7 +36,7 @@ def camadas(porta=PORTA):
 
 
 def de_outro_jeito(porta=PORTA):
-    """o que está de pé nesta porta foi ligado de um jeito que o da conversa não pode ter (com as vagas pedidas pelo nome, ou com a visão)? Quem o religa é o plantão (maior_de_pe)"""
+    """o que está de pé nesta porta foi ligado de um jeito que o da conversa não pode ter (com as vagas pedidas pelo nome, ou com a visão)? Quem o religa é o plantão (de_pe)"""
     c = _comando(porta) or ''; return ' -np ' in c or '--mmproj' in c
 
 
@@ -131,11 +135,18 @@ def liga(porta=PORTA, camadas=INTEIRO, visao=False):
     na placa).
     O programa é do Windows: chamado do Ubuntu do PC (o plantão), os caminhos vão no jeito do Windows."""
     exe = casa.pc_ferramenta('intelecto', 'llama-cpp', 'llama-server.exe'); pasta = casa.pc_escola('candidatos', GERADOR[0], materia='intelecto')
-    win = lambda p: p if os.name == 'nt' else (subprocess.run(['wslpath', '-w', p], capture_output=True, text=True).stdout.strip() or p)
+    win = no_windows.caminho
     saida = open(os.path.join(pasta, 'llama-server.log' if porta == PORTA else 'llama-server-%d.log' % porta), 'w', encoding='utf-8')   # cada porta com o seu registro: a segunda cadeira não apaga o da conversa
     # a visão (o arquivo dela) só vai com quem a pede (`visao`); o da conversa ainda não os leva: falta medir se, com ela, o servidor continua a dar o contexto inteiro às vagas
     V = ['--mmproj', win(os.path.join(pasta, VISAO))] if visao and os.path.isfile(os.path.join(pasta, VISAO)) else []
     return casa.acorda_quando_sair(subprocess.Popen([exe, '-m', win(os.path.join(pasta, GERADOR[1]))] + V + ['-ngl', str(camadas), '-c', '24576', '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off'], stdout=saida, stderr=subprocess.STDOUT)), saida   # caiu: o plantão acorda e o põe de pé
+
+
+def desliga(porta=PORTA):
+    """o que atende nesta porta sai de verdade: o programa é do Windows, e fechar só o que o Ubuntu abriu o deixa de pé"""
+    try:
+        for p in no_windows.processos(MARCA % porta): no_windows.desliga(p)
+    except Exception: pass
 
 
 @contextlib.contextmanager
@@ -156,7 +167,7 @@ def ligado(log=print, porta=PORTA, camadas=INTEIRO):
         srv.terminate()
         try: srv.wait(20)
         except Exception: srv.kill()
-        saida.close()
+        desliga(porta); saida.close()
 
 
 # ── A DÚVIDA É DELE: O INTELECTO É UM SÓ (dono 19/12: "o juiz e o intelecto são um só… A certeza, dúvida e julgamento provêm do intelecto" ·

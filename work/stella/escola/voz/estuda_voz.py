@@ -1,7 +1,7 @@
 # A VOZ E O OUVIDO SÃO MATÉRIAS DA ESCOLA (dono 24/12/2026 21:42: "é só colocar ele como parte da escola"). A escola da voz já se aperfeiçoava sozinha —
 # estuda gente de verdade, escolhe os professores, faz a prova em quem nunca ouviu —, mas só quando alguém pedia, e a nota não ia ao boletim. Aqui
 # não há ouvido, prova nem professor novo: este programa chama os que existem, na ordem, e guarda o que ela aprendeu. Quem o liga é o ciclo
-# (cerebro/ciclo._estuda_voz: um dia novo ou material novo), pelo pedido 'estuda' de sempre, com a placa, a pausa e a Central de sempre.
+# (cerebro/ciclo._a_aula_de_voz: um dia novo ou material novo), pelo pedido 'estuda' de sempre, com a placa, a pausa e a Central de sempre.
 #   ENTONAÇÃO (pt e es): ouve um pedaço de fala e diz se soou afirmação, pergunta ou exclamação.
 #     1 · os DOIS ouvidos (08/12: a melodia + o Whisper) no gabarito de gente (estudos/estuda_gabarito);
 #     2 · os PROFESSORES DE FORA (10/12: só os áudios que ela mesma reconhece como o tipo pedido);

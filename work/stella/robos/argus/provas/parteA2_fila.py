@@ -4,7 +4,7 @@ import os, sys, json, time, shutil, tempfile
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.environ.setdefault('ARGUS_ESTADO', tempfile.mkdtemp(prefix='argus_fila_'))   # um estado só da prova (os olhos herdam o do pai: o spawn roda este começo de novo)
 sys.path[:0] = [os.path.join(A, 'motor'), os.path.join(A, 'provas')]
-import fila, plantao
+import fila, pausa as da_caixa
 R = []
 def ok(nome, cond, d=''): R.append((nome, bool(cond), d)); print(('ok    ' if cond else 'FALHA ') + nome + (' · ' + d if d else ''), flush=True)
 if __name__ == '__main__':
@@ -34,7 +34,7 @@ if __name__ == '__main__':
     rn = fila.roda('prova', 'g' * 12, N, olhos=1, aviso=lambda *a: None)
     ok('o navegador do olho caiu e o item seguinte abriu outro', rn[json.dumps(['n', 1])].get('resultado') == '1', str(rn[json.dumps(['n', 1])])[:100])
     # o plantão: o arquivo de pausa (o ícone do relógio)
-    plantao.pausa(); a = plantao.pausado(); plantao.continua(); b = plantao.pausado(); plantao.pausa(horas=-1); c = plantao.pausado()
+    da_caixa.pausa(); a = da_caixa.pausado(); da_caixa.continua(); b = da_caixa.pausado(); da_caixa.pausa(horas=-1); c = da_caixa.pausado()
     ok('ícone: Pausar · Continuar · "por 1 hora" acaba sozinho', a and not b and not c)
     pr = json.load(open(os.path.join(fila.pasta('prova', 'e' * 12), 'progresso.json')))
     ok('o progresso fica para a Sala (total, feitos, estado)', pr['total'] == 6 and pr['feitos'] == 6 and pr['estado'] == 'pronta', str(pr))

@@ -6,7 +6,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #   de quem lê, estudo.leu) → A ESCOLA (escola/entrada.entrada: o ensaio, a prova do novo, a prova de tudo) → A MEMÓRIA.
 # Aqui não se guarda nem se prova nada: só a LEITURA. Cada passo fica marcado na própria folha — parar no meio e continuar segue dali.
 # Roda como programa ao lado do plantão (a prova da escola troca a memória pela de ensaio enquanto dura: dentro do plantão a conversa leria o
-# ensaio). Quem liga: o plantão (central/plantao.estudo_da_folha), quando o dono toca nos Controles da Stella ou a folha enche.
+# ensaio). Quem liga: o plantão (central/estuda.estuda_a_folha), quando o dono toca nos Controles da Stella ou a folha enche.
 import os, json
 import estudo, bibliotecaria
 
@@ -139,7 +139,7 @@ def estuda(para=lambda: False, log=print, pensa=None, prova=None):
     return dict(r, fim='pronto', conta=_conta(r))
 
 
-if __name__ == '__main__':   # quem roda é o plantão do PC (central/plantao.estudo_da_folha); para quando o estado deixa de ser 'estudando'
+if __name__ == '__main__':   # quem roda é o plantão do PC (central/estuda.estuda_a_folha); para quando o estado deixa de ser 'estudando'
     import estuda as central
     import entrada, treina, supergerar, aula_ao_vivo; from fonte import ferramentas   # O PROGRAMA DO ESTUDO É O DO COMEÇO: ele dura horas e a pasta do projeto se atualiza embaixo dele; carregado pela metade, o novo e o velho se desencontravam (24/12 16:46: parou no meio)
     print(json.dumps(estuda(para=lambda: central.folha(casa.pc_central()).get('estado') != 'estudando', log=lambda t: print(t, flush=True)), ensure_ascii=False, default=str), flush=True)

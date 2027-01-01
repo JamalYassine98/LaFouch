@@ -9,7 +9,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 import os, re, sys, json, subprocess, time
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = casa.raiz()
 sys.path.insert(0, os.path.join(A, 'motor')); sys.path.insert(0, os.path.join(A, 'setor_app')); sys.path.insert(0, os.path.join(A, 'setor_nuvem'))
-import rodada, pede_stella, fila, escolha, plantao, anota, mapa, versao, conhecidos, relatorio, retrato, toques, familia, explorador, autoprova, tempo, selo, abrir, aparelhos, modos, sim, migracao, origem, emulador, seguranca, aovivo
+import rodada, pede_stella, fila, escolha, pausa, anota, mapa, versao, conhecidos, relatorio, retrato, toques, familia, explorador, autoprova, tempo, selo, abrir, aparelhos, modos, sim, migracao, origem, emulador, seguranca, aovivo
 APARELHOS = [aparelhos.DONO, 'celular 320', 'celular 430', 'tablet 768', 'PC 1440']
 # A e B (dono 02/12 15:56–16:02): o que não precisa dos olhos daqui começa NO COMEÇO, em paralelo, e é juntado na sua etapa —
 # a lógica (tests/run.py) e o passeio do explorador em processos próprios; o Android no GitHub ("a máquina de lavar").
@@ -104,7 +104,7 @@ def roda(modo='rapida', so_telas=None, pedido=None):
             #    e cada item pronto fica gravado com o commit — se a rodada cair, rodar de novo continua de onde parou. Os itens só
             #    VEEM; o que é falha, aviso ou "do aprovado" é decidido aqui embaixo, como sempre.
             env = {'ARGUS_PORTA': str(abrir.porta_hoje())}
-            F = lambda itens: fila.roda('app', com, itens, env=env, pausa=plantao.pausado)
+            F = lambda itens: fila.roda('app', com, itens, env=env, pausa=pausa.pausado)
             r = F([(['abre', pl['id']], 'itens:abre_ok', [pl['id']]) for pl in apr])
             nao = [(pl, _r(r, ['abre', pl['id']])) for pl in apr]
             it = ['%s: %s' % (pl['tela'], m) for pl, m in nao if m]; apr = [pl for pl, m in nao if not m]

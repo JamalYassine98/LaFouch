@@ -21,6 +21,5 @@ sudo -u "$U" "$CASA/.argus/venv/bin/pip" install -q playwright pillow websocket-
 sudo -u "$U" "$CASA/.argus/venv/bin/python" -m playwright install chromium >/dev/null
 echo "== 5/5 a caixa de entrada e a prova rápida do plantão"
 mkdir -p "$CX"/{pedidos,resultados,feitos}; sudo -u "$U" mkdir -p "$CASA/.argus"
-[ -f "$CASA/.argus/plantao.json" ] || echo '{}' | sudo -u "$U" tee "$CASA/.argus/plantao.json" >/dev/null   # a caixa não mora aqui: vem da casa.py
 cd "$CASA/lafouch" && sudo -u "$U" env PATH="$CASA/.argus/venv/bin:$PATH" python3 work/stella/robos/argus/provas/parteA2_fila.py | tail -3
 echo "PRONTO: o Argus de plantão está instalado no Ubuntu."

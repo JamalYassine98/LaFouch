@@ -191,17 +191,16 @@ Porteiro do site e do app: um motor só, dois setores. Plano: PLANO-ARGUS.md · 
 - Provas antigas que esperavam a letra 1,3× do app passaram para 1× (parte6 14/14; dono 01/12 21:01).
 - A4 ESCOLHA — motor/escolha.py: as telas que mais quebraram vão na frente; a rápida = diferentes + que mais quebraram + 3 que giram.
   Falta: as telas cujo código o commit mexeu (pela cobertura de cada tela).
-- A5 PLANTÃO — plantao/plantao.py (no Ubuntu do WSL do PC do dono), central/stella.pyw (o escudinho ao lado do relógio; era icone.pyw, Python comum — o de PowerShell foi barrado pelo Kaspersky em 02/12: Pausar · Pausar por
-  1 hora · Continuar · Conferir o app agora · Abrir a caixa · Desligar), plantao/instalar-argus.bat + instalar_wsl.sh (dois cliques).
+- A5 PLANTÃO — central/plantao.py (no Ubuntu do WSL do PC do dono): a ordem da volta; cada parte mora no arquivo dela (atualiza · caixa_do_pc ·
+  caminho_da_cabeca · intelecto/de_pe · ciclo · estuda). central/stella.pyw é o escudinho ao lado do relógio (Python comum — o de PowerShell foi barrado
+  pelo Kaspersky em 02/12). Instalar: central/instalar-argus.bat + instalar_wsl.sh (dois cliques).
   ESCUDINHO = PLANTÃO (dono 03/12 19:50): o escudinho é o ÚNICO jeito de ligar o plantão (sobe com o Windows; ao abrir tira
   qualquer outro plantão). Sem janela nenhuma. O wsl.exe do plantão mora num "trabalho" do Windows que fecha com o escudinho:
-  fechou o escudinho (ou ele morreu) = o plantão para. O plantão bate no estado.json a cada 10 s, também no meio de um pedido;
-  60 s sem batida ou o plantão saiu = o escudinho religa na hora (três quedas em 2 min: uma tentativa por minuto) e diz
-  "Argus: parado — <motivo>", nunca "pausado". Causa (03/12 19:38): um atualizar-argus.bat ligou um 2º plantão numa janela
-  minimizada do WSL; o dono a fechou e o escudinho seguia dizendo "pausado" (olhava a pausa antes da batida).
-  A caixa de entrada, por enquanto, é a pasta D:\Argus\caixa do PC (pedidos/ → resultados/<id>/resultado.json + relatório;
-  pausa.json; estado.json). A da nuvem de testes espera a sessão COFRE (as regras são dela, regra 1b). O commit pedido é montado numa
-  pasta própria (git worktree) com o Argus de HOJE dentro (nunca o Argus velho que o commit carregava). motor/plantao.py = a pausa.
+  fechou o escudinho (ou ele morreu) = o plantão para. O escudinho lê a saída do plantão (ESTADO …, quando muda): a saída acabou = o plantão
+  saiu, e ele religa na hora; três quedas seguidas = fica vermelho e para. Causa (03/12 19:38): um atualizar-argus.bat ligou um 2º plantão numa janela
+  minimizada do WSL; o dono a fechou e o escudinho seguia dizendo "pausado" (olhava a pausa antes do sinal de vida).
+  A caixa é a pasta casa.pc_central() do PC (pedidos/ → resultados/<id>/resultado.json + relatório; pausa.json; estado.json). O commit pedido é montado
+  numa pasta própria (central/commit_a_parte.py) com o Argus de HOJE dentro (nunca o Argus velho que o commit carregava). motor/pausa.py = a pausa.
 - A6 ESCADA DE IA — hoje o CÉREBRO DA STELLA, work/stella/cerebro/escada.py (o Argus pede por motor/pede_stella.py; dono 05/12 14:33): (desde 11/12 o modelo de pensar do PC, Ollama qwen3-vl:8b, saiu da escada de sempre — fica só para o estudo, que o nomeia) Groq → Haiku 5.5 → Sonnet 5.5 → Opus 5.5; só nos SUSPEITOS; sobe com
   "não sei"/pouca certeza/sem chave/sem crédito/fora do ar; soma o gasto do Claude (preços de 02/12) e avisa em 80% do crédito; avisa
   chave vencendo (≤ 15 dias); NUNCA mexe no selo. Config sem segredo em ~/.argus/escada.json; chaves só nas variáveis do PC.

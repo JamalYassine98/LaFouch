@@ -21,7 +21,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #       que corrige outra) é decidido pelo PROFESSOR ao ler a folha (estudo.leu, 'guarda'); sem a decisão dele, volta para ele. Nenhum motor
 #       junta sozinho, e o que é do dono ou de livro nunca é trocado por aqui.
 #   5 · ARRUMA, FORA DA CONVERSA — arruma(): dá estante à ficha que nasce do uso (pelas vizinhas dela no índice; depois de refazer o índice,
-#       cerebro/ciclo._catalogo) · estantes(): mostra as estantes grandes demais, as de uma ficha só e o que ficou sem lugar (só mostra: mexer
+#       cerebro/ciclo._rele_as_fichas) · estantes(): mostra as estantes grandes demais, as de uma ficha só e o que ficou sem lugar (só mostra: mexer
 #       em estante é com o dono vendo antes).
 # O QUE AINDA FALTA DELA (o esboço: work/esbocos/bibliotecaria/ESBOCO.md · o desenho: o circuito da Stella, A MEMÓRIA): trazer por DETALHE do pedido
 # (vem junto com a melhoria do Intelecto maior e do juiz — dono 19/12).
@@ -593,7 +593,7 @@ def o_que_vale(nome, log=print):
     """DEPOIS DA CONVERSA, A SEGUNDA CADEIRA OLHA A FICHA (dono 28/12 15:47 e 29/12 05:48–07:03; o desenho: o circuito, LEMBRAR): o mesmo Intelecto, ligado noutra porta e fora da placa (maior.FORA), lê a ficha que ganhou linhas e diz
     quais deixaram de valer (maior.vale) — e ELAS SAEM DA FICHA (dono 30/12 01:10: "Vamos experimentar. Implementa", depois de o livro reescrito ao pé da letra acertar 10 de 10 fichas inventadas; até ali ela só olhava). Nada se
     perde: o registro da caixa (VALE) guarda a ficha INTEIRA como era antes, e o que saiu. A ficha que ganhou linha enquanto ele lia fica como está e é lida de novo na próxima conversa. Uma por vez; a que chega com outra em curso espera a próxima conversa. Nunca derruba nada."""
-    import time, subprocess; import aprende; from intelecto import maior
+    import time; import aprende; from intelecto import maior
     f = next((a for a in aprende.fichas() if a.get('de') == VIVEU and aprende._chave(a['assunto']) == aprende._chave(nome)), None); L = list((f or {}).get('contou') or [])
     if not _ARRUMA.acquire(blocking=False): _MEXIDAS.append(nome); return
     if len(L) < 2: _ARRUMA.release(); return
@@ -610,12 +610,7 @@ def o_que_vale(nome, log=print):
         if N: aprende._muda_fichas(tira)
         log('a segunda cadeira leu a ficha "%s" (%d linhas) em %.0f s: %s' % (f['assunto'][:60], len(L), time.time() - t, 'saíram %s · vale: "%s"' % (', '.join('%d "%s"' % (i, L[i - 1][:50]) for i in N), str(r.get('o_que_vale'))[:120]) if N else 'nada deixou de valer'))
     except Exception as e: log('a segunda cadeira não leu a ficha "%s" (segue): %s' % (nome[:60], str(e)[:160]))
-    finally:
-        try:   # o programa é do Windows: o que o plantão ligou do Ubuntu só sai de verdade pelo Windows (como na medida de 28/12)
-            import estuda
-            for w in estuda._pids_windows('llama-server.exe*--port %d' % porta): subprocess.run(['taskkill.exe', '/PID', str(w), '/T', '/F'], capture_output=True)
-        except Exception: pass
-        _ARRUMA.release()
+    finally: _ARRUMA.release()
 
 
 ESTUDADA = 0.5   # medido em 45 falas (26/12): cumprimento, carinho e conversa ficam abaixo; a pergunta de uma matéria, o cliente e o sentimento, acima
@@ -808,7 +803,7 @@ def _sem_estante():
 
 
 def arruma(log=print):
-    """ELA DÁ ESTANTE AO QUE NASCEU DO USO (depois de o índice ser refeito: cerebro/ciclo._catalogo) → quantas fichas ganharam lugar. A que
+    """ELA DÁ ESTANTE AO QUE NASCEU DO USO (depois de o índice ser refeito: cerebro/ciclo._rele_as_fichas) → quantas fichas ganharam lugar. A que
     as vizinhas não decidem fica como está (aparece em estantes())."""
     import aprende
     n = 0

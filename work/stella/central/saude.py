@@ -6,7 +6,7 @@ Caso real (05/12): a internet de casa caiu, um `git fetch` sem prazo prendeu o p
 SEM RELÓGIO (dono 21/12 19:35: "Prefiro o 2"): não há batida nem prazo de etapa. VIVO = o processo do plantão existe (quem o ligou — o
 escudinho — sabe na hora quando ele sai; no próprio plantão, é ele mesmo); o que ele FAZ e DESDE QUANDO vai à Central, e quem decide
 religar um trabalho que parece preso é o dono."""
-import os, sys, json, time, signal, shutil, platform, subprocess
+import os, sys, json, time, socket, platform, subprocess, threading
 
 def grava(caminho, dado, tentativas=20, pausa=0.05):
     """o jeito único de gravar um arquivo de estado que outro lê ao mesmo tempo (o plantão escreve, o escudinho lê):
@@ -25,41 +25,26 @@ def grava(caminho, dado, tentativas=20, pausa=0.05):
     return False
 
 
-def prazo_rede():
-    """quanto a busca do código pode esperar a rede (segundos). ARGUS_PRAZO_REDE muda (a prova usa 3)."""
-    return int(os.environ.get('ARGUS_PRAZO_REDE', '120'))
+# ── O PLANTÃO ESCREVE: o que faz, e desde quando ────────────────────────────────────────────────────────────
+
+_CONTA = {'etapa': 'esperando pedidos', 'desde': time.time(), 'fazendo': None}   # o que ele conta de si, sempre inteiro
+_TRAVA, _DITO = threading.Lock(), ['']
 
 
-def etapa(nome, agora=None):
-    """o que o plantão grava ao entrar numa etapa: o nome e desde quando (a Central mostra; sem prazo — dono 21/12 19:35)."""
-    return {'etapa': nome, 'desde': agora or time.time()}
+def conta(CX, pausado=False, **mudou):
+    """O PLANTÃO DIZ O QUE MUDOU: vai ao estado.json da caixa; e, se mudou mesmo, a uma linha na saída dele, que o escudinho lê na hora (o ícone muda
+    quando o estado muda). etapa = em que está (e desde quando) · fazendo = o pedido, ou None · online, atualizado, commit, motivo_rede = como foi a última
+    busca do código · maior = a última novidade do Intelecto"""
+    with _TRAVA:
+        if mudou.get('etapa', _CONTA['etapa']) != _CONTA['etapa']: mudou['desde'] = time.time()
+        _CONTA.update(mudou); e = {'vivo': time.time(), 'pc': socket.gethostname(), 'pausado': pausado, **_CONTA}
+        grava(os.path.join(CX, 'estado.json'), e); dito = json.dumps({k: v for k, v in e.items() if k != 'vivo'}, ensure_ascii=False, sort_keys=True)
+        if dito == _DITO[0]: return
+        _DITO[0] = dito
+    print('ESTADO ' + json.dumps(e, ensure_ascii=False), flush=True)
 
 
-def _roda(cmd, prazo):
-    """roda com prazo e, se passar, mata o grupo inteiro (o git deixa filhos — ssh, https — que seguram a saída e prendem quem espera)."""
-    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
-    try:
-        out, err = p.communicate(timeout=prazo); return p.returncode, out, err
-    except subprocess.TimeoutExpired:
-        try: os.killpg(p.pid, signal.SIGKILL)
-        except ProcessLookupError: pass
-        p.communicate(); return None, '', ''
-
-
-def busca_codigo(raiz):
-    """busca o main no GitHub dentro do prazo da rede. Nunca fica presa: sem rede, desiste e diz por quê.
-    → {online, atualizado, commit, motivo}. Só busca; quem aplica as peças é o plantão."""
-    git = shutil.which('git') or 'git'
-    rc, _, err = _roda([git, '-C', raiz, 'fetch', '-q', 'origin', 'main'], prazo_rede())
-    if rc is None:
-        return {'online': False, 'atualizado': False, 'commit': None, 'motivo': 'a rede não respondeu em %d s (internet caída?)' % prazo_rede()}
-    if rc != 0:
-        return {'online': False, 'atualizado': False, 'commit': None, 'motivo': 'o GitHub recusou a busca: ' + (err.strip()[-200:] or 'sem detalhe')}
-    rc, out, _ = _roda([git, '-C', raiz, 'rev-parse', 'origin/main'], 30)
-    c = (out or '').strip()
-    if rc != 0 or not c:
-        return {'online': True, 'atualizado': False, 'commit': None, 'motivo': 'buscou, mas não achou o main'}
-    return {'online': True, 'atualizado': True, 'commit': c[:10], 'motivo': None}
+def contou(): return dict(_CONTA)     # o que o plantão faz agora, para quem mora com ele
 
 
 def quem_sou():

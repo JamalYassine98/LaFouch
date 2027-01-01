@@ -111,7 +111,7 @@ def no_estudio(CX, pedido):
 
 
 def teto(fala):
-    """quanto o estúdio pode levar numa fala (segundos): é uma conta pela frase. Passou disso, o motor travou, e o plantão o desliga (plantao.faz_voz)"""
+    """quanto o estúdio pode levar numa fala (segundos): é uma conta pela frase. Passou disso, o motor travou, e o plantão o desliga (motor_quente.faz)"""
     return LIGA + int(fala.get('tentativas', 3)) * (len(str(fala.get('frase') or '')) * LETRA + CONFERE)
 
 
