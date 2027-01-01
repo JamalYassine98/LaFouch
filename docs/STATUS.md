@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | ela lembra pelo dia e pela hora | work/stella/memoria/o_que_foi_dito.py, work/stella/provas/prova_fichas.py |
+| CLAUDINHO | os livros de conversar e de pensar | work/stella/escola/intelecto/base/fala-em-conversa/06-conversar-e-contar-o-que-disse.json, work/stella/escola/intelecto/base/tempo-livre/08-cada-tempo-a-sua-mesa.json |
 
 ## Fila
 
