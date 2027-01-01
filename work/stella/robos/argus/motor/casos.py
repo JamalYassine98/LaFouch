@@ -4,7 +4,9 @@
 # pede à Stella a causa provável (só os degraus grátis; pago só com o sim do dono) e entrega o caso como Pendência na Central
 # (stellaPendencias, o lugar único dos avisos dos robôs). As regras fixas acham e agrupam; a IA só explica — e nunca dá nota a nada.
 # Prova: work/stella/provas/prova_casos.py
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import re, hashlib
+import firestore
 
 URGENTE_VEZES = 3   # repetiu 3 vezes = urgente (um erro que volta não é acaso); no app OFICIAL, urgente desde a 1ª (é a loja de verdade)
 NOMES = {'inicio': 'Início', 'vendas': 'Vendas', 'estoque': 'Peças', 'caixa': 'Caixa', 'clientes': 'Clientes', 'ajustes': 'Ajustes',
@@ -104,15 +106,6 @@ def cuida(relatorios, caderno, pensa=None, ja=None):
     return feitos
 
 
-def _valor(v):   # um campo do Firestore → o valor
-    for k in ('stringValue', 'booleanValue'):
-        if k in v: return v[k]
-    if 'integerValue' in v: return int(v['integerValue'])
-    if 'doubleValue' in v: return v['doubleValue']
-    if 'timestampValue' in v: return v['timestampValue']
-    return None
-
-
 def traz(cad):
     """os relatórios crus que o app mandou (relatorios/ da nuvem do escritório), lidos com o crachá do Argus pelo caderno da nuvem
     (base/cotas.py CadernoNuvem — o mesmo que já entrega as pendências). Cada um conta 'vezes' (o mesmo caso na mesma hora só soma)."""
@@ -120,7 +113,7 @@ def traz(cad):
     while True:
         j = cad._http('GET', cad.FS_PEND + '/relatorios?pageSize=300' + ('&pageToken=' + tok if tok else ''))
         for d in j.get('documents', []):
-            r = {k: _valor(v) for k, v in d.get('fields', {}).items()}
+            r = firestore.do_documento(d, hora=str)
             out += [r] * max(1, int(r.get('vezes') or 1))   # o caso repetido na hora: cada vez conta (agrupa soma as vezes)
         tok = j.get('nextPageToken')
         if not tok: return out
@@ -135,8 +128,9 @@ def ja(cad):
     out = {}
     for x in cad._http('POST', base, q) or []:
         d = x.get('document') if isinstance(x, dict) else None
-        if d and d['name'].split('/')[-1].startswith('caso-') and _valor(d.get('fields', {}).get('quem', {})) == QUEM_CONSERTA:
-            try: out[d['name'].split('/')[-1]] = int(_valor(d.get('fields', {}).get('vezes', {})) or 0)
+        c = firestore.do_documento(d)
+        if d and d['name'].split('/')[-1].startswith('caso-') and c.get('quem') == QUEM_CONSERTA:
+            try: out[d['name'].split('/')[-1]] = int(c.get('vezes') or 0)
             except (TypeError, ValueError): pass
     return out
 

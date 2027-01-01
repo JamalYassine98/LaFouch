@@ -13,16 +13,13 @@ import re, unicodedata, functools
 _CURTAS = {'oi', 'ok', 'no'}   # as palavras de 2 letras que dizem alguma coisa (o "no" do espanhol é o NÃO); as outras são ruído
 
 
-def _nomes():   # os nomes de chamar os robôs não são o pedido (o "{robo}" dos jeitos): a lista é a da casa e a do "a quem é" (central/quem.py)
-    try:
-        from quem import OUTROS
-        return {n for v in OUTROS.values() for n in v}
-    except Exception: return set(casa.ROBOS) | {'stella'}
+# os nomes por que se chama cada um não são o pedido (o "{robo}" dos jeitos)
+NOMES = set(casa.ROBOS) | {casa.STELLA, 'claude', 'luna', 'lana'}       # (a Lulinet e a Laulinet também são a Luna e a Lana)
 
 
 # as palavras VAZIAS: o que liga a frase e não diz nada. NÃO entram aqui o que muda o sentido: não/nunca/nem, para, você, no (espanhol).
 VAZIAS = {casa.sem_acento(w) for w in ('a o e de do da dos das que em na um uma com por se é me te eu ele ela isso esse essa tela senhor '
-                                       'senhora por favor aperte aperta toque toca abre abra').split()} | _nomes()
+                                       'senhora por favor aperte aperta toque toca abre abra').split()} | NOMES
 
 
 def lista(t):

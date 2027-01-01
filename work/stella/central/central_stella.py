@@ -7,7 +7,7 @@
 É a página "A CENTRAL STELLA" do circuito. Se o PC está ligado, quem diz é a presença ao vivo (ponte_stella), e não a hora destas escritas."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import glob, json, os, threading, time
-import cracha, dono, pausa, pedido_do_app, saude
+import cracha, dono, firestore, pausa, pedido_do_app, saude
 from voz import banco_da_voz
 
 ORDENS = ('pausar', 'retomar', 'religar', 'sala_entra', 'controle')
@@ -36,7 +36,7 @@ def _escrita(faz):
     def valor(v):
         if isinstance(v, dict) and '_hora' in v: return {'timestampValue': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(v['_hora']))}
         if isinstance(v, dict): return {'mapValue': {'fields': {k: valor(x) for k, x in v.items()}}}
-        return pedido_do_app.para_a_nuvem(v)
+        return firestore.para(v)
     return {'update': {'name': pedido_do_app.FS.split('/v1/', 1)[1] + '/stellaMaquinas/pc', 'fields': {k: valor(v) for k, v in faz.items()}}, 'updateTransforms': [{'fieldPath': 'vivo', 'setToServerValue': 'REQUEST_TIME'}]}
 
 

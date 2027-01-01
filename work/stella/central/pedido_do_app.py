@@ -6,8 +6,8 @@
 Cada pedido é um documento de stellaPedidos: {para: o robô, acao, dados, de: quem fala, estado}. A cada mudança o sinal acorda o app, e só então
 ele lê: nada aqui olha de tempo em tempo. Quem escreve é o robô do pedido, com o crachá dele."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-import calendar, json, os, threading, time, urllib.error
-import cracha
+import json, os, threading, urllib.error
+import cracha, firestore
 
 FS = casa.firestore(casa.ESCRITORIO)
 ROBO = casa.ROBOS[0]   # a caixa de pedidos é uma só, a do Argus: é ele quem cuida do PC
@@ -16,28 +16,6 @@ _SINAL = {'erro': None, 'log': print}
 
 
 # ── o que se escreve e se lê na nuvem ───────────────────────────────────────────────────────────────
-
-def para_a_nuvem(v):
-    """um valor do Python, como o Firestore o guarda"""
-    if v is None: return {'nullValue': None}
-    if isinstance(v, bool): return {'booleanValue': v}
-    if isinstance(v, int): return {'integerValue': str(v)}
-    if isinstance(v, float): return {'doubleValue': v}
-    if isinstance(v, dict): return {'mapValue': {'fields': {k: para_a_nuvem(x) for k, x in v.items()}}}
-    if isinstance(v, (list, tuple)): return {'arrayValue': {'values': [para_a_nuvem(x) for x in v]}}
-    return {'stringValue': str(v)}
-
-
-def da_nuvem(x):
-    """um valor do Firestore, no Python (a hora vira segundos)"""
-    for tipo, faz in (('stringValue', str), ('integerValue', int), ('doubleValue', float), ('booleanValue', bool)):
-        if tipo in x: return faz(x[tipo])
-    if 'arrayValue' in x: return [da_nuvem(y) for y in x['arrayValue'].get('values', [])]
-    if 'mapValue' in x: return {k: da_nuvem(y) for k, y in x['mapValue'].get('fields', {}).items()}
-    if 'timestampValue' in x:
-        s = x['timestampValue']; return calendar.timegm(time.strptime(s[:19], '%Y-%m-%dT%H:%M:%S')) + (float('0' + s[19:].rstrip('Z')[:4]) if s[19:20] == '.' else 0)
-    return None
-
 
 def escreve(escrita, robo=ROBO):
     """uma escrita na nuvem do escritório, com o crachá do robô → o que ela respondeu"""
@@ -49,7 +27,7 @@ def _de(doc): return doc.get('para') or ROBO
 
 def _muda(doc, campos, com_hora=False, se=None):
     """muda só estes campos do pedido, e o sinal acorda o app · com_hora = anota quando foi · se = só se ninguém mexeu nele desde esta versão"""
-    w = {'update': {'name': doc['_nome'], 'fields': {k: {'stringValue': v} for k, v in campos.items()}}, 'updateMask': {'fieldPaths': list(campos)}}
+    w = {'update': {'name': doc['_nome'], 'fields': firestore.campos(campos)}, 'updateMask': {'fieldPaths': list(campos)}}
     if com_hora: w['updateTransforms'] = [{'fieldPath': 'respondido', 'setToServerValue': 'REQUEST_TIME'}]
     if se: w['currentDocument'] = {'updateTime': se}
     escreve(w, _de(doc)); sinal(_de(doc))
@@ -64,7 +42,7 @@ def novos(robo, acoes):
     L = []
     for d in cracha.chama('POST', FS + ':runQuery', q, robo=robo):
         if 'document' not in d: continue
-        doc = d['document']; p = {k: da_nuvem(x) for k, x in doc.get('fields', {}).items()}
+        doc = d['document']; p = firestore.do_documento(doc)
         if p.get('acao') in acoes: L.append(dict(p, _nome=doc['name'], _id=doc['name'].rsplit('/', 1)[1], _versao=doc.get('updateTime')))
     return L
 

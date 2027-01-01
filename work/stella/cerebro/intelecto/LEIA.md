@@ -13,7 +13,7 @@ não é uma única ferramenta?" — o sistema de comunicação é um só, fala 3
 (`memoria/estudo.py`: "as 3 dizem a mesma coisa"), o vigia (a frase por extenso; a junção da fala do motor), a ponte (a língua da fala).
 
 **O que muda o sentido não é cortado:** não/nunca/nem, "para", "você", o "no" do espanhol. Saem só as ligações vazias, as ordens de tela
-de antes e os nomes de chamar os robôs (a lista do `central/quem.py`).
+de antes e os nomes de chamar os robôs (`porta.NOMES`).
 
 **A fazer (o plano, item 10 família 8):** absorver as outras cópias de "ler as palavras" (confere, indice, ferramentas, vigia, pede_stella,
 caminhos) — cada uma com o estudo antes, porque cada uma tem um uso diferente — e as palavras soltas da escada; a ficha

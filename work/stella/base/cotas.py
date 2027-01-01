@@ -11,7 +11,8 @@
 # não passam de um ciclo para o outro) e só em EMERGÊNCIA a RESERVA que o dono compra, com teto e um aviso na 1ª vez do mês.
 # Prova: work/stella/provas/prova_cotas.py
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-import os, time, datetime
+import time, datetime
+import firestore
 
 # a TABELA: limite, período e o que acontece em 100% (o texto entra no aviso). 'regua' = o próprio serviço diz quanto sobra.
 TABELA = {
@@ -112,19 +113,17 @@ class CadernoNuvem:
         except urllib.error.HTTPError as e:
             if e.code == 404: return {}
             raise
-        return {k: float(v.get('doubleValue', v.get('integerValue', 0))) if ('doubleValue' in v or 'integerValue' in v) else v.get('booleanValue', v.get('stringValue'))
-                for k, v in j.get('fields', {}).items()}
+        return {k: float(v) if type(v) is int else v for k, v in firestore.do_documento(j, hora=lambda h: None).items()}      # (todo número do livro é com vírgula; a hora não interessa aqui)
     def soma(self, pag, campo, valor):
         self._commit({'transform': {'document': self._nome('stellaCotas', pag), 'fieldTransforms': [{'fieldPath': campo, 'increment': {'doubleValue': float(valor)}}]}})
     def poe(self, pag, campo, valor):
-        v = {'booleanValue': valor} if isinstance(valor, bool) else {'doubleValue': float(valor)} if isinstance(valor, (int, float)) else {'stringValue': str(valor)}
-        self._commit({'update': {'name': self._nome('stellaCotas', pag), 'fields': {campo: v}}, 'updateMask': {'fieldPaths': [campo]}})
+        self._commit({'update': {'name': self._nome('stellaCotas', pag), 'fields': firestore.campos({campo: float(valor) if type(valor) is int else valor})}, 'updateMask': {'fieldPaths': [campo]}})
     def pendencia(self, id_, doc):
-        f = {k: ({'booleanValue': v} if isinstance(v, bool) else {'stringValue': str(v)}) for k, v in doc.items()}
+        f = firestore.campos({k: v if isinstance(v, bool) else str(v) for k, v in doc.items()})
         self._commit({'update': {'name': self._nome('stellaPendencias', id_), 'fields': f}, 'currentDocument': {'exists': False},
                       'updateTransforms': [{'fieldPath': 'em', 'setToServerValue': 'REQUEST_TIME'}]})
     def poe_pendencia(self, id_, doc):   # o caso do gravador (a contagem sobe): o mesmo documento, substituído
-        f = {k: ({'booleanValue': v} if isinstance(v, bool) else {'stringValue': str(v)}) for k, v in doc.items()}
+        f = firestore.campos({k: v if isinstance(v, bool) else str(v) for k, v in doc.items()})
         self._commit({'update': {'name': self._nome('stellaPendencias', id_), 'fields': f},
                       'updateTransforms': [{'fieldPath': 'em', 'setToServerValue': 'REQUEST_TIME'}]})
 

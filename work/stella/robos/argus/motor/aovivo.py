@@ -9,6 +9,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # ARGUS_AOVIVO=0 desliga. No emulador do Firebase (FIRESTORE_EMULATOR_HOST + FIREBASE_STORAGE_EMULATOR_HOST) não pede crachá.
 # Uma queda da nuvem NUNCA derruba a conferência: o ao vivo só fala; se não consegue, cala e tenta de novo no próximo sinal.
 import os, io, json, glob, time, base64, shutil, tempfile, threading, contextlib, urllib.request, urllib.error, urllib.parse
+import firestore
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = casa.raiz()
 PROJETO, BUCKET = 'lafouch-teste', 'lafouch-teste.firebasestorage.app'   # só existe no teste (a loja nunca recebe)
 SINAL_S = 2.0          # no máximo 1 escrita a cada 2 s (junta os passos)
@@ -54,16 +55,6 @@ def login():
 
 
 # ── a escrita (o formato do Firestore REST) ──────────────────────────────────────────────────────────────────────────────────────
-def _v(x):
-    if x is None: return {'nullValue': None}
-    if isinstance(x, bool): return {'booleanValue': x}
-    if isinstance(x, int): return {'integerValue': str(x)}
-    if isinstance(x, float): return {'doubleValue': x}
-    if isinstance(x, dict): return {'mapValue': {'fields': {k: _v(v) for k, v in x.items()}}}
-    if isinstance(x, (list, tuple)): return {'arrayValue': {'values': [_v(v) for v in x]}}
-    return {'stringValue': str(x)}
-
-
 def _base_fs():
     h = os.environ.get('FIRESTORE_EMULATOR_HOST')
     return ('http://%s' % h if h else 'https://firestore.googleapis.com') + '/v1/projects/%s/databases/(default)/documents' % PROJETO
@@ -88,7 +79,7 @@ def le(caminho):
 def grava(caminho, campos, quando=False):
     """Substitui um documento da nuvem do teste com o crachá do Argus (o formato do Firestore REST); quando = o campo 'quando' com a
     hora do servidor (o ao vivo da rodada)."""
-    w = {'update': {'name': 'projects/%s/databases/(default)/documents/%s' % (PROJETO, caminho), 'fields': {k: _v(v) for k, v in campos.items()}}}
+    w = {'update': {'name': 'projects/%s/databases/(default)/documents/%s' % (PROJETO, caminho), 'fields': firestore.campos(campos)}}
     if quando: w['updateTransforms'] = [{'fieldPath': 'quando', 'setToServerValue': 'REQUEST_TIME'}]
     _post(_base_fs() + ':commit', {'writes': [w]}, cab={'Authorization': 'Bearer ' + login()})
     if not os.environ.get('FIRESTORE_EMULATOR_HOST'):   # O APP LÊ PELO SINAL (dono 21/12 18:57 "Pode tirar" — a sala lia de 2 em 2 s): o mesmo sinal dos pedidos
