@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | instalar: o mapa novo, e o texto velho da junção | work/stella/robos/argus/setor_app/mapa_do_app.py, work/stella/cerebro/intelecto/juncao.py |
+| CLAUDINHO | as regras da casa da Stella | firestore.stella.rules |
 
 ## Fila
 
