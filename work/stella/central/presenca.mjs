@@ -1,13 +1,11 @@
-// PRESENÇA AO VIVO (B2, aprovada pelo dono 05/12 23:54; estrutura do Argus, ramo nuvem/b2): o PC diz "estou aqui" no Realtime Database
-// do lafouch-teste e deixa com o servidor o "ao desconectar" — caiu a luz, a internet ou o plantão, o servidor marca on:false NA HORA
-// (o REST e o firebase-admin do Python não têm onDisconnect; por isso este Node pequeno, que a ponte do PC liga e alimenta).
+// A ESCUTA AO VIVO DO PC (B2, aprovada pelo dono 05/12 23:54): o PC diz "estou aqui" no canal ao vivo do lafouch-teste, e deixa com o servidor o "ao desconectar": caiu a luz, a
+// internet ou o plantão, o servidor o marca ausente NA HORA (functions: stellaCaiu). E ouve, sem perguntar nada de tempo em tempo, tudo o que é motivo para ele acordar
+// (dono 15/12 18:08 e 21/12 18:59: "Precisa ser por lógica"). Nem o REST nem o Python têm o "ao desconectar": por isso este Node pequeno, que a ponte liga e alimenta.
 //   node presenca.mjs <pasta node_modules> [robô=argus] [onde=pc]
-// Entra por stdin, uma linha JSON por vez: {"token": "<custom token do stellaPasse>"} (o crachá; a ponte manda um novo a cada renovação)
-// ou {"sai": true} (marca on:false e termina). {"sala": "<código>"} = a sala do corpo do Argus a ouvir (as respostas do celular e o fim dela). Sai por stdout, uma linha JSON por vez: {"presente": true|false} · {"erro": "..."}. stdin fechado (a ponte morreu) = termina; o servidor marca.
-// OS PEDIDOS NOVOS, AVISADOS (dono 15/12 18:08: o Argus não pergunta mais por tempo): no PC, este Node ESCUTA a caixa de pedidos do robô
-// (stellaPedidos: para = robô, estado = novo — a MESMA busca que a ponte fazia a cada 3 s / 15 s) e diz {"ouvindo": true, "pedidos": n}
-// a cada mudança; a ponte só busca quando n > 0. A escuta caiu (regra, crachá vencido) = {"ouvindo": false}: a ponte volta a perguntar
-// até o próximo crachá religar a escuta.
+// ENTRA, uma linha JSON por vez: {"token": "<o crachá do stellaPasse>"} (a ponte manda outro a cada renovação) · {"fora": true|false} = o dono tirou o PC da conversa: só a marca muda, e ele
+//   continua a ouvir · {"sala": "<código>"} = a sala do corpo do Argus. A entrada fechou (a ponte morreu) = termina, e o servidor marca.
+// SAI, uma linha JSON por vez, só quando muda: {"presente"} ligado à nuvem, e marcado · {"ouvindo", "pedidos": n} os que ninguém pegou · {"main"} a hora do último envio · {"mapa": n} as
+//   novidades de quem andou pelo app do Teste · {"erros": n} os que o app mandou · {"respostas"} {"ordens"} {"sala_fim"} a sala do corpo · {"erro"}
 import { createRequire } from 'node:module';
 import readline from 'node:readline';
 
@@ -29,69 +27,59 @@ if (process.env.FIREBASE_AUTH_EMULATOR_HOST) connectAuthEmulator(auth, 'http://'
 if (process.env.FIRESTORE_EMULATOR_HOST) { const [h, p] = process.env.FIRESTORE_EMULATOR_HOST.split(':'); connectFirestoreEmulator(fs, h, Number(p)); }
 if (process.env.FIREBASE_DATABASE_EMULATOR_HOST) { const [h, p] = process.env.FIREBASE_DATABASE_EMULATOR_HOST.split(':'); connectDatabaseEmulator(db, h, Number(p)); }
 
-const meu = ref(db, `presenca/${ROBO}/${ONDE}`);
-let logado = false, conectado = false, ultimo = null;
-
-// marca "estou aqui" sempre que há login E conexão: a cada volta da internet o "ao desconectar" do servidor já disparou e precisa ser
-// deixado de novo (o padrão do Realtime Database: .info/connected)
+// A MARCA: sempre que há login E ligação — a cada volta da internet o "ao desconectar" do servidor já disparou, e precisa ser deixado de novo. FORA da conversa por ordem do dono, ele está
+// vivo: a marca diz a hora em que foi visto, e é isso que o distingue do PC que caiu (functions/stellamesa.js: oPc; central/nuvem/conversa_na_nuvem.o_pc)
+const meu = ref(db, `presenca/${ROBO}/${ONDE}`), hora = serverTimestamp();
+let logado = false, conectado = false, fora = false, dito = null, vez = 0;
+const presente = (sim) => { if (dito !== sim) diz({ presente: sim }); dito = sim; };
 async function marca() {
   if (!logado || !conectado) return;
   try {
-    await onDisconnect(meu).set({ on: false, desde: serverTimestamp() });
-    await set(meu, { on: true, desde: serverTimestamp() });
-    if (ultimo !== true) diz({ presente: true }); ultimo = true;
-  } catch (e) { ultimo = null; diz({ erro: 'marcar: ' + e.message }); setTimeout(marca, 60e3); }   // banco ainda não publicado / regra: tenta de novo em 1 min
+    await onDisconnect(meu).set({ on: false, desde: hora });
+    await set(meu, fora ? { on: false, desde: hora, visto: hora } : { on: true, desde: hora });
+    vez = 0; presente(true);
+  } catch (e) { dito = null; diz({ erro: 'marcar: ' + e.message }); setTimeout(marca, Math.min(300e3, 5e3 * 2 ** vez++)); }   // sem a marca a nuvem atenderia no lugar dele: tenta de novo, cada vez mais longe
 }
-onValue(ref(db, '.info/connected'), (s) => { conectado = s.val() === true; if (conectado) marca(); else if (ultimo !== false) { ultimo = false; diz({ presente: false }); } });
+onValue(ref(db, '.info/connected'), (s) => { conectado = s.val() === true; if (conectado) marca(); else presente(false); });
 
-// a escuta dos pedidos novos (só o PC: o corpo da nuvem vive pouco e busca enquanto está de pé)
-let escuta = null;
-function ouve() {
-  if (escuta || ONDE !== 'pc') return;
-  escuta = onSnapshot(query(collection(fs, 'stellaPedidos'), where('para', '==', ROBO), where('estado', '==', 'novo')),
-    (s) => diz({ ouvindo: true, pedidos: s.size }),
-    (e) => { escuta = null; diz({ ouvindo: false, erro: 'pedidos: ' + e.message }); });   // religa no próximo crachá (entra)
-}
+// O QUE ELE OUVE: cada escuta diz uma linha quando algo muda, e a ponte acorda (ponte_stella._ouve). A que a nuvem recusou (o crachá venceu) abre de novo no próximo crachá. Do main, do mapa
+// e dos erros quem cuida é o Argus. Dos erros, só os da última hora em diante: os de antes o plantão lê ao nascer
+const soma = (s, quantos) => s.docs.reduce((n, d) => n + quantos(d), 0), abertas = {};
+const recusou = (nome, mais) => (e) => { delete abertas[nome]; diz({ ...mais, erro: nome + ': ' + e.message }); };
+const ESCUTAS = {
+  pedidos: () => onSnapshot(query(collection(fs, 'stellaPedidos'), where('para', '==', ROBO), where('estado', '==', 'novo')), (s) => diz({ ouvindo: true, pedidos: s.size }), recusou('pedidos', { ouvindo: false })),
+  ...(ROBO === 'argus' && {
+    main: () => onValue(ref(db, 'avisos/main'), (s) => diz({ main: Number(s.val()) || 0 }), recusou('o aviso do main')),      // (o GitHub o marca a cada envio: .github/workflows/aviso-main.yml)
+    mapa: () => onSnapshot(collection(fs, 'mapaVivo'), (s) => diz({ mapa: soma(s, (d) => (d.get('novas') || []).length) }), recusou('mapa')),
+    erros: () => onSnapshot(query(collection(fs, 'relatorios'), where('ts', '>', new Date(Date.now() - 3600e3))), (s) => diz({ erros: soma(s, (d) => d.get('vezes') || 1) }), recusou('erros')),
+  }),
+};
+function ouve() { if (logado && ONDE === 'pc') for (const nome in ESCUTAS) abertas[nome] = abertas[nome] || ESCUTAS[nome](); }
 
-// A SALA DO CORPO, AO VIVO (dono 21/12 18:08–18:10: "as ordens disparadas POR LÓGICA, não por TEMPO" · "JÁ EXISTE ESSA FUNÇÃO" — esta escuta):
-// a ponte diz {"sala": "<código>"} e daqui sai {"respostas": n} a cada resposta nova do celular e {"sala_fim": "<estado>"} quando a sala
-// para, termina ou some — a ordem do corpo acorda por isso (maos/no_celular), sem perguntar de tempo em tempo; e {"ordens": n} a cada
-// ordem nova na sala (o sinal que acorda o app do dono — ponte_stella._ouve)
-let sala = '', escutaSala = [];
+// A SALA DO CORPO (dono 21/12 18:08: "as ordens disparadas POR LÓGICA, não por TEMPO"): a cada resposta nova do celular, a ordem do corpo acorda (maos/no_celular); a cada ordem nova de quem
+// está nela, a ponte marca o sinal, e o app do dono a lê; e, quando ela para, termina ou some, o corpo sai
+let sala = '', daSala = [];
 function ouveSala() {
-  escutaSala.forEach((f) => f()); escutaSala = [];
+  daSala.forEach((f) => f()); daSala = [];
   if (!sala || !logado) return;
-  const fim = (e) => diz({ sala_fim: e, sala });
-  escutaSala = [
-    onSnapshot(collection(fs, 'salas', sala, 'respostas'), (s) => diz({ respostas: s.size, sala }), (e) => fim('recusada: ' + e.message)),
-    // as ORDENS de quem está na sala (o Claudinho na mesa): a ponte marca o sinal do Argus e o app do dono lê a sala na hora
-    onSnapshot(collection(fs, 'salas', sala, 'ordens'), (s) => diz({ ordens: s.size, sala }), (e) => fim('recusada: ' + e.message)),
-    onSnapshot(doc(fs, 'salas', sala), (s) => { const d = s.data(); if (!d) fim('sumiu'); else if (!['esperando', 'ligada'].includes(d.estado)) fim(d.estado); }, (e) => fim('recusada: ' + e.message)),
+  const fim = (e) => diz({ sala_fim: e, sala }), recusada = (e) => fim('recusada: ' + e.message);
+  daSala = [
+    onSnapshot(collection(fs, 'salas', sala, 'respostas'), (s) => diz({ respostas: s.size, sala }), recusada),
+    onSnapshot(collection(fs, 'salas', sala, 'ordens'), (s) => diz({ ordens: s.size, sala }), recusada),
+    onSnapshot(doc(fs, 'salas', sala), (s) => { const d = s.data(); if (!d) fim('sumiu'); else if (!['esperando', 'ligada'].includes(d.estado)) fim(d.estado); }, recusada),
   ];
 }
 
-// O AVISO DO MAIN (dono 21/12 18:59: "Tire tudo. Precisa ser por lógica"): o GitHub marca avisos/main a cada envio
-// (.github/workflows/aviso-main.yml); daqui sai {"main": <a hora>} e o plantão busca o código novo e os pedidos do Claudinho só então
-let escutaMain = null;
-function ouveMain() {
-  if (escutaMain || ONDE !== 'pc') return;
-  escutaMain = onValue(ref(db, 'avisos/main'), (s) => diz({ main: Number(s.val()) || 0 }), (e) => { escutaMain = null; diz({ erro: 'aviso do main: ' + e.message }); });
-}
-
 async function entra(token) {
-  try { await signInWithCustomToken(auth, token); logado = true; ouve(); ouveSala(); ouveMain(); await marca(); }
+  try { await signInWithCustomToken(auth, token); logado = true; ouve(); ouveSala(); await marca(); }
   catch (e) { diz({ erro: 'crachá: ' + e.message }); }
-}
-async function sai() {
-  try { if (logado) await set(meu, { on: false, desde: serverTimestamp() }); } catch (e) { diz({ erro: 'sair: ' + e.message }); }
-  diz({ presente: false }); goOffline(db); process.exit(0);
 }
 
 const linhas = readline.createInterface({ input: process.stdin });
 linhas.on('line', (l) => {
   let o; try { o = JSON.parse(l); } catch { return diz({ erro: 'linha que não é JSON' }); }
-  if (o.sai) return sai();
+  if ('fora' in o && o.fora !== fora) { fora = o.fora; marca(); }
   if (o.token) entra(o.token);
   if ('sala' in o && o.sala !== sala) { sala = String(o.sala || ''); ouveSala(); }
 });
-linhas.on('close', () => { goOffline(db); process.exit(0); });   // a ponte morreu: sem tchau — o servidor marca on:false ao ver a conexão cair
+linhas.on('close', () => { goOffline(db); process.exit(0); });   // a ponte morreu: sem tchau, que o servidor o marca ao ver a ligação cair

@@ -1,35 +1,45 @@
-"""UM MODELO SÓ, NA PLACA DO PC: o Intelecto é um programa do Windows (o llama-server) que lê uma página e preenche um formulário. Aqui ele é ligado, e aqui se fala com ele.
+"""UM MODELO SÓ, NA PLACA DO PC: o Intelecto é um programa do Windows (o llama-server) que lê uma página, olha as fotos dela, e preenche um formulário. Aqui ele é ligado, e aqui se fala com ele.
 
-    usa() → anota(o livro, a página, o formulário) → o formulário preenchido. A escrita é travada no formulário desde a primeira letra: não sobra lugar para ele pensar fora dele
-    quatro vagas guardam o que ele já leu, e cada livro grande tem a sua: assim ele só lê o que é novo
+    usa() → anota(o livro, a página, o formulário, as fotos) → ABRE O LIVRO (abre) → LÊ A PÁGINA, na vaga em que ele está aberto → o formulário preenchido. A escrita é travada no formulário desde a primeira
+    letra: não sobra lugar para ele pensar fora dele
+    cada livro é lido uma vez só: o que o servidor já leu fica na RAM do PC, e qualquer vaga o traz de volta
+    três leituras ao mesmo tempo, num contexto só; quem chega depois espera na fila do servidor
     quem o mantém de pé é o plantão (de_pe). Uma aula, uma prova, a segunda cadeira: usam o mesmo, ou ligam o seu e o desligam no fim (ligado)
 
-É puro, sem nada treinado por cima (dono 17 e 30/12). É a primeira caixa da página "O INTELECTO · um modelo, um livro para cada trabalho" do circuito."""
+É puro, sem nada treinado por cima (dono 17 e 30/12). É a caixa UM MODELO SÓ, NA PLACA DO PC da página "O INTELECTO · ele ouve" do circuito; os olhos dele são a caixa A LUPA da página "A VISÃO"."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-import contextlib, json, math, os, re, subprocess, time, urllib.error, urllib.request
+import collections, contextlib, json, math, os, re, subprocess, threading, time, urllib.error, urllib.request
 import aviso, no_windows
 
 GERADOR = ('gemma-4-e4b', 'gemma-4-E4B_q4_0-it.gguf')    # o modelo: a pasta dele (os candidatos da escola do PC), e o arquivo
-VISAO = 'mmproj-gemma-4-E4B-it-Q8_0.gguf'                # os olhos do mesmo modelo, ao lado dele (curtos.olha)
+VISAO = 'mmproj-gemma-4-E4B-it-Q8_0.gguf'                # os olhos do mesmo modelo, ao lado dele
 PORTA = 8137
-INTEIRO, FORA = 99, 0           # quantas camadas vão à placa: todas (~1,4 s por leitura), ou nenhuma: fica no processador (~17 s). É o mesmo modelo, e a resposta é a mesma
-PRAZO = {INTEIRO: 20, FORA: 30}      # segundos que a conversa espera por uma leitura
-DE_PE = {'camadas': None}       # como o da conversa foi ligado (anota quem o liga, ou o confere)
+INTEIRO, FORA = 99, 0           # quantas camadas vão à placa: todas, ou nenhuma (fica no processador, muito mais devagar). É o mesmo modelo, e a resposta é a mesma
+VAGAS, CABE = 4, 49152          # quantas leituras ao mesmo tempo · quantos pedaços cabem no contexto, que é um só: três das maiores de hoje (uns 13 mil cada), e as pequenas ao lado
+LETRAS, FOTO = 3, 280           # quantas letras tem um pedaço (contado em 15/12: 21 mil letras, 7 mil pedaços) · quantos pedaços é uma foto, no máximo
+PRAZO = 20                      # segundos que a conversa espera por uma leitura
+CARREGA = 240                   # segundos: passou disso, ele está de pé e fora do alcance
 MARCA = 'llama-server.exe*--port %d'      # como se acha, entre os programas do Windows, o que atende numa porta
 
 
-def da_conversa(): return PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO])      # o prazo de uma leitura, do jeito que ele está de pé agora
+def da_conversa(): return PRAZO
 
 
 # ── LIGAR E DESLIGAR ────────────────────────────────────────────────────────────────────────────
 
-def liga(porta=PORTA, camadas=INTEIRO, visao=False):
-    """→ (o programa, o registro dele), sem esperar carregar (quem liga espera: vivo). As vagas ele abre sozinho: pedi-las pelo nome ("-np") faz ele repartir o contexto entre elas, e toda
-    leitura grande voltava com erro (29/12). Os olhos só vão com quem os pede"""
-    exe = casa.pc_ferramenta('intelecto', 'llama-cpp', 'llama-server.exe'); pasta = casa.pc_escola('candidatos', GERADOR[0], materia='intelecto'); win = no_windows.caminho
+def jeito(camadas=INTEIRO):
+    """COMO ELE SE LIGA HOJE: as camadas na placa, as vagas e o contexto. O contexto é um só, e as vagas o dividem conforme precisam (--kv-unified): sem isso, pedir as vagas pelo número o repartia em partes
+    iguais, e toda leitura grande voltava com erro (29/12). OS OLHOS vão com quem está na placa: no processador, uma foto para todas as leituras por 5 a 14 s (medido em 29/12)"""
+    olhos = casa.pc_escola('candidatos', GERADOR[0], VISAO, materia='intelecto')
+    return ['-ngl', str(camadas), '-np', str(VAGAS), '--kv-unified', '-c', str(CABE), '--no-webui', '--reasoning', 'off', *(['--mmproj', no_windows.caminho(olhos)] if camadas and os.path.isfile(olhos) else [])]
+
+
+def liga(porta=PORTA, camadas=INTEIRO, como=None):
+    """→ (o programa, o registro dele), sem esperar carregar (quem liga espera: vivo). como = outro jeito de ligar: só quem mede"""
+    exe = casa.pc_ferramenta('intelecto', 'llama-cpp', 'llama-server.exe'); pasta = casa.pc_escola('candidatos', GERADOR[0], materia='intelecto')
+    _VAGAS.pop(porta, None)      # um servidor novo não tem livro nenhum aberto
     registro = open(os.path.join(pasta, 'llama-server.log' if porta == PORTA else 'llama-server-%d.log' % porta), 'w', encoding='utf-8')
-    olhos = ['--mmproj', win(os.path.join(pasta, VISAO))] if visao and os.path.isfile(os.path.join(pasta, VISAO)) else []
-    p = subprocess.Popen([exe, '-m', win(os.path.join(pasta, GERADOR[1])), *olhos, '-ngl', str(camadas), '-c', '24576', '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off'], stdout=registro, stderr=subprocess.STDOUT)
+    p = subprocess.Popen([exe, '-m', no_windows.caminho(os.path.join(pasta, GERADOR[1])), *(como or jeito(camadas)), '--host', '127.0.0.1', '--port', str(porta)], stdout=registro, stderr=subprocess.STDOUT)
     return aviso.acorda_quando_sair(p), registro      # caiu: o plantão acorda, e liga de novo
 
 
@@ -47,19 +57,11 @@ def vivo(porta=PORTA, prazo=5):
     except Exception as e: return isinstance(e, TimeoutError) or isinstance(getattr(e, 'reason', None), TimeoutError)
 
 
-def _comando(porta):
-    try: return no_windows.comandos(MARCA % porta) or ''
-    except Exception: return ''
-
-
-def camadas(porta=PORTA):
-    """quantas camadas o que está de pé tem na placa, lido do comando com que foi ligado; ou None"""
-    m = re.search(r'-ngl (\d+)', _comando(porta)); return int(m.group(1)) if m else None
-
-
-def de_outro_jeito(porta=PORTA):
-    """◇ foi ligado de um jeito que o da conversa não pode ter? (com as vagas pedidas pelo nome, ou com os olhos)"""
-    c = _comando(porta); return ' -np ' in c or '--mmproj' in c
+def do_jeito_de_hoje(porta=PORTA):
+    """◇ o que está de pé foi ligado como se liga hoje? Lido do comando dele; não deu para ler, conta como sim"""
+    try: c = ' '.join(no_windows.comandos(MARCA % porta).replace('"', '').split())
+    except Exception: c = ''
+    return not c or ' '.join(jeito()) in c
 
 
 def placa():
@@ -68,15 +70,22 @@ def placa():
     except Exception: return '?'
 
 
+def espera(p, porta=PORTA):
+    """até ele carregar → ligou? O programa não avisa que está pronto: pergunta-se, e só enquanto carrega"""
+    fim = time.time() + CARREGA
+    while not vivo(porta):
+        if p.poll() is not None or time.time() > fim: return False
+        time.sleep(1)
+    return True
+
+
 @contextlib.contextmanager
-def ligado(log=print, porta=PORTA, camadas=INTEIRO):
+def ligado(log=print, porta=PORTA, camadas=INTEIRO, como=None):
     """O INTELECTO PARA UM TRABALHO → anota (usa). O que já está de pé nesta porta serve, e fica como estava; sem ele, liga um, espera carregar, e desliga no fim"""
     if vivo(porta): log('o Intelecto já estava ligado na porta %d: uso o mesmo · a placa: %s MiB' % (porta, placa())); yield usa(porta); return
-    antes = placa(); p, registro = liga(porta, camadas); fim = time.time() + 240
+    antes = placa(); p, registro = liga(porta, camadas, como)
     try:
-        while not vivo(porta):
-            if p.poll() is not None or time.time() > fim: raise RuntimeError('o Intelecto não ligou (ver %s)' % registro.name)
-            time.sleep(2)
+        if not espera(p, porta): raise RuntimeError('o Intelecto não ligou (ver %s)' % registro.name)
         log('o Intelecto ligou · a placa: %s MiB antes → %s MiB com ele' % (antes, placa())); yield usa(porta)
     finally:
         p.terminate()
@@ -87,46 +96,66 @@ def ligado(log=print, porta=PORTA, camadas=INTEIRO):
 
 # ── PEDIR UMA LEITURA ───────────────────────────────────────────────────────────────────────────
 
-VAGAS = 4
-_VAGA = {}                      # o livro → a vaga dele
+class Vagas:
+    """AS VAGAS DE UMA PORTA. Cada leitura fica com uma, do livro à página: ninguém entra no meio. ◇ há vaga, e cabe junto com as outras? não: espera uma acabar, e é avisada"""
+    def __init__(self): self.avisa, self.livres, self.aberto, self.usam = threading.Condition(), list(range(VAGAS)), {}, 0      # as livres, a parada há mais tempo na frente · {a vaga: o livro aberto nela} · os pedaços das que estão lendo
+
+    @contextlib.contextmanager
+    def uma(self, livro, tamanho, prazo):
+        """→ a livre em que este livro já está aberto; senão, a parada há mais tempo. tamanho = quantos pedaços a leitura inteira pode ter"""
+        n = min(tamanho, CABE)
+        with self.avisa:
+            if not self.avisa.wait_for(lambda: self.livres and self.usam + n <= CABE, prazo): raise TimeoutError('o Intelecto está cheio de leituras')
+            v = next((x for x in self.livres if self.aberto.get(x) == livro), self.livres[0]); self.livres.remove(v); self.usam += n
+        try: yield v
+        finally:
+            with self.avisa: self.livres.append(v); self.usam -= n; self.avisa.notify_all()
 
 
-def _vaga(livro):
-    """CADA LIVRO GRANDE NA SUA VAGA, na ordem em que chegam (sozinho, ele punha cada pedido na mais antiga, e o livro maior era relido a cada fala). Os pequenos dividem a última"""
-    if len(livro) < 8000: return VAGAS - 1
-    k = livro[:400]
-    if k not in _VAGA and len(_VAGA) < VAGAS - 1: _VAGA[k] = len(_VAGA)
-    return _VAGA.get(k, VAGAS - 1)
+_VAGAS = collections.defaultdict(Vagas)      # a porta → as vagas dela
+ABERTOS = {}                    # o livro → a porta: os que este programa abriu, na ordem em que os usou por último
 
 
 def usa(porta=PORTA, prazo=120):
     """→ anota(livro, página, formulário, teto de pedaços, …) → (o formulário preenchido, os segundos, os pedaços escritos, os tempos do servidor)
 
     forcas = {um campo: o molde do valor}: de que se quer a CERTEZA (forca): vem em '_forca' · ve = quem vê a resposta enquanto ela é escrita · solta = quanto ele varia: 0 = sempre a mais
-    provável, para ler"""
-    def anota(livro, pagina, forma, teto=120, forcas=None, ve=None, solta=0):
-        t0 = time.time(); M = [{'role': 'system', 'content': livro}, {'role': 'user', 'content': pagina}]; C = {'temperature': solta, 'cache_prompt': True, 'id_slot': _vaga(livro)}; mais = {}
-        try:
-            r = _completa(porta, dict(C, prompt=_pede(porta, '/apply-template', {'messages': M}, prazo)['prompt'], json_schema=forma, n_predict=teto, **({'n_probs': 5} if forcas else {})), prazo, ve); txt, n = r.get('content') or '', r.get('tokens_predicted')
-            F = {c: x for c, x in ((c, forca(r, c, v)) for c, v in (forcas or {}).items()) if x}
-            if F: mais['_forca'] = F
-        except (urllib.error.URLError, KeyError, ValueError) as e:       # este caminho não existe nesta versão do programa: pelo chat, e fica anotado
-            r = _pede(porta, '/v1/chat/completions', dict(C, messages=M, max_tokens=teto, response_format={'type': 'json_schema', 'schema': forma}, chat_template_kwargs={'enable_thinking': False}), prazo); m = r['choices'][0]['message']
-            txt, n = m.get('content') or '', (r.get('usage') or {}).get('completion_tokens'); mais['pelo_chat'] = '%s: %s' % (type(e).__name__, e)
-            if m.get('reasoning_content'): mais['pensou'] = str(m['reasoning_content'])[:3000]
+    provável, para ler · fotos = o que ele olha antes de ler a página: [(o nome dela, a foto)], na ordem"""
+    def anota(livro, pagina, forma, teto=120, forcas=None, ve=None, solta=0, fotos=()):
+        t0 = time.time(); resta = lambda: max(1, t0 + prazo - time.time()); diz, F = _com_as_fotos(pagina, fotos) if fotos else (pagina, []); V = _VAGAS[porta]
+        prompt = _prompt(porta, livro, diz, resta()); ABERTOS.pop(livro, None); ABERTOS[livro] = porta
+        with V.uma(livro, _tamanho(livro, pagina, teto, fotos), resta()) as v:
+            if V.aberto.get(v) != livro: _abre(porta, v, livro, prompt, resta())
+            r = _pede(porta, '/completion', {'prompt': {'prompt_string': prompt, 'multimodal_data': F} if F else prompt, 'id_slot': v, 'json_schema': forma, 'n_predict': teto, 'temperature': solta, 'cache_prompt': True,
+                                             **({'n_probs': 5} if forcas else {})}, resta(), ve)
+            if (r.get('timings') or {}).get('cache_n') == 0: V.aberto.pop(v, None)      # leu o livro outra vez (o servidor o tinha perdido): na próxima, ele é aberto antes
+        txt = r.get('content') or ''; C = {c: x for c, x in ((c, forca(r, c, v)) for c, v in (forcas or {}).items()) if x}
         try: f = json.loads(txt[txt.find('{'):txt.rfind('}') + 1])
         except ValueError: f = {'ilegivel': txt[:200]}
-        return dict(f, **mais), round(time.time() - t0, 3), n, r.get('timings') or {}
+        return dict(f, **({'_forca': C} if C else {})), round(time.time() - t0, 3), r.get('tokens_predicted'), r.get('timings') or {}
     return anota
 
 
-def _completa(porta, corpo, prazo, ve):
-    """A MESA DELE CHEIA (erro 500: as leituras feitas ao mesmo tempo passam do que ele segura de uma vez): espera uma acabar e tenta de novo, em vez de se perder"""
-    for vez in range(4):
-        try: return _pede(porta, '/completion', corpo, prazo, ve)
-        except urllib.error.HTTPError as e:
-            if e.code != 500 or vez == 3: raise
-            time.sleep(1.2)
+def abre(livro, porta=PORTA, prazo=120):
+    """só lê o livro, sem página nenhuma: para ele já estar lido quando a conversa precisar (de_pe)"""
+    with _VAGAS[porta].uma(livro, _tamanho(livro), prazo) as v: _abre(porta, v, livro, _prompt(porta, livro, '.', prazo), prazo)
+
+
+def _tamanho(livro, pagina='', teto=0, fotos=()): return (len(livro) + len(pagina)) // LETRAS + teto + FOTO * len(fotos)      # por alto, e para mais
+def _prompt(porta, livro, pagina, prazo): return _pede(porta, '/apply-template', {'messages': [{'role': 'system', 'content': livro}, {'role': 'user', 'content': pagina}]}, prazo)['prompt']      # no molde do próprio modelo
+
+
+def _abre(porta, v, livro, prompt, prazo):
+    """ABRE O LIVRO na vaga: ele vai sozinho, e nada se escreve. É assim que o servidor marca onde o livro acaba: as camadas de janela curta deste modelo só voltam a um ponto marcado, e a marca é posta no fim de
+    cada pedido. Com o livro e a página sempre juntos, cada página nova fazia ler o livro inteiro outra vez"""
+    l = livro.strip(); i = prompt.find(l)
+    if i >= 0: _pede(porta, '/completion', {'prompt': prompt[:i + len(l)], 'id_slot': v, 'n_predict': 0, 'cache_prompt': True}, prazo); _VAGAS[porta].aberto[v] = livro
+
+
+def _com_as_fotos(pagina, fotos):
+    """as fotos vão na frente da página, cada uma com o nome escrito antes dela → (o que se diz a ele, as fotos em letras, na mesma ordem)"""
+    from escada import foto; L = [(nome, foto.tipo(f), foto.em_letras(f)) for nome, f in fotos]
+    return [x for nome, tipo, f in L for x in ({'type': 'text', 'text': '%s:\n' % nome}, {'type': 'image_url', 'image_url': {'url': 'data:%s;base64,%s' % (tipo, f)}})] + [{'type': 'text', 'text': '\n' + pagina}], [f for _, _, f in L]
 
 
 def _pede(porta, caminho, corpo=None, prazo=120, ve=None):
@@ -144,7 +173,7 @@ def _pede(porta, caminho, corpo=None, prazo=120, ve=None):
 
 def forca(r, campo, valor):
     """A CERTEZA (0 a 1) com que ele escreveu o valor de um campo, e as alternativas que pesou ali, de cada vez que o campo foi escrito → [(a certeza, [(a alternativa, a certeza dela)])];
-    [] = não veio (pelo chat), ou o campo não foi escrito. r = a resposta do servidor, em qualquer dos formatos dele"""
+    [] = não veio, ou o campo não foi escrito. r = a resposta do servidor, em qualquer dos formatos dele"""
     F, escrito, alvo = [], '', r'"%s"\s*:\s*"%s' % (campo, valor); quantas = lambda: len(re.findall(alvo, escrito))
     for x in r.get('completion_probabilities') or []:
         A = [(a.get('token', a.get('tok_str')), a['prob'] if 'prob' in a else math.exp(a['logprob'])) for a in x.get('top_probs') or x.get('top_logprobs') or x.get('probs') or [] if 'prob' in a or 'logprob' in a]

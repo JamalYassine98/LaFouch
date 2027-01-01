@@ -17,7 +17,7 @@ def _monta(frase, situacao, pecas, mais, ficha, fio, porta, quem, entendeu):
     lg = {'es': 'espanhol', 'pt': 'português'}.get(lingua(frase, fio))
     if lg: pagina += '\n\nLÍNGUA DA PESSOA: %s — a fala inteira sai em %s.' % (lg, lg)
     g, seg, _, _ = modelo.usa(porta, prazo=modelo.da_conversa())(livro, pagina, forma, 1100, ve=escrever.ao_escrever('Memória', r'"serve"\s*:\s*"não"'))
-    o_que_leu.guarda('montar', frase, g, {'situacao': situacao, 'pecas': list(pecas), 'saber': [[n, list(P)] for n, P in mais]}, ficha, quem, fio); return g, seg
+    o_que_leu.guarda('montar', frase, g, {'situacao': situacao, 'pecas': list(pecas), 'saber': [[n, list(P)] for n, P in mais]}, ficha, quem); return g, seg
 
 
 def monta(frase, situacao, respostas, mais=(), quem_responde='', porta=modelo.PORTA, fio=(), *, quem):

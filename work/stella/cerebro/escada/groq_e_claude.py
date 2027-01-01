@@ -33,7 +33,7 @@ def conversa(texto, aceita=None, prazo=None, compara=None, peso=None, imagens=()
     if certeza and isinstance(disse.get('consulta'), dict): caminho.append('%s pediu uma consulta (o Claude não paga por isso)' % GRATIS); return do_groq
     rascunhos = ['- %s: %s' % (GRATIS, _resumo(disse))] if disse else []
     if certeza and not (costuma_errar(tipo) and claude_pode()):
-        if not imagens and SORTE() < CONFERE and claude_pode(): v.confere_depois(rascunhos, disse, CLAUDE, lambda certo: groq_conferido(tipo, certo))
+        if SORTE() < CONFERE and claude_pode(): v.confere_depois(rascunhos, disse, CLAUDE, lambda certo: groq_conferido(tipo, certo))
         return do_groq
     caminho.append('o tipo "%s" é arriscado — o Claude confere' % tipo if certeza else ('sem certeza' if disse else '%s fora' % GRATIS) + ' — sobe para o Claude com os fatos' + (' e o rascunho' if disse else ''))
     comeca, C = rota.de_menor_gasto(v.com(rascunhos), v.peso, tipo)
@@ -48,7 +48,7 @@ class _Vez:
     def __init__(self, texto, aceita, prazo, compara, peso, imagens): self.texto, self.aceita, self.prazo, self.compara, self.peso, self.imagens = texto, aceita, prazo, compara, peso, imagens
 
     def com(self, rascunhos): return self.texto + (RASCUNHOS % '\n'.join(rascunhos) if rascunhos else '')
-    def pensa(self, rascunhos, foto=True, **quem): return pensa(self.com(rascunhos), self.imagens if foto else (), aceita=self.aceita, prazo=self.prazo, **quem)
+    def pensa(self, rascunhos, **quem): return pensa(self.com(rascunhos), self.imagens, aceita=self.aceita, prazo=self.prazo, **quem)
 
     def o_claude_decide(self, rascunhos, comeca, tipo=None):
         """O CLAUDE DECIDE, do motor onde a rota começa para cima. Cada um recebe os fatos e o que os de baixo disseram, marcado como rascunho: confere, e não recomeça"""
@@ -68,9 +68,9 @@ class _Vez:
         return {'resposta': None, 'degrau': None, 'caminho': caminho, 'ultima': ultima, 'gasto': gasto}
 
     def confere_depois(self, rascunhos, disse, quem, anota):
-        """1 EM 10 É CONFERIDA pelo de cima, na linha dele: respondeu outra coisa? O placar aprende"""
+        """1 EM 10 É CONFERIDA pelo de cima, na linha dele, com a mesma pergunta e a mesma foto: respondeu outra coisa? O placar aprende"""
         def confere():
-            r = self.pensa(rascunhos, foto=False, ordem=quem)
+            r = self.pensa(rascunhos, ordem=quem)
             if r['resposta']: anota(self.compara(disse, r['resposta']) if self.compara else True)
         threading.Thread(target=confere, daemon=True).start()
 

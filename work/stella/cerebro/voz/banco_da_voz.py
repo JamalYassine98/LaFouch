@@ -1,15 +1,14 @@
-"""O BANCO DA VOZ: o som de cada frase, gravado uma vez só.
+"""DÁ VOZ À RESPOSTA: o som de cada frase, gravado uma vez só.
 
-    a resposta vira frases → cada frase tem a sua etiqueta (o robô, a versão da voz, a língua e a frase) → ◇ já está no banco? toca
-    → não está: o estúdio grava (cerebro/voz/geracao/fala.py), e ela sobe à nuvem (stellaVozes/<robô>/<etiqueta>.mp3)
+    a resposta vira frases, e cada uma tem a sua etiqueta (o robô, a versão da voz, a língua e a frase) → ◇ pode ter voz? não: fica só no texto
+    → ◇ falta gravar alguma? pede ao estúdio (geracao/estudio, pela caixa do PC) → guarda no banco: o som na nuvem (stellaVozes/<robô>/<etiqueta>.mp3), a linha no PC
 
-O texto vai na hora: a conversa não espera a voz. O app toca as frases uma atrás da outra, pela lista das etiquetas. É a página "A VOZ · na
-conversa" do circuito."""
+O texto vai na hora: a conversa não espera a voz. O app toca as frases uma atrás da outra, pela lista das etiquetas."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import hashlib, json, os, re, shutil, subprocess, threading, time, urllib.error, urllib.parse
 import aviso, cracha, intelecto
 
-VERSAO = {}            # a versão da voz de cada robô que já fala: sobe quando a voz melhora, e o banco regrava sozinho. DESLIGADA desde 17/12 (dono: "Vamos desativar a voz por enquanto"): sem robô aqui, a resposta fica só no texto. Para religar: {'argus': 1}
+VERSAO = {}            # a versão da voz de cada robô que fala: sobe quando a voz melhora, e o banco regrava sozinho. Vazio: a voz está desligada, e a resposta fica só no texto (para religar: {'argus': 1})
 FALA_MAX = 240         # letras: frase maior fica só no texto
 FRASES_MAX = 6         # resposta com mais frases do que isso, também
 LIGA, LETRA, CONFERE = 30, 1.0, 30   # segundos: ligar o motor da voz · cada letra da frase (ela gera no processador) · conferir uma tomada
@@ -33,7 +32,7 @@ def liga(CX, sim):
 # ── a etiqueta de cada frase ──────────────────────────────────────────────────────────────────
 
 def lingua_da(frase):
-    """em que língua a frase está: quem conta as marcas é o Intelecto; no empate, português (a língua em que o dono mais fala com eles)"""
+    """em que língua a frase está: quem conta as marcas é o Intelecto; no empate, português"""
     return intelecto.lingua(frase) or 'pt'
 
 
@@ -82,10 +81,11 @@ def grava(CX, robo, resposta, log=print):
         if E and len(E) == len(F): falta += [(x.get('de') or robo, e, f, L) for e, f in dict(zip(E, F)).items() if e not in _GRAVANDO and e not in B]
     if not falta: return None
     _GRAVANDO.update(e for _, e, _, _ in falta)
-    t = threading.Thread(target=lambda: [_grava_uma(CX, *x, log) for x in falta], daemon=True); t.start(); return t
+    t = threading.Thread(target=lambda: [grava_uma(CX, *x, log) for x in falta], daemon=True); t.start(); return t
 
 
-def _grava_uma(CX, robo, et, frase, lingua, log):
+def grava_uma(CX, robo, et, frase, lingua, log):
+    """UMA FRASE: o estúdio grava, o som sobe à nuvem, e a linha entra no banco. Não deu: nada fica guardado, e ela é tentada outra vez quando a frase voltar"""
     try:
         import mundo; pid = 'fala-%s-%d' % (et[:12], int(time.time()))
         g = no_estudio(CX, {'id': pid, 'setor': 'voz', 'fala': {'frase': frase, 'lingua': lingua, 'robo': robo, 'tentativas': 3, 'semente': 1}})

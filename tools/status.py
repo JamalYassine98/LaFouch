@@ -2,7 +2,7 @@
 """O STATUS: o que o Claudinho está fazendo, a Fila, e os trabalhos pesados que ele manda à cabeça, no PC.
 
     status.py ler     CLAUDINHO                                         o que está em andamento, e a Fila
-    status.py comeco  CLAUDINHO "assunto" arquivo…                      MARCA O COMEÇO
+    status.py comeco  CLAUDINHO "assunto" arquivo… [--sei "A: …"]       MARCA O COMEÇO (a conferidora pergunta antes)
     status.py fim     CLAUDINHO "o que fez"                             marca o fim: vai às últimas mudanças
     status.py fila    CLAUDINHO <NN-assunto> "estado" ["descrição"]     cria, ou muda, um item da Fila
     status.py pede-pc ARGUS "a tarefa inteira" [haiku|sonnet|opus]      É TRABALHO PESADO: a cabeça faz, e devolve num ramo só dela (sem o modelo, ela escolhe)
@@ -43,6 +43,11 @@ def git(*a): return roda(RAIZ, *a)
 def aqui(*p): return os.path.join(RAIZ, 'docs', 'status', *p)
 
 
+def a_conferidora():
+    """a conferidora do código, na casa do Argus. Só abre quando é precisa: ler o status não a espera"""
+    sys.path.insert(0, os.path.join(RAIZ, *'work/stella/robos/argus/setor_codigo'.split('/'))); import conferidora; return conferidora
+
+
 # ── junta com o GitHub, e envia ─────────────────────────────────────────────────────────────────────
 
 def junta():
@@ -50,7 +55,9 @@ def junta():
     if not GIT: return
     git('config', 'merge.ours.driver', 'true')                    # (o STATUS.md é montado: no conflito fica qualquer lado, e ele é montado de novo)
     if os.path.exists(os.path.join(RAIZ, '.git', 'shallow')): git('fetch', '-q', '--unshallow', 'origin', 'main')
-    git('fetch', '-q', 'origin', 'main'); encolheu(); r = git('rebase', '-q', '--autostash', 'origin/main')
+    git('fetch', '-q', 'origin', 'main'); encolheu()
+    if not git('merge-base', '--is-ancestor', 'origin/main', 'HEAD').returncode: return   # nada novo lá: nada a juntar, e o que está solto aqui não se toca
+    conferidora = a_conferidora(); conferidora.para_o_git(RAIZ, 'origin/main'); r = git('rebase', '-q', '--autostash', 'origin/main'); conferidora.tranca()
     if r.returncode:
         onde = git('diff', '--name-only', '--diff-filter=U').stdout.strip() or (r.stderr or r.stdout).strip()[:200]; git('rebase', '--abort')
         raise Para('não consegui juntar com o main (conflito em: %s). Nada foi enviado. Resolva o conflito e rode de novo.' % onde)
@@ -153,10 +160,17 @@ def _marca(nome, mensagem, diz, **mudou):
     if conselho: print(conselho)
 
 
-def comeco(nome, assunto, *arquivos): _marca(nome, '%s começa %s' % (nome, assunto), 'ok, marcado', agora=assunto, arquivos=list(arquivos))
+def comeco(nome, assunto, *arquivos):
+    """o começo de um trabalho passa pela porta da conferidora: ela diz que páginas do Guia ler, pergunta, e só com a resposta certa (--sei "A: …") o trabalho começa"""
+    conferidora = a_conferidora(); A = list(arquivos); sei = [A[i + 1] for i, x in enumerate(A[:-1]) if x == '--sei']; A = [x for i, x in enumerate(A) if x != '--sei' and (not i or A[i - 1] != '--sei')]
+    abriu, diz = conferidora.antes(assunto, A, sei); print(diz, end='\n' if diz else '')
+    if not abriu: sys.exit(3)
+    _marca(nome, '%s começa %s' % (nome, assunto), 'ok, marcado', agora=assunto, arquivos=A)
 
 
-def fim(nome, resumo): _marca(nome, '%s terminou — %s' % (nome, resumo), 'ok, anotado', agora='', arquivos=[], ultimas=([{'t': time.time(), 'r': resumo}] + sessao(nome)['ultimas'])[:10])
+def fim(nome, resumo):
+    conferidora = a_conferidora(); aberto = conferidora.fecha(); print('SEM O SELO, e por isso ainda aberto: ' + ', '.join(aberto)) if aberto else None
+    _marca(nome, '%s terminou — %s' % (nome, resumo), 'ok, anotado', agora='', arquivos=[], ultimas=([{'t': time.time(), 'r': resumo}] + sessao(nome)['ultimas'])[:10])
 
 
 def muda_a_fila(nome, item, estado, descricao=None):

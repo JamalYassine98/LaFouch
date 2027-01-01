@@ -257,7 +257,7 @@ const ESTRAGOS = [
 ];
 
 const regras = fs.readFileSync(ARQ_REGRAS, 'utf8');
-const out = { regras: await confere(regras, 'hoje'), estragos: [] };
+const out = { casos: await confere(regras, 'hoje'), estragos: [] };   // o molde de todas as provas daqui (seguranca.py: PROVAS)
 for (const [nome, f] of ESTRAGOS) {
   const t = f(regras);
   if (t === regras) { out.estragos.push([nome, false, 'o estrago não coube nas regras de hoje (o texto mudou): refazer o estrago']); continue; }
@@ -266,8 +266,8 @@ for (const [nome, f] of ESTRAGOS) {
   out.estragos.push([nome, vistos.length > 0, vistos.length + ' resultado(s) fora do retrato' + (vistos[0] ? ' · ex.: ' + vistos[0].slice(0, 3).join(' · ') : '')]);
 }
 fs.writeFileSync(SAIDA, JSON.stringify(out, null, 1));
-const falhas = out.regras.filter((x) => !x[4]);
+const falhas = out.casos.filter((x) => !x[4]);
 for (const x of falhas) console.log('FALHA  ' + x[0] + ' · ' + x[1] + ' · ' + x[2] + ' · o retrato diz ' + (x[3] ? 'PODE' : 'NÃO PODE') + (x[5] ? ' · ' + x[5] : ''));
 for (const [n, v, d] of out.estragos) console.log((v ? 'ok     ' : 'FALHA  ') + 'estrago visto: ' + n + ' · ' + d);
-console.log('regras: ' + (out.regras.length - falhas.length) + '/' + out.regras.length + ' iguais ao retrato · estragos vistos: ' + out.estragos.filter((x) => x[1]).length + '/' + out.estragos.length);
+console.log('regras: ' + (out.casos.length - falhas.length) + '/' + out.casos.length + ' iguais ao retrato · estragos vistos: ' + out.estragos.filter((x) => x[1]).length + '/' + out.estragos.length);
 process.exit(falhas.length || out.estragos.some((x) => !x[1]) ? 1 : 0);

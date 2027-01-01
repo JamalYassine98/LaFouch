@@ -11,8 +11,8 @@
 # o dono fechou a janela, o plantão caiu, e o escudinho seguia dizendo "pausado" porque olhava a pausa antes da batida.
 # O SÍMBOLO é a cruz na luz com os seis raios, um por robô, na ordem do relógio de seis (dono 05/12 10:36: 1 Semp embaixo à
 # esquerda … 3 Elia no alto … 6 Argus na base); cada raio com a cor do estado do seu robô (verde esperando · amarelo trabalhando,
-# sem internet ou pausado · vermelho travado ou parado · apagado = ainda sem fio) e, quando alguém trava, o círculo também fica
-# vermelho (opção C, 10:50); a cruz nunca muda de cor. Cada robô ganha o FIO dele (FIOS) quando for feito — o desenho já tem os seis.
+# sem internet ou pausado · vermelho travado ou parado · apagado = ainda não nasceu) e, quando alguém trava, o círculo também fica
+# vermelho (opção C, 10:50); a cruz nunca muda de cor. Acende quem já nasceu para a conversa (casa.CONVERSAM) — o desenho já tem os seis.
 # Um clique = Abrir a Central (dono 10:53). Menu: o estado da Stella · uma linha por robô · Abrir a Central · Pausar/Continuar ·
 # Religar · Desligar a Stella. (Pausar por 1 hora, Conferir o app agora e Abrir a caixa moram na Central.)
 #   pythonw stella.pyw           -> o escudinho (e o plantão com ele) — só a cópia oficial, a instalada; outra abre a oficial e sai
@@ -122,8 +122,9 @@ class Plantao:
     def vivo(self):
         return self.proc is not None and self.proc.poll() is None
 
-    def estado(self):
-        """(cor, frase) do Argus: primeiro se o plantão está vivo (o processo), depois o que faz — e desde quando — e a pausa.
+    def estado(self, robo='argus'):
+        """(cor, frase) de um robô: todos moram no plantão, e vivem e caem com ele; o que cada um faz agora é ele quem conta (plantao.o_que_cada_um_faz), e os pedidos da caixa são do
+        Argus. Primeiro se o plantão está vivo (o processo), depois o que faz — e desde quando — e a pausa.
         verde esperando · amarela trabalhando, sem internet, pausado ou ligando · vermelha parado (juízo do saude.py)."""
         e = self.batida(); s = S.saude(e, self.vivo())
         if not s['vivo']:
@@ -131,12 +132,14 @@ class Plantao:
         if not self.ultimo: return 'amarela', 'ligando…'
         rede = ' · sem internet' if s['online'] is False else ''
         p = pausa()
-        if e.get('fazendo'):
+        if e.get('fazendo') and robo == 'argus':
             f = e['fazendo']; m = int((time.time() - float(f.get('desde', time.time()))) / 60)
             return 'amarela', 'fazendo %s %s (%d min)' % (f.get('setor'), f.get('pedido', ''), m) + rede
         if p.get('so_conferir'): return 'amarela', 'de plantão (conferências pausadas; voz e gestos seguem)' + rede
         if pausa_ativa(p): return 'amarela', 'pausado' + rede
-        return ('amarela' if rede else 'verde'), 'de plantão, esperando pedidos' + rede
+        faz = (e.get('robos') or {}).get(robo)
+        if faz: return 'amarela', faz + rede
+        return ('amarela' if rede else 'verde'), ('de plantão, esperando pedidos' if robo == 'argus' else 'esperando uma fala') + rede
 
 
 def pausa():
@@ -150,25 +153,23 @@ def pausa():
 def pausa_ativa(p): return bool(p) and not (p.get('ate') and p['ate'] < time.time())
 
 
-# OS SEIS da Stella, na ordem do relógio de seis (o raio n do símbolo) · cada robô liga o FIO dele aqui quando for feito
-ROBOS = (('semp', 'Semp'), ('titan', 'Titan'), ('elia', 'Elia'), ('lulinet', 'Lulinet'), ('laulinet', 'Laulinet'), ('argus', 'Argus'))
-FIOS = {'argus': lambda pl: pl.estado()}
+OS_SEIS = casa.ROBOS[1:] + casa.ROBOS[:1]      # na ordem do relógio de seis (o raio n do símbolo): o Argus é a base
 COR = {'verde': (63, 185, 80, 255), 'amarela': (210, 153, 34, 255), 'vermelha': (248, 81, 73, 255), 'apagado': (74, 80, 88, 255)}
 LUZ = (233, 217, 166, 255)
 MENU = ('Abrir a Central', 'Pausar', 'Religar', 'Desligar a Stella')
 
 
 def robos(pl):
-    """[(nome, cor, frase)] dos seis, na ordem do símbolo. Sem fio = apagado, "ainda não ligado"."""
-    return [(nome,) + tuple(FIOS[k](pl)) if k in FIOS else (nome, 'apagado', 'ainda não ligado') for k, nome in ROBOS]
+    """[(nome, cor, frase)] dos seis, na ordem do símbolo. O que ainda não conversa fica apagado"""
+    return [(k.capitalize(),) + (pl.estado(k) if k in casa.CONVERSAM else ('apagado', 'ainda não nasceu')) for k in OS_SEIS]
 
 
 def resumo(rs):
     """a primeira linha do menu e o texto ao passar o mouse: quem travou primeiro; senão quem pede atenção; senão tudo em ordem."""
     verm = ['%s %s' % (n, f.split(' — ')[0]) for n, c, f in rs if c == 'vermelha']
-    if verm: return 'Stella no PC · ' + ', '.join(verm)
+    if verm: return 'Stella no PC · ' + verm[-1]      # (quando o plantão cai, caem todos: o Argus diz por eles)
     amar = [(n, f) for n, c, f in rs if c == 'amarela']
-    return 'Stella no PC · %s %s' % amar[0] if amar else 'Stella no PC · tudo em ordem'
+    return 'Stella no PC · %s %s' % amar[-1] if amar else 'Stella no PC · tudo em ordem'
 
 
 def rotulo_pausa(): return 'Continuar' if pausa_ativa(pausa()) else MENU[1]
@@ -335,14 +336,14 @@ def icone():
     menu = pystray.Menu(
         pystray.MenuItem(lambda _i: resumo(robos(pl)), None, enabled=False),
         pystray.Menu.SEPARATOR,
-        *[pystray.MenuItem(linha(n), None, enabled=False) for n in range(len(ROBOS))],
+        *[pystray.MenuItem(linha(n), None, enabled=False) for n in range(len(OS_SEIS))],
         pystray.Menu.SEPARATOR,
         pystray.MenuItem(MENU[0], central, default=True),   # default = o clique no escudinho (Windows: um clique)
         pystray.MenuItem(lambda _i: rotulo_pausa(), pausa_troca),
         pystray.MenuItem(MENU[2], religa),
         pystray.Menu.SEPARATOR,
         pystray.MenuItem(MENU[3], desligar))
-    ic = pystray.Icon('Stella', desenha(['apagado'] * (len(ROBOS) - 1) + ['amarela']), 'Stella', menu)
+    ic = pystray.Icon('Stella', desenha([c for _, c, _ in robos(pl)]), 'Stella', menu)
 
     def redesenha():   # o plantão contou algo (ou caiu, ou o dono mexeu): o ícone e o menu mudam agora — sem olhar de 5 em 5 s
         try:

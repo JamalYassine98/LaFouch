@@ -18,11 +18,10 @@ Porteiro do site e do app: um motor só, dois setores. Plano: PLANO-ARGUS.md · 
 - provas/parte2_compara.py — 19 de 19: app × a próprio retrato = igual (3 telas × 2 temas), autoprova com 10 estragos (todos vistos), cascata, ruído e o esboço demo-iva × app de hoje mostrando o que falta implementar.
 - Saíram para work/obsoletos/titan-trocado-pelo-argus-parte2-24-11/: titan/compara.py, fichas/, indice.py, lado.py, triagem.py, molde_de_esboco.py, titan.py, moldes/, gabarito/, novo/.
 
-## Parte 3 · toques, explorador e cobertura (24/11, feita)
+## Parte 3 · toques (24/11, feita)
 - motor/toques.py — as ligações do app × as do retrato (botão reconhecido pelo nome que aparece e pela ordem, nunca pelo nome do código) e as regras de toque: › sai e o voltar volta ao mesmo ponto · ⌄ abre ali, fecha no 2º toque, toques rápidos não deixam pela metade · janela de baixo sem "×"/"Fechar", fecha com Esc, tocando fora e arrastando, e pergunta "Sair sem salvar?".
-- motor/explorador.py — parte das 5 abas e toca em tudo (menos perigo): lugares (tela + janela) com o caminho, erros do app a cada toque, cobertura do app.js (código morto) e o mapa (lugar sem retrato = trava).
-- provas/parte3_toques.py — 12 de 12 (a 1ª rodada deu 11/12: o botão quebrado na cópia demo-dobra-morta não era visto, porque o botão era reconhecido pelo nome do código; corrigido e as partes 1–2 rodadas de novo, 6/6; explorador, cobertura e mapa: 6/6 na 1ª rodada — 88 lugares, 235 toques, 4.213 funções medidas, função colocada vista como morta).
-- Saíram para work/obsoletos/titan-trocado-pelo-argus-parte3-24-11/: titan/explorador.py, datas.sh.
+- provas/parte3_toques.py — os toques com estragos colocados (o botão quebrado é reconhecido pelo nome que aparece, nunca pelo nome do código). Quem anda pelo app inteiro, e diz o código que ninguém roda, é o mapa (setor_app/mapa_do_app.py, 01/01).
+- Saíram para work/obsoletos/titan-trocado-pelo-argus-parte3-24-11/: o explorador do Titan, datas.sh.
 
 ## Parte 4 · o medidor de família (24/11, feita)
 - motor/familia.py — UM medidor com as regras 13–17: L1 eixo do bloco, L2 ícone no centro da linha, L3 espaços 8/16/24/32/48 entre blocos, L4 texto de uma linha não quebra nem corta, toque ≥ 44 px, "+" redondo, números (G$ 25.000 · US$ 3,79 · 18/11), cores da paleta oficial (lida do próprio CSS), ícones com um traço, movimento (uma curva e um tempo; nada se mexe com "reduzir movimento"), mesmo verbo, tela vazia = ícone + frase + explicação; e a família inteira em todas as telas (mesma função = mesma aparência).
@@ -146,10 +145,10 @@ Porteiro do site e do app: um motor só, dois setores. Plano: PLANO-ARGUS.md · 
 
 ## Parte 9 · o mapa dos aprovados (29/11, pedido do dono 15:00 e "sim" 15:07)
 - O "certo" do app mora em UM lugar: `docs/APP-MAPA.md`. Os retratos de 26/11 são o app daquele dia ("retrato = hoje") e guardaram erros; a §6 do mapa diz, retrato por retrato, os desvios D que ela guardou (lista em `work/s435/desvios/DESVIOS-24-11.md`).
-- motor/mapa.py — lê a §6 (`le`, `abertos`, `sem_mapa`, `avisos`). Sem a §6 a rodada para.
+- Quem lê a §6 é o mapa do app (setor_app/mapa_do_app.py: `desvios`, `avisos`). Sem a §6 a rodada para.
 - setor_app/porta.py, etapa 3b "desvios abertos no mapa dos aprovados": só AVISO. Mostra cada retrato com D aberto e, se a tela mudou, diz que é para a TRACO conferir com o esboço e regravar o retrato. Não libera nada: a diferença continua FALHA no comparador.
 - Como fecha um D: APP conserta → fotos → TRACO "OK TRACO Dxx" → TRACO regrava o retrato (`retrato.substitui`) e tira o D da §6 no mesmo commit → OBRA roda a completa → selo.
-- provas/parte9_mapa.py — 11 de 11 (mapa real lido; casos estragados numa pasta de teste em /tmp).
+- provas/parte9_mapa.py — o mapa do app: o que foi aprovado, o que uma mudança alcança (com estragos colocados) e a escolha das telas.
 - Falta a Parte 10 (trava): sem selo se uma aprovação entrar sem o mapa atualizado no mesmo commit — com o "sim" do dono.
 - setor_app/versao.py + etapa 1b da porta (rápida e completa): "versão montada" — o número igual em www/app.js, www/sw.js, www/version.json e docs/novidades.json, e `node build.js --check` em dia; diferença = FALHA (sem selo). É a trava do D00 (o main v641 saiu com o app.js 640, e o APK recusava a atualização). Prova provas/parte9b_versao.py 5 de 5 (cópia em /tmp; o main v641 de hoje é visto).
 
@@ -189,8 +188,7 @@ Porteiro do site e do app: um motor só, dois setores. Plano: PLANO-ARGUS.md · 
   provas/parteC_aovivo.py 12/12.
 - Palavra aposentada (limpeza.APOSENTADAS): só a palavra velha inteira (a que virou "retrato"); "plantão" e "plantados" são outras palavras (11d 5/5).
 - Provas antigas que esperavam a letra 1,3× do app passaram para 1× (parte6 14/14; dono 01/12 21:01).
-- A4 ESCOLHA — motor/escolha.py: as telas que mais quebraram vão na frente; a rápida = diferentes + que mais quebraram + 3 que giram.
-  Falta: as telas cujo código o commit mexeu (pela cobertura de cada tela).
+- A4 ESCOLHA — motor/escolha.py: as telas que mais quebraram vão na frente. No app, quem diz o que abrir é o mapa (01/01): só as telas que a mudança alcança.
 - A5 PLANTÃO — central/plantao.py (no Ubuntu do WSL do PC do dono): a ordem da volta; cada parte mora no arquivo dela (atualiza · caixa_do_pc ·
   caminho_da_cabeca · intelecto/de_pe · ciclo · estuda). central/stella.pyw é o escudinho ao lado do relógio (Python comum — o de PowerShell foi barrado
   pelo Kaspersky em 02/12). Instalar: central/instalar-argus.bat + instalar_wsl.sh (dois cliques).
@@ -200,16 +198,25 @@ Porteiro do site e do app: um motor só, dois setores. Plano: PLANO-ARGUS.md · 
   saiu, e ele religa na hora; três quedas seguidas = fica vermelho e para. Causa (03/12 19:38): um atualizar-argus.bat ligou um 2º plantão numa janela
   minimizada do WSL; o dono a fechou e o escudinho seguia dizendo "pausado" (olhava a pausa antes do sinal de vida).
   A caixa é a pasta casa.pc_central() do PC (pedidos/ → resultados/<id>/resultado.json + relatório; pausa.json; estado.json). O commit pedido é montado
-  numa pasta própria (central/commit_a_parte.py) com o Argus de HOJE dentro (nunca o Argus velho que o commit carregava). motor/pausa.py = a pausa.
-- A6 ESCADA DE IA — hoje o CÉREBRO DA STELLA, work/stella/cerebro/escada (o Argus pede por motor/pede_stella.py; dono 05/12 14:33): (desde 11/12 o modelo de pensar do PC, Ollama qwen3-vl:8b, saiu da escada de sempre — fica só para o estudo, que o nomeia) Groq → Haiku 5.5 → Sonnet 5.5 → Opus 5.5; só nos SUSPEITOS; sobe com
+  numa pasta própria (central/commit_a_parte.py) com o Argus de HOJE dentro (nunca o Argus velho que o commit carregava). central/pausa.py = a pausa.
+- A6 ESCADA DE IA — hoje o CÉREBRO DA STELLA, work/stella/cerebro/escada (o conferidor do app pede a explicação das fotos por motor/explica.py; dono 05/12 14:33): (desde 11/12 o modelo de pensar do PC, Ollama qwen3-vl:8b, saiu da escada de sempre — fica só para o estudo, que o nomeia) Groq → Haiku 5.5 → Sonnet 5.5 → Opus 5.5; só nos SUSPEITOS; sobe com
   "não sei"/pouca certeza/sem chave/sem crédito/fora do ar; soma o gasto do Claude (preços de 02/12) e avisa em 80% do crédito; avisa
   chave vencendo (≤ 15 dias); NUNCA mexe no selo. Config sem segredo em ~/.argus/escada.json; chaves só nas variáveis do PC.
   Prova: provas/parteA6_escada.py 13/13 (servidores de mentira, nada gasto).
 
 ## 02/12 · completa mais rápida, sem conferir menos (A·B·C·D, dono 15:56–16:02) · prova `provas/parteA7_completa_rapida.py` 10/10
 - A: o Android (GitHub hoje; PC/Test Lab depois — D3) é disparado logo depois da autoprova e juntado na etapa dele ("a máquina de lavar").
-- B: a lógica (`tests/run.py`) e o passeio do explorador começam junto, em processos próprios (`_fundo`, `PASSEIO`), e são juntados nas etapas deles.
+- B: a lógica (`tests/run.py`) começa junto, num processo próprio (`_fundo`), e é juntada na etapa dela.
 - C: `setor_app/modos.TEMAS` = os temas que o APP do commit tem (`temas_do_app`: o claro no CSS ou não). O comparador e o Android só conferem esses.
 - D: cada etapa anota `min` (os minutos desde a anterior).
 - O 401 min de 01/12 foi do Argus ANTES da fila com olhos (Fase A2). A 1ª completa pela fila ainda não rodou.
 - Regras do Android aprovadas (ainda a ligar no `emulador.py` quando sairmos do GitHub): o celular do dono (quando ele abre o teste) → PC → Test Lab virtual → Test Lab físico só na completa para o oficial, versão nova, no grátis (regra 19).
+
+## 01/01 · O MAPA DO APP (setor_app/mapa_do_app.py, dentro do conferidor do app)
+- É o app inteiro por dentro, num lugar só: cada tela e cada janela, o caminho até ela, cada botão e o que ele faz, as linhas do código e as regras de desenho que cada uma usa, e o
+  aprovado de cada tela. Serve ao conferidor, às mãos, à escola e a quem pergunta: `mapa_do_app.py onde "<a tela ou o botão>"`.
+- Ele se atualiza sozinho: saiu uma versão do app, o plantão (ciclo) manda os olhos só às telas que ela mexeu; e o próprio app do Teste conta os caminhos que as pessoas fazem
+  (src/nucleo/relatorio.js: só o que está escrito no código do app, nada do que a pessoa escreveu).
+- A porta do app pergunta a ele o que abrir: `rapida` = só o que mudou, sem selo · `inteligente` = o que mudou e o que ainda não tinha batido, com toda a força: dá selo · `completa` =
+  o app inteiro e o Android. `mapa_do_app.py mudou <pasta do app>` diz, sem abrir nada, que telas uma versão mexeu.
+- Saíram, e hoje são um só (`setor_app/mapa_do_app.py`): os caminhos, os dois mapas, o explorador e os lotes de 05/12.

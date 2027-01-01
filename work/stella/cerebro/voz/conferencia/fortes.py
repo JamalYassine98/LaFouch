@@ -1,60 +1,40 @@
-"""Sílaba forte, jeito 2 (30/11): o Whisper dá onde cada palavra começa e termina;
-dentro dela acho os 'picos' de voz (núcleos das sílabas) pelo volume. Se o número de
-picos = número de sílabas esperado, a sílaba mais forte (volume x duração) deve ser a
-esperada. Se não bater o número, o Intelecto NÃO julga (evita alarme falso)."""
-import re, numpy as np, librosa, difflib, unicodedata
+"""A SÍLABA FORTE: caiu onde devia? O ouvido diz onde cada palavra começa e acaba; dentro dela, os picos de volume são as sílabas. Não bateu o número de sílabas: não julga (melhor calar do que
+dar um alarme falso)."""
+import difflib, re, unicodedata
+import librosa, numpy as np
 from scipy.signal import find_peaks
 
-VOG = "aeiouɐɛɔəɪʊɨʌæAIOWYy"
+VOGAIS = "aeiouɐɛɔəɪʊɨʌæAIOWYy"
+PONTOS = ".,?!¿¡;:"
+
+
+def medir(y, sr, ts, texto, fonemas):
+    """ts = [(palavra, começo, fim)] do ouvido; texto e fonemas = as palavras esperadas, e os sons delas → {a ordem da palavra: caiu onde devia? (None: não dá para dizer)}"""
+    esp, fon = [w for w in texto.split() if _letras(w)], [w for w in fonemas.split() if w.strip(PONTOS)]
+    if len(esp) != len(fon): return {}
+    R = {}
+    for a, b, n in difflib.SequenceMatcher(None, [_letras(w) for w in esp], [_letras(w) for w, _, _ in ts], autojunk=False).get_matching_blocks():
+        for i, (_, ini, fim) in zip(range(a, a + n), ts[b:b + n]):
+            n_silabas, forte = silabas(fon[i]); seg = y[int(ini * sr):int(fim * sr)]
+            if n_silabas >= 2 and forte is not None and len(seg) >= int(sr * 0.01) * 6: R[i] = _a_mais_forte(seg, int(sr * 0.01), n_silabas, forte)
+    return R
+
+
+def _a_mais_forte(seg, hop, n_silabas, forte):
+    """a força de cada sílaba é a altura do pico e a largura dele"""
+    e = np.convolve(librosa.feature.rms(y=seg, frame_length=hop * 3, hop_length=hop)[0], np.ones(5) / 5, mode="same"); db = 20 * np.log10(e + 1e-6); picos, como = find_peaks(db, distance=8, prominence=2.0)
+    return None if len(picos) != n_silabas else int(np.argmax(db[picos] + 0.5 * como["prominences"])) == forte
+
 
 def silabas(fon):
-    """conta núcleos e acha qual é o forte, pelos fonemas do Kokoro (ˈ antes da forte)."""
-    f = fon.strip(".,?!¿¡;:")
-    nuc, forte, prox_forte = 0, None, False
-    i = 0
-    while i < len(f):
-        c = f[i]
-        if c == "ˈ": prox_forte = True
-        elif c in VOG:
-            # ditongo conta como um núcleo
-            if not (i > 0 and f[i-1] in VOG):
-                if prox_forte and forte is None: forte = nuc
-                nuc += 1
-        i += 1
-    return nuc, forte
+    """os sons de uma palavra → (quantas sílabas, qual é a forte); um ditongo conta como uma"""
+    f = fon.strip(PONTOS); n, forte, marca = 0, None, False
+    for i, c in enumerate(f):
+        if c == "ˈ": marca = True
+        elif c in VOGAIS and not (i > 0 and f[i - 1] in VOGAIS):
+            if marca and forte is None: forte = n
+            n += 1
+    return n, forte
 
-def norm(t):
-    t = unicodedata.normalize("NFD", t.lower())
-    return re.sub(r"[^a-z]", "", "".join(c for c in t if unicodedata.category(c) != "Mn"))
 
-def medir(y, sr, palavras_ts, texto, fonemas):
-    """palavras_ts: [(palavra, ini, fim)] do Whisper; texto e fonemas: palavras esperadas."""
-    esp = [w for w in texto.split() if norm(w)]
-    fon = [w for w in fonemas.split() if w.strip(".,?!¿¡;:")]
-    if len(esp) != len(fon):
-        return {}
-    sm = difflib.SequenceMatcher(None, [norm(w) for w in esp], [norm(w) for w, _, _ in palavras_ts], autojunk=False)
-    res = {}
-    hop = int(sr * 0.01)
-    for a, b, n in sm.get_matching_blocks():
-        for k in range(n):
-            i, j = a + k, b + k
-            nuc, forte = silabas(fon[i])
-            if nuc < 2 or forte is None:
-                continue
-            _, ini, fim = palavras_ts[j]
-            seg = y[int(ini * sr):int(fim * sr)]
-            if len(seg) < hop * 6:
-                continue
-            e = librosa.feature.rms(y=seg, frame_length=hop * 3, hop_length=hop)[0]
-            e = np.convolve(e, np.ones(5) / 5, mode="same")
-            db = 20 * np.log10(e + 1e-6)
-            pk, pr = find_peaks(db, distance=8, prominence=2.0)
-            if len(pk) != nuc:
-                res[i] = None          # não tenho certeza: não julgo
-                continue
-            # força de cada sílaba = altura do pico + largura (duração)
-            w = pr["prominences"] + 0.0
-            forca = db[pk] + 0.5 * w
-            res[i] = int(np.argmax(forca)) == forte
-    return res
+def _letras(t): return re.sub(r"[^a-z]", "", "".join(c for c in unicodedata.normalize("NFD", t.lower()) if unicodedata.category(c) != "Mn"))

@@ -7,7 +7,7 @@
 É a página "A CABEÇA" do circuito."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import json, os, re
-import vagas
+import olhos, vagas
 from pedido_a_cabeca import SO_DO_DONO, STELLA
 
 CHAMAR = ('Agent', 'Task')      # a ferramenta com que ela chama um olho
@@ -39,12 +39,12 @@ def comeco_e_fim(escrito):
 
 
 def acabou_a_vez(escrito):
-    """a última coisa do registro é o fim da vez dela?"""
+    """◇ A VEZ DELA ACABOU? a última coisa que ela disse ou fez foi o fim da vez → essa linha (o resumo, e se deu erro), ou None: ainda trabalha"""
     for l in reversed(escrito.splitlines()):
         try: x = json.loads(l)
         except ValueError: continue
-        return isinstance(x, dict) and x.get('type') == 'result'
-    return False
+        if isinstance(x, dict) and x.get('type') == 'result': return x
+        if isinstance(x, dict) and (x.get('type') in ('assistant', 'user') or x.get('subtype') == 'init'): return None
 
 
 def gasto(escrito):
@@ -125,11 +125,12 @@ def os_olhos(v):
     novo = novo[:novo.rfind(b'\n') + 1]; v.lido += len(novo)      # a linha pela metade fica para a próxima
     for x in _linhas(novo.decode('utf-8', 'ignore')):
         for b in _blocos(x, de=None):
-            if b.get('type') == 'tool_result': v.olhos.pop(b.get('tool_use_id'), None)
+            if b.get('type') == 'tool_result': olhos.levanta(v.olhos.pop(b.get('tool_use_id'), (None,))[0])
             elif _e_olho(b):
                 com = b['input']; usadas = {c for c, _ in v.olhos.values()}; dada = re.search(r'\b(%s[1-8])\b' % casa.OLHO, str(com.get('prompt') or ''))
                 livres = [c for c in ([dada.group(1)] if dada else []) + list(casa.OLHOS_TODOS) if c not in usadas and c != casa.DO_ARGUS]      # (a primeira cadeira é a dele)
-                if livres: v.olhos[b.get('id')] = (livres[0], str(com.get('description') or 'trabalhando')); v.cadeiras.add(livres[0])
+                c = olhos.senta(livres)      # o grupo é um só, com os da conferência (robos/argus/motor/olhos.py)
+                if c: v.olhos[b.get('id')] = (c, str(com.get('description') or 'trabalhando')); v.cadeiras.add(c)
     return dict(v.olhos.values())
 
 

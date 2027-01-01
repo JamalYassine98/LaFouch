@@ -276,8 +276,8 @@
   "nao": "prepara, escreve nem separa material, nem muda o jeito de estudar; e uma ideia sobre estudo não é ordem",
   "usa": [
    "pode ir estudar o que está na folha",
-   "começa os estudos aí",
-   "quero que você estude agora",
+   "quero que você estude a aula das vírgulas",
+   "vai estudar como se mede uma lente",
    "andá a estudiar, por favor"
   ],
   "nao_usa": [
@@ -514,7 +514,7 @@
   "nao": "diz o que mudou hoje (mudou_hoje)",
   "usa": [
    "põe esse conserto na Fila",
-   "deixa um recado no status para o Claudinho"
+   "marca no status que essa parte acabou"
   ],
   "nao_usa": [
    [
@@ -548,7 +548,8 @@
    "procura para mim como se faz combustível com sacola plástica",
    "qual é a capital da Austrália? pesquisa aí",
    "busca na internet onde fica o Museu do Barro",
-   "¿puedes buscar en internet cuándo es el próximo eclipse?"
+   "¿puedes buscar en internet cuándo es el próximo eclipse?",
+   "vai chover hoje?"
   ],
   "nao_usa": [
    [
@@ -642,6 +643,31 @@
    ],
    [
     "o céu está cheio de nuvem hoje",
+    "falar"
+   ]
+  ]
+ },
+ "perguntar_ao_colega": {
+  "fez": "Perguntou a um colega",
+  "faz": "perguntando a um colega",
+  "acao": "olha",
+  "nao": "manda o colega fazer nada, nem pergunta o que é do seu próprio ofício",
+  "usa": [
+   "pergunta ao Argus se ele já viu esse defeito",
+   "o que a Stella acha disso? pergunta para ela",
+   "veja com o Argus como ele confere uma tela"
+  ],
+  "nao_usa": [
+   [
+    "o Argus é muito sério",
+    "falar"
+   ],
+   [
+    "manda o Argus conferir o app inteiro",
+    "confere_app"
+   ],
+   [
+    "qual de vocês é o mais velho?",
     "falar"
    ]
   ]

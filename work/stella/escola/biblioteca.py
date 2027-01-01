@@ -11,7 +11,7 @@ import boletim, materias, pagina, provas_feitas, vontade
 DIARIO, ESTUDOS, CONVERSA = 'Diário', 'Estudos', 'Conversa'      # os dela: o que fez sem aula · o que anotou ao estudar e ao rever · onde moram as conversas da folha
 FOLHA = 800                      # letras por página de livro: impressa, cabe mais do que a escrita à mão (pagina.TETO)
 CABEM = 1000                     # partes no índice (a nuvem recusa mais)
-DESDE = time.mktime((2026, 12, 21, 23, 30, 0, 0, 0, -1))         # as provas entram a partir da primeira aula que ela preparou (dono 22/12)
+DESDE = time.mktime((2026, 12, 21, 23, 30, 0, 0, 0, -1))         # as provas entram a partir da primeira aula que ela preparou
 FEZ = {'rever': ('Reviu um erro', 'Reviu %d erros'), **{k: (v, v) for k, v in {'estudar': 'Estudou uma aula', 'reler': 'Releu a conversa', 'perguntar': 'Deixou uma pergunta', 'pedir': 'Fez um pedido ao senhor', 'riscar': 'Riscou um pedido',
        'anotar': 'Anotou a resposta do senhor', 'descansar': 'Descansou', 'escrever': 'Escreveu no diário', 'falar': 'Falou com o senhor', 'esperar': 'Guardou para o senhor'}.items()}}   # o que ela escolheu → como a parte se chama: uma vez · seguidas
 
@@ -19,7 +19,7 @@ FEZ = {'rever': ('Reviu um erro', 'Reviu %d erros'), **{k: (v, v) for k, v in {'
 def estantes(esperam=()):
     """AS ESTANTES → [{e: o nome, c: [os cadernos]}], na ordem de escola/ESTANTES.txt. Só os cadernos que ela tem: os das matérias, os das provas que fez, os das
     aulas que `esperam` por ela, e os que não são de matéria. O que o arquivo não diz entra na última"""
-    tem = {materias.cartao(os.path.basename(d))['caderno'] for d in materias.todas()} | {materias.cartao(m)['caderno'] for m, aula, *_ in provas_feitas.da_mais_nova(provas_feitas.ENSAIO) if provas_feitas.vale(aula)} | {x['c'] for x in esperam} | {DIARIO, ESTUDOS}
+    tem = {materias.cartao(os.path.basename(d))['caderno'] for d in materias.todas()} | {materias.cartao(m)['caderno'] for m, *_ in provas_feitas.da_mais_nova(provas_feitas.ENSAIO)} | {x['c'] for x in esperam} | {DIARIO, ESTUDOS}
     E = [(l.split(':', 1)[0].strip(), [c.strip() for c in l.split(':', 1)[1].split('·')]) for l in open(casa.escola('ESTANTES.txt'), encoding='utf-8').read().split('\n') if ':' in l and not l.startswith('#')]
     E[-1][1].extend(sorted(tem - {c for _, C in E for c in C}))
     return [{'e': e, 'c': C} for e, C in ((e, [c for c in C if c in tem]) for e, C in E) if C]
@@ -63,7 +63,7 @@ def _do_tempo_livre(CX):
     C = []
     for p in vontade.paginas(CX):
         fez = p['escolha']
-        if fez == 'desenhar': continue                                     # (os desenhos saíram da biblioteca: dono 30/12)
+        if fez == 'desenhar': continue                                     # (os desenhos não ficam na biblioteca)
         e = time.mktime(time.strptime(p['em'], '%Y-%m-%dT%H:%M:%S')); pg = {'faz': fez, 'h': p['em'][11:16], **{k: pagina.texto(p[k]) for k in ('quero', 'porque', 'lapis', 'tinta') if p.get(k)}, **({'s': p['s']} if p.get('s') else {})}
         if C and C[-1]['chave'] == (p.get('motivo'), fez) and not p.get('aula'): C[-1]['paginas'].append(pg); C[-1]['em'] = e; continue
         if p.get('aula') and not os.path.isdir(materias.pasta(_materia_de(p) or '-')): titulo = None
@@ -76,7 +76,7 @@ def _do_tempo_livre(CX):
 
 
 def _materia_de(p, T={}):
-    """a matéria de uma página de estudo: a que ela guarda; nas de antes de 24/12, a da aula com esse título (o mesmo título nas duas línguas: o português)"""
+    """a matéria de uma página de estudo: a que ela guarda; a página que não guardou, a da aula com esse título (o mesmo título nas duas línguas: o português)"""
     if p.get('materia'): return p['materia']
     if not T:
         for f in sorted(glob.glob(casa.escola('intelecto', 'base', '*', '*.json')), key=lambda f: 'espanhol' in f):
@@ -87,7 +87,7 @@ def _materia_de(p, T={}):
 
 
 def _da_prova(f):
-    """UMA PROVA DO OUVIDO, que é o que ela escutou e escreveu → a parte do caderno; None = a de um livro, a que só mede e o ensaio não ficam (dono 30/12)"""
+    """UMA PROVA DO OUVIDO, que é o que ela escutou e escreveu → a parte do caderno; None = a de um livro, a que só mede e o ensaio não ficam"""
     r = json.load(open(f, encoding='utf-8')); m, L, e = str(r.get('materia')), r.get('linhas') or [], provas_feitas.hora(f)
     if not provas_feitas.vale(r.get('arquivo')) or len(L) < provas_feitas.ENSAIO or not os.path.isdir(casa.escola('voz', 'base', m)): return None
     certo = lambda q: all(q['certo'].values()); nome = str(r.get('nome') or materias.nome_da_aula(r.get('arquivo')).replace('-', ' ')); aula = {'pedido': r['pedido']} if r.get('pedido') else {}

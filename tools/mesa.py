@@ -10,10 +10,10 @@
 A CHAVE DA MESA nunca vai para o projeto, o chat ou um arquivo: mora só no "Cofre da Mesa — CLAUDINHO". À nuvem de teste vai a impressão digital dela
 (functions/mesa.js), e é a nuvem que confere a chave e devolve o código da sala, só para ele. Quem entende que a fala do dono é para o Claudinho é o
 Intelecto: o corpo do Argus a traz para cá com o nome dele na frente (central/vigia.ao_claudinho), e é isso que a escuta ouve.
-A sala em si, com o crachá e as ordens ao celular, é o setor_app/ao_vivo.py. São duas caixas da página "O CLAUDINHO" do circuito."""
+A sala em si, com o crachá e as ordens ao celular, é o cerebro/maos/sala_do_app.py. São duas caixas da página "O CLAUDINHO" do circuito."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import hashlib, json, os, secrets, subprocess, time, urllib.error, urllib.request
-import ao_vivo, no_windows
+import no_windows, sala_do_app
 
 FUNCOES = os.environ.get('MESA_FUNCOES') or 'https://southamerica-east1-lafouch-teste.cloudfunctions.net'     # só o projeto de teste
 MOTIVO = {'sem-mesa': 'não há mesa aberta para você (o dono não abriu, ou não te marcou) — nada a fazer', 'chave': 'a chave não confere (o Cofre é o desta sessão?)',
@@ -61,15 +61,15 @@ def entra(nome, k='-', *roteiro):
     quem = eu(nome); k = _desta_maquina() if k in ('', '-') else k
     if len(k) < 20: sys.exit('falta a chave: ela está no teu "Cofre da Mesa — %s"' % quem)
     codigo = _pede_o_codigo(quem, k); print('mesa aberta: entrando como %s (o código fica só nesta máquina)' % quem)
-    if not ao_vivo.porta_guardada(codigo, quem): ao_vivo.SalaNuvem(codigo, sessao=quem).entra(guarda=True)
-    sys.exit(subprocess.call([sys.executable, casa.robo('argus', 'setor_app', 'ao_vivo.py'), codigo, '--sessao', quem, *roteiro]))      # as ordens ao celular: a porta de sempre do laboratório
+    if not sala_do_app.porta_guardada(codigo, quem): sala_do_app.SalaNuvem(codigo, sessao=quem).entra(guarda=True)
+    sys.exit(subprocess.call([sys.executable, casa.maos('sala_do_app.py'), codigo, '--sessao', quem, *roteiro]))      # as ordens ao celular: a porta de sempre do laboratório
 
 
 def _sala(nome):
     """a sala em que ele já está, pela porta guardada nesta máquina"""
-    try: codigo = json.load(open(ao_vivo._arq_porta(eu(nome))))['codigo']
+    try: codigo = json.load(open(sala_do_app._arq_porta(eu(nome))))['codigo']
     except (OSError, ValueError, KeyError): sys.exit('você não está em nenhuma mesa (entre primeiro: mesa.py entra)')
-    S = ao_vivo.SalaNuvem(codigo, sessao=casa.SESSAO); S.entra(); return S
+    S = sala_do_app.SalaNuvem(codigo, sessao=casa.SESSAO); S.entra(); return S
 
 
 def _linha(m): return '%s %s: %s' % (m.get('em', '')[11:19], 'DONO' if m.get('de') == 'dono' else m.get('sessao') or 'claude', m.get('texto', ''))
@@ -77,7 +77,7 @@ def _linha(m): return '%s %s: %s' % (m.get('em', '')[11:19], 'DONO' if m.get('de
 
 def escuta(nome, segundos=1800):
     """termina quando a fala do dono chega a ele, ou o tempo acaba, ou a mesa fecha. Guarda até onde ele já leu"""
-    S = _sala(nome); marca = os.path.join(ao_vivo.PORTAS, casa.SESSAO + '.lido'); fim, olhou = time.time() + float(segundos), 0
+    S = _sala(nome); marca = os.path.join(sala_do_app.PORTAS, casa.SESSAO + '.lido'); fim, olhou = time.time() + float(segundos), 0
     try: lido = open(marca).read().strip()
     except OSError: lido = max([m.get('em', '') for m in S.mensagens()] or [''])          # a 1ª vez: só o que vier daqui em diante
     while time.time() < fim:

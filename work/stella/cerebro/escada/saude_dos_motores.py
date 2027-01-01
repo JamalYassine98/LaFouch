@@ -38,6 +38,6 @@ def _na_nuvem():
 def _guarda(nome, ate):
     """ate = 0: ele sarou, e sai da lista"""
     try:
-        guarda.grava(*_caderno(), [x for x in _linhas() if x['degrau'] != nome] + ([{'degrau': nome, 'ate': ate}] if ate else []))
+        guarda.muda(*_caderno(), lambda L: [x for x in L if x['degrau'] != nome] + ([{'degrau': nome, 'ate': ate}] if ate else []))
         _LIDO[1] = {k: v for k, v in {**_LIDO[1], nome: ate}.items() if v}
     except Exception: pass

@@ -1,10 +1,10 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 # ARGUS · o Argus de HOJE por cima de um commit (um lugar só, para o plantão do PC e para o Argus da nuvem — Fase B).
-# Quem confere é sempre o Argus de hoje, nunca o Argus velho que o commit carregava: o work/stella/robos/argus (retratos, selos e provas
-# também — o certo de hoje) e o work/kit (o simulador que ele usa para abrir o navegador).
+# Quem confere é sempre o Argus de hoje, nunca o Argus velho que o commit carregava: o work/stella/robos/argus (retratos e provas
+# também — o certo de hoje) e o work/kit (o simulador que ele usa para abrir o navegador). Os selos ficam de fora: só conta o que esta rodada der.
 import os, shutil
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = casa.raiz()
-PECAS = (('work/stella', ('__pycache__', 'saida')), ('work/kit', ('__pycache__',)))   # a Stella (o sistema, dono 05/12) chega ao PC junto com o Argus, o setor dela
+PECAS = (('work/stella', ('__pycache__', 'saida', 'selos')), ('work/kit', ('__pycache__',)))   # a Stella (o sistema, dono 05/12) chega ao PC junto com o Argus, o setor dela
 
 
 def argus_de_hoje(destino, origem=R):

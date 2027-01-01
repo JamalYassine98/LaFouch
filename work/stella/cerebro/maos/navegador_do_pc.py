@@ -102,9 +102,9 @@ class Aparelho:
 
     def vai(self, tela):
         """ATÉ UMA TELA, passo a passo, e cada um conferido: um toque que não muda nada para tudo, e ele diz onde. No fim, o título tem de ser o dela: nunca diz que chegou sem ter chegado"""
-        from fonte import caminhos
-        p = caminhos.plano(tela or ''); fiz = []; ate_aqui = lambda: ' → '.join(fiz) or 'nada'
-        if not p: return 'não conheço o caminho para "%s" (sei: %s)' % (tela, ', '.join(caminhos.telas()))
+        import mapa_do_app as mapa
+        p = mapa.plano(tela or ''); fiz = []; ate_aqui = lambda: ' → '.join(fiz) or 'nada'
+        if not p: return 'não conheço o caminho para "%s" (sei: %s)' % (tela, ', '.join(mapa.telas()))
         for tipo, alvo in p['passos']:
             antes = self.olha()
             try: (self._aba if tipo == 'aba' else self._toca)(alvo)
@@ -113,7 +113,7 @@ class Aparelho:
             self.pg.wait_for_timeout(700)
             if self.olha() == antes and not (tipo == 'aba' and not fiz): return 'parei: tocar em "%s" não mudou a tela (fiquei em %s; fiz: %s)' % (alvo, antes['tela'], ate_aqui())      # (a aba em que ele já estava não conta)
             fiz.append(alvo.split(' ')[0] if tipo == 'toca' else alvo)
-        titulo = (self.olha()['textos'] or [''])[0]; a, b = caminhos._n(p['tela']), caminhos._n(titulo)
+        titulo = (self.olha()['textos'] or [''])[0]; a, b = mapa._n(p['tela']), mapa._n(titulo)
         return 'cheguei em %s: %s' % (p['tela'], ate_aqui()) if a in b or b in a else 'fiz o caminho de %s (%s), mas a tela diz "%s"' % (p['tela'], ate_aqui(), titulo)
 
     def _aba(self, nome):

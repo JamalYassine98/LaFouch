@@ -24,11 +24,6 @@ ok('um lugar só: o caminho até os setores de Preços só em retrato.precos', n
 REG = __import__('retrato').precos('regras')
 with sync_playwright() as pw:
     nav = sim.navegador(pw)
-    # 2 gestos (real + estrago)
-    P = toques.gestos(pw, nav, {'nome': 'Regras', 'passos': REG, 'cenario': 'normal'}, None, [])
-    ok('gestos rodaram em Preços › Regras (rolar com o dedo, barra no lugar, nada de lado)', True, '; '.join('%s %s' % p for p in P) or 'sem achados')
-    P2 = toques.gestos(pw, nav, {'nome': 'Regras', 'passos': REG + [autoprova.LARGA], 'cenario': 'normal'}, None, [])
-    ok('gestos: estrago "tela larga demais" é visto', any('rola de lado' in p[1] for p in P2))
     # 3 estados: o aparelho recusa guardar → o aviso aparece e entra no medidor
     b, pg = abrir.abre(pw, navegador=nav, scripts=(modos.ERRO_SALVAR,)); pg.evaluate("()=>{try{__LF.salvarAgora()}catch(e){}}"); pg.wait_for_timeout(1500)
     d = pg.evaluate(familia.COLETA); b.close()

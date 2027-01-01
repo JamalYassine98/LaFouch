@@ -10,7 +10,7 @@ from .porta import lingua
 # começam com um; coladas, saía "senhor" duas vezes e o bom-dia repetido. UM lugar só, para a memória e para o motor:
 #   1 um tratamento (o "senhor" que chama fica no 1º pedaço que o tem) · 2 um cumprimento · 3 a mesma língua (pedaço com marca de outra
 #   língua = a memória não responde; a do motor não se recusa) · 4 a ordem e o "nada sobrando" são da pronta() · 5 cada pedaço uma frase
-#   inteira · e as frases de conferência saem da conversa (antes vigia.sem_conferencia; morou em memoria/aprende.py até 12/12 — a PERSONALIDADE-ARGUS, 02/12: "Nunca diz
+#   inteira · e as frases de conferência saem da conversa (a PERSONALIDADE-ARGUS, 02/12: "Nunca diz
 #   'Conferi' sem uma conferência que rodou agora"; 10/12: "Bom dia, senhor. Presente, senhor. Conferido."). Ligações mais naturais e o
 #   tom do sentimento: quando a escola tiver aprendido (o caso guarda os pedaços, `juntou`, e o veredito do dono é o gabarito).
 _TRATA = r'(?:senhor|senhora|se[ñn]or|se[ñn]ora)'
@@ -37,7 +37,7 @@ def sem_o_dito(fala, antes):
 
 
 def so_conferencia(t):
-    """a fala é SÓ uma expressão de conferência ("Conferido, senhor.")? — sem conferência rodada, quem a disse não fez nada (pede_stella)"""
+    """a fala é SÓ uma expressão de conferência ("Conferido, senhor.")? — sem conferência rodada, quem a disse não fez nada (reserva_da_fala)"""
     F = _frases(t); return bool(F) and all(_de_conferencia(f) for f in F)
 
 

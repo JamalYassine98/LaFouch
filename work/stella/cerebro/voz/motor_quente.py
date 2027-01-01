@@ -1,11 +1,11 @@
 """O MOTOR QUENTE DA VOZ: um programa por ferramenta, ligado uma vez e mantido de pé, com os modelos já na memória. Quem o liga, usa e aposenta é o plantão.
 
-    liga → (um de outro código sai antes) → faz: o pedido vai à pasta dele, e o resultado volta dela
-    → não ligou? a porta roda uma vez só: o pedido nunca se perde
-    confere: nenhum motor de outro código fica de pé, segurando a memória e as pastas
+    chega um pedido → ◇ há um motor de pé, com o código de agora? não: liga um (o de outro código sai antes) → o pedido vai à pasta dele, e o resultado volta dela
+    → não ligou? roda uma vez só, sem ele: o pedido nunca se perde · ◇ passou do tempo? o motor travou: é desligado, e a fila anda
+    ouve: uma gravação vira palavras, com os ouvidos que o motor já tem abertos
+    confere: a cada volta do plantão, nenhum motor de outro código fica de pé; e, quando começa um estudo, o de agora também sai
 
-A VOZ ESTÁ DESLIGADA desde 17/12 (banco_da_voz.VERSAO vazio), e criar a voz de um robô está parado desde 07/12: isto fica pronto para quando voltarem. O
-programa em si é motor.py, que roda do outro lado, no Windows."""
+O programa em si é motor_da_voz.py, que roda do outro lado, no Windows."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import json, os, subprocess, time
 import no_windows
@@ -57,6 +57,7 @@ def aposenta(pasta, log, dar_a_placa=False):
 
 
 def confere(CX, log, dar_a_placa=False):
+    """nenhum motor de outro código fica de pé, segurando a memória e as pastas (dar_a_placa: nem o de hoje)"""
     raiz = os.path.join(CX, 'motores')
     for n in sorted(os.listdir(raiz)) if os.path.isdir(raiz) else []:
         if os.path.isdir(os.path.join(raiz, n)) and aposenta(os.path.join(raiz, n), log, dar_a_placa) and dar_a_placa: LIGADOS.pop(n, None)
@@ -70,12 +71,24 @@ def liga(CX, nome, py, no_jeito, log):
     if ele and ele.poll() is None:                  # o de antes está saindo: espera
         try: ele.wait(SAI)
         except subprocess.TimeoutExpired: ele.kill(); ele.wait(5)
-    LIGADOS[nome] = subprocess.Popen([py, no_jeito(casa.cerebro('voz', 'motor.py')), no_jeito(pasta), hoje], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)   # (o registro é dele)
+    LIGADOS[nome] = subprocess.Popen([py, no_jeito(casa.cerebro('voz', 'motor_da_voz.py')), no_jeito(pasta), hoje], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)   # (o registro é dele)
     log.write('motor %s ligado (código %s)\n' % (nome, hoje)); log.flush(); t = time.time()
     while time.time() - t < LIGA and LIGADOS[nome].poll() is None:
         if pronto(): return pasta
         time.sleep(1)
     log.write('motor %s não ligou: caminho de uma vez só\n' % nome); return None
+
+
+def ouve(CX, arq, log):
+    """O QUE SE OUVE num vídeo, ou num som, que o dono mandou → as palavras; '' = ninguém fala nele"""
+    import mundo
+    pid = 'ouve-' + os.path.splitext(os.path.basename(arq))[0]; base = os.path.join(CX, 'voz', pid); saida = os.path.join(CX, 'resultados', pid); os.makedirs(base, exist_ok=True); som = os.path.join(base, 'som.wav')
+    subprocess.run([mundo.ffmpeg(), '-loglevel', 'error', '-y', '-i', arq, '-vn', '-ac', '1', '-ar', '16000', som], capture_output=True, timeout=120)
+    if not os.path.isfile(som) or os.path.getsize(som) < 8000: return ''      # um vídeo sem som, ou com menos de um quarto de segundo dele
+    os.makedirs(saida, exist_ok=True); como = faz(CX, {'id': pid, 'setor': 'voz', 'ouve': ['som.wav']}, pid, saida, log)
+    f = json.load(open(os.path.join(saida, 'resultado.json'), encoding='utf-8'))['falas'][0] if como == 0 else {'ok': False, 'problemas': [str(como)]}
+    if not f['ok']: raise RuntimeError(' '.join(f['problemas']))
+    return ' '.join(f['palavras'].split())
 
 
 def faz(CX, p, pid, saida, log):
@@ -87,15 +100,16 @@ def faz(CX, p, pid, saida, log):
         try: py = no_windows.venv(casa.pc_ferramenta(*onde), lista, log)
         except subprocess.CalledProcessError as e: return 'preparar o venv %s falhou (ver rodada.log): %s' % (nome, e)
     no_jeito = no_windows.caminho if no_windows.e_de_la(py) else str       # o python do Windows só entende o caminho de lá
+    uma_vez_so = lambda: subprocess.run([py, no_jeito(casa.cerebro('voz', 'pedido_de_voz.py')), no_jeito(pedido), no_jeito(saida)], stdout=log, stderr=subprocess.STDOUT).returncode
     pasta = liga(CX, nome, py, no_jeito, log)
-    if not pasta: return subprocess.run([py, no_jeito(casa.cerebro('voz', 'porta.py')), no_jeito(pedido), no_jeito(saida)], stdout=log, stderr=subprocess.STDOUT).returncode
+    if not pasta: return uma_vez_so()
     entra, sai = os.path.join(pasta, 'entra', pid + '.json'), os.path.join(pasta, 'sai', pid + '.json')
     json.dump({'pedido': no_jeito(pedido), 'saida': no_jeito(saida)}, open(entra, 'w', encoding='utf-8'))
     teto = banco_da_voz.teto(p['fala']) if p.get('fala') else 1500; t = time.time()
     while not os.path.exists(sai) and time.time() - t <= teto: time.sleep(1)
     if os.path.exists(sai): time.sleep(0.2); o = json.load(open(sai, encoding='utf-8')); os.remove(sai); log.write('motor: %s\n' % o); return 0 if o.get('ok') else 1
-    if not p.get('fala'): return subprocess.run([py, no_jeito(casa.cerebro('voz', 'porta.py')), no_jeito(pedido), no_jeito(saida)], stdout=log, stderr=subprocess.STDOUT).returncode
-    v = _de_pe(pasta)                                # A FALA TRAVADA NÃO SEGURA A FILA: passou do teto dela, o motor está travado. Ele é desligado, e esta frase fica sem voz: a conversa já seguiu
+    if not p.get('fala'): return uma_vez_so()
+    v = _de_pe(pasta)                                # a fala travada não segura a fila: passou do teto dela, o motor travou. Ele é desligado, e esta frase fica sem voz: a conversa já seguiu
     if v: _desliga(pasta, v)
     _esquece(pasta, os.path.join('entra', pid + '.json'), 'vivo', 'fazendo'); log.write('motor %s travado nesta fala (mais de %d s): desligado\n' % (nome, teto))
     return 'o motor de voz travou nesta fala (mais de %d s) e foi desligado' % teto

@@ -8,7 +8,7 @@
 TUDO POR LÓGICA, E NÃO POR TEMPO (dono 21/12): quem espera dorme até algo mudar na sala, e a sala que acaba também responde. São as páginas "A ORDEM CHEGA AO CELULAR" e "O GESTO, E O QUE
 ACONTECEU" do circuito."""
 import queue, threading
-import casa
+import casa, sala_do_app, tela_ao_vivo
 
 FILAS = {}                       # a câmera → a fila dos gestos dela, enquanto ela está na sala
 ENTRADA = []                     # com o Argus na sala: [como uma câmera entra nela, o aviso de que ele saiu]
@@ -81,10 +81,11 @@ def cumpre(S, gesto):
     if faz == 'olha': return _olha(S)
     if faz == 'vai': return _vai(S, gesto.get('tela'))
     if faz == 'toca' and alvo: return _toca(S, alvo)
-    if faz == 'foto': return _foto(S, 'foto', 'o celular não tirou a foto', 'a foto não chegou')
-    if faz == 've_dono': return _foto(S, 'olhar', 'o celular não respondeu', 'a tela não chegou')      # a tela do dono: o app dele se fotografa, sem pedir a vez
-    if faz == 'vem': r = _ordem(S, 'puxa'); return 'cheguei na sua tela (%s)' % r.get('tela', '') if r.get('ok') else 'não fui à sua tela (%s)' % r.get('erro')      # a resposta é o “Pode” dele
-    if faz == 'sai': r = _ordem(S, 'solta'); return 'saí da sua tela' if r.get('ok') else 'não saí (%s)' % r.get('erro')
+    if faz == 'foto': return _foto(S)
+    if faz == 've_dono': return tela_ao_vivo.agora(S, _ordem)   # a tela do dono, ao vivo, sem pedir a vez
+    if faz == 'assiste': return tela_ao_vivo.agora(S, _ordem, sala_do_app.FILME_MAX // 2)      # o mesmo, à espera da próxima coisa que acontecer nela
+    if faz == 'vem': r = _ordem(S, 'puxa'); S.na_dele = bool(r.get('ok')); return 'cheguei na sua tela (%s)' % r.get('tela', '') if r.get('ok') else 'não fui à sua tela (%s)' % r.get('erro')      # a resposta é o “Pode” dele
+    if faz == 'sai': r = _ordem(S, 'solta'); S.na_dele = False; return 'saí da sua tela' if r.get('ok') else 'não saí (%s)' % r.get('erro')
     if faz == 'fecha': r = _ordem(S, 'fecha'); return 'fechei o meu cômodo' if r.get('ok') else 'não fechei (%s)' % r.get('erro')
     return 'não entendi o gesto pedido'
 
@@ -108,26 +109,31 @@ def _olha(S):
 
 def _vai(S, tela):
     """passo a passo, pelo mapa: para no primeiro que não deu, e diz onde"""
-    from fonte import caminhos
-    p = caminhos.plano(tela or ''); fiz = []
-    if not p: return 'não conheço o caminho para "%s" (sei: %s)' % (tela, ', '.join(caminhos.telas()))
+    import mapa_do_app as mapa
+    p = mapa.plano(tela or ''); fiz = []
+    if not p: return 'não conheço o caminho para "%s" (sei: %s)' % (tela, ', '.join(mapa.telas()))
     for tipo, alvo in p['passos']:
-        r = _ordem(S, 'aba', aba=caminhos.ABAS.index(alvo)) if tipo == 'aba' else _ordem(S, 'toca', nome=alvo)
+        r = _ordem(S, 'aba', aba=mapa.ABAS.index(alvo)) if tipo == 'aba' else _ordem(S, 'toca', nome=alvo)
         if not r.get('ok'): return 'parei antes de "%s": %s (fiz: %s)' % (alvo, r.get('erro'), ' → '.join(fiz) or 'nada')
-        fiz.append(alvo.split(' ')[0] if tipo == 'toca' else alvo)
+        fiz.append((alvo.split(' ')[0] if tipo == 'toca' else alvo) + _viu(S))
     return 'cheguei em %s: %s' % (p['tela'], ' → '.join(fiz))
+
+
+def _viu(S):
+    """na tela dele, a visão assiste a cada gesto → ' · VI: piscou em …' ou nada"""
+    V = tela_ao_vivo.agora(S, _ordem) if getattr(S, 'na_dele', False) else {}; return ' · VI: ' + '; '.join(V['viu']) if V.get('tres') else ''
 
 
 def _toca(S, alvo):
     """não está à vista, mas é o nome de uma tela? Ele vai até ela, como uma pessoa faria"""
-    from fonte import caminhos
+    import mapa_do_app
     r = _ordem(S, 'toca', nome=alvo)
-    if r.get('ok'): return 'toquei em "%s": fiquei em %s' % (alvo, r.get('tela', ''))
-    return _vai(S, alvo) if caminhos.plano(alvo) else 'não achei "%s" (%s)' % (alvo, r.get('erro'))
+    if r.get('ok'): return 'toquei em "%s": fiquei em %s%s' % (alvo, r.get('tela', ''), _viu(S))
+    return _vai(S, alvo) if mapa_do_app.plano(alvo) else 'não achei "%s" (%s)' % (alvo, r.get('erro'))
 
 
-def _foto(S, faz, nao_tirou, nao_chegou):
-    """o celular sobe a foto, e a mão a baixa → {'jpg'}, ou {'erro'}"""
-    r = _ordem(S, faz)
-    if not r.get('ok') or not r.get('foto'): return {'erro': r.get('erro') or nao_tirou}
-    b = S.baixa(r['foto']); return {'jpg': b, **({'tela': r.get('tela', '')} if faz == 'foto' else {})} if b else {'erro': nao_chegou}
+def _foto(S):
+    """o celular sobe a foto, e a mão a baixa → {'jpg', 'tela'}, ou {'erro'}"""
+    r = _ordem(S, 'foto')
+    if not r.get('ok') or not r.get('foto'): return {'erro': r.get('erro') or 'o celular não tirou a foto'}
+    b = S.baixa(r['foto']); return {'jpg': b, 'tela': r.get('tela', '')} if b else {'erro': 'a foto não chegou'}

@@ -1,6 +1,6 @@
 """A CONVERSA JÁ ESTÁ ABERTA: perguntar ao Claude pelo plano da semana. Em cada motor fica um Claude Code sem janela, sempre aberto, que recebe uma pergunta atrás da
-outra sem pagar a partida (~6 s) a cada fala. Depois de cada resposta a conversa é apagada: uma pergunta nunca vê a outra. Ocupada com outra pergunta, ou não
-abriu: o mesmo Claude Code, de uma vez só. Ele pensa numa pasta vazia, e não lê o projeto; e sem chave nenhuma: nunca gasta os créditos."""
+outra sem pagar a partida (~6 s) a cada fala. Depois de cada resposta a conversa é apagada: uma pergunta nunca vê a outra. Ocupada com outra pergunta, não abriu, ou caiu
+com a pergunta na mão: o mesmo Claude Code, de uma vez só; o plano já está pago, e vem antes dos créditos. Ele pensa numa pasta vazia, e não lê o projeto; e sem chave nenhuma: nunca gasta os créditos."""
 import json, os, queue, subprocess, threading, time
 import quem_ouve
 from . import foto, quem_paga
@@ -24,14 +24,16 @@ class Aberta:
         self.linhas = queue.Queue(); threading.Thread(target=_le, args=(self.p.stdout, self.linhas), daemon=True).start()
 
     def diz(self, texto, prazo, nome=None):
-        """→ tudo o que ele escreveu até acabar a vez. nome = o balão mostra o que ele vai escrevendo. Calou-se até o prazo, ou fechou: a conversa morre, e a próxima
-        pergunta abre outra"""
-        p, linhas = self.p, self.linhas; p.stdin.write(json.dumps({'type': 'user', 'message': {'role': 'user', 'content': [{'type': 'text', 'text': texto}]}}) + '\n'); p.stdin.flush()
+        """→ tudo o que ele escreveu até acabar a vez; None = a conversa caiu, e a próxima pergunta abre outra. nome = o balão mostra o que ele vai escrevendo. Calou-se até o prazo: ela
+        também morre"""
+        p, linhas = self.p, self.linhas
+        try: p.stdin.write(json.dumps({'type': 'user', 'message': {'role': 'user', 'content': [{'type': 'text', 'text': texto}]}}) + '\n'); p.stdin.flush()
+        except (OSError, ValueError): _mata(p); return None
         ate = None if prazo is None else time.time() + prazo; saida = []; mostra = _Mostra(nome)
         while True:
             try: l = linhas.get(timeout=None if ate is None else max(0.1, ate - time.time()))
             except queue.Empty: _mata(p); raise Pula('o plano não respondeu em %d s' % prazo)
-            if l is None: _mata(p); raise Pula('a sessão quente do plano fechou')
+            if l is None: _mata(p); return None
             if '"stream_event"' in l: mostra(l); continue
             saida.append(l)
             if '"type":"result"' in l.replace(' ', ''): return ''.join(saida)
@@ -47,8 +49,9 @@ def _mata(p):
 
 
 def _le(escrito, linhas):
-    for l in escrito: linhas.put(l)
-    linhas.put(None)
+    try:
+        for l in escrito: linhas.put(l)
+    finally: linhas.put(None)      # (quem espera por ela nunca fica esperando para sempre)
 
 
 class _Mostra:
@@ -72,31 +75,39 @@ def deixa_aberta(motor):
 
 
 def pergunta(d, texto, imagens=(), prazo=None):
-    """→ o que o Claude respondeu, no motor d. O plano cheio, ou qualquer falha dele: Pula, e o mesmo motor segue pelos créditos (uma_pergunta.pensa)"""
-    os.makedirs(PASTA, exist_ok=True); motor, erro = d['nome'].lower(), ''; fotos = [foto.em_arquivo(f, PASTA, k) for k, f in enumerate(imagens)]
-    pedido = texto + ('\n\n(As fotos estão nestes arquivos — abra cada uma com a ferramenta Read antes de responder: %s)' % ', '.join(fotos) if fotos else '')
+    """→ o que o Claude respondeu, no motor d. O plano cheio, ou qualquer falha dele: Pula, e o mesmo motor segue pelos créditos (uma_pergunta.pensa). O prazo é da pergunta, e não de cada tentativa"""
+    os.makedirs(PASTA, exist_ok=True); motor, ate, fotos = d['nome'].lower(), segundos(prazo) and time.time() + segundos(prazo), []; resta = lambda: ate and max(5, ate - time.time())
     try:
-        try: c = deixa_aberta(motor)
-        except OSError: c = None
-        if c and c.vez.acquire(blocking=False):
-            try: saida = c.diz(pedido, segundos(prazo), d['nome']); c.esquece()
-            finally: c.vez.release()
-        else: saida, erro = _de_uma_vez(motor, pedido, fotos, prazo)
+        for f in imagens: fotos.append(foto.em_arquivo(f, PASTA))
+        pedido = texto + ('\n\n(As fotos estão nestes arquivos — abra cada uma com a ferramenta Read antes de responder: %s)' % ', '.join(fotos) if fotos else '')
+        saida, erro = _na_aberta(motor, pedido, resta(), d['nome']), ''
+        if saida is None: saida, erro = _de_uma_vez(motor, pedido, fotos, resta())
     finally:
         for f in fotos:
             try: os.remove(f)
             except OSError: pass
     fim = _fim(saida); quem_paga.anota_plano(saida, fim)
-    if quem_paga.plano_cheio(): raise Pula('o plano da semana está no limite')
-    if erro or fim.get('is_error') or not fim.get('result'): raise Pula('o plano falhou (%s)' % str(fim.get('result') or erro or saida[-200:])[:120])
-    return fim['result']
+    if fim.get('result') and not fim.get('is_error') and not erro: return fim['result']      # (respondeu: vale, mesmo que a semana tenha enchido com esta)
+    raise Pula('o plano da semana está no limite' if quem_paga.plano_cheio() else 'o plano falhou (%s)' % str(fim.get('result') or erro or saida[-200:])[:120])
 
 
-def _de_uma_vez(motor, pedido, fotos, prazo):
+def _na_aberta(motor, pedido, tempo, nome):
+    """na conversa que já está aberta → o que ele escreveu; None = ela não abriu, está com outra pergunta, ou caiu com esta"""
+    try: c = deixa_aberta(motor)
+    except OSError: return None
+    if not c.vez.acquire(blocking=False): return None
+    try:
+        saida = c.diz(pedido, tempo, nome)
+        if saida is not None: c.esquece()
+        return saida
+    finally: c.vez.release()
+
+
+def _de_uma_vez(motor, pedido, fotos, tempo):
     """→ (o que ele escreveu, o erro dele, ou '')"""
     try: r = subprocess.run([quem_paga.claude_bin(), '-p', pedido, '--model', motor, '--output-format', 'stream-json', '--verbose', '--max-turns', str(2 + len(fotos)), *(['--allowedTools', 'Read'] if fotos else [])],
-                            cwd=PASTA, env=quem_paga.sem_as_chaves(), capture_output=True, text=True, timeout=segundos(prazo), stdin=subprocess.DEVNULL)
-    except subprocess.TimeoutExpired: raise Pula('o plano não respondeu em %d s' % (prazo or 90))
+                            cwd=PASTA, env=quem_paga.sem_as_chaves(), capture_output=True, text=True, timeout=tempo, stdin=subprocess.DEVNULL)
+    except subprocess.TimeoutExpired: raise Pula('o plano não respondeu em %d s' % tempo)
     except OSError as e: raise Pula('o Claude Code não abriu (%s)' % e)
     return r.stdout, (r.stderr or r.stdout[-200:]) if r.returncode else ''
 

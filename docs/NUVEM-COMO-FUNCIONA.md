@@ -97,7 +97,7 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a COFRE publica pelo workflow
   o aparelho grava, a sessão lê. Ninguém lista salas; a sala acaba por motivo — o dono para o teste ou pede código novo (dono 15/12 15:17: "Tira o limite de 1 hora"); o relógio só varre a ESQUECIDA, 30 dias parada (um número: functions/sala.js DURA = tools/regras-teste.py DIAS_PARADA, travado no teste-sala.js); ordem e resposta ninguém muda nem apaga.
   `mensagens/{m}` {de, texto ≤ 500, em} (Fale com o Claude, Fila 124): o aparelho grava de:'dono' (com `responde:{sessao da lista, em ≤ 40}` opcional — a conversa de grupo, 07/12), a sessão de:'claude'; os dois leem;
   só com a sala ligada; ninguém muda nem apaga.
-  O vocabulário das ordens mora no Argus (ao_vivo.py) e no app, não nas regras. Provas: `teste-sala.js`, `teste-regras-teste.js`,
+  O vocabulário das ordens mora em cerebro/maos/sala_do_app.py e no app, não nas regras. Provas: `teste-sala.js`, `teste-regras-teste.js`,
   os casos de sala do `teste_vivo.mjs` e `salas` fechada no retrato da loja.
 
 ## PAUSA do dono (27/11 10:37) — guardado 28/11

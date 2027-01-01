@@ -1,12 +1,12 @@
 // ARGUS · setor NUVEM · a CASA DA STELLA (lafouch-stella, 08/12) no emulador: o firestore.stella.rules GERADO por tools/regras-teste.py.
 // O cérebro (lições, memória), o livro das cotas com a REGRA A (o Argus do PC anota o plano lido na página) e o pedido de mudança na
 // loja (stellaMudancas: só cria, ninguém muda nem apaga). Na casa o dono ainda não tem login (passo 5): ele mexe pelo console.
-// Uso (dentro de "firebase emulators:exec --only firestore"):  node casa_vivo.mjs <firestore.stella.rules>
+// Uso (dentro de "firebase emulators:exec --only firestore"):  node casa_vivo.mjs <firestore.stella.rules> <saida.json>
 import fs from 'node:fs';
 import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
 import { doc, getDoc, setDoc, updateDoc, deleteDoc, serverTimestamp, Timestamp } from 'firebase/firestore';
 
-const [, , ARQ] = process.argv;
+const [, , ARQ, SAIDA] = process.argv;
 const FUT = Date.now() + 6 * 3600e3;
 const P = {
   'sem login': null,
@@ -77,14 +77,16 @@ const casos = [
 ];
 
 const env = await initializeTestEnvironment({ projectId: 'demo-casa-stella', firestore: { rules: fs.readFileSync(ARQ, 'utf8') } });
-let ok = 0; const ruins = [];
+const R = [];   // o molde de todas as provas daqui (seguranca.py: PROVAS)
 for (const [quem, nome, espera, prep, faz] of casos) {
   await env.clearFirestore();
   if (prep) await prep(env);
   const u = P[quem], c = u ? env.authenticatedContext(u.uid, Object.assign({ email: u.email }, u.claims || {})) : env.unauthenticatedContext();
-  try { await (espera ? assertSucceeds : assertFails)(faz(c)); ok++; } catch (e) { ruins.push(quem + ' · ' + nome + ' (' + String(e.message || e).slice(0, 120) + ')'); }
+  try { await (espera ? assertSucceeds : assertFails)(faz(c)); R.push(['casa', quem, nome, espera, true, '']); } catch (e) { R.push(['casa', quem, nome, espera, false, String(e.message || e).slice(0, 160)]); }
 }
 await env.cleanup();
-ruins.forEach((r) => console.log('FALHA ' + r));
-console.log('casa da Stella (regras): ' + ok + '/' + casos.length + ' como esperado');
+const ruins = R.filter((r) => !r[4]);
+ruins.forEach((r) => console.log('FALHA  ' + r[1] + ' · ' + r[2] + ' (' + r[5] + ')'));
+console.log('casa da Stella (regras): ' + (R.length - ruins.length) + '/' + R.length + ' como esperado');
+fs.writeFileSync(SAIDA, JSON.stringify({ casos: R }, null, 1));
 process.exit(ruins.length ? 1 : 0);

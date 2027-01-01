@@ -1,5 +1,5 @@
 """AS MÃOS: tocar um botão, ir a uma tela, tirar a foto, com o corpo de quem pede (maos/gestos), sem motor nenhum. O código acha o alvo: o nome de uma tela que o mapa conhece
-(caminhos), e os botões que estão na tela agora. O que a frase nomeia, na ordem em que foi dito: “aperta ajustes e depois atualização” são dois toques.
+(mapa_do_app), e os botões que estão na tela agora. O que a frase nomeia, na ordem em que foi dito: “aperta ajustes e depois atualização” são dois toques.
 
     REFAZ O QUE JÁ APRENDEU: os passos que a ficha guardou, um de cada vez, até o primeiro que não der (receita)
     O EXERCÍCIO DO BUG: uma cópia do app com um defeito escondido, e os olhos do Argus o procuram
@@ -7,7 +7,7 @@
 Só com o carimbo do dono (quem = de quem são as mãos). Não achou nada: '', e quem decide é a conversa. É a página "A FONTE · fazer" do circuito."""
 import os, re, time
 import casa
-from . import caminhos
+import mapa_do_app
 
 FOTO = {'foto', 'fotos', 'fotografa', 'fotografar', 'fotografe', 'fotografia', 'print', 'captura'}
 LIGA = {'e', 'o', 'a', 'os', 'as', 'de', 'do', 'da', 'em', 'no', 'na', 'y', 'el', 'la', 'en'}      # sozinhas, não dizem qual é o botão
@@ -63,10 +63,10 @@ class _Receita:
         return 'vi a tela' if g.get('faz') in ('olha', 've_dono') else 'tirei a foto'
 
     def _le(self, g):
-        """o que veio vai inteiro: uma decisão que fala em “recusado” não é um passo que falhou"""
+        """o que veio vai inteiro. Quem diz se o passo deu é quem o rodou, e não as palavras do que veio: uma decisão que fala em “recusado” não é um passo que falhou"""
         from . import ferramentas, programa
         if g.get('programa'): deu, t = programa.roda(g, self.busca)
-        else: t = ferramentas.consulta({'onde': g['ferramenta'], 'busca': self.busca}, self.robo); deu = not t.startswith(('não achei', 'a ferramenta', 'consulta inválida', 'a consulta'))
+        else: v = ferramentas.usa(g['ferramenta'], self.robo, self.busca); deu, t = v.como == ferramentas.ACHOU, v.o_que
         if not deu: return 'não achei como: %s' % t
         self.leu.append(t); return 'li %s' % (g.get('ferramenta') or os.path.basename(g['programa']))
 
@@ -85,10 +85,10 @@ class _Receita:
 
 def _palavras(t):
     """como as mãos comparam a frase, o botão e a tela: sem acento e sem pontuação"""
-    return re.findall(r'[a-z0-9]+', caminhos._n(t))
+    return re.findall(r'[a-z0-9]+', mapa_do_app._n(t))
 
 
-def _telas(): return sorted(caminhos.mapa().values(), key=lambda v: -len(caminhos._n(v['tela'])))
+def _telas(): return sorted(mapa_do_app.aprovadas().values(), key=lambda v: -len(mapa_do_app._n(v['tela'])))
 
 
 def _na_tela(quem):
@@ -136,3 +136,9 @@ def exercicio_do_bug(busca, robo, quem=None):
     if not quem: return ''
     if casa.na_nuvem(): return 'não dá daqui: o exercício é no PC, e agora eu estou na nuvem'
     import exercicio; r = exercicio.faz(casa.pc_central('aprendizado')); return r[:1].lower() + r[1:]
+
+
+def confere_tela(busca, robo, quem=None):
+    """CONFERE UMA TELA: o app de hoje com o retrato, peça por peça, no navegador do PC; a primeira câmera do Argus a mostra, e fica parada no defeito. Uns 20 s. Tela sem retrato: '' """
+    if not mapa_do_app.aprovados(busca): return ''
+    import gestos; return gestos.pede(casa.OLHOS_TODOS[0], {'faz': 'confere', 'tela': busca})

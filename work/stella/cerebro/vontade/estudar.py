@@ -18,8 +18,8 @@ def vai_abrir(): return bool(ABRE.get('q'))
 
 def novas():
     """→ {o título: {materia, arquivo, aula, nova: o lugar dela na folha, …}}"""
-    import estudo; A = {}
-    for x in estudo.folha(lidas=True):
+    import folha; A = {}
+    for x in folha.esperam(lidas=True):
         n = x['novo']
         if n.get('tipo') != 'aula' or 'espera a escola' not in str(x.get('onde_parou')): continue
         try: a = json.load(open(n['arquivo'], encoding='utf-8'))
@@ -61,12 +61,12 @@ def estuda(t, x, para, log):
     """→ (o que fica na página, o material para ela escrever), ou None: mandaram parar"""
     a = x['aula']; cabeca = 'A AULA: %s\nO QUE ELA PERGUNTA: %s\nO QUE ELA ENSINA:\n%s\n\n' % (t, a['pedido'].strip().split('\n')[0], a['livro'][:LIVRO]); pagina = lambda N, certas, total: {'sobre': 'estudo: ' + t, 'aula': t, 'materia': x['materia'], 'perguntas': N, 'certas': certas, 'total': total}
     if x.get('nova'):
-        import entrada; p = (entrada.entrada(log=log, para=para, so={x['nova']}).get('aulas') or [None])[0]
+        import provas_da_folha; p = (provas_da_folha.faz_as_provas(log=log, para=para, so={x['nova']}).get('aulas') or [None])[0]
         if p is None: return None
         errou = '\nO QUE VOCÊ ERROU:\n' + '\n'.join('- "%s"%s' % (e.get('caso'), ' → você respondeu: %s' % e['disse'] if e.get('disse') else '') for e in p['errou'][:VEZ]) if p.get('errou') else ''
         return pagina([], p['certas'], p['total']), cabeca + 'A PROVA QUE VOCÊ FEZ: acertou %d de %d, e a aula %s.%s' % (p['certas'], p['total'], 'entrou na sua escola' if p['passou'] else 'ainda não entrou na escola: precisa acertar mais', errou)
-    import treina; Q = perguntas(a); N = x['perguntas'][:VEZ]
-    r = treina.aula(x['materia'], log=log, dada={'aula': a, 'arquivo': x['arquivo'] + ' (refeita).json', 'prova': [Q[n] for n in N], 'para': para, 'conta': {'nome': 'Estudando: ' + t}})
+    import treino_aula; Q = perguntas(a); N = x['perguntas'][:VEZ]
+    r = treino_aula.prova(x['materia'], log=log, dada={'aula': a, 'arquivo': x['arquivo'] + ' (refeita).json', 'prova': [Q[n] for n in N], 'para': para, 'conta': {'nome': 'Estudando: ' + t}})
     if r is None: return None
     C = [all(q['certo'].values()) for q in r['linhas']]
     return pagina(N, sum(C), len(C)), cabeca + 'AS PERGUNTAS QUE VOCÊ REFEZ:\n' + '\n'.join('- "%s" → você respondeu: %s. %s' % (f, d, 'Certo.' if c else 'O certo: %s.' % g) for c, (f, d, g) in zip(C, map(_corrigida, r['linhas'])))
@@ -89,7 +89,7 @@ def erro(P):
     return None
 
 
-def nome_do_erro(q): return 'erro: ' + _corrigida(q)[0][-120:]      # o mesmo nome para ela não repetir, e para a biblioteca achar a matéria
+def nome_do_erro(q): return 'erro: ' + _corrigida(q)[0][-120:]      # o mesmo nome, sempre: ela não revê duas vezes o mesmo erro
 
 
 def _corrigida(q):

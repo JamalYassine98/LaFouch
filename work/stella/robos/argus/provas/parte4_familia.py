@@ -3,7 +3,7 @@
 #  2 roda o medidor nos lugares achados pelo explorador (Parte 3), nos dois temas, mais "reduzir movimento", e lista os achados do app
 import os, sys, json
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(A, 'motor'))
-import abrir, familia, explorador, sim
+import abrir, familia, sim
 from playwright.sync_api import sync_playwright
 R = []
 def ok(nome, cond, d=''): R.append((nome, bool(cond), d)); print(('ok    ' if cond else 'FALHA ') + nome + (' · ' + d if d else ''), flush=True)
@@ -46,15 +46,15 @@ with sync_playwright() as pw:
         ok('autoprova pega: ' + e, bool(hit), (str(hit[0][2])[:50] + (' · ' + str(hit[0][3])[:50] if len(hit[0]) > 3 and hit[0][3] else '')) if hit else 'NÃO viu')
     pv = [x for x in a1 + ar if 'tela vazia' in x[0] and 'Nenhuma parte esperando' in str(x[2:])]
     ok('PARTE vazia (frase sob o título de uma parte) não é TELA vazia (dono 06/12 09:15, opção A)', not pv, str(pv[:1]))
-    if os.environ.get('ARGUS_SO_AUTOPROVA'): print('(os lugares do explorador não rodaram de novo nesta rodada)'); raise SystemExit
-    # 2 nos lugares do explorador
-    E = json.load(open(os.path.join(A, 'provas', 'parte3_explorador_24-11.json')))
-    lug = [(n, v['caminho']) for n, v in E['lugares'].items()][:40]
+    if os.environ.get('ARGUS_SO_AUTOPROVA'): print('(os lugares do mapa não rodaram de novo nesta rodada)'); raise SystemExit
+    # 2 nos lugares do mapa do app
+    sys.path.insert(0, os.path.join(A, 'setor_app')); import mapa_do_app
+    lug = [(n, v['passos']) for n, v in mapa_do_app.das_maos()['lugares'].items()][:40]
     T = {}; ACH = []
     for tema in ('escuro', 'claro'):
         for n, cam in lug:
             b, pg = abrir.abre(pw, navegador=nav, tema=tema)
-            explorador.anda(pg, cam)
+            for p in cam: mapa_do_app.passo(pg, p)
             d, a = mede(pg, '%s (%s)' % (n, tema)); b.close(); ACH += a
             if tema == 'escuro': T[n] = d
     b, pg = abrir.abre(pw, navegador=nav, reduzir_movimento=True); d, a = mede(pg, 'Início (reduzir movimento)', True); b.close(); ACH += a

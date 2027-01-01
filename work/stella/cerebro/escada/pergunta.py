@@ -11,10 +11,7 @@ ESPERA = 20               # s que a conversa aguenta esperar o minuto do Groq vi
 
 def pergunta(d, texto, imagens=(), prazo=None, bolso=None, de_novo=False):
     """→ (o que o motor d escreveu, o que gastou em pedaços; None: de graça, ou já pago). Não respondeu: Pula, com o motivo"""
-    if bolso == 'plano': return claude_do_plano.pergunta(d, texto, imagens, prazo), None
-    chave = quem_paga.chave(d, bolso)
-    if d['tipo'] not in PORTAS: raise Pula('tipo de degrau desconhecido: %s' % d['tipo'])
-    try: return PORTAS[d['tipo']](d, chave, texto, imagens, segundos(prazo))
+    try: return (claude_do_plano.pergunta(d, texto, imagens, prazo), None) if bolso == 'plano' else PORTAS[d['tipo']](d, quem_paga.a_chave(d['chave']), texto, imagens, segundos(prazo))
     except urllib.error.HTTPError as e: espera = _recusou(d, e, bolso, de_novo)
     except (urllib.error.URLError, OSError, TimeoutError) as e: raise Pula('o %s não respondeu (%s)' % (d['nome'], getattr(e, 'reason', e)))
     time.sleep(espera); return pergunta(d, texto, imagens, prazo, bolso, de_novo=True)
@@ -41,7 +38,7 @@ PORTAS = {'openai': _ao_groq, 'anthropic': _ao_claude}
 def _recusou(d, e, bolso, de_novo):
     """o que a recusa quer dizer → quantos segundos esperar para perguntar de novo; ou Pula. Acabou o crédito, ou a cota do dia: o degrau fecha (cotas)"""
     corpo = e.read().decode(errors='ignore')[:300]
-    if 'credit balance' in corpo.lower(): cotas.sem_credito(bolso or 'mes'); raise Pula('sem crédito na conta d%s' % ('a reserva' if bolso == 'reserva' else 'o plano'))
+    if 'credit balance' in corpo.lower(): cotas.sem_credito(bolso); raise Pula('sem crédito na conta do plano')
     if e.code == 429 and d['tipo'] == 'openai':
         if _por_dia(corpo): cotas.fecha('groq'); raise Pula('a cota do %s acabou hoje' % d['nome'])
         espera = _quanto_espera(e.headers, corpo)

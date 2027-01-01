@@ -37,6 +37,18 @@ CABECA = ("// GERADO por tools/regras-teste.py a partir do firestore.rules — N
 # <uid>_<hora>_<n>, com a hora de agora e n de 0 a 19, e criar um nome que já existe é negado.
 # (06/12: era math.floor(int/int) — nas regras int/int já é inteiro e math.floor(int) dá erro → TODO relatório era recusado;
 #  agora int(...). Achado pela prova do emulador do GRAVADOR.)
+# O MAPA VIVO (dono 01/01/2027 08:47: "é possível ele se atualizar sozinho ao vivo"): o app do Teste conta, num documento por aparelho, que botão leva a que tela (src/nucleo/relatorio.js,
+# mapaLiga); só acrescenta ao seu, e não lê. O Argus lê, junta no mapa do app e apaga (robos/argus/setor_app/mapa_do_app.py, do_app).
+MAPA_VIVO = """    // TESTE (01/01/2027): o mapa vivo do app — o aparelho só acrescenta ao próprio documento; só o Argus lê e apaga
+    match /mapaVivo/{uid} {
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.auth.token.firebase.sign_in_provider == 'anonymous'
+        && request.resource.data.keys().hasOnly(['novas', 'ts']) && request.resource.data.ts == request.time
+        && request.resource.data.novas is list && request.resource.data.novas.size() <= 500
+        && (resource == null || request.resource.data.novas.hasAll(resource.data.novas));
+      allow read, delete: if cracha() && request.auth.token.robo == 'argus';
+    }
+"""
 RELATORIOS = """    // TESTE (28/11/2026): relatório de erro — só criar (e somar as vezes); leitura só pelas sessões (conta só-leitura).
     // GRAVADOR DE BORDO (dono 06/12 00:32): o app OFICIAL também entrega aqui (canal 'oficial', a mesma conta anônima técnica);
     // o mesmo caso na mesma hora soma 'vezes' (+1 por vez) no documento que o mesmo aparelho criou.
@@ -198,7 +210,8 @@ SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato do Argus 1
       // 'diagnostico' (Fila 144, 08/12): o pacote do gravador de bordo em texto — o mesmo teto do 'registro' de relatorios/
       match /respostas/{n} {
         allow create: if n.matches('^""" + NOME + """$') && doAparelho(c) && viva(c) && sala(c).estado == 'ligada'
-          && request.resource.data.keys().hasOnly(['n', 'ok', 'erro', 'tela', 'coleta', 'foto', 'ms', 'diagnostico'])
+          && request.resource.data.keys().hasOnly(['n', 'ok', 'erro', 'tela', 'coleta', 'foto', 'ms', 'diagnostico', 'viu'])
+          && (!('viu' in request.resource.data) || (request.resource.data.viu is list && request.resource.data.viu.size() <= 40))   // 'viu' = o que aconteceu na tela do dono (01/01/2027: o filme)
           && (!('diagnostico' in request.resource.data) || (request.resource.data.diagnostico is string && request.resource.data.diagnostico.size() <= 30000))
           && request.resource.data.n == int(n.split('-')[1]) && request.resource.data.ok is bool
           && (!('coleta' in request.resource.data) || request.resource.data.coleta is map)
@@ -234,15 +247,17 @@ service firebase.storage {
       allow create: if request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'
         && firestore.get(/databases/(default)/documents/salas/$(c)).data.uid == request.auth.uid
         && vivaS(c)
-        && (((arq.matches('^""" + NOME + """[.]jpg$') || (arq.matches('^dono-[0-9]{10,16}[.]jpg$') && request.resource.size <= 1600 * 1024) || (arq == 'dono-tela.jpg' && request.resource.size < 400 * 1024))   // + a foto do chat (13/12) + a tela (14/12)
-             && (request.resource.size < 400 * 1024 || arq.matches('^dono-.*'))
-             && request.resource.contentType == 'image/jpeg'));
+        && ((((arq.matches('^""" + NOME + """[.]jpg$') && request.resource.size < 400 * 1024) || (arq.matches('^dono-[0-9]{10,16}[.]jpg$') && request.resource.size <= 1600 * 1024))   // + a foto do chat (13/12)
+             && request.resource.contentType == 'image/jpeg') || doFilme(arq));
       allow read: if request.auth != null && request.auth.token.get('sala', '') == c
-        && (arq.split('-')[0] == request.auth.token.get('sessao', '') || arq.matches('^dono-([0-9]{10,16}[.]jpg|tela[.]jpg)$')) && daSalaS(c);   // a foto do dono e a TELA dele: toda sessão da sala lê
-      // A TELA DO DONO (a ordem 'olhar'; 31/12: só a foto que o app tira de si, sem vídeo): vai sempre por cima da anterior — o mesmo celular dono da sala
-      allow update: if arq == 'dono-tela.jpg' && request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'
-        && firestore.get(/databases/(default)/documents/salas/$(c)).data.uid == request.auth.uid && vivaS(c)
-        && request.resource.size < 400 * 1024 && request.resource.contentType == 'image/jpeg';
+        && (arq.split('-')[0] == request.auth.token.get('sessao', '') || arq.matches('^dono-([0-9]{10,16}[.]jpg|viu-[0-9]{1,2}[.](jpg|png|h264))$')) && daSalaS(c);   // a foto do dono e o FILME da tela dele: toda sessão da sala lê
+      // O FILME DA TELA DO DONO (a ordem 'olhar'; 01/01/2027: cada momento com a sua foto, que o app tira de si): sempre os mesmos 100 nomes, um
+      // por cima do outro — o mesmo celular dono da sala. H264 = um pedaço do filme, ao vivo; PNG = as três fotos do que deu errado, sem perda; JPEG = a tela parada, do APK que ainda não filma
+      function doFilme(arq) { return (arq.matches('^dono-viu-[0-9]{1,2}[.]jpg$') && request.resource.size < 400 * 1024 && request.resource.contentType == 'image/jpeg')
+        || (arq.matches('^dono-viu-[0-9]{1,2}[.]png$') && request.resource.size <= 1600 * 1024 && request.resource.contentType == 'image/png')
+        || (arq.matches('^dono-viu-[0-9]{1,2}[.]h264$') && request.resource.size <= 1600 * 1024 && request.resource.contentType == 'video/h264'); }
+      allow update: if doFilme(arq) && request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'
+        && firestore.get(/databases/(default)/documents/salas/$(c)).data.uid == request.auth.uid && vivaS(c);
     }
     match /stellaArgus/{que}/{arq} {
       allow read: if request.auth != null && request.auth.uid == '""" + UID_TESTE + """';
@@ -275,11 +290,11 @@ service firebase.storage {
         && arq.matches('^[A-Za-z0-9]{1,40}[.]mp3$');
     }
     // A FOTO DO CHAT (aprovado 13/12 01:42): o app do dono sobe stellaFotos/<pedido>.jpg antes de criar o pedido de conversa (o mesmo
-    // nome); só JPEG, até 1,6 MB; o Argus lê (a ponte baixa: ponte_stella.baixa_foto) e o dono lê a dele
+    // nome); só JPEG, até 1,6 MB, ou um vídeo MP4, até 60 MB (01/01/2027: ela vê e ouve vídeos); o Argus lê (a ponte baixa: ponte_stella.baixa_foto) e o dono lê a dele
     match /stellaFotos/{arq} {
       allow create: if request.auth != null && request.auth.uid == '""" + UID_TESTE + """'
-        && arq.matches('^conv[0-9]{10,24}[.]jpg$')
-        && request.resource.size <= 1600 * 1024 && request.resource.contentType == 'image/jpeg';
+        && (arq.matches('^conv[0-9]{10,24}[.]jpg$') && request.resource.size <= 1600 * 1024 && request.resource.contentType == 'image/jpeg'
+          || arq.matches('^conv[0-9]{10,24}[.]mp4$') && request.resource.size <= 60 * 1024 * 1024 && request.resource.contentType == 'video/mp4');
       // A ENTREGA ÚNICA NA CONVERSA (aprovado 20/12; dono: "o sistema consegue me enviar vídeo de animações e todas as coisas [que] você
       // consegue preparar aqui?"): a ponte do PC sobe stellaFotos/r-<o pedido>.<ext> com o crachá do Argus (ponte_stella.arquivo_da_fala) — a
       // imagem (JPEG até 1,6 MB), o vídeo (MP4 até 25 MB) ou um documento da lista (até 20 MB); nunca um programa. Só CRIAR; o dono lê (abaixo)
@@ -309,18 +324,23 @@ ONDES_PRESENCA = ['pc', 'nuvem']
 # lê as páginas de cobrança); os outros robôs só leem.
 # Só os crachás da Stella (qualquer robô, PC ou nuvem) escrevem: cada cota é um número que só cresce (incremento) — menos na página
 # 'estado', que guarda o tamanho de agora —, e <cota>_fechado (sim/não) marca o degrau fechado. Ninguém apaga; o dono e os robôs leem.
+# <cota>_aviso = até que aviso já se deu ao dono nesta página (80, 100): sem ele, o mesmo aviso ia de novo a cada gasto (01/01). claude_mes_usd_falta
+# = quanto faltou para o que o plano traz, quando o serviço recusou (cotas.py: fecha): só encurta a conta, nunca a aumenta.
 # Os nomes são os da TABELA do cotas.py (teste-regras-teste.js confere que são iguais).
 CAMPOS_COTAS = ['claude_mes_usd', 'claude_reserva_usd', 'estudo_claude_usd', 'groq', 'cloudrun_vcpu_s', 'cloudrun_gib_s', 'cloudbuild_min', 'testlab_fisico_min', 'testlab_virtual_min', 'imagens_gb']
 def cotas():
     cresce = '\n          && '.join("(!('%s' in d) || (d.%s is number && (p == 'estado' || d.%s >= a.get('%s', 0))))" % (c, c, c, c) for c in CAMPOS_COTAS)
     fechado = '\n          && '.join("(!('%s_fechado' in d) || d.%s_fechado is bool)" % (c, c) for c in CAMPOS_COTAS)
-    todos = CAMPOS_COTAS + [c + '_fechado' for c in CAMPOS_COTAS]
+    aviso = '\n          && '.join("(!('%s_aviso' in d) || d.%s_aviso is number)" % (c, c) for c in CAMPOS_COTAS)
+    todos = CAMPOS_COTAS + [c + x for x in ('_fechado', '_aviso') for c in CAMPOS_COTAS] + ['claude_mes_usd_falta']
     return """    // TESTE (06/12/2026): o LIVRO DAS COTAS — os crachás da Stella somam (números que só crescem; 'estado' guarda o tamanho de agora)
-    // e marcam <cota>_fechado; o dono e os robôs leem; ninguém apaga; a página 'plano' é do dono e do Argus do PC (o que ele leu nas páginas)
+    // e marcam <cota>_fechado e <cota>_aviso (o aviso já dado); o dono e os robôs leem; ninguém apaga; a página 'plano' é do dono e do Argus do PC (o que ele leu nas páginas)
     function cotaOk(p, d, a) {
       return d.keys().hasOnly(%s)
           && %s
-          && %s;
+          && %s
+          && %s
+          && (!('claude_mes_usd_falta' in d) || (d.claude_mes_usd_falta is number && d.claude_mes_usd_falta >= 0));
     }
     // o PLANO DO MÊS (08/12): um dado só — o plano do Claude, o dia em que renova e o teto da reserva (US$ por mês)
     function planoValores(d) {
@@ -357,7 +377,8 @@ def cotas():
       allow create, update: if cracha() && id.matches('^[A-Za-z0-9_.:-]{1,80}$')
         && (doCerebro(id) ? (request.resource.data.robo in robos() && (resource == null || resource.data.robo == request.resource.data.robo))
                           : ((resource == null || resource.data.robo == request.auth.token.robo) && request.resource.data.robo == request.auth.token.robo))
-        && request.resource.data.keys().hasOnly(['robo', 'titulo', 'sub', 'grave', 'em', 'vezes', 'desde', 'ultimo', 'onde', 'causa', 'quem', 'caminho', 'porque', 'aparelhos'])
+        && request.resource.data.keys().hasOnly(['robo', 'titulo', 'sub', 'grave', 'em', 'vezes', 'desde', 'ultimo', 'onde', 'causa', 'quem', 'caminho', 'porque', 'aparelhos', 'ate'])
+        && request.resource.data.get('ate', '') is string && request.resource.data.get('ate', '').size() <= 15
         && request.resource.data.keys().hasAll(['robo', 'titulo', 'grave', 'em'])
         && texto(request.resource.data.titulo, 80)
         && request.resource.data.grave is bool && request.resource.data.em == request.time
@@ -367,13 +388,13 @@ def cotas():
         && request.resource.data.get('ultimo', '') is string && request.resource.data.get('ultimo', '').size() <= 40
         && request.resource.data.get('onde', '') is string && request.resource.data.get('onde', '').size() <= 120
         && request.resource.data.get('causa', '') is string && request.resource.data.get('causa', '').size() <= 500
-        // o caso do gravador (12/12): o que o Argus leu do registro e o app mostra na tela do caso (motor/casos.py pendencia)
+        // o caso do gravador (12/12): o que o Argus leu do registro e o app mostra na tela do caso (robos/argus/fiscal/erros_do_app.py pendencia)
         && request.resource.data.get('caminho', '') is string && request.resource.data.get('caminho', '').size() <= 200
         && request.resource.data.get('porque', '') is string && request.resource.data.get('porque', '').size() <= 400
         && request.resource.data.get('aparelhos', '') is string && request.resource.data.get('aparelhos', '').size() <= 200
         && request.resource.data.get('quem', '') in %s;
     }
-""" % (repr(todos).replace('"', "'"), cresce, fechado, repr([''] + SESSOES))
+""" % (repr(todos).replace('"', "'"), cresce, fechado, aviso, repr([''] + SESSOES))
 
 
 def livro():   # só o LIVRO DAS COTAS (sem as pendências, que o app lê no teste até o passo 5 da casa)
@@ -466,7 +487,7 @@ def presenca():
             'main': {'.validate': 'newData.isNumber() && newData.val() <= now'},
         },
         # A AULA AO VIVO (dono 16/12 18:38–18:54; work/esbocos/mapa-unico/stella-estudando/tela/DADOS-AO-VIVO.md): escola/agora = o passo de
-        # agora da aula da Stella (work/stella/escola/ao_vivo.py: a pergunta chegou · a resposta corrigida · o fim). Grava o robô com o crachá
+        # agora da aula da Stella (work/stella/escola/aula_ao_vivo.py: a pergunta chegou · a resposta corrigida · o fim). Grava o robô com o crachá
         # do PC (a aula roda no PC); o app do dono ESCUTA na Central Stella — sem relógio. Um lugar só, sempre trocado: nada cresce.
         'escola': {
             '.read': "auth != null && auth.uid === '" + UID_TESTE + "'",
@@ -549,7 +570,7 @@ def monta():
     if linhas[-1].strip() != '}' or linhas[-2].strip() != '}':
         raise SystemExit('firestore.rules: fim inesperado (esperava "  }" e "}")')
     corte = '\n'.join(linhas[:-2]) + '\n'
-    return CABECA + corte + RELATORIOS + ARGUS_VIVO + SALAS + MESA + cotas() + '  }\n}\n', STORAGE, casa_regras(real)
+    return CABECA + corte + RELATORIOS + MAPA_VIVO + ARGUS_VIVO + SALAS + MESA + cotas() + '  }\n}\n', STORAGE, casa_regras(real)
 
 
 def nomes():

@@ -2,7 +2,8 @@
 
     nasce → o código de hoje chega primeiro (atualiza) → só então o resto se abre, e a ponte liga
     um aviso (aviso.acorda: um pedido na caixa, envio ao main, um controle, a cabeça que disse algo, um estudo ou o Intelecto que acabou)
-    → houve envio ao main? o PC se atualiza · os pedidos da caixa (caixa_do_pc) · a cabeça trabalha (caminho_da_cabeca) · o Intelecto fica de pé
+    → houve envio ao main? o PC se atualiza · parar os estudos vale já · os pedidos da caixa, na linha deles (caixa_do_pc): um comprido não prende o resto · a cabeça trabalha
+      (caminho_da_cabeca) · o Intelecto fica de pé
     → ◇ o que mudou? (ciclo) · o estudo da lista (ciclo) · a folha (estuda) → a ponte faz a volta dela → dorme, sem relógio
 
 Quem o liga, com o Windows, é o escudinho, que lê a saída dele (stella.pyw). É a página "O PLANTÃO" do circuito: cada caixa dela mora no arquivo dela, e
@@ -21,16 +22,10 @@ def diz(t): print(t, flush=True)
 
 def conta_o_trabalho(t):
     """o que se diz dos pedidos da cabeça vai também à caixa (trabalho.log): a saída do plantão mora no Ubuntu, onde ninguém a vê"""
-    diz(t)
-    try:
-        with open(os.path.join(CX, 'trabalho.log'), 'a', encoding='utf-8') as f: f.write(time.strftime('%d/%m %H:%M:%S ') + str(t) + '\n')
-    except OSError: pass
+    diz(t); saude.anota(os.path.join(CX, 'trabalho.log'), t, 2000)
 
 
-def parte(o_que, faz, avisa=diz):
-    """cada parte por si: a que falha diz por quê, e não para as outras"""
-    try: faz()
-    except (Exception, SystemExit) as e: avisa('%s (segue): %s: %s' % (o_que, type(e).__name__, str(e)[:300]))
+def parte(o_que, faz, avisa=diz): return saude.parte(o_que, faz, avisa)
 
 
 def um_so():
@@ -45,17 +40,29 @@ if __name__ == '__main__':       # O CÓDIGO DE HOJE CHEGA ANTES DE O RESTO SE A
     atualiza.RECOMECA[0] = lambda: os.execv(sys.executable, [sys.executable, os.path.abspath(__file__)])
     parte('a atualização', lambda: atualiza.atualiza(CX, pausa.pausado(), lambda: ''))
 
-import aviso, caixa_do_pc, caminho_da_cabeca, caminho_da_mensagem, ciclo, conversa_de_mesa, estuda, ponte_stella, vagas
+import aviso, caixa_do_pc, caminho_da_cabeca, caminho_da_mensagem, ciclo, conversa_de_mesa, estuda, pedido_a_cabeca, ponte_stella, vagas, estudo_da_folha
 from intelecto import de_pe
 from voz import motor_quente
+
+A_CAIXA = 'os pedidos da caixa'          # a linha ao lado em que eles correm
+_BUSCA, _MOTORES = threading.Lock(), {'confere': False}      # uma busca do código de cada vez · chegou código novo: os motores da voz são conferidos
 
 
 def quem_trabalha():
     """quem está no meio de alguma coisa? O código novo espera por ele, e o Intelecto só é religado com ninguém a usá-lo"""
-    return 'a conversa' if conversa_de_mesa.alguem_conversa() else 'o trabalho da cabeça' if vagas.RODANDO else 'o estudo %s' % estuda.rodando() if estuda.rodando() else ''
+    return 'a conversa' if conversa_de_mesa.alguem_conversa() else 'o trabalho da cabeça' if vagas.RODANDO else 'o estudo %s' % estuda.rodando() if estuda.rodando() else caixa_do_pc.fazendo() and 'o pedido %s' % caixa_do_pc.fazendo()
 
 
-def se_atualiza(): atualiza.atualiza(CX, pausa.pausado(), quem_trabalha)
+def o_que_cada_um_faz():
+    """a luz de cada robô no escudinho: quem responde ao dono agora, e quem espera a cabeça"""
+    faz = {pedido_a_cabeca.de_quem(v.p): 'trabalhando' for v in list(vagas.RODANDO.values())}
+    return {**faz, **{m.de: 'conversando' for m in list(conversa_de_mesa.ABERTAS)}}
+
+
+def se_atualiza():
+    """o código de hoje, uma busca de cada vez; e a etapa volta a ser a de quem já trabalhava"""
+    with _BUSCA:
+        antes = saude.contou()['etapa']; atualiza.atualiza(CX, pausa.pausado(), quem_trabalha); saude.conta(CX, pausa.pausado(), etapa=antes)
 
 
 def liga_a_ponte():
@@ -77,16 +84,24 @@ def o_intelecto():
     de_pe.mantem(novidade, em_uso=lambda: pausa.pausado() or quem_trabalha(), nao_liga=lambda: pausa.pausado() or estuda.rodando())
 
 
+def a_caixa():
+    """A CAIXA, na linha dela. Fez algum: o plantão olha de novo, que pode haver quem esperasse por isso"""
+    if _MOTORES['confere']: _MOTORES['confere'] = False; parte('os motores da voz', lambda: motor_quente.confere(CX, sys.stdout))
+    feitos = []; parte(A_CAIXA, lambda: feitos.append(caixa_do_pc.faz_os_pedidos(CX, se_atualiza, diz)))
+    if any(feitos): aviso.acorda()
+
+
 def volta(do_main):
     """UMA VOLTA. do_main = houve envio ao main (ou ele acabou de nascer)"""
-    if do_main: parte('os motores da voz', lambda: motor_quente.confere(CX, sys.stdout))
-    saude.conta(CX, pausa.pausado(), etapa='esperando pedidos', fazendo=None)
-    parte('os pedidos da caixa', lambda: caixa_do_pc.faz_os_pedidos(CX, se_atualiza, diz))
+    _MOTORES['confere'] |= do_main
+    saude.conta(CX, pausa.pausado(), robos=o_que_cada_um_faz(), **({} if aviso.corre(A_CAIXA) else {'etapa': 'esperando pedidos', 'fazendo': None}))
+    parte('parar os estudos', lambda: caixa_do_pc.para_os_estudos(CX, diz))
+    aviso.ao_lado(A_CAIXA, a_caixa)
     parte('a cabeça', lambda: a_cabeca(do_main), conta_o_trabalho)
     parte('o Intelecto', o_intelecto)
     parte('o que mudou', lambda: ciclo.olha(diz))
     parte('o estudo da lista', lambda: ciclo.a_lista(CX, diz))
-    parte('a folha', lambda: estuda.estuda_a_folha(CX, diz))
+    parte('a folha', lambda: estudo_da_folha.cuida(CX, diz))
     ponte_stella.ACORDA.set()    # o que acordou o plantão pode ser da ponte também: ela faz a volta dela
 
 

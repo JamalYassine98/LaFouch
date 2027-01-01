@@ -21,7 +21,7 @@ def vivi(CX=None):
     """→ [uma frase dela por coisa], da mais velha à mais nova, e por último o que está vivendo agora"""
     CX = CX or casa.pc_central(); hoje = time.strftime('%Y-%m-%d'); L = []
     try:
-        import estuda; e = estuda.folha(CX)
+        import estudo_da_folha; e = estudo_da_folha.estado(CX)
         if e.get('estado') == 'estudando' and str(e.get('em')).startswith(hoje): L.append((str(e['em'])[11:16], 'comecei a estudar a folha, e ainda estou estudando'))
     except Exception: pass
     try: L.extend(_provas_de(hoje))

@@ -1,45 +1,101 @@
+"""O SELO: "pode ir", dado por uma conferência inteira ao que vai ao ar, e a mais nada. Mudou uma letra depois: não vale.
+
+    a conferência acabou → ◇ com toda a força, sem defeito, e o envio igual do começo ao fim? → SELO DADO (grava); não: o de antes também sai
+    → vai ao GitHub (leva): uma etiqueta no envio, com a impressão digital do que vai ao ar no nome (selo/app/821-3f2a…)
+    quem publica no OFICIAL pede o selo antes, os robôs do GitHub e a montagem do Hosting (confere) → ◇ há um selo para isto? não: não vai ao ar
+    no TESTE ninguém o pede: o laboratório é para testar
+
+A impressão digital é do que há DENTRO, e não do número do envio: o mesmo app, noutro ramo, no pacote que passou pelo Teste ou numa versão de antes, tem o mesmo selo.
+
+    python3 work/stella/robos/argus/motor/selo.py app [a pasta que vai ao ar; sem dizer: www]      ·      … selo.py site
+
+São as caixas SELO DADO e SEM SELO (argus) e O ENVIO PEDIR O SELO (porta) do circuito. Usa só a casa e o git: o robô do GitHub o abre sem o resto da Stella."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-# ARGUS · o selo: só existe quando a rodada COMPLETA passou (ou a INTELIGENTE, sobre um selo completo — parte 3, abaixo) (0 falhas e autoprova ok), e vale só para aquele commit do setor —
-# o app: o commit do projeto (src/, www/, build.js) · o site: o commit do catalogo (o que sobe para lafouch.com).
-# O publicar do app e do site confere o selo do mesmo commit. Sem selo, não publica. (Ligação no publicar: Parte 8, com o dono.)
-import os, json, subprocess, time, sys
-A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = casa.raiz(); D = os.path.join(A, 'selos')
-CAT = os.environ.get('ARGUS_CATALOGO') or os.path.join(os.path.dirname(R), 'catalogo')   # o site mora ao lado do projeto (ou onde o PC disser)
-REPO = {'app': (R, ['src', 'www', 'build.js']), 'site': (CAT, [])}   # o repositório de cada setor e o que não pode estar mexido fora do commit
-def commit(setor='app'): return subprocess.run(['git', '-C', REPO[setor][0], 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
-def sujo(setor='app'):
-    r, p = REPO[setor]
-    return bool(subprocess.run(['git', '-C', r, 'status', '--porcelain', '--'] + p, capture_output=True, text=True).stdout.strip())
-# O SELO INTELIGENTE (conferência inteligente, PARTE 3 — aprovada 06/12 20:22, liberada pelo dono 08/12): a rodada "inteligente"
-# confere SÓ as telas do pedido (motor/escolha.pelo_pedido), mas com a força inteira da completa nessas telas; o selo dela vale
-# "sobre" o ÚLTIMO SELO COMPLETO (o mapa das telas é dele) — sem selo completo antes, ou com o mapa de outro commit, não há selo
-# inteligente (a escolha manda a completa). O publicar confere igual: o commit do selo = o que sobe.
-def _completo_arq(setor): return os.path.join(D, setor + '-completo.json')
-def ultimo_completo(setor='app'):
-    """o commit do último selo COMPLETO do setor (o chão do selo inteligente), ou None."""
-    try: return json.load(open(_completo_arq(setor)))['commit']
-    except Exception: return None
+import hashlib, json, os, re, subprocess, time
+
+D = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'selos')             # o último que esta máquina deu, de cada setor
+CAT = os.environ.get('ARGUS_CATALOGO') or os.path.join(os.path.dirname(casa.raiz()), 'catalogo')   # o site mora ao lado do projeto (ou onde o PC disser)
+REPO = {'app': (casa.raiz(), ['src', 'www', 'build.js']), 'site': (CAT, [])}                       # o repositório de cada setor, e o que não pode estar mexido fora do envio
+CATALOGO = 'https://github.com/JamalYassine98/catalogo.git'                                        # o site no GitHub: o selo dele fica lá
+
+
+def _git(setor, *a, entra=None): return subprocess.run(['git', '-C', REPO[setor][0], *a], input=entra, capture_output=True, text=True, env={**os.environ, 'GIT_TERMINAL_PROMPT': '0'})   # (sem o login desta máquina, ele diz que não deu: nunca fica à espera de uma senha)
+def commit(setor='app'): return _git(setor, 'rev-parse', '--verify', '-q', 'HEAD').stdout.strip()
+def sujo(setor='app'): return bool(_git(setor, 'status', '--porcelain', '--', *REPO[setor][1]).stdout.strip())
+def _deste(setor): return os.path.join(D, setor + '.json')
+def _versao(arq): return int(json.load(open(arq, encoding='utf-8'))['v'])
+
+
+# ── A IMPRESSÃO DIGITAL do que vai ao ar ─────────────────────────────────────────────────────────
+
+def impressao(setor='app', pasta=None):
+    """do app: o número da versão, e cada arquivo do www com o que há nele. Não contam o pacote www-N.zip, que é o próprio www, nem a loja de dentro, que é a cópia do site e tem o
+    selo dela. Do site: o número da versão, que muda a cada envio do catalogo"""
+    pasta = pasta or (os.path.join(REPO['app'][0], 'www') if setor == 'app' else REPO['site'][0]); versao = _versao(os.path.join(pasta, 'version.json'))
+    if setor == 'site': return str(versao)
+    h = hashlib.sha256()
+    for f in sorted(os.path.relpath(os.path.join(d, x), pasta).replace(os.sep, '/') for d, _, xs in os.walk(pasta) for x in xs):
+        if f.startswith('loja/') or re.fullmatch(r'www-\d+\.zip', f): continue
+        with open(os.path.join(pasta, f), 'rb') as a: h.update(('%s\0%s\n' % (f, hashlib.sha256(a.read()).hexdigest())).encode())
+    return '%d-%s' % (versao, h.hexdigest()[:20])
+
+
+def etiqueta(setor, qual): return 'selo/%s/%s' % (setor, qual)
+
+
+def _onde(setor, nome, github='origin'):
+    """a etiqueta está no GitHub? → o envio em que ela foi posta, ou ''. Não deu para perguntar: OSError, com o motivo"""
+    r = _git(setor, 'ls-remote', github, 'refs/tags/' + nome, 'refs/tags/%s^{}' % nome)
+    if r.returncode: raise OSError('o GitHub não respondeu (%s)' % ' '.join(r.stderr.split())[-200:])
+    return r.stdout.strip().split('\n')[-1].split('\t')[0]                # (a última linha é o envio; a de antes, a própria etiqueta)
+
+
+# ── SELO DADO, OU SEM SELO ──────────────────────────────────────────────────────────────────
+
 def grava(setor, resultado):
-    os.makedirs(D, exist_ok=True); f = os.path.join(D, setor + '.json')
-    intel = resultado.get('inteligente') is True
-    base_ok = not intel or (resultado.get('sobre') and resultado.get('sobre') == ultimo_completo(setor))
-    if resultado['falhas'] or not resultado['autoprova_ok'] or resultado.get('completa') is not True or not base_ok:
+    """SELO DADO → {setor, impressao, commit, data, tipo, telas, resumo}; ou SEM SELO (None), e aí o de antes também sai. Só o dá uma conferência inteira: com toda a força, sem
+    defeito, com o Argus enxergando, e com todas as telas aprovadas batendo com este código"""
+    os.makedirs(D, exist_ok=True); f = _deste(setor); c = commit(setor)
+    passou = resultado.get('completa') is True and not resultado['falhas'] and resultado['autoprova_ok'] and (setor != 'app' or resultado.get('por_bater') == [])
+    porque = '' if not passou else 'o trabalho ainda não é um envio (commit)' if not c else 'o envio mudou no meio da conferência' if resultado.get('commit') != c else 'há mudança fora do envio' if sujo(setor) else ''
+    if porque: print('o selo não saiu: %s. Confira de novo' % porque)
+    if not passou or porque:
         if os.path.exists(f): os.remove(f)
         return None
-    s = {'setor': setor, 'commit': commit(setor), 'data': time.strftime('%Y-%m-%d %H:%M'), 'resumo': resultado.get('resumo', ''),
-         'tipo': 'inteligente' if intel else 'completo'}
-    if intel: s.update(sobre=resultado['sobre'], telas=resultado.get('telas', []))
-    json.dump(s, open(f, 'w'), ensure_ascii=False, indent=1)
-    if not intel: json.dump(s, open(_completo_arq(setor), 'w'), ensure_ascii=False, indent=1)   # o chão dos próximos selos inteligentes
+    s = {'setor': setor, 'impressao': impressao(setor), 'commit': c, 'data': time.strftime('%Y-%m-%d %H:%M'), 'resumo': resultado.get('resumo', ''),
+         'tipo': 'inteligente' if resultado.get('inteligente') else 'completo', 'telas': resultado.get('telas', [])}
+    with open(f, 'w', encoding='utf-8') as a: json.dump(s, a, ensure_ascii=False, indent=1)
     return s
-def confere(setor):
-    """(ok, motivo) — o publicar chama isto."""
-    f = os.path.join(D, setor + '.json')
-    if not os.path.exists(f): return False, 'sem selo do Argus (a rodada completa não passou)'
-    s = json.load(open(f))
-    if s['commit'] != commit(setor): return False, 'o selo é do commit %s, e o que vai subir é %s' % (s['commit'][:9], commit(setor)[:9])
-    if sujo(setor): return False, 'há mudança fora do commit do selo (%s)' % ('src/, www/ ou build.js' if setor == 'app' else 'catalogo')
-    if s.get('tipo') == 'inteligente': return True, 'selo INTELIGENTE do Argus ok (%s, %s; sobre o completo %s; telas: %s)' % (s['commit'][:9], s['data'], s['sobre'][:9], ', '.join(s.get('telas', [])))
-    return True, 'selo do Argus ok (%s, %s)' % (s['commit'][:9], s['data'])
+
+
+def leva(setor):
+    """O SELO VAI AO GITHUB, onde quem publica o procura: uma etiqueta no envio conferido, com a data e o resumo. Quem chama é a porta, no fim (anota) → (chegou?, o que dizer)"""
+    s = json.load(open(_deste(setor), encoding='utf-8')); nome = etiqueta(setor, s['impressao']); r = REPO[setor][0]
+    nova = _git(setor, 'mktag', entra='object %s\ntype commit\ntag %s\ntagger Argus <argus@lafouch> %d +0000\n\nSELO DADO · %s · %s · %s\n' % (s['commit'], nome, time.time(), s['tipo'], s['data'], s['resumo']))
+    foi = _git(setor, 'push', '-q', 'origin', '%s:refs/tags/%s' % (nova.stdout.strip(), nome)) if not nova.returncode else nova
+    try: la, motivo = _onde(setor, nome), ' '.join(foi.stderr.split())[-200:]
+    except OSError as e: la, motivo = '', str(e)
+    if la == s['commit'] or la and setor == 'app': return True, 'o selo está no GitHub (%s)' % nome
+    if la: return False, 'já há um selo para o site %s, noutro envio: suba o número da versão (version.json) e confira de novo' % s['impressao']
+    return False, 'O SELO NÃO CHEGOU AO GITHUB, e sem ele o oficial não recebe (%s). À mão: git -C %s push origin %s:refs/tags/%s' % (motivo, r, s['commit'], nome)
+
+
+# ── O ENVIO PEDE O SELO ───────────────────────────────────────────────────────────────────
+
+def confere(setor='app', pasta=None):
+    """◇ HÁ UM SELO PARA O QUE VAI AO AR? → (pode ir?, por quê). O app leva a loja dentro (www/loja, a cópia do site): cada um pede o selo da conferência dele. Não deu para
+    perguntar: não vai"""
+    try:
+        nome = etiqueta(setor, impressao(setor, pasta)); la = _onde(setor, nome)
+        if not la: return False, 'SEM SELO, não vai ao ar: nenhuma conferência inteira do Argus passou com %s (%s)' % ({'app': 'este app', 'site': 'este site'}[setor], nome)
+        if setor == 'site' and (la != commit('site') or sujo('site')): return False, 'SEM SELO, não vai ao ar: o catalogo mudou depois do selo (%s)' % nome
+        loja = os.path.join(pasta or os.path.join(REPO['app'][0], 'www'), 'loja', 'manifest.json') if setor == 'app' else ''
+        if loja and os.path.exists(loja):
+            dela = etiqueta('site', _versao(loja))
+            if not _onde('app', dela, CATALOGO): return False, 'SEM SELO, não vai ao ar: a loja que vai dentro do app (www/loja) é de um site que o Argus não selou (%s)' % dela
+    except (OSError, ValueError, KeyError) as e: return False, 'não deu para conferir o selo, e na dúvida não vai ao ar: %s' % e
+    return True, 'selo do Argus: pode ir (%s)' % nome
+
+
 if __name__ == '__main__':
-    ok, m = confere(sys.argv[1] if len(sys.argv) > 1 else 'app'); print(m); sys.exit(0 if ok else 1)
+    vai, diz = confere(*(sys.argv[1:3] or ['app'])); print(('' if vai or not os.environ.get('GITHUB_ACTIONS') else '::error::') + diz); sys.exit(0 if vai else 1)      # (::error:: = o motivo na primeira página do robô)

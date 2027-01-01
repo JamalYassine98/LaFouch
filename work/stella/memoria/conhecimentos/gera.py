@@ -10,7 +10,7 @@ RET = casa.robo('argus', 'retratos', 'app')
 
 FIXAS = {
 '01-jeito-de-pensar': ('O JEITO DE PENSAR (de todos os robôs da Stella)', [
-  ('Os FATOS (causa, número, botão, o que há na tela) só com fonte: a tela, a conversa, a ficha, a conta da mensagem ou o que a consulta achou. Sem fonte, diz o que falta para saber.', 'robos/argus/motor/pede_stella.py (conversa)'),
+  ('Os FATOS (causa, número, botão, o que há na tela) só com fonte: a tela, a conversa, a ficha, a conta da mensagem ou o que a consulta achou. Sem fonte, diz o que falta para saber.', 'central/reserva_da_fala.py (conversa)'),
   ('Pensa como uma pessoa lógica (dono 09/12): deduz, conta, junta o que o dono disse com o que vê; o que o DONO conta é fato. Só a causa ou o fato do PROJETO que não leu não se afirma como certo — "acho" / "não sei", nunca um motivo inventado (permissão, versão, acesso).', 'dono 09/12 + prova de raciocínio, caso causa-inventada'),
   ('Com PESSOAS (a mãe do dono, um cliente, um cumprimento): educado e caloroso, sem pedir tela nem dados — "não inventar" vale para fatos, não para a gentileza.', 'dono 08/12 (o print da mãe); caso mae-apresenta'),
   ('O dono disse "você não entendeu" ou repetiu: REPENSA e responde diferente — nunca a mesma resposta.', 'caso nao-entendeu-repensa'),
@@ -55,9 +55,9 @@ FIXAS = {
   ('O dono mistura português e espanhol na mesma frase ("pantalla", "señor", "acá"): entender os dois.', 'robos/COMO-SAO-OS-ROBOS.md §4'),
   ('"Senhor" para o dono; os robôs: Semp, Titan, Elia, Lulinet (a Luna), Laulinet (a Lana), Argus.', 'robos/COMO-SAO-OS-ROBOS.md §1')]),
 '10-casos-resolvidos': ('OS CASOS RESOLVIDOS (o que já deu errado e como ficou)', [
-  ('Os casos de cada pedido (o que deu certo e errado) se consultam em "casos"; aqui ficam os grandes.', 'memoria/aprende.py'),
+  ('Os casos de cada pedido (o que deu certo e errado) se consultam em "casos"; aqui ficam os grandes.', 'memoria/casos_da_conversa.py'),
   ('A trava das mãos apagava a resposta certa ("Não toquei" no lugar de "9"): consertada em 07/12 ; desde 31/12 a trava saiu: tocar é só pela ferramenta das mãos, e o que ela contou é a resposta.', 'cerebro/fonte/as_maos'),
-  ('O andamento das sessões vazava em toda resposta ("sem a conferência, não dou o selo"); desde 21/12 o andamento é a ferramenta "andamento" (o que o PC faz agora e como terminaram os últimos pedidos), usada quando a pergunta precisa.', 'cerebro/fonte/agora (21/12; antes pede_stella._andamento, 08/12)'),
+  ('O andamento das sessões vazava em toda resposta ("sem a conferência, não dou o selo"); desde 21/12 o andamento é a ferramenta "andamento" (o que o PC faz agora e como terminaram os últimos pedidos), usada quando a pergunta precisa.', 'cerebro/fonte/agora (21/12; antes reserva_da_fala._andamento, 08/12)'),
   ('Sem o Claude, o modelo pequeno do PC passava por cima do Groq dizendo ter mais certeza: agora vale o mais forte na ordem da escada.', 'cerebro/escada (08/12)'),
   ('"Não possuo dados sobre sua mãe": a gentileza com pessoas não pede dados.', 'caso mae-apresenta (08/12)'),
   ('"Feito: parei…": o Feito só quando tudo deu.', 'B2, maos/gestos.executa (08/12)')]),
@@ -65,11 +65,11 @@ FIXAS = {
 
 
 def caminhos_pagina():
-    from fonte import caminhos
+    import mapa_do_app as mapa
     L = []
-    for t in caminhos.telas():
-        p = caminhos.plano(t)
-        L.append(('%s: %s' % (t, ' → '.join(('a aba ' + a) if k == 'aba' else ('tocar "%s"' % a) for k, a in p['passos'])), 'retratos aprovados (cerebro/fonte/caminhos.py)'))
+    for t in mapa.telas():
+        p = mapa.plano(t)
+        L.append(('%s: %s' % (t, ' → '.join(('a aba ' + a) if k == 'aba' else ('tocar "%s"' % a) for k, a in p['passos'])), 'o mapa do app (robos/argus/setor_app/mapa_do_app.py)'))
     return ('OS CAMINHOS (como chegar a cada tela, a partir da barra de baixo)', L)
 
 
@@ -101,7 +101,7 @@ def telas_pagina():
 
 
 # DE QUEM É CADA PÁGINA DE REGRAS (10/12, dono: as páginas eram "um manual na gaveta" — o robô só via se pedisse a consulta). A página
-# com OFÍCIO é um LIVRO: o cérebro lê uma vez e guarda cada linha como lição daquele ofício, na Memória da Stella (aprende.le_livros).
+# com OFÍCIO é um LIVRO: o cérebro lê uma vez e guarda cada linha como lição daquele ofício, na Memória da Stella (licoes.le_livros).
 # Sem ofício = página de CONSULTA (sai do código ou é história: 02 caminhos, 08 defeitos, 10 casos resolvidos), como sempre.
 OFICIO = {'01-jeito-de-pensar': 'todos', '03-botoes': 'argus', '04-telas': 'argus', '05-design': 'argus', '06-loja': 'todos',
           '07-quem-conserta': 'argus', '09-vocabulario': 'todos'}

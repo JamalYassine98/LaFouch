@@ -31,10 +31,10 @@ def faz(pasta, log=print):
 
 def _le_o_app(pw, www, porta):
     """todas as telas que o mapa conhece → {tela: [o que está escrito nela]}"""
-    import navegador_do_pc as N; from fonte import caminhos
+    import navegador_do_pc as N; import mapa_do_app
     A, L = N.Aparelho(pw).abre(www, porta), {}
     try:
-        for t in caminhos.telas():
+        for t in mapa_do_app.telas():
             try:
                 if not A.vai(t).startswith('cheguei'): A.recomeca(); A.vai(t)      # de onde está; não deu, do Início
                 L[t] = A.olha()['textos']

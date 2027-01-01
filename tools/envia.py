@@ -7,8 +7,9 @@ Aqui nada é escondido e nada é dado como feito sem conferir:
   3. a mensagem leva a autoria (Co-Authored-By e, se a sessão informar CLAUDE_SESSION, o Claude-Session);
   4. traz o que outras sessões enviaram antes (rebase), envia e CONFERE no GitHub arquivo por arquivo;
   5. qualquer falha sai com código ≠ 0 e a mensagem do git. Prova: work/stella/provas/prova_envia.py;
-  6. depois do envio, a conferidora do circuito diz que quadros do mapa ficaram a rever (circuito, abaixo)."""
+  6. o código da Stella só sai com o selo da conferidora (work/stella/robos/argus/setor_codigo/conferidora.py), o circuito não sai nunca, e depois do envio ela diz que páginas do circuito ficaram a rever. O app sai por aqui também, de dentro da pasta dele."""
 import os, re, sys, subprocess
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), *'work/stella/robos/argus/setor_codigo'.split('/'))); import conferidora   # a conferidora do código
 CONVERSA = re.compile(r'(^|/)docs/status/pc/resultados(/|$)')   # a trava (dono 24/12): o que o PC respondeu numa conversa fica no PC (central/cabeca/resposta_da_cabeca.py)
 
 def git(*a, ok=True):
@@ -32,6 +33,8 @@ def main(args):
     if ja: para('já há arquivos preparados que não foram pedidos: %s' % ', '.join(ja))
     fora = [p for p in pede if CONVERSA.search(os.path.relpath(p).replace(os.sep, '/'))]
     if fora: para('resultado de pedido ao PC não vai ao GitHub por aqui (o projeto é público e a conversa do dono é dele): %s' % ', '.join(fora))
+    todos = [os.path.abspath(f) for f in pede + apaga]; diz = conferidora.saida(todos)   # a porta de saída
+    if diz: para(diz, 3)
     for p in pede:
         if not os.path.exists(p): para('não existe: %s' % p)
         git('add', '--', p)
@@ -46,7 +49,8 @@ def main(args):
     queria = set(pede) | {f for p in apaga for f in levou if f == p or f.startswith(p.rstrip('/') + '/')}
     if levou != queria:
         para('o envio levou %s, mas foi pedido %s (o envio ficou só aqui, não foi ao GitHub)' % (sorted(levou), sorted(queria)), 5)
-    git('pull', '-q', '--rebase', '--autostash', 'origin', ramo)
+    git('fetch', '-q', 'origin'); conferidora.para_o_git('.', 'origin/' + ramo)
+    git('pull', '-q', '--rebase', '--autostash', 'origin', ramo); conferidora.tranca()
     git('push', '-q', 'origin', 'HEAD:' + ramo)
     git('fetch', '-q', 'origin')
     if git('merge-base', '--is-ancestor', 'HEAD', 'origin/' + ramo, ok=False).returncode != 0: para('o GitHub não tem o envio', 6)
@@ -60,16 +64,12 @@ def main(args):
 
 
 def circuito(levou):
-    """A CONFERIDORA DO CIRCUITO RODA SOZINHA A CADA ENVIO (dono 31/12 14:27: "você arrumaria o código baseado no circuito, e o circuito se atualiza baseado no código, com a conferidora garantindo
-    qualidade"): o mapa do código (work/esbocos/sessoes-potenciadas, cuja versão de hoje só existe na sessão que o mantém) guarda a marca do código de cada quadro conferido. Mudou o código, ela diz na hora
-    que quadros ficaram A REVER — foi por faltar isto que o quadro da Elia ficou velho calado (o código mudou em 30/12, o desenho não). Sem o mapa aqui, não faz nada. Nunca derruba o envio."""
+    """depois do envio: a porta se fecha atrás dele, e a conferidora diz que páginas do circuito ficaram a rever. Nunca derruba um envio que já foi"""
     try:
-        c = os.path.join('work', 'esbocos', 'sessoes-potenciadas', 'circuito_gera.py')
-        if not os.path.exists(c) or '--so-confere' not in open(c, encoding='utf-8').read() or all(f.startswith('docs/status/') for f in levou): return   # só onde mora o mapa de hoje (a cópia velha do GitHub não tem o modo leve)
-        r = subprocess.run([sys.executable, c, '--so-confere'], capture_output=True, text=True, timeout=60)
-        for l in r.stdout.splitlines():
-            if l.startswith('A REVER'): print('O CIRCUITO — ' + l)
-    except Exception: pass
+        conferidora.saiu([os.path.abspath(f) for f in levou])
+        if conferidora.TEM and not all(f.startswith('docs/status/') for f in levou): conferidora.conferencia(avisa=True)
+        if conferidora.AVISOS: print('O CIRCUITO — A REVER: ' + ' · '.join('%s (%s)' % (k, ', '.join(x)) for k, x in sorted(conferidora.AVISOS.items())))
+    except Exception as e: print('a conferidora não respondeu depois do envio: %s' % e)
 
 if __name__ == '__main__':
     main(sys.argv[1:])

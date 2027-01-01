@@ -1,5 +1,5 @@
 """O CANAL: a sessão da cabeça, no PC, é outro processo (o Claude Code), e pede os gestos à ponte, onde o corpo mora, por uma ligação nesta máquina (olho.py). A resposta volta na mesma
-ligação: sem arquivo deixado, e sem relógio. A foto vai para um arquivo ao lado, e a resposta diz qual."""
+ligação: sem arquivo deixado, e sem relógio. Cada foto vai para um arquivo ao lado, e a resposta diz qual."""
 import json, os, socket, threading, time
 import casa
 
@@ -49,7 +49,14 @@ def _um(c, log):
         except ValueError: return
         if not p: return      # (só queriam saber se alguém atende)
         quem = str(p.get('quem') or '').upper(); r = gestos.pede(quem, p.get('gesto') or {}, log) if quem in QUEM else 'olho desconhecido: %s' % p.get('quem')
-        foto = gestos.guarda_foto(r, os.path.join(PASTA, '%s-%d.jpg' % (quem.lower() or 'olho', int(time.time() * 1000))))
-        if foto: r = dict(r, jpg=foto)
+        r = _em_arquivos(r, os.path.join(PASTA, '%s-%d' % (quem.lower() or 'olho', int(time.time() * 1000))))
         try: c.sendall((json.dumps({'r': r}, ensure_ascii=False, default=str) + '\n').encode('utf-8'))
         except OSError: pass
+
+
+def _em_arquivos(r, nome):
+    """a resposta, com o caminho no lugar de cada foto: a da tela (jpg), e as três de cada defeito (tres)"""
+    import gestos; foto = gestos.guarda_foto(r, nome + '.jpg')
+    if foto: r = dict(r, jpg=foto)
+    if isinstance(r, dict) and r.get('tres'): r = dict(r, tres=[gestos.guarda_foto({'jpg': b}, '%s-%d.png' % (nome, i)) for i, b in enumerate(r['tres'], 1)])
+    return r

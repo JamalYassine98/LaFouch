@@ -1,10 +1,10 @@
 """✎ O BOLETIM: a última nota de cada matéria, e as das aulas dela. Não é um caderno novo: é a leitura das provas que ela fez (provas_feitas) e das matérias que
-a escola tem hoje (materias).
+a escola tem hoje (materias). ◇ A nota veio ruim? O livro volta à folha, e o professor ajusta uma cópia dele (volta_a_folha).
 
     python3 boletim.py → mostra o boletim de agora"""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import glob, json, os, time
-import materias, provas_feitas
+import ajusta_o_livro, folha, materias, prova_da_aula, provas_feitas
 
 
 def da_aula(f):
@@ -26,6 +26,19 @@ def de_hoje():
         A = [{'n': t, 'v': int(v + .5), 'd': dia(e)} for (v, e), t in sorted(((ultima[m, k], titulo(k)) for k in T if (m, k) in ultima), key=lambda x: -x[0][1])]
         B.append((c['lugar'], c['nome'], {'v': A[0]['v'], 'd': A[0]['d'], 'aulas': A[:20]} if A else {}))
     return [dict({'n': n}, **x) for _, n, x in sorted(B, key=lambda b: b[:2])]
+
+
+def volta_a_folha():
+    """◇ O BOLETIM VEIO RUIM? (dono 30/12 15:37) O livro da última nota de cada aula, se é a de hoje e está abaixo do que se pede (prova_da_aula.DOMINA), volta à folha, para o professor ajustar uma CÓPIA
+    dele; uma vez por prova. Quem chama: o fim de um estudo (conta_o_estudo.fim) → os títulos dos que voltaram"""
+    ultima, V = {}, []
+    for m, arq, nota, f in provas_feitas.da_mais_nova(provas_feitas.ENSAIO): ultima.setdefault((m, materias.nome_da_aula(arq)), (nota, f))
+    for (m, nome), (nota, f) in ultima.items():
+        arquivo, aula = materias.a_de_agora(m, nome); onde = os.path.join(materias.pasta(m), arquivo + '.json')
+        if nota >= 100 * prova_da_aula.DOMINA or not aula or materias.nome_da_aula(arquivo) != nome or materias.cartao(m)['sem_prova'] or not ajusta_o_livro.pode(m) or not provas_feitas.e_deste_livro(f, aula, onde): continue
+        L = json.load(open(f, encoding='utf-8'))['linhas']
+        if folha.poe_ajuste(m, nome, aula.get('aula') or nome.replace('-', ' '), onde, os.path.basename(f), prova_da_aula.o_que_errou(L, L)): V.append('%s: %s (%d)' % (m, aula.get('aula') or nome, nota))
+    return V
 
 
 def fotografa():

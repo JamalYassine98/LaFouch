@@ -95,6 +95,11 @@ def ensinam(): return tuple(r for r in CONVERSAM if r not in SO_DO_DONO)        
 def quem_le(oficio): return ROBOS[0] if oficio == TODOS else oficio                  # quem lê, na escola, a frase de uma situação deste ofício
 
 
+def numa_linha(t, n):
+    """o texto numa linha só, com um espaço entre as palavras, e no máximo n letras"""
+    return ' '.join(str(t or '').split())[:n]
+
+
 def sem_acento(t):
     """"Esboço" → "Esboco": como se compara o que o dono disse com um nome"""
     import unicodedata; t = str(t or '')
@@ -171,6 +176,6 @@ def fuso(z=None):
 
 # QUEM CHEGA À CASA ALCANÇA TODOS OS CÔMODOS. Vão para o fim da busca: nunca passam na frente do que cada um pôs na dele. Ficam de fora os que repetem nomes (a voz
 # e o setor do site têm a "porta", o "estudo" e o "aprende" deles): quem precisa desses os chama pelo endereço
-if _RAIZ: sys.path.extend(c for c in (base(), central(), central('cabeca'), memoria(), cerebro(), maos(), escola(), robo('argus', 'motor'), robo('argus', 'setor_app'), kit()) if c not in sys.path)
+if _RAIZ: sys.path.extend(c for c in (base(), central(), central('cabeca'), memoria(), cerebro(), maos(), escola(), robo('argus', 'fiscal'), robo('argus', 'motor'), robo('argus', 'setor_app'), kit()) if c not in sys.path)
 
 if __name__ == '__main__': print(globals()[sys.argv[1]](*sys.argv[2:]))

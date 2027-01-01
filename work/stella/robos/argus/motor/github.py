@@ -11,6 +11,9 @@ def sobe_versao():
     r = subprocess.run(['git', '-C', R, 'push', '-qf', 'origin', 'HEAD:refs/heads/argus-confere'], capture_output=True, text=True)
     if r.returncode: raise SystemExit('não consegui subir a versão para o GitHub: ' + r.stderr[:200])
     return 'argus-confere', c
+def traz_o_main():
+    """◇ este envio traz o main dentro? Não: é do laboratório (app/atualiza-ao-vivo), que só tem o app; as regras e as funções da nuvem que valem são as do main."""
+    return subprocess.run(['git', '-C', R, 'merge-base', '--is-ancestor', 'origin/main', 'HEAD'], capture_output=True).returncode != 1
 def dispara(workflow, ref='main', **entradas):
     antes = time.time()
     r = gh('-X', 'POST', 'repos/%s/actions/workflows/%s/dispatches' % (REPO, workflow), '-f', 'ref=%s' % ref, *sum((['-f', 'inputs[%s]=%s' % kv] for kv in entradas.items()), []))

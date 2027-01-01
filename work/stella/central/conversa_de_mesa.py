@@ -8,7 +8,7 @@
 É a página "A CONVERSA DE MESA" do circuito. Uma Mesa nasce com cada fala e vive até a resposta sair."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import concurrent.futures, threading
-import aprende, aviso, intelecto, vigia
+import aviso, intelecto, vigia, atendimento, fichas, o_que_resolve
 import caminho_da_fala as caminho
 
 ABERTAS = []                 # as falas que estão sendo atendidas agora
@@ -89,11 +89,11 @@ def tambem(F, q, vale=lambda: True):
             if F.ela['escolha'] != 'falar' or not vale(): return None
             F.r = caminho.da_vontade(F.ela); F.r['texto'] = intelecto.junta(F.r['texto'], dele=F.texto)
         else:
-            escrita = aprende.pronta(q, F.texto, quem=F.quem)
+            escrita = atendimento.pronta(q, F.texto, quem=F.quem)
             if not vale(): return None
             if not (escrita and escrita.get('resposta')): F.log('%s na conversa de mesa: a memória dele não tem as palavras desta fala — fica calado (%s)' % (q, no_registro(caminho.ultima()))); return None
-            F.r = caminho.da_memoria(escrita); ficha = F.r['gaveta'] is not None and aprende._ficha(aprende.fichas(), F.r['gaveta'])
-            if ficha and aprende.resolve_de(ficha, F.texto)[0] == 'sessao': return None      # é trabalho: só de quem responde primeiro
+            F.r = caminho.da_memoria(escrita); ficha = F.r['gaveta'] is not None and fichas.acha(fichas.todas(), F.r['gaveta'])
+            if ficha and o_que_resolve.decide(ficha, F.texto)[0] == 'sessao': return None      # é trabalho: só de quem responde primeiro
         F.soube, F.disse = True, F.r['texto']
         caminho.o_que_foi_dito_vai_ao_historico(F)
         F.log('cérebro respondeu (%s) a %s: quem respondeu: %s · entrou na conversa de mesa' % (F.r['degrau'], no_registro('"%s"' % str(F.texto)[:60]), q.upper()))

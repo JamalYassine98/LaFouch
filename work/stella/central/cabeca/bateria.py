@@ -29,9 +29,9 @@ def _hora(x):
 
 def le(arq):
     """O REGISTRO, numa leitura só → passos: o peso de cada um (o que entrou nele: o novo e o relido) · ligou: o passo em que ela se ligou (o primeiro "status.py
-    comeco": até ali, só lia as regras) · tarefas: quantos passos levou cada uma (do "comeco" ao "fim") · falas: quantos passos gastou cada fala do dono · parada:
-    quantos segundos ficou parada antes da última"""
-    R = {'passos': [], 'ligou': None, 'tarefas': [], 'falas': [], 'parada': 0}; comeco, antes, contados = None, None, set()
+    comeco": até ali, só lia as regras) · tarefas: quantos passos levou cada uma (do "comeco" ao "fim") · falas: quantos passos gastou cada fala do dono · ultima:
+    a hora da última coisa escrita nele"""
+    R = {'passos': [], 'ligou': None, 'tarefas': [], 'falas': [], 'ultima': None}; comeco, contados = None, set()
     for l in open(arq, encoding='utf-8', errors='ignore'):
         try: x = json.loads(l)
         except ValueError: continue
@@ -39,9 +39,7 @@ def le(arq):
         m = x['message'] if isinstance(x.get('message'), dict) else {}; c, usou, h = m.get('content'), m.get('usage'), _hora(x)
         partes = [k for k in c if isinstance(k, dict)] if isinstance(c, list) else []
         falou = x.get('type') == 'user' and (isinstance(c, str) or any(k.get('type') == 'text' for k in partes)); dela = not x.get('isSidechain') and not x.get('isMeta')
-        if h is not None:
-            if falou and antes is not None: R['parada'] = max(0, h - antes)
-            antes = h
+        if h is not None: R['ultima'] = h
         if usou: R['passos'].append(sum(usou.get(k, 0) for k in ('input_tokens', 'cache_read_input_tokens', 'cache_creation_input_tokens')))
         if falou and dela: R['falas'].append(0)
         elif usou and dela and R['falas'] and m.get('id') not in contados: contados.add(m.get('id')); R['falas'][-1] += 1      # a mesma resposta vem em várias linhas: conta uma vez
@@ -49,6 +47,11 @@ def le(arq):
         if 'status.py comeco' in feito: comeco = agora; R['ligou'] = agora if R['ligou'] is None else R['ligou']
         if 'status.py fim' in feito and comeco is not None: R['tarefas'].append(agora - comeco); comeco = None
     return R
+
+
+def parada(L):
+    """há quantos segundos a conversa está parada, agora: é esta pausa que acordar paga; a de antes da última fala já foi paga"""
+    return max(0, time.time() - L['ultima']) if L['ultima'] else 0
 
 
 def mede(passos, ligou=None, parada=0, faltam=None):
@@ -65,13 +68,13 @@ def mede(passos, ligou=None, parada=0, faltam=None):
 
 def da_cabeca(arq):
     """a conta de uma conversa da cabeça, para a fala que chegou: falta o que uma fala comum gasta (a do meio; a primeira não conta, que é o nascer)"""
-    L = le(arq); return mede(L['passos'], None, L['parada'], statistics.median(L['falas'][1:]) if L['falas'][1:] else None)
+    L = le(arq); return mede(L['passos'], None, parada(L), statistics.median(L['falas'][1:]) if L['falas'][1:] else None)
 
 
 def do_claudinho(arq, faltam=None, ultimo=0):
     """a conta da conversa do Claudinho: falta o que ele disser, ou o que uma tarefa dele costuma levar. Sem o registro nesta máquina (ele trabalha na nuvem) não há
     peso a medir: só a pausa fala, pela hora do último trabalho dele"""
-    L = le(arq) if arq else None; T = L['tarefas'] if L else []; m = mede(L['passos'], L['ligou'], L['parada'], faltam or (sum(T) / len(T) if T else None)) if L else None
+    L = le(arq) if arq else None; T = L['tarefas'] if L else []; m = mede(L['passos'], L['ligou'], parada(L), faltam or (sum(T) / len(T) if T else None)) if L else None
     return m or ({'motivo': 'sem medida desta conversa aqui, e parada há mais de 1 h: acordar relê tudo pelo preço cheio'} if ultimo and time.time() - ultimo > PAUSA else None)
 
 

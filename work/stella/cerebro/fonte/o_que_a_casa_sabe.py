@@ -17,4 +17,4 @@ def girias(busca, robo):
 
 
 def casos(busca, robo):
-    import aprende; return aprende.para_o_cerebro(robo, busca or '', quem='dono')      # (as ferramentas são do dono: sem o carimbo dele ninguém chega aqui)
+    import licoes; return licoes.para_o_motor(robo, busca or '', quem='dono')      # (as ferramentas são do dono: sem o carimbo dele ninguém chega aqui)

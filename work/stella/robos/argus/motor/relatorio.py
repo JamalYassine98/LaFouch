@@ -3,7 +3,7 @@
 #   vídeo: o toque que falhou, filmado com o dedo de verdade (MP4, sem GIF — regra 11), do antes até 2 s depois
 import os, sys, base64, subprocess, shutil
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(A, 'motor'))
-import retrato, compara, dedo
+import abrir, retrato, compara, dedo
 from PIL import Image, ImageDraw, ImageFont
 F = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 VERMELHO = (220, 40, 60)
@@ -25,24 +25,23 @@ def marca(img, itens, escala, rolagem=0):
 def tela(pw, pl, tema, pasta, porta=None, navegador=None):
     """Foto marcada da tela × o retrato. Devolve (arquivo, [diferenças]) — arquivo None se igual."""
     os.makedirs(pasta, exist_ok=True)
-    b, pg = retrato._abre_tela(pw, retrato.tela_de(pl), tema, porta, navegador=navegador)
-    try:
-        hoje = pg.evaluate(retrato.COLETA); v = pg.evaluate(retrato.VERSAO); f = os.path.join(pasta, '_hoje.png'); esc = _foto(pg, f)
+    b, pg = retrato._abre_tela(pw, retrato.tela_de(pl), tema, porta, navegador=navegador, foto=True)   # o mesmo instante em que o comparador olhou
+    try: abrir.pronta_para_foto(pg); f = os.path.join(pasta, '_hoje.png'); esc = _foto(pg, f); hoje = retrato.le(pg, pl)
     finally: b.close()
-    D = compara.compara(compara.mesma_versao(pl['temas'][tema]['pecas'], pl.get('versao_app'), v), hoje)
+    D = compara.compara(pl['temas'][tema]['pecas'], hoje)
     if not D: return None, []
     num = [(i + 1, x) for i, x in enumerate(D)]
     H = marca(Image.open(f).convert('RGB'), [(n, None if 'falta' in x[1] else x[4]) for n, x in num], esc)   # falta: não está na tela de hoje
-    fp = os.path.join(retrato.pasta(pl), '%s_%s.jpg' % (pl['id'], tema))
+    fp = os.path.join(retrato.pasta(pl), '%s_%s.jpg' % (pl['id'], tema)); hoje_png, aprovada = open(f, 'rb').read(), open(fp, 'rb').read()
     P = marca(Image.open(fp).convert('RGB'), [(n, x[4] if 'falta' in x[1] else None) for n, x in num], Image.open(fp).width / max(1, H.width / esc))   # no retrato, marca o que falta hoje
     alt = max(H.height, P.height); W = H.width + P.width + 120; fn = _fonte(26)
-    linhas = ['%d · %s · %s' % (n, x[0], x[1]) for n, x in num]
+    linhas = ['%d · %s · %s' % (n, x[0], compara.frase(x)) for n, x in num]
     o = Image.new('RGB', (W, 90 + alt + 40 + 34 * len(linhas)), (24, 26, 32)); d = ImageDraw.Draw(o)
     d.text((40, 28), 'HOJE · %s (%s)' % (pl['tela'], tema), font=fn, fill=(235, 235, 240)); o.paste(H, (40, 80))
     d.text((80 + H.width, 28), 'RETRATO APROVADO', font=fn, fill=(229, 138, 176)); o.paste(P, (80 + H.width, 80))
     for k, l in enumerate(linhas): d.text((40, 100 + alt + 34 * k), l[:150], font=_fonte(22), fill=(235, 235, 240))
     o.thumbnail((3600, 6000)); out = os.path.join(pasta, '%s_%s.jpg' % (pl['id'], tema)); o.save(out, quality=82); os.remove(f)
-    return out, D
+    return out, [(*x, hoje_png, aprovada, H.width / esc) for x in D]   # as duas telas vão junto: quem explica olha de perto o pedaço de cada uma (explica.olha_foto)
 def video(pw, pl, nome, pasta, tema=None, porta=None, navegador=None, depois_ms=2000):
     """Filma o toque no botão (pelo nome que aparece na tela de HOJE; "Nome (2ª)" = o segundo com esse nome) com o dedo de verdade
     e grava MP4. Devolve o arquivo (None se o botão não está na tela ou não deu para filmar)."""

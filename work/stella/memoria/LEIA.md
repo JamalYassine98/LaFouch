@@ -60,7 +60,7 @@ mesa · as 217 do que ela viveu guardam a conversa copiada, uma ficha por fala (
 Marcas da ficha: `categoria` (3.274 são "trabalho"), `para` (dono · cliente · todos), `lingua`, `resolve` (657 fichas dizem o que resolve:
 conversa 325 · sessão 257 · ferramenta 75), `nao_e` (o "parece mas não é": 5 fichas), `aulas`/`aulas_de` (o carimbo).
 
-## 2. O caminho de uma frase (quem decide o quê) — `central/vigia` → `aprende.pronta` → `pede_stella.conversa`
+## 2. O caminho de uma frase (quem decide o quê) — `central/vigia` → `aprende.pronta` → `reserva_da_fala.conversa`
 1. **O comando do dono** ("Argus, aprende: …", "esquece: …", "resposta: … = …", "fato: …", "mudou: …") — `aprende.comando`: entra na hora.
    (O "aprova / recusa" saiu em 19/12: ninguém aprova o que não viu.)
 2. **O veredito:** a frase é reação à resposta anterior? (`aprende.veredito`, pelo Intelecto: a ficha do elogio/da reclamação) → §4.
@@ -299,7 +299,7 @@ A proposta em estudo: o Intelecto ler a fala do dono JUNTO com a resposta de ant
 
 **O que o código faz hoje (lido):**
 - O Intelecto recebe a conversa com UMA linha: `maior._entende` monta `CONVERSA:\ncliente: <a frase>` + as candidatas. O mesmo texto está escrito em três lugares (`maior.py` 220, `escola/supergerar.py` 475, `escola/lado.py` 42).
-- Quem pede essa leitura, sempre só com a frase: `aprende.lida` ← `julga`, `veredito` (2×), `pronta`, `pede_stella` (176) e `escola/medir`. É UMA leitura por frase (guardada), usada por todos. Logo: pôr a fala de antes muda como TODA frase é lida, não só a reação.
+- Quem pede essa leitura, sempre só com a frase: `aprende.lida` ← `julga`, `veredito` (2×), `pronta`, `reserva_da_fala` (176) e `escola/medir`. É UMA leitura por frase (guardada), usada por todos. Logo: pôr a fala de antes muda como TODA frase é lida, não só a reação.
 - O catálogo (`modelo.proximas`) escolhe as 14 fichas da mesa só pela frase, pelo sentido.
 - A conversa de antes já é usada, mas DEPOIS da leitura: `veredito` (leva o veredito ao último caso; `cita` = a fala que o dono citou), `segue` (a frase lida como "continua" herda o assunto do caso anterior), e o motor de cima (`vigia` entrega as últimas falas: `conversa.recente`). Só o Intelecto e a memória leem a frase sozinha.
 - A escola já tem aula de conversa com várias falas (`base/contexto`: "cliente: … / robô: … / cliente: …"). O livro da aula `situacao` (a que o `_entende` usa) fala só de "a fala do cliente".
@@ -478,7 +478,7 @@ O que existe hoje (lido no código e nos planos — `planos/todos.md` "a bibliot
 
 ### 9.10 UM FLUXOGRAMA SÓ, E O CIRCUITO COMO DEVE FICAR (19/12 ~14:15; dono: "junte em um único fluxograma. E dali atualiza o circuito para como ele deve ficar. Sem coisa duplicada")
 - `memoria/fluxograma.png` passou a ser O desenho da memória COM a bibliotecária: o caminho uma vez só; cada passo diz o que já existe (azul) e o que muda (ouro, com "hoje: …"); à esquerda a biblioteca; à direita os conflitos com o destino de cada um (resolvido por qual parte · ABERTO · não era defeito). Entraram dois achados de hoje: 11 (respondia o tema, não o pedido) e 12 (a conversa não chegava). O desenho de "como está hoje", de antes: o ramo `backup-2026-12-19-antes-juntar-fluxogramas`.
-- O que estava repetido e saiu: o desenho só da bibliotecária (→ `work/obsoletos/bibliotecaria-fluxograma-ate-19-12/`) · no circuito, as DUAS caixas que diziam a mesma coisa ("o menor aponta" e "o catálogo aponta") viraram UMA (a bibliotecária · a memória) · as funções de desenhar em dois arquivos viraram `memoria/desenho.py`.
+- O que estava repetido e saiu: o desenho só da bibliotecária (→ `work/obsoletos/bibliotecaria-fluxograma-ate-19-12/`) · no circuito, as DUAS caixas que diziam a mesma coisa ("o menor aponta" e "o catálogo aponta") viraram UMA (a bibliotecária · a memória) · as funções de desenhar em dois arquivos viraram uma só.
 - No circuito (faixa de baixo): o maior ENTENDE → a bibliotecária traz → o maior MONTA → o juiz confere (a ficha · cobriu tudo) → faltou: sobe só isso → a junção faz uma fala; a escola aprova → ela guarda. Tracejado = a fazer.
 - As 8 fichas sem endereço: o dono, "nem mexe nisso".
 - CONTINUA SENDO DESENHO: nenhum código da conversa mudou.
@@ -634,11 +634,11 @@ O defeito, o mesmo em todos os casos: a leitura entendia certo e a ação se per
   e a aula aberta: `biblia.ferramentas`) · **conversar** (basta falar, e a memória tem as palavras) · **outra coisa** (nenhuma faz: sobe à cabeça, nunca "entendido"). As consequências são do código (`ferramentas.conclui`): ideia não roda
   ferramenta; criar não é com ferramenta que só olha, nem mexer com a que só consulta ("Guarda sim" não é procurar na memória); pergunta que uma ficha já responde é conversa.
 - **Um lugar para cumprir** (`aprende.resolve_de`): a RECEITA que o dono aprovou vale sempre · a ferramenta dita vale, com ou sem ficha · a marca da ficha é só a dica, e vale sozinha quando ele não leu (a nuvem).
-  A que FAZ roda antes de qualquer fala (`pede_stella._segue_a_memoria`); a da SESSÃO sobe à cabeça com o comando dela; a que só CONSULTA põe o que trouxe na mesa (`bibliotecaria.para_montar`), e a que nada trouxe sobe.
+  A que FAZ roda antes de qualquer fala (`reserva_da_fala._segue_a_memoria`); a da SESSÃO sobe à cabeça com o comando dela; a que só CONSULTA põe o que trouxe na mesa (`bibliotecaria.para_montar`), e a que nada trouxe sobe.
 - **A montagem só fala** (montar-frase/12): escreve a resposta com o que está na mesa, e a fala que promete não sai. Saíram a 2ª montagem, a pergunta "a fala resolve?" (a aula a-fala-resolve) e o caminho só da Elia.
 - **Só confirma o que está na mesa** (dono 26/12 02:05, "ISSO é grave": a memória disse "Correto, senhor…" a "ou seja, é assim?", sem ninguém ter visto; `montar-frase/12`, o capítulo com esse nome): ela copia o
   pedaço da mesa que responde (`a_mesa_diz`) antes de decidir se serve; diz a mesma coisa → confirma; diz outra → corrige; não diz → sobe. O que a RECEITA leu também passa por aí: não responde a esta fala → sobe
-  (`pede_stella._monta_a_receita`), em vez de sair o número cru no lugar da resposta. A que fez alguma coisa conta o que fez, sempre.
+  (`reserva_da_fala._monta_a_receita`), em vez de sair o número cru no lugar da resposta. A que fez alguma coisa conta o que fez, sempre.
 - **As mãos tiram a foto que a frase pede** (`ferramentas._maos`): iam à tela, e a foto ficava para a sessão.
 - **A língua**: cada palavra pesa pelo que a memória mostra (`intelecto.lingua`; eram duas listas à mão, e "algo" era só espanhol); a fala que não diz língua nenhuma ("ok", "Romanos 3:31") segue a última dele que disse. As fichas "X em
   português (espanhol)" e "X em espanhol (português)" tinham a mesma chave e viravam uma só: o endereço da ficha entra inteiro na chave (`intelecto.chave`).
@@ -709,7 +709,7 @@ linha por fala `{em, robo, lugar, de, texto, caso}`, para sempre. NÃO tem campo
 |---|---|---|---|---|---|
 | o Intelecto (ler e montar) | `bibliotecaria.fio` → `maior.a_conversa` | 4 | 10 min (`FIO`, `FIO_MIN`) | a mesa inteira, com o nome | 200 letras |
 | a cabeça (a fala que sobe) | a MESMA `bibliotecaria.fio`, colada no pedido (`caminho_da_mensagem.o_que_a_cabeca_precisa`) | 4 | 10 min | a mesa inteira | 200 letras |
-| a escada (Groq, Haiku) | `conversa.recente(robo, lugar, 12)` → `pede_stella.conversa` usa as últimas 6 (com a fala de agora) | 5 | nenhum | só o caderno daquele robô | 200 letras |
+| a escada (Groq, Haiku) | `conversa.recente(robo, lugar, 12)` → `reserva_da_fala.conversa` usa as últimas 6 (com a fala de agora) | 5 | nenhum | só o caderno daquele robô | 200 letras |
 Visto em 20/12: 18:59 o Argus pelo Haiku sabia do ícone (o recorte dele); 19:02 a mesma conversa subiu à cabeça com as 4 falas da mesa, ocupadas
 pelas matérias da Stella → "não sei de qual ícone o senhor fala".
 
@@ -720,7 +720,7 @@ pelas matérias da Stella → "não sei de qual ícone o senhor fala".
   livro da aula explica o porquê. É o molde pronto para um campo "continua o assunto de antes / assunto novo".
 - `aprende.segue` (dono 14/12 11:04: "assim o contexto não se perde na conversa"): a frase lida como continuação (ficha da colheita marcada
   `continua`: 11 fichas) herda o assunto do caso anterior (`herdou`). Só é chamada no caminho da escada, e com o nome 'argus' escrito
-  (`pede_stella.py` 178): a Stella e o caminho da memória não a usam.
+  (`reserva_da_fala.py` 178): a Stella e o caminho da memória não a usam.
 - O dono já deu o princípio para o ciclo do cérebro (10/12 12:20: "por que por tempo e não por lógica?" → `ciclo.motivos`: POR MOTIVO, NÃO POR
   TEMPO). O fio (`FIO_MIN`) e a bateria ficaram no relógio/na conta.
 
@@ -735,7 +735,7 @@ pelas matérias da Stella → "não sei de qual ícone o senhor fala".
   ferramentas, nenhuma lê as conversas; `casos` lê lições e casos parecidos por palavras).
 
 **O que ficou combinado para fazer (com prazo) não tem lugar:**
-- As três partes da memória (dono 11/12): APRENDE (`aprende.py`) · LEMBRA (`conversa.py`) · PLANOS (`planos.py`). Os PLANOS guardam o que o dono
+- As três partes da memória (dono 11/12): APRENDE (desde 01/01: `fichas.py`, `informacao.py`, `atendimento.py`, `licoes.py`) · LEMBRA (`conversa.py`) · PLANOS (`planos.py`). Os PLANOS guardam o que o dono
   planejou, por ofício e assunto, com estado — mas quem grava são as sessões, pelo git; o cabeçalho do `planos.py` já diz: "Quando os planos
   passarem a nascer no app… quem grava é a Stella, por esta mesma porta; o caminho dela até aqui (a nuvem) ainda não existe". Não têm "para quando".
 - As PENDÊNCIAS (`stellaPendencias`, `base/cotas.pendencia`): avisos do robô PARA o dono (uma cota, um caso repetido). Não são o que o dono pediu ao robô.
@@ -781,12 +781,12 @@ e o Intelecto recebia "cliente" fixo. O estudo e o esboço: `work/esbocos/quem-f
 - `central/vigia.py`: `atende(..., responde=<quem responde>, quem=<quem fala>)` — `quem` é obrigatório. Sem carimbo de dono não há ordens,
   veredito, "aprende", exercício, tela, mãos, escada, cabeça nem espera de motor: só a parte da memória escrita para o cliente. A mesa aberta
   passa o carimbo da mensagem da sala. `tambem(..., quem=)`.
-- `memoria/aprende.py`: quem chama diz quem fala — `pela_mesa`, `lida`, `segue`, `pronta`, `_escolhe`, `licoes`, `para_o_cerebro` (`*, quem`,
+- o que era a casa única do aprender (desde 01/01, `atendimento.py`, `licoes.py` e `o_que_resolve.py`): quem chama diz quem fala — `pela_mesa`, `lida`, `segue`, `pronta`, `_escolhe`, `licoes`, `para_o_cerebro` (`*, quem`,
   sem padrão: esquecer dá erro na hora, como já era em `caso`); `_achados`/`do_assunto`/`fatos` recusam um robô sem `quem`; `hesitou` perdeu
   o `quem` que não usava. `memoria/bibliotecaria.py`: `notas`, `proximas`, `estante` sem padrão.
 - Os nomes: `quem` é sempre QUEM FALA; a ficha de quem responde é `quem_responde` (`bibliotecaria.quem_responde`, e o parâmetro de
   `maior.gaveta`/`monta`). O título "QUEM FALA:" que o Intelecto lê NÃO mudou (está dentro dos livros: é da parte 3).
-- Quem já é do dono diz isso: a escada da conversa (`pede_stella`), a consulta `casos`, o estudo, `escola/medir.py`, `escola/entrada.py`.
+- Quem já é do dono diz isso: a escada da conversa (`reserva_da_fala`), a consulta `casos`, o estudo, `escola/medir.py`, `escola/entrada.py`.
 
 **As provas** (rodadas antes e depois, uma vez): `prova_aprende` 174/180 antes e depois (as mesmas 6 falhas, que já existiam) ·
 `prova_argus_chama_olho` 29/29 · `prova_varios_passos` 22/22 · `prova_ferramentas` 39/39 · `prova_plantao` falhava 2 de 157 e falha as
@@ -905,8 +905,8 @@ mas a montagem começava do zero, só com as peças, e a ficha da colheita só t
 mesa da montagem; a aula 07 (a fala cumpre o que entendeu; o que a ferramenta trouxe é a resposta; "promete" = a descrição honesta do que
 a fala promete) e a fala que promete sem nada rodar SOBE (maior.monta). Medido no PC: com o resultado na mesa ele usa o resultado; sem ele,
 ainda promete e só se denuncia às vezes. Parte 2: a ferramenta "andamento" (o que o PC faz agora e como terminaram os últimos pedidos —
-os dados das câmeras e do balão; sai pede_stella._andamento, que lia as sessões antigas e só entrava com certas palavras) e o passo da
-memória do atendimento (caminho_da_fala.atende) usa o MESMO lugar do motor para "o que resolve" (pede_stella._segue_a_memoria, com a cabeça de quem
+os dados das câmeras e do balão; sai reserva_da_fala._andamento, que lia as sessões antigas e só entrava com certas palavras) e o passo da
+memória do atendimento (caminho_da_fala.atende) usa o MESMO lugar do motor para "o que resolve" (reserva_da_fala._segue_a_memoria, com a cabeça de quem
 responde): a ferramenta que FAZ roda antes de a memória falar. O ensinar fica só no cartão da aula (o "bom" do dono não entra — remendo).
 Parte 3 (a fazer): o cartão da aula com o "como fez" e o professor marcando de novo as 21 situações que só prometem.
 
@@ -960,7 +960,7 @@ no lugar dele), o cartão do plano quando o assunto é um plano aberto (planos.c
   Saiu escritorio_aberto (as mãos da conversa iam ao olho da câmera). O fio da conversa é a conversa (bibliotecaria.fio, 18:25).
 - Parte 2 (dono 18:47 "Sim"; já existia quase tudo: o caso guarda a ação, a ficha aponta a ferramenta, a cabeça propõe a AULA): a AULA pode dizer
   "resolve": "maos" com os "passos" (vai/toca/foto; "<frase>" = o alvo que o dono disser) — aprovada, a ficha guarda {ferramenta: maos, passos} e a
-  memória faz sozinha (pede_stella._segue_a_memoria → ferramentas._maos). A foto vai no balão pela mesma entrega da cabeça (arquivo_da_fala).
+  memória faz sozinha (reserva_da_fala._segue_a_memoria → ferramentas._maos). A foto vai no balão pela mesma entrega da cabeça (arquivo_da_fala).
 - O COMO FEZ NA AULA (dono 18:53 "Aprovado"; work/esbocos/como-fez): o "bom" do dono já levava à ficha a consulta que resolveu (aprende, C);
   agora leva também o que ele FEZ (aprende.como_fez: a ação do caso, em ordem; o alvo dito vira "<frase>") → {ferramenta: maos, passos}.
   A aula da cabeça aceita qualquer gesto do corpo (aparelho.GESTOS, um lugar só) e qualquer consulta da lista — sem gaiola. As mãos seguem

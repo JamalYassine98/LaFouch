@@ -2,7 +2,7 @@
 {marca: a hora da página, …}. Não entra na memória nem na escola.
 
     uma página: {em, motivo, escolha, importa, quero, porque, sobre, lapis: o que viu, tinta: o que ficou para ela, s: os segundos que levou} · o que vai ao senhor leva o recado · o estudo leva
-    {aula, materia, perguntas, certas, total} · o que aprendeu com quem pensa mais fundo leva o que lhe explicaram"""
+    {aula, materia, perguntas, certas, total} · o que aprendeu com quem pensa mais fundo leva o que lhe explicaram · o aviso leva a hora marcada · a ferramenta nova que ela usou leva o nome dela"""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import collections, json, os, re, time
 import personalidade
@@ -13,6 +13,7 @@ SEGUIU = 'a conversa seguiu'    # a resposta de um recado que já não espera: e
 def quando(): return time.strftime('%Y-%m-%dT%H:%M:%S')
 def hora(p): return time.mktime(time.strptime(p['em'], '%Y-%m-%dT%H:%M:%S'))
 def inteira(t): return re.sub(r'(?<=[.!?])[^.!?]*$', '', ' '.join(str(t or '').split()))      # até a última frase inteira
+def com_ponto(t): t = ' '.join(str(t or '').split()); return t + '.' * (t[-1:] not in '.!?…')
 
 
 def paginas(CX=None):
@@ -42,12 +43,22 @@ def aberto(P, e='pedir'):
     return p if p.get('escolha') == e and p.get('tinta') and p.get('resposta') in (None, 'ainda não') else None
 
 
+def deixou(P):
+    """ELE DEIXOU, E AINDA NÃO FOI FEITO: a página do último pedido a que ele disse sim, até ela o mandar fazer; ou None"""
+    p = next((p for p in reversed(P) if p['escolha'] == 'pedir' and p.get('resposta') == 'sim'), {}); return p if p.get('tinta') and not p.get('feito') else None
+
+
 def esperam(P):
     """o que só acontece com o senhor (mostrar, contar, saber dele) espera aqui, sem chamar o celular dele, até ele falar com ela → as 3 últimas"""
-    return [p for p in P if p.get('escolha') == 'esperar' and p.get('tinta') and not p.get('resposta')][-3:]
+    return [p for p in P if p.get('escolha') == 'esperar' and p.get('tinta') and not p.get('hora') and not p.get('resposta')][-3:]
 
 
-FEZ = {'escrever': 'escrevi no diário:', 'falar': 'disse ao senhor:', 'reler': 'reli a conversa:', 'anotar': 'anotei:', 'rever': 'revi um erro', 'estudar': 'estudei', 'perguntar': 'perguntei ao senhor:', 'pedir': 'pedi ao senhor:', 'riscar': 'risquei:', 'esperar': 'guardei, para quando o senhor falasse comigo:'}
+def marcados(P):
+    """OS AVISOS COM HORA MARCADA que ainda não foram, o mais perto primeiro: ele pediu que ela escrevesse numa hora (com_o_senhor.arma)"""
+    return sorted((p for p in P if p.get('hora') and not p.get('chamou')), key=lambda p: p['hora'])
+
+
+FEZ = {'escrever': 'escrevi no diário:', 'falar': 'disse ao senhor:', 'reler': 'reli a conversa:', 'anotar': 'anotei:', 'rever': 'revi um erro', 'estudar': 'estudei', 'perguntar': 'perguntei ao senhor:', 'pedir': 'pedi ao senhor:', 'riscar': 'risquei:', 'esperar': 'guardei, para quando o senhor falasse comigo:', 'usar': 'usei'}
 
 
 def ficou(P):
@@ -58,10 +69,16 @@ def ficou(P):
         if p['escolha'] not in FEZ: continue
         t = inteira(p.get('tinta'))
         if p.get('aula'): que = 'a aula "%s", e acertei %s de %s%s' % (p['aula'], p.get('certas'), p.get('total'), ': ' + t if t else '')
+        elif p.get('ferramenta'): que = 'a ferramenta "%s"%s' % (p['ferramenta'].replace('_', ' '), ': ' + t if t else '')
         elif t: que = t + (' (o senhor respondeu: %s)' % p['resposta'] if p.get('resposta') not in (None, SEGUIU) else '')
         else: continue
         k = (FEZ[p['escolha']], p.get('aula') or t); n[k] += 1; R.pop(k, None); R[k] = (p['em'], que)
     return [(em, 'em %s/%s às %s %s%s %s' % (em[8:10], em[5:7], em[11:16], k[0], ' (%d vezes)' % n[k] if n[k] > 1 else '', que)) for k, (em, que) in R.items()]
+
+
+def lembra(t, CX=None, n=2, ultimas=120):
+    """O DIÁRIO VOLTA quando ela quer lembrar: o que fez, e do que gostou, pelo sentido. (O que aprendeu volta inteiro, por aprendido)"""
+    import bibliotecaria; T = [x for _, x in ficou([p for p in paginas(CX) if not p.get('explicaram')])][-ultimas:]; return [T[i] for i in bibliotecaria.perto(T, t, n)]
 
 
 # ── O QUE ELA APRENDEU COM QUEM PENSA MAIS FUNDO ─────────────────────────────────────────────────────
@@ -94,6 +111,6 @@ def conta(CX=None):
     def frase(p):
         as_ = p['em'][11:16]
         if p['escolha'] == 'anotar': return 'às %s, a Stella anotou no caderno o que o dono respondeu: "%s"' % (as_, p.get('tinta'))
-        quis = 'estudar a aula "%s" (refez %s perguntas, acertou %s)' % (p.get('aula'), p.get('total'), p.get('certas')) if p['escolha'] == 'estudar' else DITO.get(p['escolha'], p['escolha'])
+        quis = 'estudar a aula "%s" (refez %s perguntas, acertou %s)' % (p.get('aula'), p.get('total'), p.get('certas')) if p['escolha'] == 'estudar' else 'usar a ferramenta nova "%s"' % p['ferramenta'].replace('_', ' ') if p.get('ferramenta') else DITO.get(p['escolha'], p['escolha'])
         return 'no tempo livre, às %s, a Stella quis %s porque "%s"%s' % (as_, quis, p.get('porque'), ' e escreveu no caderno: "%s"' % p['tinta'] if p.get('tinta') else '')
     return [frase(p) for p in P]

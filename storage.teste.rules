@@ -21,15 +21,17 @@ service firebase.storage {
       allow create: if request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'
         && firestore.get(/databases/(default)/documents/salas/$(c)).data.uid == request.auth.uid
         && vivaS(c)
-        && (((arq.matches('^(OLHO1|OLHO2|OLHO3|OLHO4|OLHO5|OLHO6|OLHO7|OLHO8|CLAUDINHO|ARGUS|SEMP|TITAN|ELIA|LULINET|LAULINET)-[0-9]{4,9}[.]jpg$') || (arq.matches('^dono-[0-9]{10,16}[.]jpg$') && request.resource.size <= 1600 * 1024) || (arq == 'dono-tela.jpg' && request.resource.size < 400 * 1024))   // + a foto do chat (13/12) + a tela (14/12)
-             && (request.resource.size < 400 * 1024 || arq.matches('^dono-.*'))
-             && request.resource.contentType == 'image/jpeg'));
+        && ((((arq.matches('^(OLHO1|OLHO2|OLHO3|OLHO4|OLHO5|OLHO6|OLHO7|OLHO8|CLAUDINHO|ARGUS|SEMP|TITAN|ELIA|LULINET|LAULINET)-[0-9]{4,9}[.]jpg$') && request.resource.size < 400 * 1024) || (arq.matches('^dono-[0-9]{10,16}[.]jpg$') && request.resource.size <= 1600 * 1024))   // + a foto do chat (13/12)
+             && request.resource.contentType == 'image/jpeg') || doFilme(arq));
       allow read: if request.auth != null && request.auth.token.get('sala', '') == c
-        && (arq.split('-')[0] == request.auth.token.get('sessao', '') || arq.matches('^dono-([0-9]{10,16}[.]jpg|tela[.]jpg)$')) && daSalaS(c);   // a foto do dono e a TELA dele: toda sessão da sala lê
-      // A TELA DO DONO (a ordem 'olhar'; 31/12: só a foto que o app tira de si, sem vídeo): vai sempre por cima da anterior — o mesmo celular dono da sala
-      allow update: if arq == 'dono-tela.jpg' && request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'
-        && firestore.get(/databases/(default)/documents/salas/$(c)).data.uid == request.auth.uid && vivaS(c)
-        && request.resource.size < 400 * 1024 && request.resource.contentType == 'image/jpeg';
+        && (arq.split('-')[0] == request.auth.token.get('sessao', '') || arq.matches('^dono-([0-9]{10,16}[.]jpg|viu-[0-9]{1,2}[.](jpg|png|h264))$')) && daSalaS(c);   // a foto do dono e o FILME da tela dele: toda sessão da sala lê
+      // O FILME DA TELA DO DONO (a ordem 'olhar'; 01/01/2027: cada momento com a sua foto, que o app tira de si): sempre os mesmos 100 nomes, um
+      // por cima do outro — o mesmo celular dono da sala. H264 = um pedaço do filme, ao vivo; PNG = as três fotos do que deu errado, sem perda; JPEG = a tela parada, do APK que ainda não filma
+      function doFilme(arq) { return (arq.matches('^dono-viu-[0-9]{1,2}[.]jpg$') && request.resource.size < 400 * 1024 && request.resource.contentType == 'image/jpeg')
+        || (arq.matches('^dono-viu-[0-9]{1,2}[.]png$') && request.resource.size <= 1600 * 1024 && request.resource.contentType == 'image/png')
+        || (arq.matches('^dono-viu-[0-9]{1,2}[.]h264$') && request.resource.size <= 1600 * 1024 && request.resource.contentType == 'video/h264'); }
+      allow update: if doFilme(arq) && request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'
+        && firestore.get(/databases/(default)/documents/salas/$(c)).data.uid == request.auth.uid && vivaS(c);
     }
     match /stellaArgus/{que}/{arq} {
       allow read: if request.auth != null && request.auth.uid == 'uvYpqxPJZjTsSE9SACouW0nZH4d2';
@@ -62,11 +64,11 @@ service firebase.storage {
         && arq.matches('^[A-Za-z0-9]{1,40}[.]mp3$');
     }
     // A FOTO DO CHAT (aprovado 13/12 01:42): o app do dono sobe stellaFotos/<pedido>.jpg antes de criar o pedido de conversa (o mesmo
-    // nome); só JPEG, até 1,6 MB; o Argus lê (a ponte baixa: ponte_stella.baixa_foto) e o dono lê a dele
+    // nome); só JPEG, até 1,6 MB, ou um vídeo MP4, até 60 MB (01/01/2027: ela vê e ouve vídeos); o Argus lê (a ponte baixa: ponte_stella.baixa_foto) e o dono lê a dele
     match /stellaFotos/{arq} {
       allow create: if request.auth != null && request.auth.uid == 'uvYpqxPJZjTsSE9SACouW0nZH4d2'
-        && arq.matches('^conv[0-9]{10,24}[.]jpg$')
-        && request.resource.size <= 1600 * 1024 && request.resource.contentType == 'image/jpeg';
+        && (arq.matches('^conv[0-9]{10,24}[.]jpg$') && request.resource.size <= 1600 * 1024 && request.resource.contentType == 'image/jpeg'
+          || arq.matches('^conv[0-9]{10,24}[.]mp4$') && request.resource.size <= 60 * 1024 * 1024 && request.resource.contentType == 'video/mp4');
       // A ENTREGA ÚNICA NA CONVERSA (aprovado 20/12; dono: "o sistema consegue me enviar vídeo de animações e todas as coisas [que] você
       // consegue preparar aqui?"): a ponte do PC sobe stellaFotos/r-<o pedido>.<ext> com o crachá do Argus (ponte_stella.arquivo_da_fala) — a
       // imagem (JPEG até 1,6 MB), o vídeo (MP4 até 25 MB) ou um documento da lista (até 20 MB); nunca um programa. Só CRIAR; o dono lê (abaixo)

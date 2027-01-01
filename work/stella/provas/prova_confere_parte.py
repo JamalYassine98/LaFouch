@@ -36,7 +36,7 @@ r = P('Há 3 fichas: app, site e pc.', [pasta])
 caso('a pasta é contada', r['passou'], r['motivo'])
 r = P('Há 4 fichas: app, site e pc.', [pasta])
 caso('a pasta com a conta errada sobe', not r['passou'] and r['fazer'] == 'subir', r['motivo'])
-r = confere.parte('p', 'OLHO1', 'haiku', 'simples', 'A seção 2 lista 26 telas.', [mapa], compara='A seção 2 lista 21 telas.', modelo_cima='sonnet')
+r = confere.parte('p', 'OLHO1', 'haiku', 'simples', 'A seção 2 lista 26 telas.', [mapa], compara='A seção 2 lista 21 telas.', motor_cima='sonnet')
 caso('o degrau de cima que discorda manda usar a resposta dele', not r['passou'] and r['fazer'] == 'usar a resposta do degrau de cima', r['motivo'])
 
 print('\n'.join(casos)); print('prova_confere_parte: %d/%d' % (ok, len(casos)))

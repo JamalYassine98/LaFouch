@@ -1,7 +1,7 @@
 """A RESPOSTA DA CABEÇA: o que volta de um pedido, e onde fica guardado.
 
-    O QUE É PARA O SENHOR: a parte "PARA O DONO" do que ela escreveu; o técnico fica no registro
-    ◇ mexeu no projeto? → UM RAMO SÓ DELA: o do trabalho vai ao GitHub (pc/<papel>/<id>); o da conversa fica neste PC (lf-pc/…)
+    O QUE É PARA O SENHOR: a parte "PARA O DONO" do que ela escreveu; a "PARA ELA" é de quem pediu ajuda, e o técnico fica no registro
+    ◇ mexeu no projeto? o senhor fica sabendo → UM RAMO SÓ DELA: o do trabalho vai ao GitHub (pc/<papel>/<id>); o da conversa fica neste PC (lf-pc/…)
 
 O que se diz na conversa é do senhor, e o GitHub é público (dono 24/12: "e essas conversas, como podemos deixar privado?"): a resposta dela é um
 arquivo desta máquina, e nunca entra num commit. São as caixas O QUE É PARA O SENHOR e UM RAMO SÓ DELA da página "A CABEÇA" do circuito."""
@@ -10,6 +10,7 @@ import json, os, re
 from pedido_a_cabeca import PASTA, SESSOES, git, veio_da_conversa
 
 ACABOU = ('pronto', 'erro', 'parado')
+ADIADO = 'adiado'                                    # acabaram o plano e os créditos: continua quando o plano voltar (caminho_da_cabeca.adia)
 FOTOS = os.path.join(SESSOES, 'argus', 'fotos')      # as fotos que o corpo tira e as telas que a Stella desenha: o chat as leva daqui (ARQUIVO{fotos/…}: no_lugar)
 
 
@@ -19,15 +20,18 @@ def ramo(p): return 'pc/%s/%s' % (p['papel'].lower(), p['id'])
 
 
 def guardado(raiz, p):
-    """o ramo em que o trabalho deste pedido está: o do GitHub, ou o deste PC (lf-…: o que uma conversa mudou, e o corpo da nuvem). None = nenhum ainda"""
-    return next((x for x in ('origin/' + ramo(p), 'lf-' + ramo(p)) if git(raiz, 'rev-parse', '-q', '--verify', x).returncode == 0), None)
+    """o ramo em que o trabalho deste pedido está: o desta máquina (lf-…), que é onde ele se escreve, ou o do GitHub, se foi outra que o fez. None = nenhum ainda"""
+    return next((x for x in ('lf-' + ramo(p), 'origin/' + ramo(p)) if git(raiz, 'rev-parse', '-q', '--verify', x).returncode == 0), None)
 
 
-def mudou_no_projeto(pasta, base):
-    """◇ MEXEU NO PROJETO? quantos arquivos mudou desde o commit de partida, gravados ou não, fora a pasta do andamento. 0 = só leu"""
-    feitos = set(git(pasta, 'diff', '--name-only', '%s..HEAD' % base).stdout.split()) if base else set()
-    feitos |= {l[3:].strip() for l in git(pasta, 'status', '--porcelain').stdout.splitlines() if len(l) > 3}
-    return len([f for f in feitos if f and not f.startswith(PASTA + '/')])
+def mudou_no_projeto(pasta, disse=''):
+    """◇ MEXEU NO PROJETO? quantos arquivos dele mudaram no ramo dela, gravados ou não, e ainda não entraram no main. Não contam a pasta do andamento, nem o que ela
+    entregou nesta resposta (disse): um arquivo, o material de uma aula, o programa de uma receita. 0 = só leu, ou está noutro ramo (o do app do Teste, onde ela publica)"""
+    if not git(pasta, 'symbolic-ref', '-q', '--short', 'HEAD').stdout.startswith('lf-'): return 0
+    nomes = lambda *a: [x.strip('"') for x in git(pasta, '-c', 'core.quotepath=off', *a).stdout.splitlines()]
+    feitos = {*nomes('diff', '--name-only', 'origin/main...HEAD'), *(l[3:] for l in nomes('status', '--porcelain', '-uall'))}
+    entregou = {os.path.basename(x.strip()) for x in re.findall(r'(?:ARQUIVO\s*\{|"(?:material|programa)"\s*:\s*")([^"{}\n]+)', str(disse or ''))}
+    return len([f for f in feitos if f and not f.startswith(PASTA + '/') and os.path.basename(f) not in entregou])
 
 
 # ── onde a resposta fica, e como se lê ────────────────────────────────────────────────────────────────
@@ -39,13 +43,12 @@ def _no_ramo(pasta, pid): return os.path.join(pasta, PASTA, 'resultados', pid + 
 
 
 def le(raiz, p):
-    """a resposta deste pedido até agora, ou None: ele ainda não começou. Traz o estado (rodando, pronto, erro, parado), o resumo, o motivo, o gasto"""
+    """a resposta deste pedido até agora, ou None: ele ainda não começou. Traz o estado (rodando, adiado, pronto, erro, parado), o resumo, o motivo, o gasto"""
     try: return json.load(open(_da_conversa(p['id']), encoding='utf-8'))
     except (OSError, ValueError): pass
     de = guardado(raiz, p)
     if not de: return None
     r = git(raiz, 'show', '%s:%s/resultados/%s.json' % (de, PASTA, p['id']))
-    if r.returncode and not de.startswith('lf-'): r = git(raiz, 'show', 'lf-%s:%s/resultados/%s.json' % (ramo(p), PASTA, p['id']))
     try: return json.loads(r.stdout) if r.returncode == 0 else None
     except ValueError: return None
 
@@ -61,7 +64,9 @@ def guarda(pasta, P, info, registro='', por=None):
         if registro and not conversa: open(_no_ramo(pasta, p['id'])[:-5] + '.log', 'w', encoding='utf-8').write(registro[-60000:])   # (o registro é o da conversa inteira: com uma fala do dono no meio, não sai daqui)
     git(pasta, 'add', '-A', '--', '.', *[':(exclude)%s/resultados/%s*' % (PASTA, p['id']) for p in P if veio_da_conversa(p)])
     git(pasta, '-c', 'user.name=Argus PC', '-c', 'user.email=argus-pc@lafouch', 'commit', '-qm', 'Argus %s · %s · %s' % ('NUVEM' if info.get('onde') == 'nuvem' else 'PC', ' '.join(p['id'] for p in P), info['estado']))
-    for p in P: git(pasta, 'update-ref', 'refs/heads/lf-' + ramo(p), 'HEAD') if veio_da_conversa(p) else git(pasta, 'push', '-q', '-f', 'origin', 'HEAD:refs/heads/' + ramo(p))
+    for p in P:
+        git(pasta, 'update-ref', 'refs/heads/lf-' + ramo(p), 'HEAD')
+        if not veio_da_conversa(p): git(pasta, 'push', '-q', '-f', 'origin', 'HEAD:refs/heads/' + ramo(p))
 
 
 def soma_o_gasto(pasta, P, gasto, info):
@@ -85,10 +90,16 @@ def no_lugar(pid, nome):
 
 # ── O QUE É PARA O SENHOR ────────────────────────────────────────────────────────────────────────
 
+def partes(resumo):
+    """O QUE ELA ESCREVEU, CADA PARTE PARA QUEM É → (o que é PARA ELA, a Stella, contar com as palavras dela; o que é PARA O DONO, como está). O técnico fica
+    no registro. Sem marca nenhuma, é tudo do dono"""
+    L = re.split(r'(PARA ELA|PARA O DONO|(?<=—\s)TÉCNICO):\s*', str(resumo or '')); D = dict(zip(L[1::2], L[2::2])); limpa = lambda t: t.strip().removesuffix('—').strip().strip('"')
+    return limpa(D.get('PARA ELA', '')), limpa(D.get('PARA O DONO', '') if {'PARA ELA', 'PARA O DONO'} & set(D) else L[0])
+
+
 def para_o_dono(resumo):
-    """a parte "PARA O DONO: …" do que ela escreveu, sem o "— TÉCNICO: …" (fica no registro). Sem a marca, o texto inteiro"""
-    resumo = str(resumo or ''); m = re.search(r'PARA O DONO:\s*(.+?)(?:\s+—\s+TÉCNICO:|$)', resumo, re.S)
-    return (m.group(1) if m else resumo).strip().strip('"')
+    """o que o dono ficou sabendo: a parte dele ou, se não há, o que foi explicado a ela"""
+    ela, dele = partes(resumo); return dele or ela
 
 
 def ao_dono(frase):

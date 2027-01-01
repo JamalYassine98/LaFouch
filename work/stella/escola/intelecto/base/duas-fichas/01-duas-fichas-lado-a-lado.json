@@ -1,0 +1,47 @@
+{
+ "_sobre": "A ARRUMAÇÃO, caixas 5 a 8 (o plano do dono, 31/12: as fichas em capítulos, uma apontando para a outra; e duas coisas que mandam o oposto são perguntadas a ele). Depois da conversa, a segunda cadeira lê, lado a lado, a ficha que mudou e cada vizinha dela. Quem chama: memoria/arrumacao._as_vizinhas → intelecto/curtos.duas. Todos os exemplos são inventados. NÃO MEDIDO no PC: os casos para medir estão em provas/prova_fichas.py (mede).",
+ "aula": "duas fichas, lado a lado",
+ "livro": "## O que fazer\n\nVocê recebe DUAS fichas da memória. Cada ficha tem um nome e linhas numeradas. Cada linha é uma coisa que foi contada. Leia todas as linhas da FICHA 1. Leia todas as linhas da FICHA 2. Depois preencha os cinco campos, nesta ordem:\n\n- \"sao\": marque UMA:\n  - \"a mesma coisa\": as duas fichas falam da MESMA coisa, com nomes diferentes (\"furadeira\" e \"furadeira do senhor\").\n  - \"partes da mesma coisa\": cada ficha fala de uma PARTE diferente de uma coisa maior, e essa coisa maior está escrita nas linhas, ou no nome, das DUAS fichas (\"cozinha da casa nova\" e \"telhado da casa nova\": a coisa maior é a casa nova).\n  - \"uma fala da outra\": são duas coisas diferentes, e uma linha de uma ficha diz o nome da coisa da outra (\"o aquário fica em cima da estante\" numa, e a outra ficha é \"estante\").\n  - \"coisas separadas\": todo o resto. Ser do mesmo TIPO não é ser da mesma coisa: \"café\" e \"suco\" são duas bebidas, e são coisas separadas.\n- \"a_coisa_maior\": só em \"partes da mesma coisa\": o nome da coisa maior, como está escrito nas fichas. Em todos os outros casos: \"nada\".\n- \"brigam\": \"sim\" se uma linha da FICHA 1 e uma linha da FICHA 2 falam da mesma coisa e NÃO PODEM ser verdade juntas (\"a reunião é na terça\" e \"a reunião é na quinta\"). \"não\" em todos os outros casos. Duas coisas diferentes que podem ser verdade juntas não brigam (\"gosta de café\" e \"gosta de chá\").\n- \"linha_da_1\": o número da linha da FICHA 1 que briga. Se \"brigam\" é \"não\": 0.\n- \"linha_da_2\": o número da linha da FICHA 2 que briga. Se \"brigam\" é \"não\": 0.\n\nVocê não tem certeza? Em \"sao\", marque \"coisas separadas\". Em \"brigam\", marque \"não\".\n\n## Exemplos\n\n<EXEMPLO>\nFICHA 1 \"cozinha da casa nova\":\n1. a cozinha da casa nova tem azulejo azul\n2. o fogão da casa nova chega na sexta\nFICHA 2 \"telhado da casa nova\":\n1. o telhado da casa nova já está pronto\nResposta:\n{\"sao\": \"partes da mesma coisa\", \"a_coisa_maior\": \"casa nova\", \"brigam\": \"não\", \"linha_da_1\": 0, \"linha_da_2\": 0}\n</EXEMPLO>\n\n<EXEMPLO>\nFICHA 1 \"bicicleta do sobrinho\":\n1. o senhor trocou a corrente da bicicleta do sobrinho dele\nFICHA 2 \"conserto da bicicleta\":\n1. a bicicleta do sobrinho do senhor ficou com a corrente nova\nResposta:\n{\"sao\": \"a mesma coisa\", \"a_coisa_maior\": \"nada\", \"brigam\": \"não\", \"linha_da_1\": 0, \"linha_da_2\": 0}\n</EXEMPLO>\n\n<EXEMPLO>\nFICHA 1 \"aquário\":\n1. o aquário do senhor tem trinta litros\n2. o aquário fica em cima da estante da sala\nFICHA 2 \"estante\":\n1. a estante da sala é de madeira\nResposta:\n{\"sao\": \"uma fala da outra\", \"a_coisa_maior\": \"nada\", \"brigam\": \"não\", \"linha_da_1\": 0, \"linha_da_2\": 0}\n</EXEMPLO>\n\n<EXEMPLO>\nFICHA 1 \"suco de maracujá\":\n1. o suco de maracujá leva maracujá, água e açúcar\nFICHA 2 \"café\":\n1. o senhor toma café sem açúcar\nResposta:\n{\"sao\": \"coisas separadas\", \"a_coisa_maior\": \"nada\", \"brigam\": \"não\", \"linha_da_1\": 0, \"linha_da_2\": 0}\n</EXEMPLO>\n\n<EXEMPLO>\nFICHA 1 \"festa do bairro\":\n1. a festa do bairro é na quinta\n2. a festa do bairro tem banda\nFICHA 2 \"banda da praça\":\n1. a banda da praça tem seis músicos\n2. a banda da praça toca na festa do bairro, no sábado\nResposta:\n{\"sao\": \"uma fala da outra\", \"a_coisa_maior\": \"nada\", \"brigam\": \"sim\", \"linha_da_1\": 1, \"linha_da_2\": 2}\n</EXEMPLO>\n\n<EXEMPLO>\nFICHA 1 \"o dono\":\n1. o senhor não come amendoim, porque passa mal\nFICHA 2 \"o dono\":\n1. o senhor gosta de pescar\n2. o senhor adorou o bolo de amendoim\nResposta:\n{\"sao\": \"a mesma coisa\", \"a_coisa_maior\": \"nada\", \"brigam\": \"sim\", \"linha_da_1\": 1, \"linha_da_2\": 2}\n</EXEMPLO>\n\n<EXEMPLO>\nFICHA 1 \"o dono\":\n1. o senhor gosta de chá\nFICHA 2 \"o dono\":\n1. o senhor gosta de café sem açúcar\n2. o senhor acorda cedo\nResposta:\n{\"sao\": \"a mesma coisa\", \"a_coisa_maior\": \"nada\", \"brigam\": \"não\", \"linha_da_1\": 0, \"linha_da_2\": 0}\n</EXEMPLO>\n\n## Por quê\n\nCom as partes juntas, quem procura acha só a que precisa. Duas coisas separadas, juntadas por engano, confundem. E duas linhas que mandam o contrário, sem ninguém perguntar qual vale, fazem dizer uma mentira.",
+ "pedido": "Preencha \"sao\", depois \"a_coisa_maior\", depois \"brigam\", depois \"linha_da_1\", depois \"linha_da_2\".",
+ "formulario": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "sao",
+   "a_coisa_maior",
+   "brigam",
+   "linha_da_1",
+   "linha_da_2"
+  ],
+  "properties": {
+   "sao": {
+    "type": "string",
+    "enum": [
+     "a mesma coisa",
+     "partes da mesma coisa",
+     "uma fala da outra",
+     "coisas separadas"
+    ]
+   },
+   "a_coisa_maior": {
+    "type": "string",
+    "maxLength": 60
+   },
+   "brigam": {
+    "type": "string",
+    "enum": [
+     "sim",
+     "não"
+    ]
+   },
+   "linha_da_1": {
+    "type": "integer",
+    "minimum": 0
+   },
+   "linha_da_2": {
+    "type": "integer",
+    "minimum": 0
+   }
+  }
+ }
+}

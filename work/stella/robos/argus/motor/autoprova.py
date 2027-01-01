@@ -62,20 +62,18 @@ def roda(pw, nav=None, antiga=True):
     a1 = [x for x in familia.mede_tela('t', d1) if (x[0], x[2]) not in a0]
     for esp in ('toque menor que 44 px', 'número fora do padrão', '"+" de adicionar não é o redondo', 'texto pouco legível', 'texto aparece através'):
         R.append(('medidor vê: ' + esp, any(esp in x[0] for x in a1)))
-    # gestos: uma peça larga demais faz a tela rolar de lado — tem de ser visto
-    tela = {'nome': 'Regras', 'passos': REG + [LARGA], 'cenario': 'normal'}
-    R.append(('gestos vê: tela que rola de lado', any('rola de lado' in p[1] for p in toques.gestos(pw, nav, tela, None, []))))
-    # 4 o dedo e o instante
-    tela = {'nome': 'Regras', 'passos': REG + [RETRATO_TOQUE], 'cenario': 'normal'}; _, lig = retrato.ligacoes(pw, tela, None); faz = {l['nome']: l['faz'] for l in lig}
+    # o passeio (porta.toque): a mão vê o que cada botão fez, a tela que rola de lado, o sinal que não bate com o destino (regras 15 e 16) e as abas
+    def passeia(js):
+        t = toques.Tela(pw, nav, {'nome': 'Regras', 'passos': REG + [js], 'cenario': 'normal'})
+        try: return toques.passeia(t, vale=lambda l: l['nome'].startswith('Argus') or l['nome'] == '+')
+        finally: t.fecha()
+    R.append(('gestos vê: tela que rola de lado', any('rola de lado' in x for _, x in passeia(LARGA)[1])))
+    lig, P = passeia(RETRATO_TOQUE); faz = {l['nome']: l['faz'] for l in lig}
     for nome, esp in ESPERA_TOQUE: R.append(('o dedo vê: "%s" → %s' % (nome, esp), faz.get(nome, '').startswith(esp)))
-    nada = [l for l in lig if l['nome'] == 'Argus não faz nada']
-    R.append(('toques vê: botão que não faz nada', bool(nada) and any('não faz nada' in p[1] for p in toques.regras(pw, nav, tela, None, nada[0], ''))))
-    # 4b o sinal bate com o destino (regras 15 e 16) e as abas
-    tela = {'nome': 'Regras', 'passos': REG + [RETRATO_SINAL], 'cenario': 'normal'}; _, lig = retrato.ligacoes(pw, tela, None)
-    for nome, esp in ESPERA_SINAL:
-        l = [x for x in lig if x['nome'] == nome]
-        R.append(('regras veem: "%s" → %s' % (nome, esp), bool(l) and any(esp in p[1] for p in toques.regras(pw, nav, tela, None, l[0], ''))))
-    R.append(('regras veem: 4 abas (a regra é 2–3)', any('4 abas' in p[1] for p in toques.abas(lig, {}))))
+    R.append(('toques vê: botão que não faz nada', any('Argus não faz nada' in a and 'não faz nada' in x for a, x in P)))
+    lig, P = passeia(RETRATO_SINAL)
+    for nome, esp in ESPERA_SINAL: R.append(('regras veem: "%s" → %s' % (nome, esp), any('"%s"' % nome in a and esp in x for a, x in P)))
+    R.append(('regras veem: 4 abas (a regra é 2–3)', any('4 abas' in x for _, x in P)))
     # 4c as letras do Android nas telas de celular (Roboto); o PC fica com as de sempre
     fontes = []
     for ap in (abrir.aparelhos.DONO, 'PC 1440'):

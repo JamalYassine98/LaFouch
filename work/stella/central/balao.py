@@ -19,6 +19,7 @@ class Balao:
         self.levada = levada        # outra fala levou esta? daí em diante ela não escreve mais
         self.de = None              # quem vai responder, o primeiro na frente
         self.fala, self.foi = '', ''        # o que se escreveu até aqui, e o que o app já tem
+        self.conversaram = []       # o que um robô disse ao outro, à vista, antes desta resposta (fonte/o_colega)
         self.ultima, self.marcado = 0.0, False
         self.vez_do_nome, self.vez_da_fala = threading.Lock(), threading.Lock()
 
@@ -26,6 +27,7 @@ class Balao:
         """o que se conta: 'para' = a quem ele fala (sai já na 2ª linha da leitura: não chamou ninguém, segue quem estava falando) · 'passo' =
         o que uma ferramenta que demora está fazendo · o resto = a resposta, enquanto o motor a escreve (vazio: o que se escreveu não vai sair)"""
         if o_que == 'passo': self.passo(valor)
+        elif o_que.startswith('disse:'): self.conversaram.append({'de': o_que[6:], 'texto': valor}); self.prontas(dict(self.conversaram[0], mais=self.conversaram[1:]))
         elif o_que == 'para': self.quem([p.lower() for p in valor] or [self.com] * (self.com not in casa.SO_DO_DONO))   # (com a Elia, o nome só vale no fim da leitura)
         else: self.escrevendo(valor)
 

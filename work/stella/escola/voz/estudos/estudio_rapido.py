@@ -1,5 +1,5 @@
 # O ESTÚDIO MAIS RÁPIDO, SEM TROCAR A VOZ (25/12/2026; o dono quer o nosso sistema, e o defeito dele é a demora): onde vai cada segundo de uma fala no PC, e quanto cai com
-# cada mudança. Só mede e grava sons para o dono ouvir às cegas; não muda o estúdio (cerebro/voz/geracao/fala.py) nem o banco de falas.
+# cada mudança. Só mede e grava sons para o dono ouvir às cegas; não muda o estúdio (cerebro/voz/geracao/estudio.py) nem o banco de falas.
 #   1 OS NÚCLEOS    a 1ª escuta deixa o processo inteiro com 2 (ouvido/sons.py: ouvidos): quanto custa, e qual é o melhor número
 #   2 FALAR         o T3 (25 números por segundo de som) como é, e com os pesos em 8 bits: ler a RAM é o que o segura
 #   3 O SOM         o S3Gen com 10 passos (hoje) e com menos, com o áudio-modelo inteiro (7 s refeitos a cada fala) e com um pedaço
@@ -69,11 +69,11 @@ def leve():
 
 
 def escutar():
-    import sons, prosodia, shutil
+    import sons, shutil, estudio
     o = sons.ouvidos(); arq = os.path.join(FORA, 'hoje-0.wav'); yy = librosa.load(arq, sr=16000)[0]
     pal = lambda: o['asr'](yy.copy(), return_timestamps='word', generate_kwargs={'language': 'portuguese', 'task': 'transcribe'})['text']
     sm = lambda: o['m'](o['fe'](yy, sampling_rate=16000, return_tensors='pt').input_values).logits
-    def acaba(): shutil.copy(arq, arq + '.x.wav'); prosodia.acabamento(arq + '.x.wav'); os.remove(arq + '.x.wav')
+    def acaba(): shutil.copy(arq, arq + '.x.wav'); estudio.acabamento(arq + '.x.wav'); os.remove(arq + '.x.wav')
     def mede(nome, f, vezes=2):
         for _ in range(vezes):
             t = time.time()

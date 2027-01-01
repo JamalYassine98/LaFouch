@@ -5,7 +5,7 @@
   python3 tools/relatorios.py pacote <arquivo | ->   → LÊ um pacote do gravador de bordo (src/nucleo/relatorio.js), legível:
         o aparelho, os ERROS com a pilha, as travadas, a rede, a sincronização e o caminho (telas e toques), com a hora de cada um.
         Aceita o pacote puro ({aparelho, agora, anel}), a resposta da ordem 'diagnostico' da mesa ({diagnostico: "<pacote>"}), um
-        relatório da nuvem de teste ({registro: "<pacote>"}) ou uma lista deles. (A ordem: work/stella/robos/argus/setor_app/ao_vivo.py
+        relatório da nuvem de teste ({registro: "<pacote>"}) ou uma lista deles. (A ordem: work/stella/cerebro/maos/sala_do_app.py
         <código> --sessao <SESSÃO> com {"faz":"diagnostico"} — o pacote do CÔMODO da sessão, guardado aqui e lido na hora.)
 Nada fica no repositório (work/relatorios/ está no .gitignore). Só lê o projeto lafouch-teste.
 """

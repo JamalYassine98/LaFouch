@@ -2,7 +2,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # O INTELECTO DA FRASE — a porta única de LER a frase de quem fala (aprovado 11/12, "o leitor da frase"; dono 12/12: "você pode fazer, esta
 # livre"; o lugar: o cérebro, plano da organização item 10, família 8). Leia: LEIA.md. Três regras do circuito: só o intelecto lê a frase · só
 # a escada chama motor · só a memória guarda — o intelecto NÃO guarda nada: os nomes das fichas, os jeitos e as respostas moram na memória.
-# PARTE 1 (12/12): as palavras da frase num lugar só (antes em memoria/aprende.py, e a medida de "é a mesma coisa" em escola/estudo.py),
+# PARTE 1 (12/12): as palavras da frase num lugar só,
 # SEM CORTAR O QUE MUDA O SENTIDO — o defeito achado ao simular a colheita na memória (12/12): a limpeza jogava fora "não" (não entendi =
 # entendi), "para" ("para tudo" virava só "tudo" e respondia a "tudo bem?") e "você"; e o "no" do espanhol (no entendí = entendí).
 import re, unicodedata, functools
@@ -33,7 +33,7 @@ def lista(t):
 @functools.lru_cache(maxsize=1 << 20)
 def palavras(t):
     """as palavras da frase, sem ordem. A FRASE JÁ LIDA NÃO SE LÊ DE NOVO (dono 25/12 03:27, a espera das respostas): a cada ficha nova o mapa da
-    memória (aprende._mapa_fichas, _mapa_licoes) relia as ~140 mil frases dela do zero, e quem falava nessa hora esperava. A memória tinha um
+    memória (fichas.mapa, _mapa_licoes) relia as ~140 mil frases dela do zero, e quem falava nessa hora esperava. A memória tinha um
     guardador próprio para isso (aprende._pal), que se esvaziava a cada mapa: saiu — quem lê é que lembra, aqui, para todos."""
     return frozenset(lista(t))
 
@@ -73,7 +73,7 @@ def perto(a, b):
     return a[i:] == b[i + 1:]
 
 
-# "DIZEM A MESMA COISA" (o molde do estudo 1b, dono 12/12 05:32; antes em escola/estudo.py): a parte das palavras em comum, nos dois sentidos
+# "DIZEM A MESMA COISA" (o molde do estudo 1b, dono 12/12 05:32): a parte das palavras em comum, nos dois sentidos
 MESMA = 0.5
 
 
@@ -116,7 +116,7 @@ def as_palavras(frase):
 
 def lingua(frase, fio=()):
     """em que língua ele fala → 'pt', 'es' ou None (marca nenhuma: quem usa decide o empate). É a desta frase; a que não diz ("ok", "Romanos 3:31") segue a última fala dele que disse
-    (fio = a conversa até aqui, memoria/bibliotecaria.fio)"""
+    (fio = a conversa até aqui, memoria/fio_da_conversa.fio)"""
     V = _vocabulario()[0]
     for t in [frase] + [x for q, x in reversed(fio) if q in ('dono', 'cliente')]:
         f = str(t or '').lower(); n = sum(V.get(w, 0) for w in as_palavras(t)) + 3 * len(re.findall('[ãõç]', f)) - 3 * len(re.findall('[¿¡ñ]', f))

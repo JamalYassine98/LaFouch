@@ -78,38 +78,42 @@ def mede_tela(nome, d, reduzido=False):
         if v.get('solto'): ad('tela vazia sem ícone + frase + explicação', v['solto'])
         elif not (v['ic'] and v['b'] and v['s']): ad('tela vazia incompleta', '')
     return A
+def _funcao(t):
+    """o que uma linha promete, pelo sinal do fim: sai daqui (›) ou abre no lugar (⌄). Sem sinal, a função dela não se sabe"""
+    return next((n for s, n in (('›', 'linha que sai (›)'), ('⌄', 'linha que abre ali (⌄)')) if t.rstrip().endswith(s)), None)
 def familia_inteira(telas):
-    """Regra 13: mesma função = mesma aparência em TODAS as telas. telas = {nome: COLETA}. Devolve achados."""
-    A = []; fam = collections.defaultdict(collections.Counter); onde = collections.defaultdict(dict)
+    """MESMA FUNÇÃO, MESMO BOTÃO, em TODAS as telas (regra 13). telas = {nome: COLETA} → [(a regra, as que são diferentes e onde, '', 'o comum é …', [as telas que fogem])], cada família uma vez"""
+    A, fam = [], collections.defaultdict(lambda: collections.defaultdict(dict))      # a família → o jeito → {a tela: um exemplo}
+    def ve(k, jeito, nome, t=''): fam[k][jeito].setdefault(nome, t[:30])
     for nome, d in telas.items():
         for p in d['pecas']:
-            if p.get('icone'): fam['ícone (traço)'][p['traco']] += 1; onde['ícone (traço)'].setdefault(p['traco'], nome); continue
+            if p.get('icone'): ve('ícone (traço)', p['traco'], nome); continue
             k = 'título da tela' if p['titulo'] else 'rótulo de seção' if p['secao'] else None
-            if k: s = (p['fs'], p['fw'], p['ff'], p['ls'], p['tt']); fam[k][s] += 1; onde[k].setdefault(s, '%s · %s' % (nome, p['t']))
+            if k: ve(k, ' '.join((p['fs'], p['fw'], p['ff'], p['ls'], p['tt'])), nome, p['t'])
         for l in d['linhas']:
-            if l['tx']: s = (l['tx'][4], l['tx'][5]); fam['título de linha'][s] += 1; onde['título de linha'].setdefault(s, '%s · %s' % (nome, l['t']))
-            fam['altura de linha'][round(l['h'])] += 1; onde['altura de linha'].setdefault(round(l['h']), '%s · %s' % (nome, l['t']))
-        for b in d['botoes']:
-            if b['txt'] == '+' or re.match(r'^\+', b['txt']): s = (round(b['w']), round(b['h']), round(b['raio'])); fam['botão +'][s] += 1; onde['botão +'].setdefault(s, '%s · %s' % (nome, b['txt']))
-        for t, f in [(x[0], x[1]) for x in d['trans']]: fam['movimento (tempo e curva)'][(t, f)] += 1; onde['movimento (tempo e curva)'].setdefault((t, f), nome)
+            k = _funcao(l['txt'])
+            if k and l['tx']: ve(k + ', a letra', '%s %s' % (l['tx'][4], l['tx'][5]), nome, l['txt'])
+            if k: ve(k + ', a altura', '%d' % round(l['h']), nome, l['txt'])
+        for b in d['botoes'] + d['linhas']:
+            t = b['txt'].strip()
+            if t.startswith('+'): ve('botão + (adicionar)', 'altura %d, cantos %d%s' % (round(b['h']), min(round(b['raio']), round(b['h'] / 2)), ', de ponta a ponta' if b in d['linhas'] else ''), nome, t)
+            elif b in d['botoes'] and 2 < len(t) < 16 and not re.search(r'\d', t): ve('botão “%s”' % t, 'altura %d, cantos %d, borda %g, fundo %s' % (round(b['h']), min(round(b['raio']), round(b['h'] / 2)), b['borda'], b['fundo']), nome)
+        for x in d['trans']:
+            for j in set(zip(x[0].split(', '), re.split(r', (?![^(]*\))', x[1]))): ve('movimento (tempo e curva)', ' '.join(j), nome)
         for e in d.get('estados', []):   # regra 17: o mesmo estado (aviso de baixo, erro, sem internet, carregando) igual em todo lugar
-            k = 'estado: ' + ('aviso de baixo' if 'lfToast' in e['tipo'] or e['embaixo'] else e['tipo'])
-            s = (e['fs'], e['fundo'], e['raio'], e['pos']); fam[k][s] += 1; onde[k].setdefault(s, '%s · %s' % (nome, e['t']))
-    for k, c in fam.items():
-        if len(c) > 1:
-            base = c.most_common(1)[0][0]
-            for s, n in c.items():
-                if s != base: A.append(('família: %s com jeito diferente' % k, onde[k][s], str(s), 'o comum é %s' % (base,)))
-    verbos = collections.defaultdict(set)
+            ve('estado: ' + ('aviso de baixo' if 'lfToast' in e['tipo'] or e['embaixo'] else e['tipo']), '%s · %s · %s · %s' % (e['fs'], e['fundo'], e['raio'], e['pos']), nome, e['t'])
+    for k, J in fam.items():
+        comum = max(J, key=lambda j: len(J[j])); outros = {j: T for j, T in J.items() if j != comum}; onde = lambda T: ', '.join(t + (' (%s)' % x if x else '') for t, x in list(T.items())[:4]) + (' e mais %d' % (len(T) - 4) if len(T) > 4 else '')
+        if outros: A.append(('família: %s com jeito diferente' % k, '; '.join('%s em %s' % (j, onde(T)) for j, T in outros.items()), '', 'o comum é %s (%d telas)' % (comum, len(J[comum])), sorted({t for T in outros.values() for t in T})))
+    verbos = collections.defaultdict(lambda: collections.defaultdict(list))
     for nome, d in telas.items():
         for b in d['botoes'] + d['linhas']:
             w = re.sub(r'^[+\s]+', '', b['txt']).split(' ')[0].capitalize()
             for g in VERBOS:
-                if w in g: verbos[g].add((w, nome))
-    for g, s in verbos.items():
-        ws = {w for w, _ in s}
-        if len(ws) > 1: A.append(('verbos diferentes para a mesma ação', ', '.join(sorted(ws)), '; '.join('%s em %s' % x for x in sorted(s)[:4]), ''))
-    tam = collections.Counter(p['fs'] for d in telas.values() for p in d['pecas'] if not p.get('icone'))
-    raros = [f for f, n in tam.items() if n <= 2]
-    if raros: A.append(('tamanho de letra usado só 1–2 vezes no app', ', '.join(sorted(raros)), 'tamanhos em uso: %d' % len(tam), ''))
+                if w in g and nome not in verbos[g][w]: verbos[g][w].append(nome)
+    for g, W in verbos.items():
+        if len(W) > 1: A.append(('verbos diferentes para a mesma ação', ', '.join(sorted(W)), '; '.join('%s em %s' % (w, ', '.join(T[:4])) for w, T in sorted(W.items())), '', sorted({t for T in W.values() for t in T})))
+    tam = collections.defaultdict(list); [tam[p['fs']].append(n) for n, d in telas.items() for p in d['pecas'] if not p.get('icone')]
+    raros = {f: T for f, T in tam.items() if len(T) <= 2}
+    if raros: A.append(('tamanho de letra usado só 1–2 vezes no app', '; '.join('%s em %s' % (f, ', '.join(dict.fromkeys(T))) for f, T in sorted(raros.items())), 'tamanhos em uso: %d' % len(tam), '', sorted({t for T in raros.values() for t in T})))
     return A

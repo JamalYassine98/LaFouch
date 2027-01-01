@@ -12,7 +12,7 @@ O mapa de 19/11 tinha parado na v563. Ele está em `work/obsoletos/APP-MAPA-19-1
 - **Quem implementa** abre a linha da tela e faz EXATAMENTE o esboço dela + as regras do §1.
 - **Quem confere** compara a foto com o esboço da linha.
 - **O índice do plano de 23/11** (`work/s435/implementar/PLANO-IMPLEMENTAR-APP-23-11.md`) aponta para cá. A cópia antiga dele está em obsoletos.
-- **O Argus lê este mapa** (`work/stella/robos/argus/motor/mapa.py`, desde 29/11). Os retratos de 26/11 (`work/stella/robos/argus/retratos/app/`) são o app daquele dia ("retrato = hoje"). A §6 diz quais erros cada uma guardou, e a porta avisa até a TRACO regravar o retrato com o conserto.
+- **O Argus lê este mapa** (`work/stella/robos/argus/setor_app/mapa_do_app.py`, desde 29/11). Os retratos de 26/11 (`work/stella/robos/argus/retratos/app/`) são o app daquele dia ("retrato = hoje"). A §6 diz quais erros cada uma guardou, e a porta avisa até a TRACO regravar o retrato com o conserto.
 
 ## 1. Regras aprovadas que valem para TODAS as telas (aplicar sempre por cima do esboço da tela)
 | # | Regra | Esboço / onde está | Estado |
@@ -177,13 +177,13 @@ Desvio: ver `work/s435/desvios/DESVIOS-24-11.md` (conferido no v641, 29/11).
 - 30/11 09:16 (dono): nomes — **Retrato** = a tela como está hoje (o app/site como está; trava se mudar) · **Projeto** = o esboço aprovado ainda não implementado (o Argus avisa "falta implementar"; implementado com OK TRACO, o Projeto vira Retrato). Refazer os Retratos velhos e fazer os Projetos de tudo que está aprovado: sessão RETRATOS (`work/stella/robos/argus/PROMPT-SETOR-RETRATOS.md`).
 - 30/11 08:30 (dono: "aprovado"): (1) letra grande — o Argus anota o valor como o navegador guardou (19.5px, não 19.50px), cresce UMA vez; (2) tempo de mentira (fake-timers, BSD) desde o primeiro instante na FOTO: relógio, temporizadores e animações do CSS só andam quando o Argus manda (abre e avança 3 s em passos de 0,1 s); relógio de verdade nos testes de tempo e toque; animação = avança 1 s, confere, avança; retratos que mexem sozinhas regravadas uma vez; (3) coleta do Android: resultado de cada passo gravado (passo que falha = não conferido com motivo), espera a tela parar (não 1,2 s fixo), sem internet por proxy morto (o aparelho segue "conectado", sem a faixa "sem internet").
 - 30/11 07:30: prova "borda com meio pixel" (border/outline/anel com número quebrado = FALHA) · borda comparada em pontos do aparelho no Android · relógio parado de verdade na FOTO e adiantado pelo Argus em passos nos testes de movimento · letra grande cresce UMA vez só (prova).
-- Toque de dedo (25/11 08:13: `work/esbocos/argus-toque-de-dedo.jpg`) · letra Roboto nas telas de celular (25/11 10:07, `letra-roboto*.jpg`; já no `motor/abrir.py`) · sinal × destino (25/11 10:07, `argus-sinal-destino.jpg`) · defeitos conhecidos só avisam, defeito novo trava (28/11 16:55) · mapa dos aprovados (29/11, `motor/mapa.py`) · versão montada (29/11, `setor_app/versao.py`).
+- Toque de dedo (25/11 08:13: `work/esbocos/argus-toque-de-dedo.jpg`) · letra Roboto nas telas de celular (25/11 10:07, `letra-roboto*.jpg`; já no `motor/abrir.py`) · sinal × destino (25/11 10:07, `argus-sinal-destino.jpg`) · defeitos conhecidos só avisam, defeito novo trava (28/11 16:55) · mapa dos aprovados (29/11, `setor_app/mapa_do_app.py`) · versão montada (29/11, `setor_app/versao.py`).
 
 ## 5b. Ferramentas de hoje
 - **A lista viva das ferramentas (11/12):** `python3 work/stella/cerebro/fonte/ferramentas.py` — as consultas e os olhos-ferramenta do Argus, com o comando de cada um. As três linhas abaixo são de 24–29/11 (a 2ª e a 3ª apontam ferramentas antigas).
 - Simulador e retratos: Argus (`work/stella/robos/argus/LEIA.md`; abrir o app: `work/stella/robos/argus/motor/abrir.py`). O `aprovados.py`, o `base_app.py` e o `ap.py` antigos foram aposentados em 24/11 (obsoletos).
 - Conferência rápida do app publicado: `work/s435/desvios/ap2.py`, `checa.py`, `fotos.py`.
-- Botões de cada tela: `docs/APP-BOTOES.md` (19/11, antigo; o Argus explorador é o atual).
+- Onde está cada tela e cada botão, o que ele faz e como se chega: `python3 work/stella/robos/argus/setor_app/mapa_do_app.py onde "<a tela ou o botão>"` (o mapa do app; ele se atualiza sozinho). `docs/APP-BOTOES.md` é a lista de 19/11.
 
 ## S. SITE (lafouch.com) — o mesmo mapa, a parte do site
 O detalhe de cada bloco mora no "como fazer" da sessão (ARAUTO em `work/ideias/`, SITE em `work/s429/`). Aqui fica a linha do "certo" de cada página e para onde apontar.
@@ -246,21 +246,15 @@ No ar: site **1795685498** (catalogo 17f3e97, 26/11). Retratos do Argus: 59, do 
 - **Preço do Lucien:** R$ 95 na página × R$ 125 na sacola e no Início (achado 29/11) — conserto por dentro: um preço só, o do cadastro.
 - **Fraunces:** no simulador o título do teste de leitura caiu numa letra de fora — conferir o carregamento da fonte (achado 29/11).
 
-## 6. Retratos do Argus × desvios abertos (o Argus lê ESTA tabela: `work/stella/robos/argus/motor/mapa.py`)
-As 26 retratos de `work/stella/robos/argus/retratos/app/` foram gravadas do app de 26/11 ("retrato = hoje", dono 26/11 12:28). Onde o retrato guardou um erro, ele está aqui.
-**Como fecha um desvio:**
-1. A OBRA conserta (commit sem push) e manda as fotos.
-2. A TRACO confere as fotos com o esboço da linha da tela (§2) e dá o "OK TRACO Dxx".
-3. A TRACO regrava o retrato desta tela com o app consertado (`retrato.substitui`: a antiga vai para obsoletos) e tira o D desta tabela, no mesmo commit.
-4. A OBRA roda a porta completa, recebe o selo e publica.
+## 6. Retratos do Argus × desvios abertos (o Argus lê ESTA tabela: `work/stella/robos/argus/setor_app/mapa_do_app.py`)
+Os retratos de 26/11 (`work/stella/robos/argus/retratos/app/`) foram gravados do app daquele dia ("retrato = hoje", dono 26/11 12:28). Onde o retrato guardou um erro, ele está aqui. Os de dezembro nasceram já aprovados.
+**Como fecha um desvio:** o app é consertado; o conferidor do app compara a foto com o esboço aprovado da linha da tela (§2); o retrato é gravado de novo (`retrato.substitui`: o antigo vai para obsoletos) e o D sai desta tabela, no mesmo commit; a porta do app dá o selo.
 
-Enquanto o D estiver aberto, a porta do app mostra o aviso "desvio aberto" e, se a tela mudar, avisa que a mudança precisa do OK da TRACO.
-A diferença continua FALHA (nada passa sozinho).
+Enquanto o D estiver aberto, a porta do app mostra o aviso "desvio aberto". A diferença continua FALHA (nada passa sozinho).
 
 | retrato | tela | desvios abertos |
 |---|---|---|
 | app-inicio | Início | D08 |
-| app-pendencias-notif | Pendências | D07 D01 D02 |
 | app-precos-dash | Preços | D01 |
 | app-clientes-clientes | Clientes | D01 D02 |
 | app-atacado-ata | Atacado | D01 D02 D03 D09 |
@@ -285,6 +279,16 @@ A diferença continua FALHA (nada passa sozinho).
 | app-vendas | Vendas | — |
 | app-catalogo-vendas-ajustes-do-catalogo | Catálogo › Ajustes do catálogo | — |
 | app-catalogo-vendas-ler-haste | Catálogo › Ler haste | — |
+| app-notif | Notificações | — |
+| app-mesa | Stella | — |
+| app-reuniao | Reunião | — |
+| app-central | Central Stella | — |
+| app-argus-sala | Sala do Argus | — |
+| app-robo-elia | Escritório · Elia | — |
+| app-robo-laulinet | Escritório · Laulinet | — |
+| app-robo-lulinet | Escritório · Lulinet | — |
+| app-robo-semp | Escritório · Semp | — |
+| app-robo-titan | Escritório · Titan | — |
 
-**Telas com desvio e SEM retrato** (o explorador do Argus já marca "lugar sem retrato"; o retrato nasce do app consertado, depois do OK TRACO):
+**Telas com desvio e SEM retrato** (o mapa do app já marca "lugar sem retrato"; o retrato nasce do app consertado e conferido):
 Regras (D05 D02) · Fornecedores (D02) · Histórico (D08) · Ajustes › Cópias e nuvem, Segurança, Atualização e a janela do backup (D06) · Adicionar e Chegou mercadoria (D04) · Ofertas.

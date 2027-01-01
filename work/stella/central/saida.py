@@ -6,8 +6,8 @@
 quando termina (conversas_em_espera), e a Stella, quando é ela quem chama (chama_o_dono)."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, re, shutil, subprocess, time, urllib.error, urllib.parse
-import aprende, conversa, cracha, pedido_do_app, personalidade, resposta_da_cabeca, valores
-from fonte import biblia
+import conversa, cracha, pedido_do_app, personalidade, resposta_da_cabeca, valores, cadernos
+from fonte.elia import a_fala
 from voz import banco_da_voz
 
 # O ARQUIVO QUE VAI NA CONVERSA: o tipo que o app mostra → as extensões que entram, a que sobe, o tipo do conteúdo e o tamanho máximo. Nunca um programa.
@@ -35,12 +35,12 @@ def de_quem(quem, texto, lingua=None):
     return {'de': quem, 'texto': texto, **({'falas': E} if E else {})}
 
 
-def para_o_app(dele, outros=(), biblia_na_lingua=None):
+def para_o_app(dele, outros=(), biblia_na_lingua=None, antes=()):
     """O BALÃO É DE QUEM RESPONDEU, e os outros que ele chamou vêm depois, cada um no seu (`mais`). OS VERSÍCULOS DA ELIA: cada um vira um
     cartão no balão dela, na língua que o dono escolheu para eles"""
     L = []
-    for x in [dele, *(outros or ())]:
-        cartoes = biblia.baloes(x['texto'], biblia_na_lingua) if x.get('de') in casa.SO_DO_DONO else []
+    for x in [*(antes or ()), dele, *(outros or ())]:
+        cartoes = a_fala.baloes(x['texto'], biblia_na_lingua) if x.get('de') in casa.SO_DO_DONO else []
         L += [dict({'de': x['de']} if i else x, **c) for i, c in enumerate(cartoes)] or [x]
     return dict(L[0], mais=L[1:]) if L[1:] else L[0]
 
@@ -110,5 +110,5 @@ def chama_o_dono(quem, texto, id_, CX=None):
     except urllib.error.HTTPError as e:
         if e.code != 409: raise
         return time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())   # já tinha ido (o PC caiu antes de anotar)
-    aprende.na_caixa(CX); conversa.lembra(quem, 'sala', em, None, texto)
+    cadernos.na_caixa(CX); conversa.lembra(quem, 'sala', em, None, texto)
     return em

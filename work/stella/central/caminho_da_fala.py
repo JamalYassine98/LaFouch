@@ -12,12 +12,13 @@ mesma ordem, e cada pergunta é um `if` de `atende`.
 Quem chama é o caminho da mensagem (caminho_da_mensagem.o_atendimento), com a fala que chegou do app. No PC e na nuvem é o mesmo."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import copy, io, re, threading, time
-import guarda, aprende, conversa, bibliotecaria, intelecto, vontade, escada, ciclo, pedido_a_cabeca, pede_stella, personalidade, quem_ouve
-from fonte import ferramentas, biblia
+import conversa, intelecto, vontade, escada, ciclo, pedido_a_cabeca, reserva_da_fala, personalidade, quem_ouve, guarda_nuvem, cadernos, casos_da_conversa, ordens_do_dono, atendimento, fio_da_conversa, informacao, arrumacao; from intelecto import leitura
+from fonte.elia import a_trava; from fonte import ferramentas
 
 ARGUS = casa.ROBOS[0]                    # as mãos e os olhos são dele: um corpo só, qualquer que seja o robô que responde
 CLAUDINHO = casa.SESSAO.lower()
 FALA_PRONTA = ('Vontade', 'Memória')     # os degraus em que quem respondeu já tem o que dizer: nada sobe
+NAO_CHEGOU = 'Senhor, a mesa do Claudinho não recebeu a sua fala. Ele não a ouviu.'
 
 
 class Fala:
@@ -29,7 +30,8 @@ class Fala:
         self.quem = quem              # 'dono' só com o carimbo que a nuvem dá pelo login dele; qualquer outro é 'cliente'. É obrigatório dizer: ninguém vira dono por esquecimento
         self.do_dono = quem == 'dono'
         self.com = com                # com quem ele estava falando
-        self.foto = foto              # a foto que veio junto (a memória não a vê: com foto, nunca a resposta já escrita)
+        self.foto = foto              # a foto, ou o vídeo, que veio junto (a memória não a vê: com ela, nunca a resposta já escrita)
+        self.viu = False              # o Intelecto a olhou, e o que ela mostra faz parte da fala (olha_a_foto)
         self.cita = cita              # a hora da fala que ele arrastou para responder
         self.aula = aula              # a aula da Elia aberta na tela dele
         self.mesa = mesa              # a conversa de mesa (conversa_de_mesa.Mesa): quem pode responder, e as falas seguidas. Sem ela, só quem estava falando
@@ -40,15 +42,17 @@ class Fala:
         self.q, self.tambem = com, []  # quem responde, e os outros a quem ele falou
         self.elogio = None            # (o que ele disse, a hora da fala elogiada): ensina depois da resposta
         self.ela, self.caminho = None, []   # o que quem responde quis (vontade.responde; None = não pensou), e por onde a fala andou (o registro)
+        self.gestos = []              # o que o corpo fez nesta fala, em ordem: é daí que sai a receita, se ele disser “bom”
         self.r = {}                   # a resposta de quem pensou: o texto, de onde veio (degrau), o caminho, e o mais que trouxer
         self.soube = False            # a resposta veio com palavras? (o que não veio é o que a folha estuda)
         self.disse = ''               # o que foi dito a ele
         self.so_o_claudinho = self.levada = self.espera_motor = self.guardada = False
+        self.nao_chegou = ''          # a parte da fala que era para o Claudinho, e a mesa dele não recebeu: dito a ele, com a resposta
         self.t0, self.tempos = time.time(), []
 
     def com_outro(self, q):
         """a mesma fala, com outro da mesa respondendo: o que cada um descobre é só dele"""
-        F = copy.copy(self); F.q, F.ela, F.caminho, F.r, F.disse, F.soube, F.guardada = q, None, [], {}, '', False, False; return F
+        F = copy.copy(self); F.q, F.ela, F.caminho, F.gestos, F.r, F.disse, F.soube, F.guardada = q, None, [], [], {}, '', False, False; return F
 
     def aula_de(self, q):
         return self.aula if q in casa.SO_DO_DONO else None
@@ -60,7 +64,7 @@ class Fala:
 
     def marca(self, passo):
         """O CRONÔMETRO: quanto passou desde a chegada, e quanto disso foi a memória indo à nuvem"""
-        s, idas = guarda.medida()
+        s, idas = guarda_nuvem.medida()
         self.tempos.append('%s %.1f' % (passo, time.time() - self.t0) + (' (na nuvem %.1f em %d idas)' % (s, idas) if idas else ''))
 
 
@@ -94,26 +98,44 @@ def atende(F):
 
 def a_fala_chega(F):
     """1 · A FALA CHEGA: o login diz quem fala. A memória é a da caixa de quem atende, e a fala que ele arrastou vem junto."""
-    guarda.medida(True); aprende.na_caixa(F.CX)
-    if F.cita and F.do_dono: bibliotecaria.arrastou(F.texto, F.cita)
+    guarda_nuvem.medida(True); cadernos.na_caixa(F.CX)
+    if F.cita and F.do_dono: fio_da_conversa.arrastou(F.texto, F.cita)
 
 
 # ── 2 · O INTELECTO LÊ ──────────────────────────────────────────────────────────────────────────────────────────────
 
 def o_intelecto_le(F):
-    """2 · O INTELECTO LÊ, uma vez só: com quem ele fala e o que quis dizer. O balão ganha o nome na hora. → False: era só para o Claudinho"""
-    if F.foto: return True
-    try: F.leu = aprende.pela_mesa(F.texto, F.com, F.mesa and F.mesa.quem or (F.com,), quem=F.quem, aula=F.aula)[0]
+    """2 · O INTELECTO LÊ, uma vez só: com quem ele fala e o que quis dizer. O balão ganha o nome na hora. → False: era só para o Claudinho. A fala não chegou à mesa dele? Quem estava falando diz isso, na hora:
+    ninguém fica esperando uma resposta que não vem"""
+    if F.foto and not olha_a_foto(F): return True
+    try: F.leu = leitura.pela_mesa(F.texto, F.com, F.mesa and F.mesa.quem or (F.com,), quem=F.quem, aula=F.aula)[0]
     except Exception as e: F.log('a leitura da mesa (segue com quem estava falando): %s' % str(e)[:160])
     F.marca('o Intelecto leu')
     if F.leu and CLAUDINHO in F.leu and F.mesa and F.mesa.claudinho:   # é (também) para o Claudinho: vai à mesa dele, e quem responde daqui é o resto
-        foi = False
-        try: F.mesa.claudinho(F.texto); foi = True; F.log('a leitura: a fala é para o Claudinho — foi à mesa')
-        except Exception as e: F.log('a fala ao Claudinho não foi (%s)' % str(e)[:160])
+        try: F.mesa.claudinho(F.texto); F.log('a leitura: a fala é para o Claudinho — foi à mesa')
+        except Exception as e: F.nao_chegou = NAO_CHEGOU; F.log('a fala ao Claudinho não foi (%s)' % str(e)[:160])
         F.leu = tuple(x for x in F.leu if x != CLAUDINHO)
-        if not F.leu: F.so_o_claudinho = foi; return False
+        if not F.leu: F.so_o_claudinho, F.disse = not F.nao_chegou, F.nao_chegou; return False
     quem_ouve.conta('para', F.leu or (F.com,))
     return True
+
+
+def olha_a_foto(F):
+    """VEIO UMA FOTO, OU UM VÍDEO: quem a vê entende as duas juntas. O Intelecto a olha com a página de quem estava falando (intelecto.olha), e o que ela mostra passa a fazer parte da fala: assim se lê, se pensa, se responde e se guarda.
+    O vídeo ela vê do começo ao fim, em quadros, e ao mesmo tempo o ouvido da casa escuta o que se diz nele. → False: não deu para ver, e quem a vê é a cabeça"""
+    video = intelecto.e_video(F.foto); o_que = 'um vídeo' if video else 'uma foto'; ouviu = []
+    def escuta():
+        try:
+            from voz import motor_quente; ouviu.append(motor_quente.ouve(F.CX, F.foto, sys.stdout) or 'ninguém fala nele')
+        except Exception as e: F.log('o som do vídeo (segue com a imagem): %s' % str(e)[:160])
+    ouvido = threading.Thread(target=escuta, daemon=True) if video and F.do_dono else None
+    if ouvido: ouvido.start()
+    try: r = intelecto.olha(F.foto, F.texto, F.com) if F.do_dono else {}
+    except Exception as e: F.log('a foto (segue: a cabeça a vê): %s' % str(e)[:160]); r = {}
+    F.viu = bool(r.get('vejo'))
+    if ouvido: ouvido.join(90)
+    if F.viu: F.texto += '\n(ele mandou %s, e é isto que se vê: %s.%s%s)' % (o_que, r['vejo'].rstrip(' .'), '' if r['nao_deu'].strip(' .').lower() == 'nada' else ' Não deu para ver: %s.' % r['nao_deu'].rstrip('.'), ' É isto que se ouve: %s.' % ouviu[0].rstrip(' .') if ouviu else '')
+    F.marca('o Intelecto olhou %s' % o_que); return F.viu
 
 
 # ── ◇ O SENHOR ELOGIOU OU RECLAMOU? ─────────────────────────────────────────────────────────────────────────────────
@@ -125,9 +147,9 @@ def elogiou_ou_reclamou(F):
     if not F.do_dono or {F.com, *(F.leu or ())} <= set(casa.SO_DO_DONO): return False
     dela = F.com in casa.SO_DO_DONO
     try:
-        if not dela and aprende.julga(F.texto, F.com) == 'bom': F.elogio = (F.texto, F.cita or (aprende.casos(F.com) or [{}])[-1].get('em'))
-        elif not dela: aprende.veredito(F.com, F.texto, cita=F.cita)
-        F.disse = aprende.comando(F.leu[0] if dela else F.com, F.texto) or ''
+        if not dela and casos_da_conversa.julga(F.texto) == 'bom': F.elogio = (F.texto, F.cita or (casos_da_conversa.todos(F.com) or [{}])[-1].get('em'))
+        elif not dela: casos_da_conversa.veredito(F.com, F.texto, cita=F.cita)
+        F.disse = ordens_do_dono.cumpre(F.leu[0] if dela else F.com, F.texto) or ''
     except Exception as e: F.log('aprendizado: %s' % str(e)[:160])
     F.marca('elogio, reclamação e ordens de aprender')
     return bool(F.disse)
@@ -136,7 +158,7 @@ def elogiou_ou_reclamou(F):
 def o_elogio_ensina(F):
     """O ELOGIO ENSINA, com a resposta já dada: gravar os cadernos leva segundos, e um “obrigado” não espera por isso"""
     def ensina(disse, hora):
-        try: aprende.veredito(F.com, disse, cita=hora)
+        try: casos_da_conversa.veredito(F.com, disse, cita=hora)
         except Exception as e: F.log('aprendizado: %s' % str(e)[:160])
     if F.elogio and F.elogio[1]: threading.Thread(target=ensina, args=F.elogio, daemon=True).start()
 
@@ -150,9 +172,9 @@ def quem_responde(F):
     juntas = F.mesa.junta(F) if F.mesa else None
     if not juntas: return
     F.texto = juntas
-    if F.cita and F.do_dono: bibliotecaria.arrastou(F.texto, F.cita)
-    if F.foto: return
-    try: aprende.pela_mesa(F.texto, F.q, (F.q,), quem=F.quem, aula=F.aula)   # só ele à mesa: quem responde já está dito
+    if F.cita and F.do_dono: fio_da_conversa.arrastou(F.texto, F.cita)
+    if F.foto and not F.viu: return
+    try: leitura.pela_mesa(F.texto, F.q, (F.q,), quem=F.quem, aula=F.aula)   # só ele à mesa: quem responde já está dito
     except Exception as e: F.log('a leitura das falas juntas (segue): %s' % str(e)[:160])
 
 
@@ -161,18 +183,18 @@ def quem_responde(F):
 def pensa(F, sozinho=False):
     """3 · QUEM RESPONDE, PENSA: a Stella, o Argus e a Elia do mesmo jeito (vontade.responde), cada um com a sua ficha, as suas ferramentas e o
     que lembra. sozinho = é outro da mesa respondendo junto: só fala, não faz (tambem).
-    → o que ele quis, ou None (NÃO PENSOU): não é o dono, veio foto, o Intelecto não leu esta fala, ela é de PERIGO (aí vale o que já está
-    escrito, com quem chamar), ou o versículo da Elia não passou pela trava."""
-    if not F.do_dono or F.foto: return None
+    → o que ele quis, ou None (NÃO PENSOU): não é o dono, veio uma foto que ele não pôde ver, o Intelecto não leu esta fala, ou o versículo da Elia não passou pela
+    trava. Num perigo ele também pensa: a leitura diz que há perigo, e o livro mestre diz o que se faz (dono 31/12)."""
+    if not F.do_dono or F.foto and not F.viu: return None
     aula = F.aula_de(F.q)
     try:
+        leitura.lida(F.texto, F.q, quem=F.quem, aula=aula)       # a leitura da mesa serve a quem responde? a Elia, chamada no meio da conversa de outro, lê com as coisas dela
         if not intelecto.entendeu(F.texto): return None
-        ficha = aprende.lida(F.texto, F.q, quem=F.quem, aula=aula)
-        if ficha and ficha.get('grupo') == bibliotecaria.PERIGO: return None
-        ela = vontade.responde(F.texto, bibliotecaria.fio(F.q, F.texto), a_receita(ficha), log=F.log, robo=F.q, aula=aula,
+        ficha = casos_da_conversa.a_licao(F.q, F.texto)
+        ela = vontade.responde(F.texto, fio_da_conversa.fio(F.q, F.texto), a_receita(ficha), log=F.log, robo=F.q, aula=aula,
                              para=(lambda: False) if sozinho else F.foi_levada, cumpre=None if sozinho else lambda ferramenta: faz(F, ficha, F.caminho, ferramenta))
         if ela and F.q in casa.SO_DO_DONO and ela.get('escolha') == 'falar' and not ela.get('da_fonte'):   # (a que a fonte já tinha escrita sai como está)
-            certa = biblia.trava(ela.get('fala'), F.texto, a=aula, segue=True)
+            certa = a_trava.trava(ela.get('fala'), F.texto, a=aula, segue=True)
             if not certa: F.log('a fala de %s não passou pela trava do versículo (segue pela reserva)' % F.q); return None
             ela = dict(ela, fala=certa)
         return ela and dict(ela, entendeu=intelecto.entendeu(F.texto))
@@ -180,9 +202,8 @@ def pensa(F, sozinho=False):
 
 
 def a_receita(ficha):
-    """a ferramenta que a aula desta situação ensinou: a que ela ganhou tem o nome dela (ferramentas.ganha_de); a que são passos, "maos"; '' = nenhuma"""
-    r = (ficha or {}).get('resolve') or {}
-    return ferramentas.ganha_de(ficha) or (r.get('ferramenta') if r.get('passos') else '')
+    """a ferramenta que o “bom” dele, ou o cartão, ensinou para este pedido: a que ela ganhou tem o nome dela (ferramentas.ganha_de); a que são passos, "maos"; '' = nenhuma"""
+    return ferramentas.ganha_de(ficha) or ((ficha or {}).get('resolve') or {}).get('ferramenta') or ''
 
 
 # ── 4 · ESCOLHE: falar, fazer, ou pedir ajuda ───────────────────────────────────────────────────────────────────────
@@ -195,10 +216,11 @@ def escolhe(F):
     return pede_ajuda(F)
 
 
-def faz(F, ficha, caminho, ferramenta=None):
+def faz(F, ficha, caminho, ferramenta):
     """FAZER: a ferramenta roda, ou as mãos tocam no app, e o que aconteceu volta a quem fez. A que SÓ A CABEÇA FAZ volta como pedido a ela
-    (chama). ferramenta = a que ele escolheu; sem ela, a que o Intelecto disse ao ler (a reserva)."""
-    return pede_stella._segue_a_memoria(F.texto, ficha, None, caminho, quem=ARGUS.upper(), sessao=pedido_a_cabeca.sessao_de(F.q), dito=ferramenta)
+    (chama). ficha = o que já se aprendeu para este pedido (a_licao). Os gestos do corpo ficam com a fala: o “bom” dele os tira daí."""
+    with quem_ouve.junta('gesto') as gestos: r = reserva_da_fala._segue_a_memoria(F.texto, ferramenta, caminho, ficha, quem=ARGUS.upper(), sessao=pedido_a_cabeca.sessao_de(F.q))
+    F.gestos += [g for g in gestos if g.get('faz') != 'olha']; return r
 
 
 def pede_ajuda(F):
@@ -210,37 +232,42 @@ def pede_ajuda(F):
 # ── NÃO PENSOU? A RESERVA · NADA ESCRITO? UM MOTOR ──────────────────────────────────────────────────────────────────
 
 def a_reserva(F):
-    """NÃO PENSOU? A RESERVA: primeiro se faz o que o Intelecto disse para fazer (só para o dono); depois sai a resposta já escrita.
+    """NÃO PENSOU? A RESERVA: a resposta já escrita. A ferramenta que a leitura apontou é só uma primeira impressão, e aqui ninguém a escolheu: o que
+    mexe, cria ou começa alguma coisa não se faz; sobe a quem pensa, que compara o pedido com a ferramenta. PARAR se faz na hora: nunca estraga nada.
     → None: nada escrito"""
     if F.foto: return None
-    seguiu, escrita, duvida, aula = None, None, None, F.aula_de(F.q)
-    if F.do_dono:
-        try: seguiu = faz(F, aprende.lida(F.texto, F.q, quem=F.quem, aula=aula), [])
-        except Exception as e: F.log('o que o Intelecto disse para fazer (segue): %s' % str(e)[:160])
-    if seguiu: seguiu = dict(seguiu, caminho=list(seguiu.get('caminho') or []) + ['o intelecto: %s' % ultima()])
-    if seguiu and seguiu.get('degrau') == 'Ferramenta': return seguiu   # o que ela fez é a resposta: a memória não fala por cima
-    try: escrita, duvida = aprende.pronta(F.q, F.texto, quem=F.quem, aula=aula), aprende.hesitou(F.q)
+    escrita, duvida, aula, para = None, None, F.aula_de(F.q), F.do_dono and intelecto.decidiu(F.texto)
+    if para and ferramentas.ensino(para).get('acao') == 'para':
+        try: parou = faz(F, None, [], para)
+        except Exception as e: parou = None; F.log('parar não deu (segue): %s' % str(e)[:160])
+        if parou: return dict(parou, caminho=parou['caminho'] + ['o intelecto: %s' % ultima()])
+    try: escrita, duvida = atendimento.pronta(F.q, F.texto, quem=F.quem, aula=aula), leitura.hesitou(F.q)
     except Exception as e: F.log('memória (segue para o cérebro): %s' % str(e)[:160])
     if escrita and escrita.get('falta'): F.log('a memória tem a resposta de "%s", mas a loja ainda não sabe: %s — sobe' % ((escrita.get('licao') or {}).get('assunto'), ', '.join(escrita['falta'])[:200]))
-    if not (escrita and escrita.get('resposta')): return seguiu         # vai à cabeça: a memória não tinha o "recebido"
-    return dict(da_memoria(escrita), hesitou=duvida, caminho=['a memória respondeu (resposta pronta), sem pensar · o intelecto: %s' % ultima()],
-                **({'chama': seguiu['chama']} if seguiu and seguiu.get('chama') else {}))
+    if not (escrita and escrita.get('resposta')): return None
+    return dict(da_memoria(escrita), hesitou=duvida, caminho=['a memória respondeu (resposta pronta), sem pensar · o intelecto: %s' % ultima()])
 
 
 def um_motor(F):
     """NADA ESCRITO? UM MOTOR, só para o dono. No PC é a cabeça, como quem pede ajuda; na nuvem, onde ela é paga (regra 23), a ESCADA: a pergunta
     difícil vai direto ao Claude, a conversa ao Groq. O motor recebe a frase com as abreviações por inteiro ("kd vc" → "cade voce"), o mesmo
-    fio de todos (bibliotecaria.fio) e a foto."""
+    fio de todos (fio_da_conversa.fio) e a foto."""
     if not F.do_dono: return {'texto': None, 'degrau': None, 'caminho': ['sem o carimbo de dono: só a memória responde (nem a escada nem a cabeça)']}
     if not F.na_escada: return pede_ajuda(F)
     try:
         pessoa = ('dono', 'cliente'); dito = intelecto.por_extenso(F.texto)
-        fio = [{'de': 'dono' if q in pessoa else 'claude', 'sessao': None if q in pessoa else (F.q if q == 'robô' else q).upper(), 'texto': t} for q, t in bibliotecaria.fio(F.q, F.texto)]
+        fio = [{'de': 'dono' if q in pessoa else 'claude', 'sessao': None if q in pessoa else (F.q if q == 'robô' else q).upper(), 'texto': t} for q, t in fio_da_conversa.fio(F.q, F.texto)]
         fio.append({'de': 'dono', 'texto': dito, 'em': F.em}); caminho, peso = escada.decide(dito)
         F.log('a escada decidiu (depois da memória; o intelecto: %s): %s (peso %s) — "%s"' % (ultima(), caminho, peso, dito[:60]))
         if F.motor: return F.motor(dito, fio) or {}
-        return pede_stella.conversa(dito, None, [], fio, lugar='chat', imagens=[foto_menor(F.foto)] if F.foto else [], caminho_=caminho, maos_de=ARGUS.upper()) or {}
+        return reserva_da_fala.conversa(dito, None, [], fio, lugar='chat', imagens=as_imagens(F.foto), caminho_=caminho, maos_de=ARGUS.upper()) or {}
     except Exception as e: return {'texto': None, 'degrau': None, 'caminho': ['%s: %s' % (type(e).__name__, e)]}
+
+
+def as_imagens(arq):
+    """o que vai a um motor que enxerga: a foto; do vídeo, quatro quadros dele"""
+    if not intelecto.e_video(arq): return [foto_menor(arq)] if arq else []
+    Q = list(intelecto.quadros(arq).values()); return Q[::max(1, len(Q) // 4)][:4]
 
 
 def foto_menor(arq, lado=1024):
@@ -259,7 +286,7 @@ def foto_menor(arq, lado=1024):
 def da_vontade(ela):
     """a resposta de quem pensou e quis falar"""
     fez = ' · '.join(re.sub(r'ARQUIVO\{[^}]*\}\s*', '', v) for n, v in ela['usou'] if n in ferramentas.FAZEM) or None   # o que ele FEZ (não o que só leu), como a ferramenta contou
-    return {'texto': ela['fala'], 'degrau': 'Vontade', 'consultas': [n for n, _ in ela['usou']], 'resultado': fez, 'pensou': ela.get('pensou')}
+    return {'texto': ela['fala'], 'degrau': 'Vontade', 'consultas': ela['usou'], 'resultado': fez}
 
 
 def da_memoria(escrita):
@@ -294,6 +321,7 @@ def a_resposta_sai(F):
         r['texto'] = certo
     if r.get('texto'): F.disse = r['texto']
     elif not r.get('chama'): F.disse = personalidade.sem_motor(F.q); F.espera_motor = F.do_dono
+    if F.nao_chegou: F.disse = '\n\n'.join(x for x in (F.disse, F.nao_chegou) if x)
 
 
 def no_registro(q, t):
@@ -304,18 +332,18 @@ def no_registro(q, t):
 # ── 6 · 7 · A FICHA, O HISTÓRICO E A FOLHA ──────────────────────────────────────────────────────────────────────────
 
 def a_informacao_vai_a_ficha(F):
-    """6 · A INFORMAÇÃO VAI À FICHA, quando foi pela vontade que se respondeu: a do assunto, se foi a Stella; a da pessoa, sempre (bibliotecaria.guarda_momento)"""
-    if not (F.ela and F.disse): return
-    try: bibliotecaria.guarda_momento(F.texto, F.q)
+    """6 · A INFORMAÇÃO VAI À FICHA, quando foi pela vontade que se respondeu: a do assunto, se foi a Stella; a da pessoa, sempre (informacao.guarda)"""
+    if not F.do_dono: return
+    try: informacao.guarda(F.texto, F.q)
     except Exception as e: F.log('a informação à ficha (segue): %s' % str(e)[:160])
 
 
 def o_que_foi_dito_vai_ao_historico(F):
-    """7 · O QUE FOI DITO VAI AO HISTÓRICO de quem respondeu: a fala, a resposta e o que foi feito, na mesma linha, inteiras"""
-    r = F.r
+    """7 · O QUE FOI DITO VAI AO HISTÓRICO de quem respondeu: a fala, a resposta e o que foi feito, na mesma linha, inteiras; e com ela o que o Intelecto leu, o que quem respondeu pensou e queria (também se pediu ajuda: a resposta ainda vem) e os gestos"""
+    r, ela = F.r, F.ela or {}
     try:
-        aprende.caso(F.q, F.texto, None, F.disse, None, r.get('resultado'), em=F.em, lugar=F.lugar, quem=F.quem, degrau=r.get('degrau') if F.soube else aprende.NINGUEM,
-                     **{k: r.get(k) for k in ('estranhos', 'juntou', 'consultas', 'gaveta', 'herdou', 'tipo', 'hesitou', 'licao', 'pensou')})
+        casos_da_conversa.guarda(F.q, F.texto, None, F.disse, F.gestos or None, r.get('resultado'), em=F.em, lugar=F.lugar, quem=F.quem, degrau=r.get('degrau') if F.soube else casos_da_conversa.NINGUEM, pensou=ela.get('pensou'), quis=ela.get('quero'),
+                     **{k: r.get(k) for k in ('estranhos', 'juntou', 'consultas', 'gaveta', 'herdou', 'tipo', 'hesitou', 'licao')})
         F.guardada = True
     except Exception as e: F.log('aprendizado: %s' % str(e)[:160])
 
@@ -333,7 +361,7 @@ def o_que_ela_nao_soube_vai_a_folha(F):
             novos = ciclo.conversa_guardada(pasta).get('novos')
             if novos: F.log('fila do estudo: %d item(ns) novo(s) desta conversa' % novos)
         except Exception as e: F.log('fila do estudo (segue): %s' % str(e)[:160])
-    if F.guardada: threading.Thread(target=anota, args=(aprende.PASTA,), daemon=True).start()
+    if F.guardada: threading.Thread(target=anota, args=(cadernos.PASTA,), daemon=True).start()
 
 
 # ── 8 · DEPOIS, A STELLA SEGUE ──────────────────────────────────────────────────────────────────────────────────────
@@ -353,5 +381,5 @@ def ela_segue(CX, log, conversou=None):
         if r: log(r)
     except Exception as e: log('o que ela faz depois da conversa (segue): %s' % str(e)[:160])
     try:
-        for nome in bibliotecaria.mexidas(): bibliotecaria.o_que_vale(nome, log)
+        for nome in arrumacao.mexidas(): arrumacao.o_que_vale(nome, log)
     except Exception as e: log('a segunda cadeira (segue): %s' % str(e)[:160])

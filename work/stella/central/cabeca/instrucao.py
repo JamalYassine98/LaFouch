@@ -24,6 +24,7 @@ NASCE = ('VOCÊ NASCE LEVE (dono 15/12: "ele nasce LEVE; caso ele precisa ler al
          'a memória): python3 work/stella/cerebro/fonte/ferramentas.py. ')
 CONTINUA = ('VOCÊ CONTINUA NA MESMA CONVERSA (a sessão do Argus continua de vez em vez): o que você já leu continua valendo — releia só o que mudou desde a sua '
             'última vez (git log --oneline -15) e, para um assunto novo, busque SÓ ele na memória (indice.py busca "<assunto>"). ')
+PARARAM = ('DA ÚLTIMA VEZ, O PEDIDO %s PAROU NO MEIO, e acabou assim: não o continue, a não ser que o dono peça (o que já estava feito está guardado no ramo %s). ')
 O_CORPO = ('UM CORPO SÓ (dono 21/12 18:41): o seu corpo e o de cada olho é o MESMO — o do Argus no celular do dono (o cômodo dele no app; com a vez, a tela do '
            'dono): o que é de TELA (ver, ir, tocar, a foto) se faz nele, nunca de memória, por foto velha nem num aparelho seu: python3 '
            'work/stella/cerebro/maos/olho.py ARGUS olha | vai "<tela>" | toca "<botão>" | foto (o .jpg do que ele vê: anexe ao balão) | confere "<tela>" (só a '
@@ -126,12 +127,17 @@ SEM_SEGUNDO_PLANO = ('Ele pediu um ajuste: mande a proposta INTEIRA de novo, cor
 A_RESPOSTA = ('ASSIM QUE CADA PEDIDO estiver conferido (sem esperar os outros), escreva a resposta dele, assim: "PEDIDO <id>: PARA O DONO: <a resposta para o dono, '
               'em português simples, do tamanho que o pedido precisa, sem caminhos de arquivo, git nem termos técnicos> — TÉCNICO: <o que fez, o que mudou '
               '(arquivos), as provas e o resultado, o que precisa da sessão ou do dono>" — começa na linha "PEDIDO <id>:" e vai até a linha do pedido seguinte: a '
-              'parte do dono pode ter várias linhas (uma lista vai um item embaixo do outro). É ela que volta a quem pediu (o dono lê a parte dele).')
+              'parte do dono pode ter várias linhas (uma lista vai um item embaixo do outro). É ela que volta a quem pediu (o dono lê a parte dele). Só no pedido da '
+              'STELLA a linha traz, antes, a parte dela: "PEDIDO <id>: PARA ELA: <…> — PARA O DONO: <…> — TÉCNICO: <…>", como está dito nele.')
+# a vez dela acaba quando ela para de escrever, e a conversa fecha: um pedido sem a linha dele ficava sem resposta
+FALTA_A_LINHA = ('A SUA VEZ ACABOU, E FALTA A LINHA DO PEDIDO %s. Quem pediu só recebe o que está na linha do pedido dele: escreva-a agora, no formato de sempre ("PEDIDO <id>: …"), com o que '
+                 'você já fez e já sabe, sem refazer nada. Se ele ainda não foi feito, faça-o, e responda.')
 
 
-def texto(P, continua=False):
-    """a instrução inteira, para os pedidos desta vez"""
-    return ''.join((QUEM_VOCE_E, CONTINUA if continua else NASCE, O_CORPO, REPARTA, OS_PLANOS, OS_OLHOS, O_QUE_CHEGA, CONFIRA,
+def texto(P, continua=False, parados=()):
+    """a instrução inteira, para os pedidos desta vez. parados = os que pararam no meio desta mesma conversa, da última vez"""
+    return ''.join((QUEM_VOCE_E, CONTINUA if continua else NASCE, *(PARARAM % (i, 'lf-' + ramo({'id': i, 'papel': i.split('-')[0]})) for i in parados),
+                    O_CORPO, REPARTA, OS_PLANOS, OS_OLHOS, O_QUE_CHEGA, CONFIRA,
                     '\n\nOS PEDIDOS DESTA VEZ:\n%s\n\n%s\n\n' % (ao_lado(P), dos_pedidos(P)),
                     NESTE_MODO % ramo(P[0]), O_APP_DO_TESTE, O_OFICIAL_NUNCA % (travas.PUBLICA_REGRAS_TESTE, travas.PUBLICA_FUNCOES_TESTE), A_WEB, O_ARQUIVO,
                     A_PROVA_DA_ESCOLA, A_AULA, O_MATERIAL, SEM_SEGUNDO_PLANO, A_RESPOSTA))
@@ -151,11 +157,14 @@ DA_STELLA = ('PEDIDO %s — o dono chamou a STELLA pelo nome, e A STELLA É VOC�
              'princípio"): esta conversa é a cabeça dela, e o Argus é o pedaço dela que executa as ordens com os olhos. Neste pedido você responde como a Stella, '
              'você mesma, com tudo o que esta sessão tem; chame um olho só se o trabalho for de fazer. A FICHA DELA:\n%s\nSe ele pedir uma AULA, leia antes como se '
              'faz uma: work/esbocos/stella-fala/LIVRO-DA-ESCOLA-rascunho.md. VOCÊ É O PROFESSOR DELA (dono 26/12 23:29): ela não soube e pediu ajuda, e quem conta '
-             'ao dono é ela, com as palavras dela. A parte "PARA O DONO" da linha deste pedido vai PARA ELA: explique em poucas frases, na língua em que ele falou, '
-             'como a uma criança esperta: o que é, onde fica ou como se faz, o porquê, e o que ela confundiu, se confundiu. Só o que você conferiu. Se você FEZ '
-             'alguma coisa, diga o que fez e como ficou. O que ele pediu para receber inteiro (um texto, uma lista, um arquivo) vai inteiro ali. Sem o bloco '
-             'AULA{…} — nada de respostas para decorar —, a não ser em dois casos: ele pediu uma aula ou um material, ou da próxima vez ela pode fazer sozinha '
-             'seguindo uma "receita" (o formato está nas regras gerais desta conversa).\n%s')
+             'ao dono é ela, com as palavras dela. Por isso a linha deste pedido separa o que é para ela do que é para ele: "PARA ELA: <…> — PARA O DONO: <…> — '
+             'TÉCNICO: <…>". PARA ELA é a explicação: em poucas frases, na língua em que ele falou, como a uma criança esperta: o que é, onde fica ou como se faz, o '
+             'porquê, e o que ela confundiu, se confundiu. Só o que você conferiu. O que foi FEITO, diga com o nome de quem fez: ela lê ao pé da letra, e para ela '
+             'você é "o motor" ("o motor fez um programa que…, e experimentou"), nunca "eu" nem "você". PARA O DONO é só o que ele recebe como está, embaixo da fala '
+             'dela: o que pediu para receber inteiro (um texto, uma lista, um arquivo), e o que é seu para ele (uma pergunta, uma sugestão, uma escolha). O que já '
+             'está numa parte não se repete na outra; não há nada assim para ele? a linha vai sem esta parte. Sem o bloco AULA{…} — nada de respostas para decorar '
+             '—, a não ser em dois casos: ele pediu uma aula ou um material, ou da próxima vez ela pode fazer sozinha seguindo uma "receita" (o formato está nas '
+             'regras gerais desta conversa).\n%s')
 DA_ELIA = ('PEDIDO %s — o dono fala com a ELIA, a professora da Bíblia dele, e A ELIA É VOCÊ neste pedido. É CONVERSA, e não trabalho: sem olho, sem plano e sem '
            'commit. O QUE ELE DIZ A ELA É SÓ DELE: não escreva em arquivo nenhum, não use em outro pedido nem conte a mais ninguém. ELA APRENDE COMO OS OUTROS '
            '(dono 25/12 20:33): se foi uma pergunta sobre a Bíblia ou a fé, que pode voltar noutro dia, termine com o bloco AULA{…} dela (o formato está nas '
@@ -167,6 +176,8 @@ DA_ELIA = ('PEDIDO %s — o dono fala com a ELIA, a professora da Bíblia dele, 
            'a web não serve para isso. Explique como quem fala com quem está começando: poucas frases, palavra simples, na língua dele. Se ele não está bem, '
            'ouça: sem aula. Perigo, com ele ou com alguém: diga que ele chame agora uma pessoa de confiança ou a emergência, sem versículo. A parte "PARA O DONO" '
            'da linha deste pedido é a fala dela, inteira.\n%s')
+JA_COMECOU = (' (CONTINUAÇÃO: este trabalho já tinha começado, e parou no meio porque o plano da semana acabou, ou falhou. O que já foi feito está nesta pasta: confira com '
+              'git diff %s, e continue de onde parou.)')
 OS_OUTROS = ('CADA UM TEM A SUA VEZ: nesta mesma hora, em outra conversa desta mesma cabeça — %s. Aquilo é deles: não refaça, não mexa nos mesmos arquivos nem no '
              'corpo do celular; se o dono perguntar, conte em que ponto está. Se o que ele disse agora MUDA, corrige ou completa um desses trabalhos, não faça nada '
              'com ele: a linha do pedido é só "PEDIDO <id>: É DE <o nome daquele trabalho, o que está entre colchetes>", e ele chega na hora a quem o está fazendo. ')
@@ -177,10 +188,11 @@ SO_CONVERSA = ('NESTA VEZ O DONO SÓ CONVERSA OU PERGUNTA: responda já, em pouc
 def dos_pedidos(P):
     """cada pedido, com o que só ele precisa: a cabeça é uma só, e responde como quem a chamou (à Stella e à Elia, vai a ficha delas)"""
     def um(p):
-        if p['papel'] == 'ARGUS': return DO_ARGUS % (p['id'], p['tarefa'])
+        tarefa = p['tarefa'] + (JA_COMECOU % p['commit'] if p.get('parou') else '')
+        if p['papel'] == 'ARGUS': return DO_ARGUS % (p['id'], tarefa)
         ficha = personalidade.jeito(p['papel'].lower())
-        if p['papel'] == STELLA: return DA_STELLA % (p['id'], ficha or '(a ficha não foi achada: identidade/PERSONALIDADE-STELLA.md)', p['tarefa'])
-        return DA_ELIA % (p['id'], ficha, p['tarefa'])
+        if p['papel'] == STELLA: return DA_STELLA % (p['id'], ficha or '(a ficha não foi achada: identidade/PERSONALIDADE-STELLA.md)', tarefa)
+        return DA_ELIA % (p['id'], ficha, tarefa)
     return '\n\n'.join(um(p) for p in P)
 
 

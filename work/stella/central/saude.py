@@ -11,7 +11,7 @@ import os, sys, json, time, socket, platform, subprocess, threading
 def grava(caminho, dado, tentativas=20, pausa=0.05):
     """o jeito único de gravar um arquivo de estado que outro lê ao mesmo tempo (o plantão escreve, o escudinho lê):
     grava ao lado e troca de uma vez. No Windows a troca falha enquanto alguém está com o arquivo aberto para ler — caso de 05/12:
-    6 "Permission denied" no estado.json —, então a troca espera o intelecto soltar (até 1 s). Não deu = False (a próxima batida
+    6 "Permission denied" no estado.json —, então a troca espera quem lê soltar (até 1 s). Não deu = False (a próxima batida
     grava); nunca derruba quem chamou e nunca deixa o arquivo pela metade."""
     os.makedirs(os.path.dirname(caminho) or '.', exist_ok=True)
     tmp = caminho + '.%d.tmp' % os.getpid()
@@ -25,6 +25,36 @@ def grava(caminho, dado, tentativas=20, pausa=0.05):
     return False
 
 
+_NO_REGISTRO, _QUANTAS = threading.Lock(), {}      # uma linha de cada vez · o registro → quantas linhas tem
+
+def anota(registro, texto, guarda=0):
+    """UMA LINHA NO REGISTRO, com o dia e a hora. Ela entra no fim, e o que já está lá não é reescrito: duas coisas no mesmo segundo são duas linhas.
+    guarda = quantas bastam: passou do dobro, as mais velhas saem (0 = ficam todas). Falhar aqui nunca para quem chamou"""
+    try:
+        with _NO_REGISTRO:
+            if guarda and registro not in _QUANTAS: _QUANTAS[registro] = len(open(registro, encoding='utf-8', errors='replace').readlines()) if os.path.exists(registro) else 0
+            with open(registro, 'a', encoding='utf-8') as f: f.write(time.strftime('%d/%m %H:%M:%S ') + str(texto) + '\n')
+            if not guarda: return
+            _QUANTAS[registro] += str(texto).count('\n') + 1
+            if _QUANTAS[registro] <= 2 * guarda: return
+            ficam = open(registro, encoding='utf-8', errors='replace').readlines()[-guarda:]
+            with open(registro + '.novo', 'w', encoding='utf-8') as f: f.writelines(ficam)
+            os.replace(registro + '.novo', registro); _QUANTAS[registro] = len(ficam)
+    except OSError: pass
+
+
+_DITOS = {}      # a parte → o último erro que se disse dela
+
+def parte(o_que, faz, avisa=print):
+    """CADA PARTE POR SI: a que falha diz por quê, e não para as outras. O mesmo erro se diz uma vez só, até dar certo ou ser outro → deu certo?"""
+    try: faz()
+    except (Exception, SystemExit) as e:
+        erro = '%s: %s' % (type(e).__name__, str(e)[:300])
+        if _DITOS.get(o_que) != erro: _DITOS[o_que] = erro; avisa('%s (segue): %s' % (o_que, erro))
+        return False
+    _DITOS.pop(o_que, None); return True
+
+
 # ── O PLANTÃO ESCREVE: o que faz, e desde quando ────────────────────────────────────────────────────────────
 
 _CONTA = {'etapa': 'esperando pedidos', 'desde': time.time(), 'fazendo': None}   # o que ele conta de si, sempre inteiro
@@ -34,7 +64,7 @@ _TRAVA, _DITO = threading.Lock(), ['']
 def conta(CX, pausado=False, **mudou):
     """O PLANTÃO DIZ O QUE MUDOU: vai ao estado.json da caixa; e, se mudou mesmo, a uma linha na saída dele, que o escudinho lê na hora (o ícone muda
     quando o estado muda). etapa = em que está (e desde quando) · fazendo = o pedido, ou None · online, atualizado, commit, motivo_rede = como foi a última
-    busca do código · maior = a última novidade do Intelecto"""
+    busca do código · maior = a última novidade do Intelecto · robos = o que cada robô faz agora (a luz dele no escudinho)"""
     with _TRAVA:
         if mudou.get('etapa', _CONTA['etapa']) != _CONTA['etapa']: mudou['desde'] = time.time()
         _CONTA.update(mudou); e = {'vivo': time.time(), 'pc': socket.gethostname(), 'pausado': pausado, **_CONTA}
@@ -75,5 +105,3 @@ def saude(e, vivo=True):
     else: s['situacao'] = 'trabalhando'
     if not s['motivo'] and e.get('online') is False: s['motivo'] = e.get('motivo_rede') or 'sem internet'
     return s
-
-

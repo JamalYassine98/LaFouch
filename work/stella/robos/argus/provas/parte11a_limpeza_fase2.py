@@ -67,7 +67,7 @@ F = roda(); ok('ramo atrás do publicado = FALHA "traga o main", sem pedir DONO:
 g('merge', '-q', 'main'); F = roda(); ok('depois de trazer o main, nenhum corte falso', not any('fora da lista' in x or 'atrás do main' in x for x in F), '; '.join(F))
 g('checkout', '-q', 'main')
 # 11 a cobertura é medida no relógio DE VERDADE (o tempo de mentira da foto faria o código de temporizador parecer morto)
-import inspect, explorador, abrir
-ok('cobertura no relógio de verdade (o explorador não liga o tempo de mentira)', 'foto=True' not in inspect.getsource(explorador) and inspect.signature(abrir.abre).parameters['foto'].default is False)
+import inspect, abrir; sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'setor_app')); import mapa_do_app
+ok('cobertura no relógio de verdade (quem anda pelo app não liga o tempo de mentira)', 'foto=True' not in inspect.getsource(mapa_do_app) and inspect.signature(abrir.abre).parameters['foto'].default is False)
 shutil.rmtree(T, ignore_errors=True)
 print('RESULTADO: %d/%d' % (sum(c for _, c, _ in R), len(R))); sys.exit(0 if all(c for _, c, _ in R) else 1)

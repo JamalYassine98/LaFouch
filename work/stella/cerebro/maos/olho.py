@@ -4,12 +4,13 @@
     python3 work/stella/cerebro/maos/olho.py <OLHO> vai "<tela>"         vai até ela
     python3 work/stella/cerebro/maos/olho.py <OLHO> toca "<botão>"
     python3 work/stella/cerebro/maos/olho.py <OLHO> foto                 a foto do que o corpo vê: o endereço dela, para o balão
-    python3 work/stella/cerebro/maos/olho.py <OLHO> ve_dono              a tela que o dono vê agora
+    python3 work/stella/cerebro/maos/olho.py <OLHO> ve_dono              a tela que o dono vê agora, e o que aconteceu nela desde a última vez
+    python3 work/stella/cerebro/maos/olho.py <OLHO> assiste              espera a próxima coisa acontecer nela (até 30 s), e conta: mudou, piscou, pulou, travou, apagou
     python3 work/stella/cerebro/maos/olho.py <OLHO> confere "<tela>"     com o retrato aprovado: aponta cada diferença, e fica no defeito"""
 import json, sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2])); import casa  # a casa da Stella: o endereço de tudo
 import canal
 
-GESTOS = {'olha': None, 'vai': 'tela', 'toca': 'texto', 'foto': None, 've_dono': None, 'confere': 'tela'}      # o alvo de cada um
+GESTOS = {'olha': None, 'vai': 'tela', 'toca': 'texto', 'foto': None, 've_dono': None, 'assiste': None, 'confere': 'tela'}      # o alvo de cada um
 
 if __name__ == '__main__':
     a = sys.argv[1:]

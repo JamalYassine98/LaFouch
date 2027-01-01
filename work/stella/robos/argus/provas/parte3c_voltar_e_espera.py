@@ -1,6 +1,6 @@
 # ARGUS · prova: (1) o voltar de uma tela é o "‹" OU o botão com o nome da própria tela (o sino nas Notificações — porta da v655,
 # 06/12) e não se confere voltando de novo; (2) o exame ESPERA PELA TELA, não pelo relógio: o título que chega 1,8 s depois do voltar
-# (máquina carregada: a Stella na porta da v655) é lido; uma tela que nunca para (animação) não prende o exame mais de ~4 s.
+# (máquina carregada: a Stella na porta da v655) é lido. (A tela que nunca para: parte13.)
 import os, sys, time
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(A, 'motor'))
 import toques
@@ -19,7 +19,5 @@ with sync_playwright() as pw:
     if tem:
         t = toques.titulo(pg, 'Stella [mesa]'); ok('o título que chega depois de 1,8 s é lido', t == 'Stella [mesa]', repr(t))
     else: ok('base.js carregou o __argus.titulo', False)
-    t0 = time.time(); toques.quieta_antes(pg); toques.quieta(pg); dt = time.time() - t0
-    ok('tela que nunca para não prende o exame (≤ 5 s)', dt <= 5, '%.1f s' % dt)
     b.close()
 print('RESULTADO: %d/%d' % (sum(c for _, c, _ in R), len(R))); sys.exit(0 if all(c for _, c, _ in R) else 1)

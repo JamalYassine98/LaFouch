@@ -1,458 +1,90 @@
-import sys as _sys, os as _os; _sys.path[:0] = [_os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), d) for d in ('memoria', 'base')]   # a memória mora em memoria/ (12/12); a base comum em base/ (13/12)
-"""PROVA do passo 2 da Stella — o sinal de vida HONESTO do PC (escrita ANTES do código; dono 05/12 08:17: "precisamos aproveitar
-isso para nunca mais se repetir").
-O caso real (05/12): a internet de casa caiu; um `git fetch` sem limite de tempo prendeu o laço do plantão desde 04/12; o coração
-(uma linha à parte) seguiu batendo "vivo" e escondeu o travamento; o escudinho não religou; ninguém soube por horas.
+"""O PLANTÃO, o coração do PC (plantao.plantao · dorme · saude · atualiza · caixa · prazo · maior · atende · sozinho · folha): a cada aviso, uma volta; e nada de um quebra o outro. De mentira: a internet, o que
+cada pedido faria, e o Intelecto. O git é o de verdade, num projeto de mentira."""
+from de_mentira import caso, fim, espera, pasta
+import contextlib, importlib, io, json, os, shutil, subprocess, sys, threading, time, types
+import casa; CX = casa.pc_central(); os.makedirs(os.path.join(CX, 'pedidos')); os.environ['ARGUS_PRAZO_REDE'] = '2'
+import plantao
+import atualiza, aviso, caixa_do_pc as caixa, caminho_da_cabeca, ciclo, conta_o_estudo, conversa_de_mesa, dono, estuda, estudo_da_folha as da_folha, montagem, pausa, ponte_stella, saude, vagas
+from intelecto import de_pe, modelo
+from voz import banco_da_voz, motor_quente
+DISSE = []; log = DISSE.append; calado = lambda: contextlib.redirect_stdout(io.StringIO()); caso('a caixa e a pausa moram no PC, no lugar da casa', plantao.CX == CX and pausa.PAUSA == os.path.join(CX, 'pausa.json'), (plantao.CX, pausa.PAUSA))
 
-O que é CERTO:
-  1. Rede caída no meio da busca do código: a busca DESISTE dentro do prazo (não fica presa) e o estado diz online = falso + motivo.
-  2. Rede de volta: a próxima busca traz o código; o estado diz online = verdadeiro e atualizado = verdadeiro (com o commit).
-  3. O estado diz em que ETAPA o plantão está e desde quando.
-  4. A saúde tem três partes — vivo, online, atualizado — e o motivo quando uma falha.
-  5–8. SEM RELÓGIO (dono 21/12 19:35 "Prefiro o 2"): sem batida nem prazo — vivo = o processo existe; trabalhando há horas continua
-     "trabalhando" (a Central mostra desde quando e quem religa é o dono); o escudinho religa quando a SAÍDA do plantão acaba ou diz RELIGAR.
-O que NUNCA pode acontecer:
-  9. Usar a rede de verdade ou mexer em arquivo do projeto durante a prova.
- 10. Apagar qualquer coisa da caixa além de mover o próprio pedido "religar" para feitos/.
-Uso: python3 prova_plantao.py → "PROVA OK n/n" ou a lista do que falhou."""
-import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-import os, sys, json, time, shutil, tempfile, subprocess, importlib, importlib.machinery
-sys.dont_write_bytecode = True   # a prova não deixa rastro (__pycache__) no projeto
-# a prova NUNCA toca a Central de verdade do PC (caso real de 05/12 15:05: rodada no PC, ela apagou a pausa.json de verdade porque
-# o escudinho pega o endereço da casa — D:\LaFouch\Stella\central — e a prova só trocava a caixa e o estado). Todo endereço do PC vira de mentira:
-PC_DE_MENTIRA = tempfile.mkdtemp(prefix='prova_pc_'); os.environ['STELLA_PC'] = PC_DE_MENTIRA
-AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = casa.raiz()
-PL = casa.central()
-casos, falhas = 0, []
-def caso(nome, ok):
-    global casos; casos += 1
-    if not ok: falhas.append(nome)
 
-GIT = shutil.which('git')   # o git DE VERDADE, guardado antes de a prova pôr o git falso no PATH
-def git_sujo(): return ''.join(l for l in subprocess.run([GIT, '-C', RAIZ, 'status', '--porcelain', '--', 'work/stella/robos/argus', 'work/stella'], capture_output=True, text=True).stdout.splitlines(True) if '__pycache__' not in l)
-antes = git_sujo()
+# ── O SINAL DE VIDA ──
+def conta(**k):
+    with calado() as s: saude.conta(CX, **k)
+    return s.getvalue(), json.load(open(os.path.join(CX, 'estado.json'), encoding='utf-8'))
+dito, e = conta(etapa='conferindo o app', fazendo={'pedido': 'x'}, online=True); caso('o que ele faz, e desde quando, vai ao arquivo e à saída dele, que o escudinho lê', dito.startswith('ESTADO {') and e['etapa'] == 'conferindo o app' and time.time() - e['desde'] < 5, (dito[:80], e)); caso('nada mudou: não repete', conta(etapa='conferindo o app')[0] == '')
+J = lambda e, **k: saude.saude(e, **k)['situacao']; r = J({'etapa': 'x', 'desde': time.time() - 36000}), J({'etapa': 'esperando pedidos'}), J({}), J({'etapa': 'x'}, vivo=False); caso('trabalhando há horas continua trabalhando (religar, quem decide é ele); saiu, está parado', r == ('trabalhando', 'esperando', 'esperando', 'parado'), r)
+alvo, trava, troca = os.path.join(CX, 'x.json'), [3], os.replace
+def presa(a, b):
+    if trava[0]: trava[0] -= 1; raise PermissionError('outro programa o está lendo')
+    return troca(a, b)
+os.replace = presa; r = saude.grava(alvo, {'v': 1}, pausa=0.001), json.load(open(alvo)); trava[0] = 999; r += (saude.grava(alvo, {'v': 2}, pausa=0.001), json.load(open(alvo)), [f for f in os.listdir(CX) if f.endswith('.tmp')]); os.replace = troca
+caso('outro programa lê o arquivo na mesma hora: ele espera; não soltou, fica o de antes, inteiro', r == (True, {'v': 1}, False, {'v': 1}, []), r)
+nasceu, casa.NASCEU = casa.NASCEU, os.path.getmtime(saude.__file__) - 100; velho = saude.quem_sou(); casa.NASCEU = time.time() + 100; novo = saude.quem_sou(); casa.NASCEU = nasceu; caso('ele diz onde está, a versão, e se usa um código mais velho que o do disco', 'Estou no PC (' in novo and 'versão' in novo and 'Todo o meu código em uso é o do disco' in novo and 'mais velho que o arquivo do disco' in velho, (velho, novo))
 
-# um mundo de mentira: caixa própria, um "git" falso no PATH que dorme (rede caída) ou responde (rede ok); nada de rede de verdade
-T = tempfile.mkdtemp(prefix='prova_plantao_'); CX = os.path.join(T, 'caixa'); os.makedirs(os.path.join(CX, 'pedidos')); os.makedirs(os.path.join(CX, 'feitos'))
-BIN = os.path.join(T, 'bin'); os.makedirs(BIN)
-open(os.path.join(BIN, 'git'), 'w').write('#!/bin/sh\nif [ -f "%s/rede_caida" ]; then sleep 600; fi\ncase "$*" in *rev-parse*) echo abc123def456;; esac\nexit 0\n' % T)
-os.chmod(os.path.join(BIN, 'git'), 0o755)
-os.environ.update(PATH=BIN + os.pathsep + os.environ['PATH'], ARGUS_CAIXA=CX, ARGUS_PRAZO_REDE='3', ARGUS_PROVA='1')
-sys.path.insert(0, PL)
-try:
-    import saude as S   # o juízo da saúde: um lugar só, lido pelo plantão, pelo escudinho, pela ponte e pelo app
-except Exception as e:
-    caso('existe work/stella/central/saude.py (%s)' % type(e).__name__, False); S = None
+# ── O PC SE ATUALIZA ──
+T = pasta(); BIN = os.path.join(T, 'bin'); os.makedirs(BIN); falso = os.path.join(BIN, 'git'); antes = os.environ['PATH']
+def o_git(faz): open(falso, 'w').write('#!/bin/sh\ncase "$*" in *rev-parse*) echo abc123def4567;; *fetch*) %s;; esac\n' % faz); os.chmod(falso, 0o755); t = time.time(); return atualiza.busca(), time.time() - t
+os.environ['PATH'] = BIN + os.pathsep + antes; r, t = o_git('sleep 30'); caso('a internet caiu no meio da busca: desiste no prazo, e diz por quê', t < 6 and not r['online'] and 'não respondeu em 2 s' in r['motivo'], (r, t)); r, _ = o_git('echo recusado >&2; exit 1'); caso('o GitHub recusou: diz o que ele disse', not r['online'] and 'recusado' in r['motivo'], r)
+r, _ = o_git('exit 0'); caso('veio: em dia, com a versão', r == {'online': True, 'atualizado': True, 'commit': 'abc123def4', 'motivo': None}, r); os.environ['PATH'] = antes
+if shutil.which('git'):
+    O, P, Q = (os.path.join(T, x) for x in ('origem.git', 'pc', 'outro')); g = lambda *a: subprocess.run(['git', '-C', Q, '-c', 'user.name=x', '-c', 'user.email=x@x', *a], capture_output=True, text=True); subprocess.run(['git', 'init', '-q', '--bare', '-b', 'main', O]); subprocess.run(['git', 'clone', '-q', O, Q], capture_output=True)
+    def poe(onde, A): [(os.makedirs(os.path.dirname(os.path.join(onde, n)), exist_ok=True), open(os.path.join(onde, n), 'w').write(v)) for n, v in A.items()]
+    def envia(A): poe(Q, A); g('add', '-A'); g('commit', '-qm', 'x'); g('push', '-q', 'origin', 'HEAD:main')
+    envia({'work/stella/a.py': '1', 'work/stella/sai.py': '1', 'CLAUDE.md': '1'}); subprocess.run(['git', 'clone', '-q', O, P], capture_output=True); poe(P, {'work/stella/gerado.json': 'dele'}); g('rm', '-q', 'work/stella/sai.py'); envia({'work/stella/a.py': '2', 'work/stella/novo.py': '2'})
+    raiz, casa.raiz, atualiza.LEITURA, pecas, montagem.PECAS = casa.raiz, lambda *a: P, ('CLAUDE.md',), montagem.PECAS, (('work/stella', ()),); r = atualiza.busca(); atualiza._troca_as_pecas(); casa.raiz, montagem.PECAS = raiz, pecas; d = os.path.join(P, 'work/stella')
+    tem = {n: open(os.path.join(d, n)).read() for n in os.listdir(d)}; caso('o código de hoje chega: entra o novo, sai o que saiu do main, e o que o PC gerou fica', r['atualizado'] and tem == {'a.py': '2', 'novo.py': '2', 'gerado.json': 'dele'}, (r, tem))
+RECOMECOU, QUEM, CONTEUDO = [], ['a conversa'], ['velho']; veio = {'online': True, 'atualizado': True, 'commit': 'abc', 'motivo': None}; atualiza.RECOMECA[0] = lambda: RECOMECOU.append(1); atualiza._troca_as_pecas = lambda: CONTEUDO.append('novo'); atualiza._o_que_nao_vem_no_git = lambda: None; atualiza.busca = lambda: veio; atualiza._carregados = lambda: ['x']; atualiza._conteudo = lambda f: CONTEUDO[-1]
+def vira():
+    with calado(): atualiza.atualiza(CX, False, lambda: QUEM[0])
+vira(); esperou = not RECOMECOU and atualiza.ESPERA[0]; QUEM[0] = ''; vira(); caso('código novo, com uma conversa no meio: espera ela acabar; e aí recomeça', esperou and RECOMECOU == [1] and not atualiza.ESPERA[0], (esperou, RECOMECOU)); vira(); caso('nada mudou do que ele já leu: não recomeça', RECOMECOU == [1])
 
-if S:
-    # 1 · rede caída: desiste dentro do prazo e diz por quê
-    open(os.path.join(T, 'rede_caida'), 'w').close(); t = time.time()
-    r = S.busca_codigo(RAIZ)
-    caso('1 rede caída: desiste dentro do prazo', time.time() - t < 10)
-    caso('1 rede caída: online falso com motivo', r.get('online') is False and bool(r.get('motivo')))
-    # 2 · rede de volta: traz e diz atualizado
-    os.remove(os.path.join(T, 'rede_caida')); r = S.busca_codigo(RAIZ)
-    caso('2 rede de volta: online e atualizado', r.get('online') is True and r.get('atualizado') is True and bool(r.get('commit')))
-    # 3 e 4 · o estado tem etapa e desde; a saúde tem as três partes. SEM RELÓGIO (dono 21/12 19:35 "Prefiro o 2"): vivo = o processo existe
-    agora = time.time()
-    e = {'vivo': agora, 'etapa': 'esperando pedidos', 'desde': agora - 5, 'online': True, 'atualizado': True, 'commit': 'abc123'}
-    s = S.saude(e)
-    caso('3/4 saúde com vivo, online, atualizado e situação', all(k in s for k in ('vivo', 'online', 'atualizado', 'situacao')))
-    # 5/6 · trabalhando há muito tempo NÃO é travado: a Central mostra desde quando e quem religa é o dono
-    e2 = dict(e, etapa='conferindo o app', desde=agora - 36000)
-    caso('5/6 trabalhando há 10 h continua "trabalhando" (sem prazo: o dono decide), com o desde', S.saude(e2)['situacao'] == 'trabalhando' and S.saude(e2)['desde'] == e2['desde'])
-    caso('7 o processo que saiu = parado', S.saude(e, vivo=False)['situacao'] == 'parado')
-    caso('7 nada no juízo por relógio (sem VIVO_MAX, sem prazo de etapa)', not hasattr(S, 'VIVO_MAX') and not hasattr(S, 'PRAZOS') and 'prazo' not in S.etapa('voz'))
+# ── OS PEDIDOS DA CAIXA ──
+FEZ, BAIXOU = [], []; pausado = lambda **k: json.dump(dict({'desde': 1}, **k), open(pausa.PAUSA, 'w')); caixa._confere = lambda p, setor, modo, saida: FEZ.append(p['id']) or ({'estado': 'SELO DADO'} if p['id'] != 'quebra' else 1 / 0)
+def na_caixa(*P):
+    for i, p in enumerate(P): f = os.path.join(CX, 'pedidos', p['id'] + '.json'); json.dump(p, open(f, 'w')); os.utime(f, (1000 + i, 1000 + i))
+def faz():
+    FEZ.clear(); DISSE.clear()
+    with calado(): caixa.para_os_estudos(CX, log); caixa.faz_os_pedidos(CX, lambda: BAIXOU.append(1), log)
+    return list(FEZ)
+la = lambda onde: sorted(os.listdir(os.path.join(CX, onde))) if os.path.isdir(os.path.join(CX, onde)) else []; saiu = lambda id_: json.load(open(os.path.join(CX, 'resultados', id_, 'resultado.json')))
+na_caixa({'id': 'b', 'setor': 'app', 'modo': 'completa'}, {'id': 'a', 'setor': 'site'}, {'id': 'c', 'setor': 'app', 'modo': 'completa'}); caso('do mais velho para o mais novo; e dois toques iguais contam um só', faz() == ['b', 'a'] and la('repetidos') == ['c.json'] and la('feitos') == ['a.json', 'b.json'] and not la('pedidos'), (FEZ, la('repetidos'))); caso('o PC pega o código de hoje antes de cada um', len(BAIXOU) == 2)
+na_caixa({'id': 'quebra', 'setor': 'app'}, {'id': 'd', 'setor': 'site'}); faz(); caso('um que quebrou diz por quê, e a fila anda', saiu('quebra')['estado'] == 'não rodou' and 'ZeroDivisionError' in saiu('quebra')['motivo'] and saiu('d')['estado'] == 'SELO DADO')
+motor_quente.faz = lambda CX_, p, pid, saida, log_: FEZ.append(pid) or json.dump({'estado': 'FALA PRONTA'}, open(os.path.join(saida, 'resultado.json'), 'w')) or 0
+pausado(); na_caixa({'id': 'e', 'setor': 'app'}, {'id': 'f', 'setor': 'voz'}); tudo = faz(); pausado(so_conferir=True); so = faz(); caso('pausado, tudo espera; pausadas só as conferências, a voz segue', (tudo, so, la('pedidos')) == ([], ['f'], ['e.json']) and saiu('f')['voz'] == {'estado': 'FALA PRONTA'}, (tudo, so)); pausado(ate=time.time() - 1); caso('a pausa de uma hora acaba sozinha', faz() == ['e'] and not os.path.exists(pausa.PAUSA))
+COMECOU, PAROU, DEU = [], [], []; estuda.comeca = lambda CX_, arq, py: COMECOU.append(os.path.basename(arq)) or os.remove(arq) or 'rodando'; estuda.para = lambda CX_, motivo='', volta=False: PAROU.append((motivo, volta)) or 1; motor_quente.confere = lambda CX_, log_, dar_a_placa=False: DEU.append(dar_a_placa)
+na_caixa({'id': 'g', 'acao': 'estuda'}, {'id': 'h', 'setor': 'site'}); caso('o estudo roda ao lado, com a placa, e ninguém espera por ele', faz() == ['h'] and COMECOU == ['g.json'] and DEU == [True], (COMECOU, DEU)); na_caixa({'id': 'i', 'acao': 'para_estudos'}); faz(); caso('mandou parar os estudos: para', len(PAROU) == 1 and 'i.json' in la('feitos'), PAROU)
+da_folha.estado(CX, 'pausado', 'dono'); estuda.rodando = lambda: 'x'; PAROU.clear(); COMECOU.clear(); na_caixa({'id': 'j', 'acao': 'estuda'}); faz(); caso('ele pausou o estudo: o que roda para e volta à caixa, e nenhum começa', PAROU == [('o dono pausou o estudo', True)] and not COMECOU and la('pedidos') == ['j.json'], (PAROU, COMECOU)); da_folha.estado(CX, 'parado', 'a escola'); estuda.rodando = lambda: None; os.remove(os.path.join(CX, 'pedidos', 'j.json'))
 
-    # 11 e 12 · o PLANTÃO de verdade usa a saúde: com a rede caída, a busca volta no prazo e o estado conta; depois, esperando
-    roda = ('import sys, json, importlib.util as U; s = U.spec_from_file_location("plantao_central", %r)\n'   # nome próprio: o motor também tem um plantao.py
-            'PL = U.module_from_spec(s); s.loader.exec_module(PL)\n'
-            'PL.atualiza_argus(); PL.entra("esperando pedidos")\n'
-            'print(json.dumps(json.load(open(PL.os.path.join(PL.CX, "estado.json")))))') % os.path.join(PL, 'plantao.py')
-    amb = dict(os.environ, HOME=T)   # o ~/.argus do PC de verdade nunca é lido nem escrito pela prova
-    def roda_plantao():   # com prazo e matando o grupo todo: um plantão que fica preso reprova, não prende a prova
-        p = subprocess.Popen([sys.executable, '-c', roda], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=amb, cwd=T, start_new_session=True)
-        try: out, _ = p.communicate(timeout=30); return p.returncode, out
-        except subprocess.TimeoutExpired:
-            os.killpg(p.pid, 9); p.communicate(); return None, ''
-    open(os.path.join(T, 'rede_caida'), 'w').close(); t = time.time()
-    rc, out = roda_plantao()
-    try: est = json.loads(out.strip().splitlines()[-1])
-    except Exception: est = {}
-    caso('11 plantão com rede caída: a busca volta no prazo (%.0f s)' % (time.time() - t), rc == 0)
-    caso('11 plantão com rede caída: o estado diz sem internet, com motivo', est.get('online') is False and bool(est.get('motivo_rede')))
-    caso('12 depois da busca, o estado diz a etapa e desde quando', est.get('etapa') == 'esperando pedidos' and est.get('desde'))
-    caso('12 a saúde lida do estado: vivo e esperando', S.saude(est)['vivo'] and S.saude(est)['situacao'] == 'esperando')
-    os.remove(os.path.join(T, 'rede_caida'))
-    rc, out = roda_plantao()
-    try: est = json.loads(out.strip().splitlines()[-1])
-    except Exception: est = {}
-    caso('11 plantão com rede de volta: online e atualizado', est.get('online') is True and est.get('atualizado') is True)
+# A VOZ AINDA TEM PRAZO: a fala travada não segura a fila
+importlib.reload(motor_quente); M = os.path.join(CX, 'motores', 'voz'); [os.makedirs(os.path.join(M, d)) for d in ('entra', 'sai')]; MORTOS = []; motor_quente.os = types.SimpleNamespace(**dict(vars(os), kill=lambda pid, s: MORTOS.append(pid))); motor_quente.liga = lambda *a: M; banco_da_voz.teto = lambda fala: 1
+json.dump({'em': time.time(), 'pid': 4242, 'codigo': 'x', 'so': 'posix'}, open(os.path.join(M, 'vivo'), 'w')); open(os.path.join(M, 'fazendo'), 'w').close(); r = motor_quente.faz(CX, {'fala': {'frase': 'x'}}, 'fala-1', T, io.StringIO())
+caso('passou do tempo: o motor travado é desligado, e não sobra nada dele que engane o próximo', 'travou' in str(r) and MORTOS == [4242] and not la('motores/voz/entra') and la('motores/voz') == ['entra', 'sai'], (r, MORTOS, la('motores/voz')))
 
-    # 14 · o ESCUDINHO de verdade (stella.pyw, com o Windows de mentira): ouve a SAÍDA do plantão — o estado muda o ícone, RELIGAR religa,
-    # a saída que acaba religa; 3 quedas seguidas sem chegar a esperar = para e fica vermelho (o dono decide). Nada de 5 em 5 s.
-    import types, importlib.util as U, io
-    ic = U.spec_from_file_location('icone_prova', os.path.join(PL, 'stella.pyw'), loader=importlib.machinery.SourceFileLoader('icone_prova', os.path.join(PL, 'stella.pyw')))
-    I = U.module_from_spec(ic); ic.loader.exec_module(I)
-    CX3 = os.path.join(T, 'caixa14'); os.makedirs(os.path.join(CX3, 'pedidos'))
-    I.CAIXA, I.ESTADO, I.CASA = CX3, os.path.join(CX3, 'estado.json'), T
-    ligou, SAIDAS = [], []
-    class ProcFalso:
-        pid = 1; returncode = None
-        def __init__(self, linhas): self.stdout = io.StringIO(''.join(l + '\n' for l in linhas)); self.vivo = True
-        def poll(self): return None if self.vivo else 0
-        def terminate(self): self.vivo = False
-        def wait(self, *a): self.vivo = False; return 0
-    def wsl_(comando, **kw):
-        ligou.append(comando); return ProcFalso(SAIDAS.pop(0) if SAIDAS else [])
-    I.wsl = wsl_; I.Junto = lambda: types.SimpleNamespace(poe=lambda p: None)
-    I.threading = types.SimpleNamespace(Thread=lambda target, args=(), daemon=None: types.SimpleNamespace(start=lambda: None))   # a prova chama ouve() na mão
-    pl = I.Plantao(); vistos = []; pl.mudou = lambda: vistos.append(pl.estado())
-    caso('14 escudinho: liga com a saída num cano (tee no registro)', (pl.liga(), 'tee -a' in ligou[-1])[1])
-    p1 = pl.proc; p1.stdout = io.StringIO('ESTADO ' + json.dumps(dict(e, etapa='conferindo o app', fazendo={'setor': 'app', 'pedido': 'x', 'desde': time.time()})) + '\nESTADO ' + json.dumps(e) + '\n'); p1.vivo = True
-    SAIDAS.append([]); n0 = len(ligou)
-    pl.ouve(p1)   # duas linhas de estado e depois a saída acaba (o plantão saiu)
-    caso('14 escudinho: cada ESTADO redesenha o ícone', len(vistos) >= 2 and vistos[0][0] == 'amarela' and vistos[1][0] == 'verde')
-    caso('14 escudinho: a saída acabou = religa na hora', len(ligou) == n0 + 1)
-    p2 = pl.proc; p2.stdout = io.StringIO('RELIGAR pedido pelo dono (Central)\n')
-    pl.ouve(p2); caso('14 escudinho: RELIGAR na saída (a Central) = religa', len(ligou) == n0 + 2 and 'pedido do dono' in pl.motivo)
-    for _ in range(3): pl.ouve(pl.proc)   # caiu três vezes seguidas sem chegar a esperar pedidos
-    caso('14 escudinho: 3 quedas seguidas = para e fica vermelho (o dono religa)', pl.quedas >= 3 and len(ligou) == n0 + 4 and pl.estado()[0] == 'vermelha' and 'religue' in pl.estado()[1])
-    caso('14 escudinho: nada de olhar de tempo em tempo', not hasattr(pl, 'vigia') and 'time.sleep' not in open(os.path.join(PL, 'stella.pyw'), encoding='utf-8').read())
+# ── O INTELECTO FICA DE PÉ ──
+I = {'vivo': True, 'antigo': False}; ATOS = []; modelo.vivo = lambda *a, **k: I['vivo']; modelo.do_jeito_de_hoje = lambda *a: not I['antigo']; modelo.espera = lambda *a: False; modelo.placa = lambda: '0'; proc = types.SimpleNamespace(poll=lambda: I.get('saiu'))
+modelo.desliga = lambda *a: (ATOS.append('desliga'), I.update(vivo=False, antigo=False)); modelo.liga = lambda *a, **k: (ATOS.append('liga'), I.update(vivo=True, saiu=None), (proc, None))[2]
+def mantem(em_uso='', nao_liga='', de_antes=False):
+    ATOS.clear()
+    if de_antes: de_pe.ELE.update(proc=None, de_hoje=None, trocou=False, disse=None)
+    de_pe.mantem(log, lambda: em_uso, lambda: nao_liga); I['vivo'] or de_pe.mantem(log, lambda: em_uso, lambda: nao_liga); return list(ATOS)
+caso('de pé, do jeito de hoje: nada a fazer', mantem(de_antes=True) == []); I['antigo'] = True; r = mantem('a conversa', de_antes=True), mantem(); caso('de pé de um jeito antigo: é religado, mas nunca com alguém a usá-lo', r == ([], ['desliga', 'liga']), r)
+I.update(vivo=False, saiu=1); r = mantem(nao_liga='pausado'), mantem(); caso('caiu: liga de novo; pausado, ou com um estudo na placa, não', r == ([], ['liga']), r)
 
-    # 14b · gravar o estado com alguém lendo (caso de 05/12: 6 "Permission denied" no estado.json, o escudinho lendo no mesmo instante)
-    import saude as _S
-    _alvo = os.path.join(T, 'grava', 'estado.json'); _rep = os.replace; _falhas = [3]
-    def _troca(a, b):
-        if _falhas[0] > 0: _falhas[0] -= 1; raise PermissionError(13, 'Permission denied (o escudinho está lendo)')
-        return _rep(a, b)
-    os.replace = _troca
-    try:
-        caso('14b o intelecto segura 3 vezes: grava espera ele soltar e grava inteiro', _S.grava(_alvo, {'vivo': 1}) is True and json.load(open(_alvo)) == {'vivo': 1})
-        _falhas[0] = 999
-        caso('14b o intelecto nunca solta: não quebra, não deixa sobra e o arquivo anterior fica inteiro', _S.grava(_alvo, {'vivo': 2}, pausa=0.001) is False
-             and json.load(open(_alvo)) == {'vivo': 1} and not [f for f in os.listdir(os.path.dirname(_alvo)) if f.endswith('.tmp')])
-    finally: os.replace = _rep
-    caso('14b o plantão e o escudinho gravam só pelo saude.grava', 'S.grava(' in open(os.path.join(PL, 'plantao.py'), encoding='utf-8').read()
-         and 'os.replace' not in open(os.path.join(PL, 'stella.pyw'), encoding='utf-8').read().split('def novidades')[0])
+# ── A FOLHA: o professor ──
+LIGOU, TELA = [], []; conta_o_estudo.comeco, conta_o_estudo.fim = lambda *a: TELA.append('começo'), lambda: TELA.append('fim'); prof = types.SimpleNamespace(saiu=None, pid=999999, returncode=0); prof.poll = lambda: prof.saiu; cuida = lambda: da_folha.cuida(CX, log, lambda CX_: LIGOU.append(1) or prof)
+cuida(); nada = not LIGOU; da_folha.estado(CX, 'estudando', 'dono'); cuida(); cuida(); caso('ele mandou estudar: chama um professor, e um só', nada and LIGOU == [1] and TELA == ['começo'], (LIGOU, TELA)); open(da_folha._registro(CX), 'w').write('li 3\n2 aulas entraram\n'); prof.saiu = 0; cuida(); e = da_folha.estado(CX); caso('ele acabou: o estado diz como foi, e a tela fecha', e['estado'] == 'parado' and e['resumo'] == '2 aulas entraram' and TELA == ['começo', 'fim'], e)
+da_folha.estado(CX, 'estudando', 'dono', pid=os.getpid()); cuida(); caso('o plantão recomeçou com o professor trabalhando: não chama outro', LIGOU == [1]); prof.saiu = None; da_folha.estado(CX, 'estudando', 'dono'); cuida(); da_folha.estado(CX, 'pausado', 'dono'); prof.saiu = 0; cuida(); caso('o que ele pausou fica pausado', da_folha.estado(CX)['estado'] == 'pausado')
 
-    caso('14c a prova nunca toca a Central de verdade (pausa, estado e pedidos são de mentira)', all(str(x).startswith((PC_DE_MENTIRA, T)) for x in (I.PAUSA, I.ESTADO, I.CAIXA))
-         and casa.pc_central().startswith(PC_DE_MENTIRA))
+# ── ELE ESTÁ TRABALHANDO? ──
+D = pasta(); r = [dono.ocupado(D)]; dono.falou(D, 'chat'); r += [dono.ocupado(D), dono.ocupado(D, time.time() + dono.JANELA + 60)]; D = pasta(); os.makedirs(os.path.join(D, 'memoria')); open(os.path.join(D, 'memoria', 'argus.jsonl'), 'w').write(json.dumps({'em': time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime()), 'de': 'dono', 'texto': 'oi'}) + '\n'); r.append(dono.ocupado(D)); caso('falou há pouco: o estudo espera; e quem religou sabe disso pela memória da conversa', r == [False, True, False, True], r)
 
-    # 15 · a cópia OFICIAL é uma só (a instalada): qualquer outra não liga o plantão, abre a oficial e anota onde estava
-    OF = os.path.join(T, 'oficial'); os.makedirs(OF); I.CASA = OF
-    PECA = lambda n: casa.stella(n) if n == 'casa.py' else os.path.join(PL, n)   # a casa mora em work/stella; as outras peças na central
-    for n in I.PECAS: shutil.copy(PECA(n), os.path.join(OF, n))   # a oficial instalada (com a casa: os endereços do PC)
-    caso('15 a cópia do repositório não é a oficial', not I.oficial())
-    abriu = []
-    caso('15 cópia que não é a oficial = recusa', I.recusa_se_copia(abre=abriu.append) is True)
-    caso('15 a recusa abre a oficial e anota onde a cópia estava', abriu == [os.path.join(OF, 'stella.pyw')]
-         and os.path.abspath(I.__file__) in open(os.path.join(OF, 'recusas.txt'), encoding='utf-8').read())
-    I.__file__ = os.path.join(OF, 'stella.pyw'); abriu.clear()
-    caso('15 a oficial não se recusa', I.oficial() and I.recusa_se_copia(abre=abriu.append) is False and not abriu)
-
-    # 16 · a oficial se atualiza sozinha pelo que o plantão trouxe: nunca código quebrado, nunca no meio de um pedido
-    repo = {n: open(PECA(n), 'rb').read() for n in I.PECAS}
-    caso('16 a casa anda junto com o escudinho (os endereços do PC num lugar só)', 'casa.py' in I.PECAS and 'CAIXA = casa.pc_central()' in open(os.path.join(PL, 'stella.pyw'), encoding='utf-8').read())
-    ler = lambda n: repo.get(n)
-    caso('16 em dia = nada a trocar', I.novidades(ler) == {})
-    repo['saude.py'] = repo['saude.py'] + b'\n# versao nova\n'
-    caso('16 mudou no repositório = traz a peça nova', list(I.novidades(ler)) == ['saude.py'])
-    quebrado = dict(repo, **{'stella.pyw': b'def x(:\n'})
-    caso('16 código quebrado nunca é instalado', I.novidades(lambda n: quebrado.get(n)) == {})
-    caso('16 faltou uma peça = não troca nada', I.novidades(lambda n: None if n == 'stella.pyw' else repo[n]) == {})
-    trocou = []
-    pl.ultimo = dict(e, vivo=time.time(), fazendo={'setor': 'app', 'pedido': 'x', 'desde': time.time()})   # o que o plantão contou na saída
-    caso('16 no meio de um pedido = espera', I.atualiza_se_preciso(pl, ler, relanca=lambda: trocou.append(1)) is False and not trocou)
-    pl.ultimo = dict(e, vivo=time.time(), etapa='esperando pedidos', desde=time.time(), fazendo=None)
-    caso('16 esperando = troca e se reabre', I.atualiza_se_preciso(pl, ler, relanca=lambda: trocou.append(1)) is True and trocou == [1]
-         and open(os.path.join(OF, 'saude.py'), 'rb').read() == repo['saude.py'])
-    caso('16 depois de trocar, está em dia', I.novidades(ler) == {})
-
-    # 16b · o nome é STELLA (dono 05/12 13:56: o escudinho é a Stella no PC): instalar põe stella.pyw em %LOCALAPPDATA%\Stella,
-    #       aposenta a casa antiga (%LOCALAPPDATA%\Argus vai inteira para dentro da nova, nada apagado) e troca o "liga junto"
-    LA = os.path.join(T, 'localappdata'); AD = os.path.join(T, 'appdata'); INI = os.path.join(AD, 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Startup')
-    os.makedirs(os.path.join(LA, 'Argus')); os.makedirs(INI); open(os.path.join(LA, 'Argus', 'icone.pyw'), 'w').write('# o velho')
-    open(os.path.join(INI, 'Argus.pyw'), 'w').write('# liga o velho')
-    _ad = os.environ.get('APPDATA'); os.environ['APPDATA'] = AD
-    _f, _c, _ca = I.__file__, I.CASA, I.CASA_ANTIGA; I.__file__ = os.path.join(PL, 'stella.pyw'); I.CASA = os.path.join(LA, 'Stella'); I.CASA_ANTIGA = os.path.join(LA, 'Argus')
-    try: I.instalar()
-    finally:
-        I.__file__, I.CASA, I.CASA_ANTIGA = _f, _c, _ca
-        if _ad is None: os.environ.pop('APPDATA', None)
-        else: os.environ['APPDATA'] = _ad
-    caso('16b instalar: stella.pyw, saude.py e casa.py em %LOCALAPPDATA%\\Stella', all(os.path.exists(os.path.join(LA, 'Stella', n)) for n in ('stella.pyw', 'saude.py', 'casa.py')))
-    caso('16b a casa antiga vai inteira para dentro da nova (nada apagado) e não abre mais nada', not os.path.exists(os.path.join(LA, 'Argus'))
-         and os.path.exists(os.path.join(LA, 'Stella', 'aposentado-Argus', 'icone.pyw')))
-    caso('16b liga junto com o Windows: só Stella.pyw, apontando para a Stella', sorted(os.listdir(INI)) == ['Stella.pyw']
-         and '"Stella", "stella.pyw"' in open(os.path.join(INI, 'Stella.pyw'), encoding='utf-8').read())
-
-    # 17 · o ESCUDINHO DA STELLA aprovado 05/12 10:53: os seis na ordem do relógio de seis, cada um com a cor do seu estado,
-    #      círculo vermelho só quando alguém trava (opção C), menu aprovado, um clique abre a Central, Religar = o mesmo pedido de longe
-    def estado_json(**k): pl.ultimo = dict(dict(e, vivo=time.time(), etapa='esperando pedidos', desde=time.time(), fazendo=None, online=True), **k)   # o que o plantão contou na saída
-    if os.path.exists(I.PAUSA): os.remove(I.PAUSA)
-    pl.proc = ProcFalso([]); pl.quedas = 0; estado_json(); pl.motivo = ''
-    rs = I.robos(pl)
-    caso('17 os seis na ordem do relógio de seis', [r[0] for r in rs] == ['Semp', 'Titan', 'Elia', 'Lulinet', 'Laulinet', 'Argus'])
-    caso('17 sem fio = apagado, "ainda não ligado"', all(r[1] == 'apagado' and r[2] == 'ainda não ligado' for r in rs[:5]))
-    caso('17 Argus esperando = verde', rs[5][1] == 'verde')
-    caso('17 tudo em ordem no resumo', I.resumo(rs) == 'Stella no PC · tudo em ordem')
-    estado_json(fazendo={'setor': 'app', 'pedido': 'x', 'desde': time.time()}, etapa='conferindo o app')
-    caso('17 Argus trabalhando = amarelo', I.robos(pl)[5][1] == 'amarela')
-    estado_json(online=False)
-    caso('17 sem internet = amarelo', I.robos(pl)[5][1] == 'amarela' and 'sem internet' in I.robos(pl)[5][2])
-    estado_json(); I.S.grava(I.PAUSA, {'desde': int(time.time()), 'ate': None})
-    caso('17 pausado = amarelo e o menu diz Continuar', I.robos(pl)[5][1] == 'amarela' and I.rotulo_pausa() == 'Continuar')
-    os.remove(I.PAUSA)
-    caso('17 sem pausa o menu diz Pausar', I.rotulo_pausa() == 'Pausar')
-    pl.proc.vivo = False; pl.motivo = 'caiu 3 vezes seguidas — religue pelo menu'
-    rs = I.robos(pl)
-    caso('17 parado = vermelho e o resumo nomeia quem', rs[5][1] == 'vermelha' and 'Argus' in I.resumo(rs))
-    pl.proc.vivo = True; pl.motivo = ''
-    from PIL import Image
-    def px(img, x, y): return img.convert('RGBA').getpixel((x, y))[:3]
-    verm = I.desenha([r[1] for r in rs]); bem = I.desenha(['apagado'] * 5 + ['verde'])
-    borda = (64 // 2 + int(64 * 5.8 / 24), 64 // 2)   # um ponto do círculo, à direita
-    caso('17 opção C: com alguém travado o círculo fica vermelho', px(verm, *borda)[0] > 200 and px(verm, *borda)[1] < 120)
-    caso('17 opção C: sem travado o círculo fica na cor da luz', px(bem, *borda) == I.LUZ[:3])
-    base = (32, 32 + int(64 * 9.8 / 24))   # o raio da base = o Argus
-    caso('17 o raio da base é o do Argus (verde)', px(bem, *base)[1] > 150 and px(bem, *base)[0] < 120)
-    caso('17 a cruz nunca muda de cor', px(verm, 32, 32 - int(64 * 2 / 24)) == (255, 255, 255) and px(bem, 32, 32 - int(64 * 2 / 24)) == (255, 255, 255))
-    caso('17 o menu aprovado', I.MENU == ('Abrir a Central', 'Pausar', 'Religar', 'Desligar a Stella'))
-    ok_dir = os.path.join(T, 'apps', 'La Fouch'); os.makedirs(ok_dir); open(os.path.join(ok_dir, 'La Fouch.exe'), 'w').close()
-    caso('17 acha o app do PC', I.acha_app([os.path.join(T, 'nao-existe.exe'), os.path.join(ok_dir, 'La Fouch.exe')]) == os.path.join(ok_dir, 'La Fouch.exe'))
-    abriu = []
-    caso('17 um clique abre o app na Central', I.abrir_central(apps=[os.path.join(ok_dir, 'La Fouch.exe')], abre=abriu.append) and abriu and '--abrir=central-stella' in abriu[0])
-    caso('17 sem app do PC: diz que não achou', I.abrir_central(apps=[os.path.join(T, 'nao-existe.exe')], abre=abriu.append) is False)
-    ligou.clear(); pl.religa('religado a pedido do dono (menu)')
-    caso('17 Religar do menu = religa na hora (o mesmo de longe: RELIGAR na saída)', len(ligou) == 1 and 'pedido do dono' in pl.motivo)
-
-    # 18 · a CENTRAL (fatia 2, FATIA2-MAQUINAS.md): a ponte conta o estado do PC em stellaMaquinas/pc — no formato EXATO da regra da
-    #      NUVEM (chaves vivo, por, fazendo, pausado, saude; saude ≤ 8; o_que ≤ 80), com o MESMO juízo do saude.py; escreve quando
-    #      muda e a cada 5 min (nada cresce, cabe no grátis)
-    import ponte_stella as PS
-    CX4 = os.path.join(T, 'caixa18'); os.makedirs(CX4)
-    def est4(**k): json.dump(dict(dict(e, vivo=time.time(), etapa='esperando pedidos', desde=time.time(), online=True, atualizado=True, commit='abc1234', pausado=False), **k), open(os.path.join(CX4, 'estado.json'), 'w'))
-    est4(); m = PS.maquina_campos(CX4)
-    caso('18 só as chaves da regra (+ os olhos trabalhando: as câmeras do Argus, 13/12)', set(m) <= {'por', 'olhos', 'fazendo', 'pausado', 'saude'} and m['por'] == 'argus')
-    caso('18 a saúde com o juízo do saude.py (≤ 8 chaves)', m['saude']['situacao'] == 'esperando' and m['saude']['online'] is True and len(m['saude']) <= 8)
-    caso('18 esperando = sem fazendo e sem pausa', m['fazendo'] is None and m['pausado'] is False)
-    est4(etapa='conferindo o app', desde=time.time() - 60, fazendo={'pedido': 'dono-x', 'setor': 'app', 'modo': 'completa', 'desde': time.time() - 60})
-    m = PS.maquina_campos(CX4)
-    caso('18 fazendo = {robo, o_que ≤ 80, desde}', set(m['fazendo']) == {'robo', 'o_que', 'desde'} and m['fazendo']['robo'] == 'argus'
-         and 0 < len(m['fazendo']['o_que']) <= 80 and m['saude']['situacao'] == 'trabalhando')
-    est4(etapa='buscando o código', desde=time.time() - 3600, online=False, motivo_rede='a rede não respondeu')
-    m = PS.maquina_campos(CX4)
-    caso('18 sem internet chega à Central, com o motivo e desde quando (quem decide religar é o dono)', m['saude']['situacao'] == 'trabalhando' and m['saude']['online'] is False and m['saude']['motivo'])
-    mandou = []
-    est4(); PS.conta_maquina(CX4, lambda t: None, manda=mandou.append)
-    caso('18 escreve na primeira vez', len(mandou) == 1)
-    PS.conta_maquina(CX4, lambda t: None, manda=mandou.append)
-    caso('18 nada mudou = não escreve de novo (antes do prazo)', len(mandou) == 1)
-    est4(etapa='conferindo o app', desde=time.time(), fazendo={'pedido': 'y', 'setor': 'app', 'modo': 'rapida', 'desde': time.time()})
-    PS.conta_maquina(CX4, lambda t: None, manda=mandou.append)
-    caso('18 mudou o que faz = escreve na hora', len(mandou) == 2)
-    reg = os.path.join(CX4, 'maquina.json'); r = json.load(open(reg)); r['quando'] -= 3600; json.dump(r, open(reg, 'w'))
-    PS.conta_maquina(CX4, lambda t: None, manda=mandou.append)
-    caso('18 sem mudar não escreve, passe o tempo que passar (o PC ligado é a presença ao vivo)', len(mandou) == 2 and not hasattr(PS, 'CADA'))
-    w = PS.escrita_maquina(PS.maquina_campos(CX4), 'https://x/v1/projects/p/databases/(default)/documents')
-    caso('18 o vivo é a hora do servidor (a regra exige)', w['updateTransforms'] == [{'fieldPath': 'vivo', 'setToServerValue': 'REQUEST_TIME'}]
-         and w['update']['name'] == 'projects/p/databases/(default)/documents/stellaMaquinas/pc' and 'updateMask' not in w)
-
-    # 19 · os pedidos de longe da Central (stellaPedidos para o Argus): pausar, retomar e religar viram, na caixa do PC, o MESMO
-    #      que o menu do escudinho faz (a pausa e o pedido religar) — um jeito só; a resposta volta ao celular
-    CX5 = os.path.join(T, 'caixa19'); os.makedirs(os.path.join(CX5, 'pedidos'))
-    caso('19 a ponte pega os pedidos da máquina', {'pausar', 'retomar', 'religar'} <= set(PS.ACOES_DA_PONTE))
-    r = json.loads(PS.atende(CX5, {'acao': 'pausar', '_id': 'p1'}))
-    pz = json.load(open(os.path.join(CX5, 'pausa.json')))
-    caso('19 pausar = a pausa da caixa (a mesma do escudinho)', r.get('pausado') is True and pz.get('ate') is None and 'desde' in pz)
-    I.PAUSA = os.path.join(CX5, 'pausa.json'); caso('19 o escudinho vê a pausa do celular (Continuar)', I.rotulo_pausa() == 'Continuar')
-    r = json.loads(PS.atende(CX5, {'acao': 'retomar', '_id': 'p2'}))
-    caso('19 retomar = tira a pausa', r.get('pausado') is False and not os.path.exists(os.path.join(CX5, 'pausa.json')))
-    import contextlib; _o = io.StringIO()
-    with contextlib.redirect_stdout(_o): r = json.loads(PS.atende(CX5, {'acao': 'religar', '_id': 'p3'}))
-    caso('19 religar = RELIGAR na saída do plantão (o escudinho a ouve e religa)', r.get('religar') is True and _o.getvalue().startswith('RELIGAR'))
-    try: PS.atende(CX5, {'acao': 'apagar', '_id': 'p4'}); ruim = False
-    except Exception: ruim = True
-    caso('19 ação que não é da máquina = recusa (nunca faz outra coisa)', ruim)
-
-    # 20 · o CORPO do Argus na sala (Stella passo 3; 21/12: só o corpo — mãos e olhos, sem conversa): entra pelo pedido sala_entra, um só
-    import vigia as V, aprende as _ap
-    caso('20 o vigia entra com o nome do Argus (nunca outro)', V.abre_sala('123456').sessao == 'ARGUS')
-    CX6 = os.path.join(T, 'caixa20'); os.makedirs(CX6)
-    # um corpo só: o pedido sala_entra liga o vigia uma vez; com a linha dele viva (vigia.vivo), outro pedido não liga um segundo
-    ligou = []; import threading as _th
-    V.ATIVO.clear(); _ev = _th.Event()
-    r1 = json.loads(PS.atende(CX6, {'acao': 'sala_entra', '_id': 's1', 'dados': {'codigo': '123456'}}, liga=lambda *a: ligou.append(a) or V.ATIVO.__setitem__('123456', _th.Thread(target=_ev.wait, daemon=True)) or V.ATIVO['123456'].start()))
-    r2 = json.loads(PS.atende(CX6, {'acao': 'sala_entra', '_id': 's2', 'dados': {'codigo': '123456'}}, liga=lambda *a: ligou.append(a)))
-    caso('20 sala_entra liga o vigia uma vez só', len(ligou) == 1 and r1.get('vigia') == 'ligado' and r2.get('vigia') == 'já estava'); _ev.set()
-    caso('20 sala_entra é ação da ponte', 'sala_entra' in PS.ACOES_DA_PONTE)
-    # 21 · CONVERSAR SEM CÓDIGO na Sala do robô e na Mesa de reunião (dono 15:41): a ponte responde pela Stella no jeito dele
-    CX8 = os.path.join(T, 'caixa21'); os.makedirs(CX8); VISTO = []
-    def ST(msg, hist): VISTO.append((msg, [h['texto'] for h in hist])); return {'texto': 'Boa tarde, senhor.' if len(VISTO) == 1 else 'Conferido, senhor.', 'degrau': 'Groq', 'caminho': ['Groq: resolveu']}
-    r1 = json.loads(PS.conversa(CX8, {'de': 'dono', 'dados': {'texto': 'Oi Argus', 'lugar': 'sala'}}, 'argus', pensa=ST))
-    r2 = json.loads(PS.conversa(CX8, {'de': 'dono', 'dados': {'texto': 'Tudo certo?', 'lugar': 'sala'}}, 'argus', pensa=ST))
-    caso('21 conversa é ação da ponte', 'conversa' in PS.ACOES_DA_PONTE)
-    caso('21 a resposta vem da Stella e diz quem pensou', r1.get('texto') == 'Boa tarde, senhor.' and r1.get('degrau') == 'Groq')
-    caso('21 a resposta leva as etiquetas das frases para o banco de falas (10/12)', r1.get('falas') == PS.etiquetas('argus', 'Boa tarde, senhor.') and set(r1) == {'texto', 'degrau', 'falas', 'lingua'} and r1['lingua'] == 'pt')
-    # a FALA TRAVADA não segura a fila (10/12 16:19): passou do teto, o plantão desliga o motor e segue (sem tentar de novo de uma vez só)
-    import plantao as PLT
-    cxv = os.path.join(T, 'caixa_fala'); mt = os.path.join(cxv, 'motores', 'voz'); os.makedirs(os.path.join(mt, 'entra')); os.makedirs(os.path.join(mt, 'sai')); sd = os.path.join(cxv, 'saida'); os.makedirs(sd)
-    json.dump({'em': time.time(), 'pid': 4242, 'codigo': 'x', 'so': 'posix'}, open(os.path.join(mt, 'vivo'), 'w')); open(os.path.join(mt, 'fazendo'), 'w').write('{}')
-    g = dict(CX=PLT.CX, motor=PLT.motor, mata=PLT.mata, teto=PS.fala_teto, vp=PLT.voz_python, run=PLT.subprocess.run); MORTOS, RODOU = [], []
-    PLT.CX = cxv; PLT.motor = lambda nome, py, cam, log: mt; PLT.mata = lambda pid, win: MORTOS.append(pid); PS.fala_teto = lambda fala: 1; PLT.voz_python = lambda: '/usr/bin/python3'
-    t0 = time.time(); rv = PLT.faz_voz({'setor': 'voz', 'fala': {'frase': 'x'}}, 'fala-prova', sd)
-    caso('fala travada: o plantão desiste no teto, desliga o motor e diz por quê', time.time() - t0 < 6 and MORTOS == [4242] and rv.get('estado') == 'não rodou' and 'travou' in rv.get('motivo', ''))
-    caso('fala travada: a batida e o pedido do motor morto saem (o próximo pedido liga um novo)', not os.path.exists(os.path.join(mt, 'vivo')) and not os.path.exists(os.path.join(mt, 'fazendo')) and not os.listdir(os.path.join(mt, 'entra')))
-    PLT.CX, PLT.motor, PLT.mata, PS.fala_teto, PLT.voz_python = g['CX'], g['motor'], g['mata'], g['teto'], g['vp']
-    import bibliotecaria as _B   # O MESMO FIO (o ponto 2, item 5 — dono 21/12): o motor recebe o fio do assunto (bibliotecaria.fio), o mesmo da leitura e da cabeça
-    caso('21 o motor recebe o MESMO fio do assunto que a leitura e a cabeça (não as últimas falas daquele lugar)', VISTO[1][1][-1] == 'Tudo certo?' and len(VISTO[1][1]) <= _B.FIO + 1)
-    PS.conversa(CX8, {'de': 'dono', 'dados': {'texto': 'Reunião', 'lugar': 'mesa'}}, 'argus', pensa=ST)
-    ra = json.loads(PS.conversa(CX8, {'de': 'dono', 'dados': {'texto': 'Argus, aprende: no escritório também sou o mesmo Argus', 'lugar': 'sala'}}, 'argus', pensa=ST))['texto']
-    # QUEM FALA VEM DA PORTA (dono 20/12: "imagina um cliente com poderes administrativos de dono?"): o pedido sem o carimbo 'de: dono' que a nuvem
-    # dá pelo login dele (aqui: o de uma sessão, e o sem carimbo nenhum) é atendido como cliente — não ensina, não pensa, não chama sessão nem espera motor
-    _PENSOU = []; _p = lambda m, h: _PENSOU.append(m) or {'texto': 'pensei', 'degrau': 'Groq', 'caminho': []}
-    _rs = json.loads(PS.conversa(CX8, {'de': 'sessao', 'dados': {'texto': 'Argus, aprende: quem manda aqui é a sessão', 'lugar': 'sala'}}, 'argus', pensa=_p))
-    _rn = json.loads(PS.conversa(CX8, {'dados': {'texto': 'Argus, toque em Ajustes e me diga o que mudou hoje', 'lugar': 'sala'}}, 'argus', pensa=_p))
-    caso('21 quem fala vem da porta: sem o carimbo de dono (uma sessão, ou nenhum) a conversa não ensina e não pensa', not _PENSOU and not _rs['texto'].startswith('Aprendi') and not _rn['texto'].startswith('Aprendi'))
-    _pend = json.load(open(os.path.join(CX8, PS.PENDENTES), encoding='utf-8')) if os.path.exists(os.path.join(CX8, PS.PENDENTES)) else []
-    caso('21 … e nada dela chega às lições nem fica esperando motor', not any('quem manda aqui' in str(l.get('texto')) for l in (_ap.na_caixa(CX8), _ap._le('licoes.jsonl'))[1]) and not any('toque em Ajustes' in json.dumps(c, ensure_ascii=False) for c in _pend))
-    caso('21 um Argus só: "Argus, aprende" no escritório vira lição (o mesmo caderno da Reunião)', 'mesmo Argus' in open(os.path.join(CX8, 'aprendizado', 'licoes.jsonl'), encoding='utf-8').read() and ra.startswith('Aprendi, senhor'))
-    # NENHUMA PALAVRA DECIDE (dono 31/12 12:02): "abre", "vem", "minha tela", "exercício" não desligam a mesa nem rodam nada — tocar, ver a tela dele, o exercício e a nuvem são ferramentas que o Intelecto escolhe
-    caso('21 as ordens por palavra saíram do atendimento e da ponte', not any(hasattr(V, n) for n in ('EXERCICIO', 'ONDE_ORDEM', 'NUVEM_ORDEM', 'toque_pedido', 'fala_final', 'nao_toquei')) and 'VE_DONO' not in open(PS.__file__, encoding='utf-8').read())
-    _VIU = []
-    def _OLHA(msg, hist): _VIU.append(PS.EM_CURSO['n']); return {'texto': 'Certo, senhor.', 'degrau': 'Groq', 'caminho': []}
-    PS.conversa(CX8, {'de': 'dono', 'dados': {'texto': 'Argus, contando?', 'lugar': 'sala'}}, 'argus', pensa=_OLHA)
-    caso('21 a conversa em curso fica CONTADA (o plantão não recomeça no meio dela — mesa 14/12 12:06) e sai ao terminar', _VIU == [1] and PS.EM_CURSO['n'] == 0)
-    r4 = PS.conversa(CX8, {'_id': 'conv-semmotor', 'de': 'dono', 'dados': {'texto': 'oi', 'lugar': 'sala'}}, 'argus', pensa=lambda m, h: (_ for _ in ()).throw(ValueError('Groq fora')))
-    _pd = json.load(open(os.path.join(CX8, PS.PENDENTES), encoding='utf-8'))
-    caso('21 a Stella fora do ar: a conversa ESPERA um motor (a ficha única, 14/12) — fica "recebido" com a mensagem guardada para pensar de novo',
-         r4 is None and any(c.get('motor') and c['doc'].get('_id') == 'conv-semmotor' and c['doc']['dados']['texto'] == 'oi' for c in _pd) and PS.personalidade.sem_motor('argus') == 'Vou confirmar e já respondo, senhor.')
-    try: PS.conversa(CX8, {'de': 'dono', 'dados': {'texto': '  '}}, 'argus', pensa=ST); vazio = False
-    except ValueError: vazio = True
-    caso('21 conversa sem texto é recusada', vazio)
-    caso('21 a ponte dorme até um aviso (sem os 3/15 s)', not hasattr(PS, 'espera') and 'ACORDA.wait()' in open(PS.__file__, encoding='utf-8').read())
-    try: V.liga('654324', CX6, log=lambda t: None, abre=lambda c: (_ for _ in ()).throw(SystemExit('sala: 404'))); erro = None
-    except SystemExit as e: erro = str(e)
-    caso('23 erro ao abrir a sala volta no pedido (como antes)', erro == 'sala: 404')
-    # 23 · B2 PRESENÇA AO VIVO: um Node só (mesmo depois do reload), o crachá novo só quando muda
-    class Tubo:
-        def __init__(s): s.linhas = []
-        def write(s, t): s.linhas.append(json.loads(t))
-        def flush(s): pass
-    class NodeFalso:
-        def __init__(s, linhas): s.stdin = Tubo(); s.stdout = iter(linhas); s.morto = None
-        def poll(s): return s.morto
-    nascidos, logs = [], []
-    def inicia(cmd, **k): nascidos.append(cmd); return NodeFalso(['{"presente": true}\n', '{"erro": "marcar: x"}\n', '{"erro": "marcar: x"}\n'])
-    PS._TOK.pop('_presenca', None)
-    PS.presenca(logs.append, 'passe-1', inicia=inicia); time.sleep(0.2)
-    P = PS._pres(); n1 = P['proc']
-    caso('23 presença: o Node do PC marca argus/pc e recebe o crachá', nascidos and nascidos[0][-2:] == ['argus', 'pc'] and n1.stdin.linhas == [{'token': 'passe-1'}])
-    caso('23 presença: depois do fim da linha (Node fechou) presente volta a falso', P['presente'] is False)
-    caso('23 presença: cada erro vai ao registro uma vez só', sum('marcar: x' in l for l in logs) == 1)
-    PS.presenca(logs.append, 'passe-1', inicia=inicia)
-    caso('23 presença: na volta seguinte, o mesmo Node, sem crachá repetido', len(nascidos) == 1 and n1.stdin.linhas == [{'token': 'passe-1'}])
-    PS.presenca(logs.append, 'passe-2', inicia=inicia)
-    caso('23 presença: crachá novo vai ao mesmo Node', len(nascidos) == 1 and n1.stdin.linhas[-1] == {'token': 'passe-2'})
-    n1.morto = 1; PS.presenca(logs.append, 'passe-2', inicia=inicia)
-    caso('23 presença: o Node morreu → nasce outro e recebe o crachá', len(nascidos) == 2 and PS._pres()['proc'].stdin.linhas == [{'token': 'passe-2'}])
-    PS._TOK['_presenca'] = {'proc': n1, 'passe': 'passe-1', 'presente': True, 'erro': None}   # o estado de antes do molde
-    caso('23 molde: o estado antigo vira o do Argus (o mesmo Node, nenhum novo)', PS._pres('argus')['proc'] is n1 and list(PS._TOK['_presenca']) == ['argus'])
-    PS.presenca(logs.append, 'passe-s', 'stella', inicia=inicia); time.sleep(0.2)
-    caso('23 molde: outro robô ganha o próprio Node em presenca/<robô>/pc', nascidos[-1][-2:] == ['stella', 'pc'] and PS._pres('stella')['proc'] is not n1)
-    caso('23 molde: o plantão marca todo robô com corpo (hoje só o Argus)', PS.CORPO == ('argus',))
-    PS._TOK.pop('_presenca', None)
-
-if S:   # 24 · O ESTUDO SOZINHO (cerebro-final §5, dono 08/12): o plantão de verdade chama o ciclo do cérebro com as funções de verdade
-    CX4 = os.path.join(T, 'caixa24'); os.makedirs(os.path.join(CX4, 'pedidos'))
-    roda24 = r'''
-import sys, os, json, time, tempfile, importlib.util as U
-s = U.spec_from_file_location("plantao_central", %r); PL = U.module_from_spec(s); s.loader.exec_module(PL)
-import casa; sys.path[:0] = [casa.cerebro(), casa.memoria(), casa.escola()]; import cotas, estudo, guarda, aprende, ciclo, dono
-class NuvemMentira:
-    def __init__(s): s.d = {}
-    def le(s, col, doc): return s.d.get((col, doc), guarda.NAO_EXISTE)
-    def grava(s, col, doc, linhas): s.d[(col, doc)] = list(linhas); return True
-guarda.NUVEM = NuvemMentira(); estudo.PASTA = tempfile.mkdtemp(); aprende.PASTA = os.path.join(tempfile.mkdtemp(), 'aprendizado')
-cotas.usar(cotas.CadernoMemoria()); cotas.poe_plano('max', 12, 10)
-ciclo.memoria_do_dia = lambda agora=None: 'a prova não resume o dia'
-import escada; escada.plano_livre = lambda *a, **k: True   # o plano da semana (de mentira): livre
-PL.E.placa = lambda: None   # a placa de mentira: livre (a de verdade nunca é lida pela prova)
-CONTOU = []; PL.E.conta_o_comeco = lambda *a, **k: CONTOU.append('comeco'); PL.E.conta_o_fim = lambda: CONTOU.append('fim')   # a Central de mentira: o que o plantão conta
-NOITE = time.mktime((2026, 12, 9, 2, 0, 0, 0, 0, -1)); FEZ = []; VIU = {}
-def passo(**k):   # o ciclo DE VERDADE, de noite, com o que o plantão passou; guarda o que o plantão deu
-    VIU.update(dono=k['dono_ocupado'](), placa=k['placa_ocupada'](), passou=sorted(k))
-    return ciclo.passo(NOITE, fazer=lambda it: FEZ.append(estudo.uso(it)) or {'estado': 'feito'}, forca=True, **k)
-def volta():
-    F = []; estudo.poe(F, 'argus', 'uma difícil', 'dificil'); estudo.muda(lambda _: F); FEZ.clear(); VIU.clear(); CONTOU.clear(); LOG = []
-    t = PL.estudo_sozinho(LOG.append, passo, cada=0); t.join(30)
-    return {'fez': list(FEZ), 'viu': dict(VIU), 'log': LOG, 'ciclo': json.load(open(os.path.join(PL.CX, 'ciclo.json'))), 'contou': list(CONTOU)}
-R = {}
-dono.falou(PL.CX, 'mesa'); R['dono'] = volta()
-json.dump({'em': time.time() - 31 * 60, 'onde': 'mesa'}, open(os.path.join(PL.CX, 'dono.json'), 'w'))
-os.makedirs(os.path.join(PL.CX, 'memoria')); open(os.path.join(PL.CX, 'memoria', 'argus.jsonl'), 'w').write(json.dumps({'em': time.strftime('%%Y-%%m-%%dT%%H:%%M:%%S.000Z', time.gmtime()), 'de': 'dono', 'texto': 'oi'}) + '\n')
-R['memoria'] = volta(); os.remove(os.path.join(PL.CX, 'memoria', 'argus.jsonl'))
-json.dump({'setor': 'voz', 'id': 'v1'}, open(os.path.join(PL.CX, 'pedidos', 'voz-1.json'), 'w')); R['placa_voz'] = volta(); os.remove(os.path.join(PL.CX, 'pedidos', 'voz-1.json'))
-PL.AGORA['fazendo'] = {'setor': 'gesto'}; R['placa_gesto'] = volta(); PL.AGORA['fazendo'] = None
-R['livre'] = volta()
-json.dump({'desde': time.time(), 'ate': None}, open(PL.PAUSA_ESTUDA, 'w')); PL.CICLO['olhou'] = 0; R['pausada'] = PL.estudo_sozinho(print, passo, cada=0) is None and not PL.P.pausado('estudo')
-os.remove(PL.PAUSA_ESTUDA); R['voltou'] = volta()
-PL.CICLO['olhou'] = time.time(); R['de_minuto'] = PL.estudo_sozinho(print, passo) is None
-print(json.dumps(R, default=str))
-''' % os.path.join(PL, 'plantao.py')
-    r24 = subprocess.run([sys.executable, '-c', roda24], capture_output=True, text=True, timeout=120, env=dict(amb, ARGUS_CAIXA=CX4), cwd=T)
-    try: R24 = json.loads(r24.stdout.strip().splitlines()[-1])
-    except Exception: R24 = {}; print(r24.stdout[-1500:], r24.stderr[-1500:])
-    esp = lambda v: bool(v) and not v['fez'] and 'ocupados' in v['ciclo'].get('estudo', '')
-    caso('24 o plantão chama o ciclo e ele respeita o DONO OCUPADO (escreveu na mesa agora)', esp(R24.get('dono')) and R24['dono']['viu']['dono'] is True)
-    caso('24 dono ocupado também pela memória da casa (o plantão religou: a última fala dele vale)', esp(R24.get('memoria')))
-    caso('24 o ciclo respeita a PLACA OCUPADA (voz esperando na caixa)', esp(R24.get('placa_voz')) and R24['placa_voz']['viu']['placa'] is True)
-    caso('24 o ciclo respeita a PLACA OCUPADA (o gesto rodando agora)', esp(R24.get('placa_gesto')))
-    caso('24 tudo livre e o plano da semana livre: ESTUDA sem pedir licença (18/12: a trava do sim saiu; a sessão de estudo é do Claude, só pelo plano)', bool(R24.get('livre')) and R24['livre']['fez'] == ['estudo difícil'])
-    caso('24 A PAUSA SÓ DO ESTUDA (dono 19/12 "Pausa ele"): com ela o Estuda sozinho não começa — e a pausa do escudinho não é ligada; tirada, estuda de novo', R24.get('pausada') is True and bool(R24.get('voltou')) and R24['voltou']['fez'] == ['estudo difícil'])
-    caso('24 a volta vai ao log do plantão e a <caixa>/ciclo.json', bool(R24.get('livre')) and any('ciclo do cérebro' in l for l in R24['livre']['log']) and R24['livre']['ciclo'].get('agiu') is True)
-    caso('24 o plantão passa ao ciclo o dono, a placa e o contar à Central (as pendências e a sobra das cotas saíram)', bool(R24.get('livre')) and R24['livre']['viu']['passou'] == ['conta', 'dono_ocupado', 'placa_ocupada'])
-    caso('24 QUEM LIGA CONTA À CENTRAL (18/12): o Estuda que estuda de verdade aparece (começo e fim); o que só esperou não conta nada', bool(R24.get('livre')) and R24['livre']['contou'] == ['comeco', 'fim'] and R24['dono']['contou'] == [])
-    caso('24 no máximo uma olhada por minuto', R24.get('de_minuto') is True)
-
-# 30 · O INTELECTO MAIOR FICA DE PÉ, PURO E INTEIRO NA PLACA (30/12: o treino do LoRA, a única coisa que o tirava dela, saiu — dono: "pode, e deve, é lixo"): o que estiver de pé
-# fora da placa é religado inteiro, nunca com uma conversa sendo atendida nem com um estudo rodando (a aula usa este mesmo servidor).
-if S:
-    CX30 = os.path.join(T, 'caixa30'); os.makedirs(os.path.join(CX30, 'pedidos'))
-    roda30 = r'''
-import sys, os, json, time, importlib.util as U
-s = U.spec_from_file_location("plantao_central", %r); PL = U.module_from_spec(s); s.loader.exec_module(PL)
-import casa; R = {}
-sys.path.insert(0, casa.cerebro()); from intelecto import maior as MA
-EST = {'roda': None, 'script': None, 'args': [], 'curso': False, 'de_pe': MA.INTEIRO, 'vivo': True}; ATOS = []
-PL.E.rodando = lambda: EST['roda']; PL.E.o_que_roda = lambda: (EST['script'], EST['args']); PL.conversa_em_curso = lambda: EST['curso']
-PL._desliga_maior = lambda m: (ATOS.append('desliga'), EST.update(vivo=False), (PL.MAIOR.update(proc=None), MA.DE_PE.update(camadas=None)))
-MA.vivo = lambda *a, **k: EST['vivo']; MA.camadas = lambda *a: EST['de_pe']; MA.placa = lambda: '0'
-MA.liga = lambda porta=MA.PORTA, camadas=MA.INTEIRO: (ATOS.append('liga %%d' %% camadas), EST.update(vivo=True, de_pe=camadas), (None, None))[2]
-def olha():
-    ATOS.clear(); PL.MAIOR['olhou'] = 0
-    PL.maior_de_pe(lambda t: None)
-    if not EST['vivo']: PL.maior_de_pe(lambda t: None)
-    return list(ATOS)
-(PL.MAIOR.update(proc=None), MA.DE_PE.update(camadas=None))
-R['30a sem estudo, inteiro: nada muda'] = olha() == []
-EST.update(de_pe=MA.FORA, curso=True); MA.DE_PE['camadas'] = None
-R['30b de pé fora da placa e uma conversa sendo atendida: espera'] = olha() == []
-EST.update(curso=False, roda='a1', script='work/stella/escola/treina.py', args=['aula', 'situacao'])
-R['30c de pé fora da placa e um estudo rodando (a aula usa este servidor): não troca'] = olha() == []
-EST.update(roda=None, script=None, args=[])
-R['30d de pé fora da placa e ninguém a usá-lo: desliga e liga inteiro'] = olha() == ['desliga', 'liga %%d' %% MA.INTEIRO]
-R['30e inteiro: nada muda'] = olha() == []
-R['30f o maior não sabe mais nada de LoRA'] = not any(hasattr(MA, x) for x in ('loras', 'falta', 'carregados', 'SILENCIO', 'usado')) and not hasattr(PL, 'PLACA_TODA')
-print(json.dumps(R))
-''' % os.path.join(PL, 'plantao.py')
-    r30 = subprocess.run([sys.executable, '-c', roda30], capture_output=True, text=True, timeout=120, env=dict(amb, ARGUS_CAIXA=CX30), cwd=T)
-    try: R30 = json.loads(r30.stdout.strip().splitlines()[-1])
-    except Exception: R30 = {}; print(r30.stdout[-1500:], r30.stderr[-1500:])
-    for nome in ['30a sem estudo, inteiro: nada muda', '30b de pé fora da placa e uma conversa sendo atendida: espera', '30c de pé fora da placa e um estudo rodando (a aula usa este servidor): não troca', '30d de pé fora da placa e ninguém a usá-lo: desliga e liga inteiro', '30e inteiro: nada muda', '30f o maior não sabe mais nada de LoRA']: caso(nome, R30.get(nome) is True)
-
-caso('9 nada mexido no projeto', git_sujo() == antes)
-shutil.rmtree(T, ignore_errors=True)
-print('PROVA OK %d/%d' % (casos, casos) if not falhas else 'FALHOU %d de %d:\n - ' % (len(falhas), casos) + '\n - '.join(falhas))
-sys.exit(1 if falhas else 0)
+# ── UMA VOLTA, E O SONO ──
+ORDEM = []; anota = lambda n, r=None: (lambda *a, **k: ORDEM.append(n) or r); plantao.diz = log; motor_quente.confere = anota('a voz'); caixa.faz_os_pedidos = lambda *a: 1 / 0; caminho_da_cabeca.anda, caminho_da_cabeca.olha = anota('a cabeça anda', True), anota('a cabeça olha o main'); de_pe.mantem = anota('o Intelecto'); ciclo.olha, ciclo.a_lista = anota('o que mudou'), anota('a lista'); da_folha.cuida = anota('a folha'); ponte_stella.ACORDA.clear(); DISSE.clear()
+with calado() as s: plantao.volta(True); com = list(ORDEM); ORDEM.clear(); plantao.volta(False)
+caso('uma volta faz tudo, na ordem do desenho; a parte que falha diz por quê, e não para as outras', com == ['a voz', 'a cabeça anda', 'a cabeça olha o main', 'o Intelecto', 'o que mudou', 'a lista', 'a folha'] and 'os pedidos da caixa (segue): ZeroDivisionError' in s.getvalue(), (com, s.getvalue())); caso('sem envio ao main, não se pergunta nada ao GitHub; e a ponte acorda depois', ORDEM == ['a cabeça anda', 'o Intelecto', 'o que mudou', 'a lista', 'a folha'] and ponte_stella.ACORDA.is_set(), ORDEM)
+Q = plantao.quem_trabalha; r = [Q()]; conversa_de_mesa.ABERTAS.append(1); r.append(Q()); conversa_de_mesa.ABERTAS.clear(); vagas.RODANDO['x'] = 1; r.append(Q()); vagas.RODANDO.clear(); estuda.rodando = lambda: 'e1'; r.append(Q()); estuda.rodando = lambda: None; caso('quem está no meio de alguma coisa: a conversa, a cabeça, um estudo', r == ['', 'a conversa', 'o trabalho da cabeça', 'o estudo e1'], r)
+V = []; plantao.volta = V.append; plantao.liga_a_ponte = lambda: None; estuda.arruma = lambda CX_: None; plantao.se_atualiza = lambda: V.append('atualiza'); ponte_stella.AVISO['main'] = None; threading.Thread(target=plantao.laco, daemon=True).start(); espera(lambda: V); time.sleep(0.3); dormiu = list(V); aviso.acorda(); espera(lambda: len(V) == 2); ponte_stella.AVISO['main'] = 'abc'; aviso.acorda(); espera(lambda: len(V) == 4)
+caso('ele dorme sem relógio, acorda a cada aviso, e só se atualiza quando houve envio ao main', (dormiu, V) == ([True], [True, False, 'atualiza', True]), (dormiu, V)); a = plantao.um_so(); r = subprocess.run([sys.executable, '-c', 'import fcntl\nf = open(%r, "w")\ntry: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB); print("entrou")\nexcept OSError: print("saiu")' % a.name], capture_output=True, text=True).stdout.strip(); caso('há um plantão só: o segundo que abrir, sai', r == 'saiu', r); fim()

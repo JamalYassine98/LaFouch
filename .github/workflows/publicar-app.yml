@@ -1,6 +1,7 @@
 name: Publicar atualização do app
 
 # Publica www/ no GitHub Pages a cada mudança no app. Os aparelhos baixam a versão nova sozinhos (sem gerar APK).
+# É O OFICIAL, e por isso pede o selo do Argus: sem ele, nada vai ao ar. O Teste sai do ramo app/atualiza-ao-vivo, com o publicar-app.yml de lá, e lá ninguém pede selo.
 on:
   push:
     branches: [main]
@@ -29,6 +30,8 @@ jobs:
           node-version: 20
       - name: Conferir que o app montado esta em dia
         run: node build.js --check
+      - name: O selo do Argus (sem ele, o oficial fica como está)
+        run: python3 work/stella/robos/argus/motor/selo.py app
       - uses: actions/upload-pages-artifact@v3
         with:
           path: www

@@ -29,6 +29,7 @@ with sync_playwright() as pw:
         pl = copy.deepcopy(app); f(pl); D = compara.compara(pl, app)
         ok('autoprova pega: ' + nome, any(espera in x[1] for x in D), '; '.join('%s %s' % (x[0], x[1]) for x in D[:2]) if D else 'NÃO viu')
     est('peça 2 px fora do lugar', lambda pl: pl[k]['caixa'].__setitem__(0, pl[k]['caixa'][0] + 2), 'posição')
+    est('peça 1 ponto fora do lugar', lambda pl: pl[k]['caixa'].__setitem__(0, pl[k]['caixa'][0] + 1), 'posição')
     est('tamanho 3 px diferente', lambda pl: pl[k]['caixa'].__setitem__(2, pl[k]['caixa'][2] + 3), 'tamanho')
     est('cor do texto', lambda pl: pl[k].__setitem__('cor', 'rgb(1, 2, 3)'), 'cor')
     est('tamanho da letra', lambda pl: pl[k].__setitem__('letra', ['17px'] + pl[k]['letra'][1:]), 'letra')
@@ -52,13 +53,18 @@ with sync_playwright() as pw:
     www = esboco.prepara('demo-iva'); porta = esboco.serve(www, 8831)
     e = retrato.grava(pw, 'demo-iva', TELAS['precos-regras'], porta=porta, com_ligacoes=False)
     D = compara.compara(e['temas']['escuro']['pecas'], app)
-    tem = lambda t, o: any(x[0] == '“%s”' % t and o in x[1] for x in D)
+    tem = lambda t, o: any(o in x[1] and any(p['texto'] == t for p in x[2] or x[3]) for x in D if isinstance(x[2] or x[3], list))
     ok('esboço × app de hoje: mostra o que falta implementar', tem('IVA', 'falta') and tem('10%', 'falta') and tem('IVA · 10%', 'sobra'), '; '.join(x[0] + ' ' + x[1] for x in D[:4]))
 # a peça SEM texto leva o texto mais perto (dono 14/12 08:16: o Argus dizia "caixa sobrando, ícone sobrando")
 _t = lambda tx, cx: {'tipo': 'texto', 'texto': tx, 'caixa': cx}
 _A = [_t('Notificações', [20, 100, 120, 20]), _t('Chame pelo nome…', [40, 600, 200, 20]),
       {'tipo': 'icone', 'texto': '', 'caixa': [10, 600, 20, 20], 'icone': {'geo': 'g', 'traco': 1, 'cor': 'c'}}, {'tipo': 'caixa', 'texto': '', 'caixa': [0, 590, 300, 40]}]
-_D = {x[0] for x in compara.compara(_A[:1], _A)}
-ok('peça sem texto: "ícone perto de …" e "caixa em volta de …" (o texto mais perto na mesma tela)', {'“Chame pelo nome…”', 'ícone perto de “Chame pelo nome…”', 'caixa em volta de “Chame pelo nome…”'} <= _D, str(_D))
+_D = compara.compara(_A[:1], _A); _N = {compara._nome(p, _A) for p in _A}
+ok('peça sem texto: "ícone perto de …" e "caixa em volta de …" (o texto mais perto na mesma tela)', {'“Chame pelo nome…”', 'ícone perto de “Chame pelo nome…”', 'caixa em volta de “Chame pelo nome…”'} <= _N, str(_N))
+ok('o que entrou junto é UMA coisa (a barra, com o campo e o ícone)', len(_D) == 1 and len(_D[0][3]) == 3, str([x[:2] for x in _D]))
+# a mesma coisa em várias telas se diz uma vez, e a tela em que ela é quase igual aparece com a medida (dono 01/01)
+_B = copy.deepcopy(_A); _B[1]['cor'] = 'rgb(230, 240, 251)'; _C = copy.deepcopy(_A); _C[2]['caixa'][0] += 1
+_J = compara.junta({'Uma': compara.compara(_A[:1], _A), 'Duas': compara.compara(_A[:1], _A), 'Cor': compara.compara(_A[:1], _B), 'Ponto': compara.compara(_A[:1], _C)})
+ok('a mesma coisa em 4 telas: uma linha, com a cor quase igual e o 1 ponto à parte', len(_J) == 1 and _J[0][2] == ['Uma', 'Duas'] and 'cor' in _J[0][3]['Cor'] and '+1.0 px' in _J[0][3]['Ponto'], str(_J))
 json.dump(R, open('/tmp/argus_p2.json', 'w'), ensure_ascii=False, indent=1)
 print('\n%d de %d ok' % (sum(1 for x in R if x[1]), len(R)))

@@ -39,6 +39,18 @@ def ao_vivo(lugar, valor=None, robo='argus', prazo=10):
     return chama('GET' if valor is None else 'PUT', '%s/%s.json?auth=%s' % (casa.canal_vivo(casa.ESCRITORIO), lugar, de(robo)), valor, prazo=prazo)
 
 
+def ouve_ao_vivo(lugar, robo='argus', prazo=60):
+    """DORME até `lugar` mudar no canal ao vivo, ou até o prazo, sem perguntar: quem avisa é a nuvem → True: mudou. (A primeira notícia é o que já estava lá)"""
+    q = urllib.request.Request('%s/%s.json?auth=%s' % (casa.canal_vivo(casa.ESCRITORIO), lugar, de(robo)), headers={'Accept': 'text/event-stream'}); ate, noticias = time.time() + prazo, 0
+    try:
+        with urllib.request.urlopen(q, timeout=prazo) as x:
+            for l in x:
+                noticias += l.strip() in (b'event: put', b'event: patch')
+                if noticias > 1 or time.time() > ate: break      # (calada, ela dá um sinal de vida a cada meio minuto)
+    except OSError: pass                           # (o prazo, ou a rede: quem chamou olha de novo)
+    return noticias > 1
+
+
 def _prova_do_pc(porta):
     """a prova do PC: o gcloud do Windows, pela conta casa.conta('pc'). O cmd.exe escreve na página de código dele (não UTF-8) e reclama da pasta
     do Ubuntu: roda a partir do C: e lê os bytes sem quebrar; a prova é a linha que começa com eyJ."""

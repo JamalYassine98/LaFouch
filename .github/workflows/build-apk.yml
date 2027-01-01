@@ -56,6 +56,10 @@ jobs:
       - name: Montar o app (junta os modulos de src/ em www/app.js)
         run: node build.js
 
+      # este APK é o do app OFICIAL: o app instalado o acha na release e oferece instalar; e o www dele também vai ao ar (o trabalho "site", embaixo)
+      - name: O selo do Argus para o app que vai dentro do APK (sem ele, para aqui)
+        run: python3 work/stella/robos/argus/motor/selo.py app
+
       - name: Testes automaticos (contas, lotes, leitor, telas)
         run: |
           pip install playwright

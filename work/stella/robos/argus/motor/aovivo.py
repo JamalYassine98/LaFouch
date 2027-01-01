@@ -139,6 +139,7 @@ def _tela_do_item(chave):
 def _achado(r):
     """O primeiro problema que um item achou (texto, caixa) ou None. Resultados em lista: cada linha é um achado."""
     x = r.get('resultado') if r.get('ok') else None
+    if isinstance(x, dict): x = x.get('toques')      # o passeio traz a tela inteira: ao vivo, só os toques
     if not isinstance(x, list) or not x: return None
     a = x[0]
     if isinstance(a, (list, tuple)):
@@ -163,8 +164,8 @@ def zona(cx, imagem):
 
 class Sinal:
     """O ao vivo de UMA fila (fila.roda): lê o que a fila já grava na pasta da rodada (progresso, olhos, itens) e escreve na nuvem."""
-    def __init__(self, que, rodada, pasta, chaves, n0=1):
-        self.que, self.rodada, self.d, self.chaves, self.n0 = que, str(rodada)[:40], pasta, chaves, n0   # n0 = a câmera do 1º olho (a rodada: 1)
+    def __init__(self, que, rodada, pasta, chaves):
+        self.que, self.rodada, self.d, self.chaves = que, str(rodada)[:40], pasta, chaves
         self.t0 = time.time(); self.para = threading.Event(); self.ult = None; self.aviso = None; self.erro = None
         self.th = threading.Thread(target=self._laco, daemon=True)
 
@@ -178,12 +179,12 @@ class Sinal:
 
     def _olhos(self):
         L = []
-        for i, f in enumerate(sorted(glob.glob(os.path.join(self.d, 'olhos', '*.json')), key=lambda f: int(os.path.basename(f).split('.')[0])), self.n0):
+        for f in sorted(glob.glob(os.path.join(self.d, 'olhos', '*.json'))):
             try: o = json.load(open(f))
             except Exception: continue
             pid = os.path.basename(f).split('.')[0]; ch = o.get('item')
-            L.append({'n': i, 'pid': pid, 'tela': _tela_do_item(ch) if ch else '', 'estado': 'conf' if ch else 'livre', 'feitos': [], 'fila': []})
-        return L[:8]
+            L.append({'n': o['n'], 'pid': pid, 'tela': _tela_do_item(ch) if ch else '', 'estado': 'conf' if ch else 'livre', 'feitos': [], 'fila': []})
+        return sorted(L, key=lambda o: o['n'])
 
     def _uma(self):
         try:
@@ -210,7 +211,7 @@ class Sinal:
                 for o in olhos:
                     if o['n'] == self.aviso['olho'] and o['tela'] == self.aviso['tela']: o['estado'] = 'at'   # o olho está na tela do aviso
             doc = {'rodada': self.rodada, 'feitas': len(itens), 'total': len(self.chaves), 'avisos': len(achados),
-                   'toques': sum(1 for x in itens.values() if x.get('chave', [''])[0] == 'toques'), 'seg': int(time.time() - self.t0),
+                   'toques': sum(1 for x in itens.values() if x.get('chave', [''])[0] == 'passeio'), 'seg': int(time.time() - self.t0),
                    'olhos': [{k: v for k, v in o.items() if k != 'pid'} for o in olhos],
                    'aviso': {k: v for k, v in self.aviso.items() if k != '_chave'} if self.aviso else None, 'selo': None}
             chave = json.dumps({k: v for k, v in doc.items() if k != 'seg'}, sort_keys=True, ensure_ascii=False)
@@ -235,7 +236,7 @@ def selo(que, rodada, res):
 
 
 # ── A CÂMERA DE UMA CONFERÊNCIA FORA DA RODADA (dono 14/12 09:45–09:52: "por que eu não posso ver ele conferir a tela? Na câmera") ───────
-# A conferência que um olho faz no APARELHO DELE (maos/confere_tela — a ferramenta confere_tela, a conversa e a sessão do Argus no PC)
+# A conferência que um olho faz no APARELHO DELE (setor_app/confere_tela — a ferramenta confere_tela, a conversa e a sessão do Argus no PC)
 # aparece no escritório como a da rodada: o MESMO Sinal (o olho conferindo aquela tela, a foto, o aviso no fim), filmada pelo Transmissor
 # DO APARELHO DELE (o mesmo vídeo de antes e de depois da conferência: um corpo só, pacote de 15/12). Uma câmera por vez.
 _CAM = []     # o Transmissor da conferência que está rodando (olho_viu o aponta para cada tela aberta; vive o mantém respondendo)
@@ -273,9 +274,9 @@ def camera(retrato, olho=casa.OLHOS_TODOS[0], T=None, que='app', log=print):
     if os.environ.get('ARGUS_AOVIVO', '1') == '0' or _CAM: yield (lambda D: None); return
     d = tempfile.mkdtemp(prefix='argus-confere-'); chave = ['tela', retrato['id']]; pid = os.getpid(); t0 = time.time()
     os.makedirs(os.path.join(d, 'olhos')); os.makedirs(os.path.join(d, 'itens'))
-    json.dump({'item': chave}, open(os.path.join(d, 'olhos', '%d.json' % pid), 'w'))
+    json.dump({'item': chave, 'n': _n_do_olho(olho)}, open(os.path.join(d, 'olhos', '%d.json' % pid), 'w'))
     antes = os.environ.get('ARGUS_OLHO_DIR'); os.environ['ARGUS_OLHO_DIR'] = os.path.join(d, 'olhos')
-    S = Sinal(que, 'conversa ' + time.strftime('%H:%M'), d, {json.dumps(chave, ensure_ascii=False)}, n0=_n_do_olho(olho)).comeca()
+    S = Sinal(que, 'conversa ' + time.strftime('%H:%M'), d, {json.dumps(chave, ensure_ascii=False)}).comeca()
     if T is not None: _CAM.append(T)
     def fim(D):
         json.dump({'chave': chave, 'ok': True, 'resultado': [[str(p[0]), str(p[1]), None, None, list(p[4]) if len(p) > 4 and p[4] else None] for p in (D or [])],   # a caixa = a zona do aviso

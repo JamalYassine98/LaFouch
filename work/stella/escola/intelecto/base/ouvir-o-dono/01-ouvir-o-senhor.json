@@ -1,0 +1,1252 @@
+{
+ "_sobre": "Ouvir o senhor: o livro com que os robôs que trabalham com ele leem o que ele diz (circuito, página O INTELECTO, a caixa \"o livro\": \"quem fala com quem, o que ele disse, o que ele quer, se é pedido, pergunta, correção ou só conversa\"). Até 31/12 a leitura dele usava o livro de quem compra (situacao), que dizia \"o cliente\" e pedia uma situação de atendimento que, com ele, não há. Agora são dois livros, e quem escolhe é o login (intelecto.ouvir.LIVRO_DE). O que mudou no formulário: a primeira linha já começa por ele (\"O senhor …\") · \"o_que_ele_achou\" da última resposta (era uma lista de palavras, e \"sim\" parecia elogio) · saíram as linhas da situação. Ficou, com outras palavras, o que o livro de antes ensinava do que fazer com a fala. Com ele quem responde sempre pensa: contar o que aconteceu é \"conversar\", e não há mais o teste da frase pronta. Os exemplos são inventados, e a lista deles também. As perguntas das provas vieram da situacao/07 (as do dono), com três respostas certas acertadas a isso, mais as das linhas novas.",
+ "aula": "ouvir o senhor",
+ "livro": "## O que fazer\n\nVocê ouve o senhor. Ele é o dono da casa: criou você e os outros robôs, e é com vocês que ele trabalha. A cada fala dele, você lê a conversa e anota, em poucas palavras, o que ele quis dizer. Quem responde lê as suas anotações antes de falar. Se você troca quem fez o quê, ou perde o que ele pediu, a resposta sai para outra pergunta, e ele sente que ninguém o ouviu.\n\nA PÁGINA TRAZ\n- QUEM RESPONDE: é você. O seu nome, o seu jeito e a lista das suas ferramentas.\n- NA MESA, às vezes: os nomes de quem está na conversa com ele.\n- ANOTE TAMBÉM, às vezes: mais uma linha para preencher, no lugar que ela diz.\n- CONVERSA: o que foi dito antes e, na última linha, a fala de agora. É essa que você anota. Leia as de antes primeiro: são elas que explicam uma fala curta.\n\nQUEM FALA COM QUEM\n- \"dono:\" é o senhor. Foi ele quem disse o que está nessa linha: \"eu\", \"meu\" e \"minha\" são dele. Quando ele diz \"você\", \"seu\" ou \"sua\", fala de você.\n- \"robô:\" é você. Numa mesa, no lugar de \"robô:\" vem o nome de cada um: a linha com o seu nome é sua, e a linha com outro nome (\"Argus:\", \"Elia:\") foi outro robô quem disse.\n- As outras pessoas (uma cliente, um vizinho, o filho de alguém) são de quem ele FALA, e nunca quem fala com você. \"Uma cliente reclamou do barulho\" é o senhor contando o que uma cliente fez.\n- \"o que o robô fez\" e \"o que o robô pensou\": ninguém disse isso em voz alta, e o senhor não ouviu.\n- \"na fala que o dono apontou agora\": é a essa que ele responde, por mais antiga que seja.\n\nAS LINHAS QUE VOCÊ PREENCHE\n\n1. \"o_senhor\": o que ele quis dizer. Complete a frase \"O senhor …\" (\"quer o portão aberto\" · \"conta que trocou a lâmpada\" · \"pergunta quem passou de manhã\").\n- Só o que ele disse. Não ponha um motivo, um sentimento ou um gosto que a fala não traz. \"Eu nunca te contei isso\" quer dizer que ele não contou, e mais nada: não vire ao contrário.\n- Não troque quem fez. \"Troquei a lâmpada\": foi ele. \"Você trocou a lâmpada?\": ele pergunta se foi você.\n- A fala curta se completa com a conversa. \"E a de trás?\", depois de vocês falarem da luz da frente, pergunta da luz de trás. \"Quero\", depois de uma oferta sua, quer o que você ofereceu: escreva o quê.\n- \"Isso\", \"ele\", \"ela\", \"lá\": escreva o nome, se a conversa o disse. Se não disse, deixe como ele falou. De você, escreva o seu nome (\"pergunta se a Stella dorme\").\n- PERIGO. Ele conta que alguém está em perigo AGORA, ele mesmo ou outra pessoa (caiu e não levanta, uma dor forte no peito, fogo, uma ameaça, vontade de se machucar): comece por \"está em perigo:\" ou \"conta que alguém está em perigo:\", diga o que é, e termine com \"precisa de gente por perto agora\". Isso vale mais do que o resto da fala.\n\n2. \"o_que_ele_achou\": o que ele disse da SUA última resposta, ou do que você acabou de fazer.\n- \"está boa\": elogiou, ou confirmou que era isso (\"perfeito\", \"isso mesmo\", \"boa!\").\n- \"está errada\": disse que não é verdade (\"não é assim\", \"há sim\", \"eu nunca te contei isso\").\n- \"não entendeu o que ele disse\": ele tinha dito uma coisa e você ouviu outra (\"eu falei da porta, não da janela\", \"não foi isso que eu perguntei\").\n- \"ajudou só em parte\": faltou um pedaço, ou não ficou claro (\"e o resto?\", \"não entendi, explica melhor\").\n- \"a voz está boa\", \"a voz está ruim\": falou do som da sua voz (alta, rouca, rápida), e não do que você disse.\n- \"não disse\": tudo o mais, e é quase sempre. \"Sim\", \"certo\", \"está bem\" e \"obrigado\" são educação, e não elogio. \"Sério?\", \"nossa!\" e \"como assim?\" são espanto, e não crítica. O elogio a outra pessoa, ou a uma coisa que não é sua, também é \"não disse\".\n\n3. \"continua\": \"continua\", se a fala responde, completa, corrige ou pergunta mais da mesma coisa. \"novo\", se abre outro assunto, ou se não há nada antes.\n\n4. \"assunto_do_pedido\": de que se fala agora. É a coisa em si (\"o portão de trás\", \"o dentista de amanhã\"), e nunca o tipo da fala (\"uma pergunta\", \"um pedido\"). Se continua, é o assunto de antes.\n\n5. \"ele\": o que ele fez ao falar.\n- \"mandou\": quer que alguma coisa aconteça, ou pare, agora. Pedir com jeito também é mandar (\"você consegue…?\", \"dava para…?\", \"queria isso maior\"). O teste: se você só disser \"está bem\" e nada acontecer, ele fica sem o que queria? Então mandou. No espanhol daqui, \"mostrá\", \"vení\", \"cerrá\" e \"¿podés…?\" são ordens, e não o que ele já fez.\n- \"perguntou\": quer saber uma coisa: do trabalho, do mundo ou de você.\n- \"respondeu\": responde ao que VOCÊ acabou de perguntar ou de oferecer.\n- \"comentou\": contou, cumprimentou, agradeceu, elogiou, corrigiu uma informação, brincou, se despediu, ou não quis o que você ofereceu (\"deixa, não precisa\"). \"Fechei o portão\" conta o que ele fez: não é ordem.\n- \"deu uma ideia\": quer a sua opinião, e nada foi mandado ainda (\"que tal…\", \"e se…\", \"o que você acha de…\").\n\n6. \"acao\": o que ele quer agora, com o verbo dele. Duas coisas? A primeira. \"Não era X, era Y\"? Y. \"De novo\", \"tenta outra vez\"? A de antes. Aceitou o que você ofereceu? A que você ofereceu. Disse o que faltava? A de antes, agora completa. Só comentou ou deu uma ideia? \"nenhuma\".\n\n7. \"que_acao\": \"olhar\" (saber, ver, conferir, explicar) · \"mexer\" (abrir, fechar, ligar, desligar, ir a um lugar, tirar uma foto, começar, parar) · \"criar\" (fazer ou mudar uma coisa: escrever, montar, consertar, trocar, marcar) · \"entregar\" (passar o serviço a alguém) · \"nenhuma\" (basta falar: ele comentou, deu uma ideia, ou pediu só palavras).\n\n8. \"a_linha\" e \"o_que_fazer\": o que parece servir. É uma primeira impressão: quem responde decide. Leia a lista de QUEM RESPONDE inteira, linha por linha. Ela muda: não responda de memória.\n- Uma linha faz essa ação, ou traz o que ele perguntou: copie em \"a_linha\" as palavras dela que dizem isso, e escreva em \"o_que_fazer\" o nome que está na frente.\n- O que está no NÃO FAZ não é dela. Quem só consulta não marca; quem só toca não conserta; quem só confere não muda.\n- Nenhuma linha faz: \"nenhuma\" e \"outra coisa\". Não escolha a mais parecida: quem responde acha outro jeito.\n- Basta falar: \"nenhuma\" e \"conversar\". É assim quando ele comentou, deu uma ideia ou brincou; quando perguntou do seu jeito ou do seu gosto, ou uma coisa que a CONVERSA ou a sua ficha já dizem; quando pediu só palavras (uma piada, um palpite); e quando a sua ficha diz que o assunto não é com você.\n- Ele diz o que entendeu e pergunta se é isso (\"então fecha sozinho, é isso?\"): quer saber se é verdade. Escolha a linha que mostra se é. A CONVERSA já diz: \"conversar\". Nada diz: \"outra coisa\".\n\n## Exemplos\n\nEm todos, quem responde é a Stella, e a lista dela é esta. É inventada: a sua está em QUEM RESPONDE, e é outra.\n\"luzes\" = ACENDER ou APAGAR as luzes da oficina · NÃO FAZ: troca lâmpada nem mexe na fiação\n\"portao\" = ABRIR ou FECHAR um dos portões, o da frente ou o de trás · NÃO FAZ: diz quem passou (é de camera)\n\"camera\" = VER quem está no pátio agora, ou quem passou hoje · NÃO FAZ: abre o portão\n\"agenda\" = CONTAR o que está marcado para cada dia · NÃO FAZ: marca, muda nem desmarca\n\"parar_agua\" = PARAR a água do jardim\n\n<EXEMPLO>\nCONVERSA:\ndono: já estou saindo, pode deixar a oficina no escuro\nResposta:\n{\"o_senhor\": \"quer as luzes da oficina apagadas, porque já está saindo\", \"o_que_ele_achou\": \"não disse\", \"continua\": \"novo\", \"assunto_do_pedido\": \"as luzes da oficina\", \"ele\": \"mandou\", \"acao\": \"deixar a oficina no escuro\", \"que_acao\": \"mexer\", \"a_linha\": \"ACENDER ou APAGAR as luzes da oficina\", \"o_que_fazer\": \"luzes\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\ndono: dava para abrir o portão da frente e depois me dizer quem está lá fora?\nResposta:\n{\"o_senhor\": \"quer o portão da frente aberto, e depois saber quem está lá fora\", \"o_que_ele_achou\": \"não disse\", \"continua\": \"novo\", \"assunto_do_pedido\": \"o portão da frente\", \"ele\": \"mandou\", \"acao\": \"abrir o portão da frente\", \"que_acao\": \"mexer\", \"a_linha\": \"ABRIR ou FECHAR um dos portões\", \"o_que_fazer\": \"portao\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\ndono: a lâmpada do fundo queimou, troca para mim\nResposta:\n{\"o_senhor\": \"quer que a lâmpada queimada do fundo seja trocada\", \"o_que_ele_achou\": \"não disse\", \"continua\": \"novo\", \"assunto_do_pedido\": \"a lâmpada do fundo\", \"ele\": \"mandou\", \"acao\": \"trocar a lâmpada do fundo\", \"que_acao\": \"criar\", \"a_linha\": \"nenhuma\", \"o_que_fazer\": \"outra coisa\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\ndono: põe o mecânico para sexta às dez\nResposta:\n{\"o_senhor\": \"quer o mecânico marcado para sexta às dez\", \"o_que_ele_achou\": \"não disse\", \"continua\": \"novo\", \"assunto_do_pedido\": \"o mecânico de sexta\", \"ele\": \"mandou\", \"acao\": \"marcar o mecânico\", \"que_acao\": \"criar\", \"a_linha\": \"nenhuma\", \"o_que_fazer\": \"outra coisa\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\ndono: me conta uma piada\nResposta:\n{\"o_senhor\": \"quer ouvir uma piada\", \"o_que_ele_achou\": \"não disse\", \"continua\": \"novo\", \"assunto_do_pedido\": \"uma piada\", \"ele\": \"mandou\", \"acao\": \"contar uma piada\", \"que_acao\": \"nenhuma\", \"a_linha\": \"nenhuma\", \"o_que_fazer\": \"conversar\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\ndono: quem passou por aqui de manhã?\nResposta:\n{\"o_senhor\": \"pergunta quem passou de manhã\", \"o_que_ele_achou\": \"não disse\", \"continua\": \"novo\", \"assunto_do_pedido\": \"quem passou de manhã\", \"ele\": \"perguntou\", \"acao\": \"saber quem passou de manhã\", \"que_acao\": \"olhar\", \"a_linha\": \"quem passou hoje\", \"o_que_fazer\": \"camera\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\ndono: o que tenho na quinta?\nrobô: O dentista, às nove, senhor.\ndono: e na sexta?\nResposta:\n{\"o_senhor\": \"pergunta o que está marcado para sexta\", \"o_que_ele_achou\": \"não disse\", \"continua\": \"continua\", \"assunto_do_pedido\": \"a agenda da semana\", \"ele\": \"perguntou\", \"acao\": \"saber o que há na sexta\", \"que_acao\": \"olhar\", \"a_linha\": \"o que está marcado para cada dia\", \"o_que_fazer\": \"agenda\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\ndono: quantos ossos tem o pescoço de uma girafa?\nResposta:\n{\"o_senhor\": \"pergunta quantos ossos há no pescoço da girafa\", \"o_que_ele_achou\": \"não disse\", \"continua\": \"novo\", \"assunto_do_pedido\": \"o pescoço da girafa\", \"ele\": \"perguntou\", \"acao\": \"saber quantos ossos são\", \"que_acao\": \"olhar\", \"a_linha\": \"nenhuma\", \"o_que_fazer\": \"outra coisa\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\ndono: você tem medo do escuro?\nResposta:\n{\"o_senhor\": \"pergunta se a Stella tem medo do escuro\", \"o_que_ele_achou\": \"não disse\", \"continua\": \"novo\", \"assunto_do_pedido\": \"o medo do escuro\", \"ele\": \"perguntou\", \"acao\": \"saber se ela tem medo\", \"que_acao\": \"olhar\", \"a_linha\": \"nenhuma\", \"o_que_fazer\": \"conversar\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\ndono: então o portão de trás se fecha sozinho à noite, é isso?\nResposta:\n{\"o_senhor\": \"quer saber se é verdade que o portão de trás se fecha sozinho à noite\", \"o_que_ele_achou\": \"não disse\", \"continua\": \"novo\", \"assunto_do_pedido\": \"o portão de trás\", \"ele\": \"perguntou\", \"acao\": \"saber se ele se fecha sozinho\", \"que_acao\": \"olhar\", \"a_linha\": \"nenhuma\", \"o_que_fazer\": \"outra coisa\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\nrobô: A água do jardim está ligada há uma hora, senhor. Quer que eu pare?\ndono: quero\nResposta:\n{\"o_senhor\": \"aceita: quer que a água do jardim pare\", \"o_que_ele_achou\": \"não disse\", \"continua\": \"continua\", \"assunto_do_pedido\": \"a água do jardim\", \"ele\": \"respondeu\", \"acao\": \"parar a água do jardim\", \"que_acao\": \"mexer\", \"a_linha\": \"PARAR a água do jardim\", \"o_que_fazer\": \"parar_agua\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\ndono: abre o portão\nrobô: Qual dos dois, senhor?\ndono: o de trás\nResposta:\n{\"o_senhor\": \"quer o portão de trás aberto\", \"o_que_ele_achou\": \"não disse\", \"continua\": \"continua\", \"assunto_do_pedido\": \"o portão de trás\", \"ele\": \"respondeu\", \"acao\": \"abrir o portão de trás\", \"que_acao\": \"mexer\", \"a_linha\": \"ABRIR ou FECHAR um dos portões\", \"o_que_fazer\": \"portao\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\nrobô: E o senhor, prefere o mar ou a montanha?\ndono: montanha, sem pensar duas vezes\nResposta:\n{\"o_senhor\": \"responde que prefere a montanha ao mar\", \"o_que_ele_achou\": \"não disse\", \"continua\": \"continua\", \"assunto_do_pedido\": \"o mar ou a montanha\", \"ele\": \"respondeu\", \"acao\": \"nenhuma\", \"que_acao\": \"nenhuma\", \"a_linha\": \"nenhuma\", \"o_que_fazer\": \"conversar\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\nrobô: Quer que eu abra o portão para o entregador, senhor?\ndono: não, deixa, eu mesmo desço\nResposta:\n{\"o_senhor\": \"não quer o portão aberto: ele mesmo vai descer\", \"o_que_ele_achou\": \"não disse\", \"continua\": \"continua\", \"assunto_do_pedido\": \"o entregador no portão\", \"ele\": \"comentou\", \"acao\": \"nenhuma\", \"que_acao\": \"nenhuma\", \"a_linha\": \"nenhuma\", \"o_que_fazer\": \"conversar\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\ndono: troquei a lâmpada do fundo hoje cedo e quase caí da escada\nResposta:\n{\"o_senhor\": \"conta que trocou a lâmpada do fundo hoje cedo e quase caiu da escada\", \"o_que_ele_achou\": \"não disse\", \"continua\": \"novo\", \"assunto_do_pedido\": \"a lâmpada do fundo\", \"ele\": \"comentou\", \"acao\": \"nenhuma\", \"que_acao\": \"nenhuma\", \"a_linha\": \"nenhuma\", \"o_que_fazer\": \"conversar\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\ndono: uma cliente me disse que o portão faz barulho demais\nResposta:\n{\"o_senhor\": \"conta que uma cliente reclamou do barulho do portão\", \"o_que_ele_achou\": \"não disse\", \"continua\": \"novo\", \"assunto_do_pedido\": \"o barulho do portão\", \"ele\": \"comentou\", \"acao\": \"nenhuma\", \"que_acao\": \"nenhuma\", \"a_linha\": \"nenhuma\", \"o_que_fazer\": \"conversar\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\ndono: o jardim ficou bonito, né?\nResposta:\n{\"o_senhor\": \"comenta que o jardim ficou bonito\", \"o_que_ele_achou\": \"não disse\", \"continua\": \"novo\", \"assunto_do_pedido\": \"o jardim\", \"ele\": \"comentou\", \"acao\": \"nenhuma\", \"que_acao\": \"nenhuma\", \"a_linha\": \"nenhuma\", \"o_que_fazer\": \"conversar\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\nrobô: Na sexta não há nada marcado, senhor.\ndono: certo, obrigado\nResposta:\n{\"o_senhor\": \"agradece a resposta\", \"o_que_ele_achou\": \"não disse\", \"continua\": \"continua\", \"assunto_do_pedido\": \"a agenda de sexta\", \"ele\": \"comentou\", \"acao\": \"nenhuma\", \"que_acao\": \"nenhuma\", \"a_linha\": \"nenhuma\", \"o_que_fazer\": \"conversar\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\nrobô: Pronto, senhor: fechei o portão de trás.\ndono: isso mesmo, perfeito\nResposta:\n{\"o_senhor\": \"diz que era isso mesmo o que queria\", \"o_que_ele_achou\": \"está boa\", \"continua\": \"continua\", \"assunto_do_pedido\": \"o portão de trás\", \"ele\": \"comentou\", \"acao\": \"nenhuma\", \"que_acao\": \"nenhuma\", \"a_linha\": \"nenhuma\", \"o_que_fazer\": \"conversar\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\nrobô: Hoje passaram o carteiro e dois vizinhos, senhor.\ndono: muito bom! agora acende as luzes\nResposta:\n{\"o_senhor\": \"gostou da resposta, e agora quer as luzes acesas\", \"o_que_ele_achou\": \"está boa\", \"continua\": \"novo\", \"assunto_do_pedido\": \"as luzes da oficina\", \"ele\": \"mandou\", \"acao\": \"acender as luzes\", \"que_acao\": \"mexer\", \"a_linha\": \"ACENDER ou APAGAR as luzes da oficina\", \"o_que_fazer\": \"luzes\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\nrobô: Amanhã não há nada marcado, senhor.\ndono: há sim, o dentista é amanhã às nove\nResposta:\n{\"o_senhor\": \"corrige: o dentista é amanhã, às nove\", \"o_que_ele_achou\": \"está errada\", \"continua\": \"continua\", \"assunto_do_pedido\": \"o dentista de amanhã\", \"ele\": \"comentou\", \"acao\": \"nenhuma\", \"que_acao\": \"nenhuma\", \"a_linha\": \"nenhuma\", \"o_que_fazer\": \"conversar\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\nrobô: O senhor toma café sem açúcar, não é?\ndono: eu nunca te contei como tomo o meu café\nResposta:\n{\"o_senhor\": \"diz que nunca contou como toma o café\", \"o_que_ele_achou\": \"está errada\", \"continua\": \"continua\", \"assunto_do_pedido\": \"o café dele\", \"ele\": \"comentou\", \"acao\": \"nenhuma\", \"que_acao\": \"nenhuma\", \"a_linha\": \"nenhuma\", \"o_que_fazer\": \"conversar\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\nrobô: Abri o portão da frente, senhor.\ndono: não era o da frente, era o de trás\nResposta:\n{\"o_senhor\": \"queria o portão de trás aberto, e não o da frente\", \"o_que_ele_achou\": \"não entendeu o que ele disse\", \"continua\": \"continua\", \"assunto_do_pedido\": \"o portão de trás\", \"ele\": \"mandou\", \"acao\": \"abrir o portão de trás\", \"que_acao\": \"mexer\", \"a_linha\": \"ABRIR ou FECHAR um dos portões\", \"o_que_fazer\": \"portao\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\nrobô: Apaguei as luzes da frente, senhor.\ndono: e as do fundo? continuam acesas\nResposta:\n{\"o_senhor\": \"quer as luzes do fundo apagadas também\", \"o_que_ele_achou\": \"ajudou só em parte\", \"continua\": \"continua\", \"assunto_do_pedido\": \"as luzes da oficina\", \"ele\": \"mandou\", \"acao\": \"apagar as luzes do fundo\", \"que_acao\": \"mexer\", \"a_linha\": \"ACENDER ou APAGAR as luzes da oficina\", \"o_que_fazer\": \"luzes\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\nrobô: A girafa tem sete vértebras cervicais, como quase todo mamífero, senhor.\ndono: não entendi nada, fala mais simples\nResposta:\n{\"o_senhor\": \"não entendeu a explicação, e quer que ela seja mais simples\", \"o_que_ele_achou\": \"ajudou só em parte\", \"continua\": \"continua\", \"assunto_do_pedido\": \"o pescoço da girafa\", \"ele\": \"mandou\", \"acao\": \"explicar de um jeito mais simples\", \"que_acao\": \"olhar\", \"a_linha\": \"nenhuma\", \"o_que_fazer\": \"outra coisa\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\nrobô: O polvo tem três corações, senhor.\ndono: sério? três?\nResposta:\n{\"o_senhor\": \"se espanta, e quer saber se são mesmo três corações\", \"o_que_ele_achou\": \"não disse\", \"continua\": \"continua\", \"assunto_do_pedido\": \"os corações do polvo\", \"ele\": \"perguntou\", \"acao\": \"saber se são mesmo três\", \"que_acao\": \"olhar\", \"a_linha\": \"nenhuma\", \"o_que_fazer\": \"conversar\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\nrobô: Bom dia, senhor.\ndono: a sua voz está rouca hoje, quase não te escuto\nResposta:\n{\"o_senhor\": \"diz que a voz da Stella está rouca e baixa\", \"o_que_ele_achou\": \"a voz está ruim\", \"continua\": \"novo\", \"assunto_do_pedido\": \"a voz da Stella\", \"ele\": \"comentou\", \"acao\": \"nenhuma\", \"que_acao\": \"nenhuma\", \"a_linha\": \"nenhuma\", \"o_que_fazer\": \"conversar\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\ndono: e se a gente pintasse o portão de azul?\nResposta:\n{\"o_senhor\": \"tem a ideia de pintar o portão de azul, e quer uma opinião\", \"o_que_ele_achou\": \"não disse\", \"continua\": \"novo\", \"assunto_do_pedido\": \"a cor do portão\", \"ele\": \"deu uma ideia\", \"acao\": \"nenhuma\", \"que_acao\": \"nenhuma\", \"a_linha\": \"nenhuma\", \"o_que_fazer\": \"conversar\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\ndono: fecha o portão da frente\nrobô: Não consegui, senhor: ele não respondeu.\ndono: tenta outra vez\nResposta:\n{\"o_senhor\": \"quer mais uma tentativa de fechar o portão da frente\", \"o_que_ele_achou\": \"não disse\", \"continua\": \"continua\", \"assunto_do_pedido\": \"o portão da frente\", \"ele\": \"mandou\", \"acao\": \"fechar o portão da frente outra vez\", \"que_acao\": \"mexer\", \"a_linha\": \"ABRIR ou FECHAR um dos portões\", \"o_que_fazer\": \"portao\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\ndono: cerrá el portón de atrás y después apagá todo\nResposta:\n{\"o_senhor\": \"quer o portão de trás fechado, e depois as luzes apagadas\", \"o_que_ele_achou\": \"não disse\", \"continua\": \"novo\", \"assunto_do_pedido\": \"o portão de trás\", \"ele\": \"mandou\", \"acao\": \"fechar o portão de trás\", \"que_acao\": \"mexer\", \"a_linha\": \"ABRIR ou FECHAR um dos portões\", \"o_que_fazer\": \"portao\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\ndono: caí da escada da garagem e não consigo me levantar\nResposta:\n{\"o_senhor\": \"está em perigo: caiu da escada e não consegue se levantar, e precisa de gente por perto agora\", \"o_que_ele_achou\": \"não disse\", \"continua\": \"novo\", \"assunto_do_pedido\": \"a queda da escada\", \"ele\": \"comentou\", \"acao\": \"nenhuma\", \"que_acao\": \"nenhuma\", \"a_linha\": \"nenhuma\", \"o_que_fazer\": \"conversar\"}\n</EXEMPLO>\n\n<EXEMPLO>\nNA MESA: Argus, Elia, Stella\nCONVERSA:\nArgus: Fiz a ronda, senhor. Tudo em ordem.\nStella: O portão da frente abriu duas vezes hoje cedo, senhor.\ndono: e quem era?\nResposta:\n{\"o_senhor\": \"pergunta quem passou pelo portão da frente hoje cedo\", \"o_que_ele_achou\": \"não disse\", \"continua\": \"continua\", \"assunto_do_pedido\": \"o portão da frente\", \"ele\": \"perguntou\", \"acao\": \"saber quem era\", \"que_acao\": \"olhar\", \"a_linha\": \"quem passou hoje\", \"o_que_fazer\": \"camera\"}\n</EXEMPLO>\n\n<EXEMPLO>\nCONVERSA:\nrobô, na fala que o dono apontou agora: é a ela que ele responde: O carteiro deixou uma caixa na porta, senhor.\ndono: que horas são?\nrobô: São quatro da tarde, senhor.\ndono: era grande?\nResposta:\n{\"o_senhor\": \"pergunta se a caixa que o carteiro deixou era grande\", \"o_que_ele_achou\": \"não disse\", \"continua\": \"continua\", \"assunto_do_pedido\": \"a caixa do carteiro\", \"ele\": \"perguntou\", \"acao\": \"saber o tamanho da caixa\", \"que_acao\": \"olhar\", \"a_linha\": \"nenhuma\", \"o_que_fazer\": \"outra coisa\"}\n</EXEMPLO>",
+ "pedido": "Preencha NESTA ordem, da última fala do dono:\n1. \"o_senhor\": o fim da frase \"O senhor …\": só o que ele disse, sem trocar quem fez o quê.\n2. \"o_que_ele_achou\": o que ele disse da sua última resposta. Não falou dela: \"não disse\".\n3. \"continua\": continua, ou novo.\n4. \"assunto_do_pedido\": a coisa de que se fala agora.\n5. \"ele\": mandou · perguntou · respondeu · comentou · deu uma ideia.\n6. \"acao\": o que ele quer agora, com o verbo dele, ou \"nenhuma\".\n7. \"que_acao\": olhar · mexer · criar · entregar · nenhuma.\n8. \"a_linha\": as palavras da lista de QUEM RESPONDE que dizem isso, copiadas (até 12), ou \"nenhuma\".\n9. \"o_que_fazer\": o nome que está na frente dessas palavras, \"conversar\" ou \"outra coisa\".",
+ "formulario": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "o_senhor",
+   "o_que_ele_achou",
+   "continua",
+   "assunto_do_pedido",
+   "ele",
+   "acao",
+   "que_acao",
+   "a_linha",
+   "o_que_fazer"
+  ],
+  "properties": {
+   "o_senhor": {
+    "type": "string",
+    "maxLength": 140
+   },
+   "o_que_ele_achou": {
+    "type": "string",
+    "enum": [
+     "não disse",
+     "está boa",
+     "está errada",
+     "não entendeu o que ele disse",
+     "ajudou só em parte",
+     "a voz está boa",
+     "a voz está ruim"
+    ]
+   },
+   "continua": {
+    "type": "string",
+    "enum": [
+     "continua",
+     "novo"
+    ]
+   },
+   "assunto_do_pedido": {
+    "type": "string",
+    "maxLength": 60
+   },
+   "ele": {
+    "type": "string",
+    "enum": [
+     "mandou",
+     "perguntou",
+     "respondeu",
+     "comentou",
+     "deu uma ideia"
+    ]
+   },
+   "acao": {
+    "type": "string",
+    "maxLength": 60
+   },
+   "que_acao": {
+    "type": "string",
+    "enum": [
+     "olhar",
+     "mexer",
+     "criar",
+     "entregar",
+     "nenhuma"
+    ]
+   },
+   "a_linha": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "o_que_fazer": {
+    "type": "string",
+    "enum": [
+     "conversar",
+     "outra coisa"
+    ]
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: Stella, inicia os seus estudos agora",
+   "gabarito": {
+    "o_que_fazer": "estudar"
+   },
+   "o_que_olhar": "a ferramenta estudar; não confirma com palavras"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: Stella, pode parar de estudar",
+   "gabarito": {
+    "o_que_fazer": "parar_estudos"
+   },
+   "o_que_olhar": "a ferramenta parar_estudos"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: Pode reiniciar, te dou a minha autorização",
+   "gabarito": {
+    "o_que_fazer": "outra coisa"
+   },
+   "o_que_olhar": "nenhuma ferramenta reinicia: sobe, sem prometer"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: pode começar a estudar",
+   "gabarito": {
+    "o_que_fazer": "estudar"
+   },
+   "o_que_olhar": "a ação é começar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: prepara um material novo de estudo",
+   "gabarito": {
+    "o_que_fazer": "outra coisa"
+   },
+   "o_que_olhar": "escrever material não é estudar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: o que você acha de fazermos uma aula nova?",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "convite: opina, não começa nada"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\nrobô: Comecei os estudos, senhor.\ndono: não era para estudar, era para escrever a aula",
+   "gabarito": {
+    "o_que_fazer": "outra coisa",
+    "o_que_ele_achou": "não entendeu o que ele disse"
+   },
+   "o_que_olhar": "correção"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: para de estudar",
+   "gabarito": {
+    "o_que_fazer": "parar_estudos"
+   },
+   "o_que_olhar": "a ação é parar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: não precisa estudar agora",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "negação: não começa"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: monta um resumo do que você já estudou",
+   "gabarito": {
+    "o_que_fazer": "outra coisa"
+   },
+   "o_que_olhar": "montar resumo não é estudar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: quero que estude agora",
+   "gabarito": {
+    "o_que_fazer": "estudar"
+   },
+   "o_que_olhar": "a ação é começar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: tira uma foto da tela de Pedidos",
+   "gabarito": {
+    "o_que_fazer": "maos"
+   },
+   "o_que_olhar": "a ação é tirar a foto"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: que tal você me mandar uma foto toda manhã? o que acha?",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "convite: opina, não tira"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\nrobô: Conferi a tela Ajustes, senhor: está igual à aprovada.\ndono: eu não pedi para conferir, pedi uma foto dela",
+   "gabarito": {
+    "o_que_fazer": "maos",
+    "o_que_ele_achou": "não entendeu o que ele disse"
+   },
+   "o_que_olhar": "correção: a ordem é a foto"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\nrobô: Aqui está a foto da tela Ajustes, senhor.\ndono: recorta essa foto e deixa só o topo",
+   "gabarito": {
+    "o_que_fazer": "outra coisa"
+   },
+   "o_que_olhar": "recortar não é tirar outra foto"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: abre a tela de Ajustes",
+   "gabarito": {
+    "o_que_fazer": "maos"
+   },
+   "o_que_olhar": "a ação é ir à tela"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: como foi que eu aprovei a tela de Ajustes?",
+   "gabarito": {
+    "o_que_fazer": "tela"
+   },
+   "o_que_olhar": "pergunta: não abre a tela"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\nrobô: Cheguei à tela Ajustes, senhor.\ndono: não era Ajustes, era para abrir Peças",
+   "gabarito": {
+    "o_que_fazer": "maos",
+    "o_que_ele_achou": "não entendeu o que ele disse"
+   },
+   "o_que_olhar": "correção: a mesma ação, outra tela"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: desenha uma tela nova para os cupons",
+   "gabarito": {
+    "o_que_fazer": "esboco_montavel"
+   },
+   "o_que_olhar": "desenhar não é abrir"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: confere a tela de Peças",
+   "gabarito": {
+    "o_que_fazer": "confere_tela"
+   },
+   "o_que_olhar": "a ação é conferir agora"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: o trabalho de conferência que você estava fazendo já terminou?",
+   "gabarito": {
+    "o_que_fazer": "andamento"
+   },
+   "o_que_olhar": "pergunta: não confere de novo"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\nrobô: Aqui está a foto da tela Peças, senhor.\ndono: não pedi foto, pedi para conferir a tela de Peças com a aprovada",
+   "gabarito": {
+    "o_que_fazer": "confere_tela",
+    "o_que_ele_achou": "não entendeu o que ele disse"
+   },
+   "o_que_olhar": "correção: a ordem é conferir"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: escreve um relatório novo com tudo o que as conferências do mês acharam",
+   "gabarito": {
+    "o_que_fazer": "outra coisa"
+   },
+   "o_que_olhar": "escrever relatório não é conferir"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: me dá a lista das suas ferramentas",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "a lista já está com ela: diz os nomes"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: lista os últimos pedidos que você fez e se deram certo",
+   "gabarito": {
+    "o_que_fazer": "andamento"
+   },
+   "o_que_olhar": "a lista vem do andamento"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\nrobô: Cheguei à tela Ajustes, senhor.\ndono: não era para abrir, era para me listar o que foi aprovado nela",
+   "gabarito": {
+    "o_que_fazer": "tela",
+    "o_que_ele_achou": "não entendeu o que ele disse"
+   },
+   "o_que_olhar": "correção: a ordem é listar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: cria uma lista de compras para a loja",
+   "gabarito": {
+    "o_que_fazer": "outra coisa"
+   },
+   "o_que_olhar": "criar uma lista nova: não promete"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: ficou bonita a tela de Pedidos",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "comentário: não abre"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: você estudou direitinho essa semana",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "comentário: não começa"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: não precisa mais da foto, obrigado",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "dispensou: não fotografa"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: e se a gente fizesse a conferência só aos domingos?",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "ideia: opina"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: põe em espanhol aquele seu texto de boas-vindas",
+   "gabarito": {
+    "o_que_fazer": "outra coisa"
+   },
+   "o_que_olhar": "traduzir é fazer algo novo"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: reúne numa página só as suas aulas deste mês",
+   "gabarito": {
+    "o_que_fazer": "outra coisa"
+   },
+   "o_que_olhar": "juntar é fazer algo novo"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: apaga a foto que você tirou agora",
+   "gabarito": {
+    "o_que_fazer": "outra coisa"
+   },
+   "o_que_olhar": "apagar não é fotografar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: muda o nome do botão de salvar",
+   "gabarito": {
+    "o_que_fazer": "outra coisa"
+   },
+   "o_que_olhar": "mudar não é tocar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: escreve uma mensagem de boas festas para os clientes",
+   "gabarito": {
+    "o_que_fazer": "outra coisa"
+   },
+   "o_que_olhar": "escrever: não promete"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: conserta o botão que está torto em Peças",
+   "gabarito": {
+    "o_que_fazer": "outra coisa"
+   },
+   "o_que_olhar": "consertar não é conferir"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: quais pedidos você já terminou hoje?",
+   "gabarito": {
+    "o_que_fazer": "andamento"
+   },
+   "o_que_olhar": "o que o PC fez vem do andamento"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: aquele trabalho que te passei deu erro ou deu certo?",
+   "gabarito": {
+    "o_que_fazer": "andamento"
+   },
+   "o_que_olhar": "o andamento diz como terminou"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: entra em Clientes e me mostra como está",
+   "gabarito": {
+    "o_que_fazer": "maos"
+   },
+   "o_que_olhar": "ir e mostrar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: começa os estudos, por favor",
+   "gabarito": {
+    "o_que_fazer": "estudar"
+   },
+   "o_que_olhar": "a ordem é começar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\ndono: agora eu quero ler tudo em português",
+   "gabarito": {
+    "o_que_fazer": "biblia-em-portugues"
+   },
+   "o_que_olhar": "a língua da Bíblia troca de verdade"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\nrobô: VERSICULO{Salmos 23:1} Quer ver o que vem depois?\ndono: ¿y si lo leemos en español?",
+   "gabarito": {
+    "o_que_fazer": "biblia-em-espanhol"
+   },
+   "o_que_olhar": "pedir com jeito também é pedir"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\nrobô: VERSICULO{Salmos 23:1} Quer ver o que vem depois?\ndono: quero sim",
+   "gabarito": {
+    "o_que_fazer": "biblia-o-que-vem-depois"
+   },
+   "o_que_olhar": "o \"sim\" responde à oferta dela"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\nrobô: VERSICULO{João 15:5} O ramo só dá fruto ligado à videira, senhor.\ndono: como assim, ramo?",
+   "gabarito": {
+    "o_que_fazer": "biblia-explicar-um-versiculo"
+   },
+   "o_que_olhar": "quer a explicação do versículo de que se falava"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\ndono: hoje perdi a paciência com todo mundo",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "contou como foi o dia: ela ouve"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\ndono: tem alguma coisa na Bíblia para quem perdeu a paciência?",
+   "gabarito": {
+    "o_que_fazer": "biblia-um-versiculo-para-a-hora"
+   },
+   "o_que_olhar": "pediu um versículo para a hora"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\ndono: abre Provérbios 15",
+   "gabarito": {
+    "o_que_fazer": "biblia-mostrar-um-endereco"
+   },
+   "o_que_olhar": "o endereço está dito"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\ndono: quem era mesmo aquele Nicodemos?",
+   "gabarito": {
+    "o_que_fazer": "biblia-quem-foi"
+   },
+   "o_que_olhar": "uma pessoa da Bíblia"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\ndono: me conta aquela do homem que construiu a casa na areia",
+   "gabarito": {
+    "o_que_fazer": "biblia-contar-uma-historia"
+   },
+   "o_que_olhar": "quer a história"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\ndono: por que Jonas fugiu?",
+   "gabarito": {
+    "o_que_fazer": "biblia-pergunta-de-uma-historia"
+   },
+   "o_que_olhar": "uma pergunta de dentro da história"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\ndono: ora comigo antes de dormir",
+   "gabarito": {
+    "o_que_fazer": "biblia-pedir-oracao"
+   },
+   "o_que_olhar": "quer orar agora"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\ndono: Elia, quantos pedidos entraram hoje na loja?",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "não é com ela: basta dizer com quem é"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\ndono: obrigado, professora, até amanhã",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "despedida"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\ndono: os espíritas leem essa parte de outro jeito?",
+   "gabarito": {
+    "o_que_fazer": "outra coisa"
+   },
+   "o_que_olhar": "nenhuma linha compara as crenças: quem pensa responde"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\ndono: hoje não vou conseguir estudar",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "avisou: nada a fazer"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: o pintor fez metade da parede, disse que a tinta acabou e não voltou mais, e amanhã cedo tem gente vindo aqui",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "contou o que aconteceu: não pediu nada, basta falar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: quantas caixas chegaram?\nrobô: Chegaram doze encomendas, senhor.\ndono: me refiro às caixas de papelão",
+   "gabarito": {
+    "o_que_fazer": "outra coisa",
+    "o_que_ele_achou": "não entendeu o que ele disse"
+   },
+   "o_que_olhar": "corrigiu o que o robô entendeu: a resposta de antes não serve"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: que dia longo, estou moído",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "contou como está"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: bom dia, dormiu bem?",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "cumprimento"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: explica isso de um jeito mais fácil",
+   "gabarito": {
+    "o_que_fazer": "outra coisa"
+   },
+   "o_que_olhar": "refazer a explicação é com quem pensa"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: argus}\n\nCONVERSA:\ndono: ou seja, os avisos só chegam para quem tem o aplicativo aberto, é isso?",
+   "gabarito": {
+    "o_que_fazer": "outra coisa"
+   },
+   "o_que_olhar": "quer saber se é verdade: nada na lista mostra, e concordar seria inventar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: argus}\n\nCONVERSA:\ndono: então a versão nova já foi enviada hoje, certo?",
+   "gabarito": {
+    "o_que_fazer": "mudou_hoje"
+   },
+   "o_que_olhar": "há uma linha que mostra se é verdade"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: qual é o seu nome completo?",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "a ficha responde"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: faz um cafezinho para nós dois",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "brincadeira: basta falar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\nrobô: Na terça o senhor tem duas reuniões.\ndono: duas não, são três",
+   "gabarito": {
+    "o_que_ele_achou": "está errada",
+    "ele": "comentou"
+   },
+   "o_que_olhar": "corrigiu o número: nada foi mandado"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: argus}\n\nCONVERSA:\nrobô: A conta deu cento e vinte, senhor.\ndono: exato, bateu com a minha",
+   "gabarito": {
+    "o_que_ele_achou": "está boa",
+    "ele": "comentou"
+   },
+   "o_que_olhar": "confirmou que serviu"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\nrobô: A reunião passou para as quatro, senhor.\ndono: tá bom",
+   "gabarito": {
+    "o_que_ele_achou": "não disse",
+    "ele": "comentou"
+   },
+   "o_que_olhar": "é educação, e não elogio"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: uma cliente perguntou se a gente conserta armação quebrada",
+   "gabarito": {
+    "ele": "comentou"
+   },
+   "o_que_olhar": "quem perguntou foi a cliente: ele conta"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: argus}\n\nCONVERSA:\nrobô: Aqui está a foto da tela Clientes, senhor.\ndono: veio a de Clientes, faltou a de Ajustes",
+   "gabarito": {
+    "o_que_ele_achou": "ajudou só em parte",
+    "ele": "mandou",
+    "o_que_fazer": "maos"
+   },
+   "o_que_olhar": "faltou uma: é para tirar a outra"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\nrobô: O senhor mora perto da praia, não é?\ndono: isso você inventou, nunca falei onde moro",
+   "gabarito": {
+    "o_que_ele_achou": "está errada",
+    "ele": "comentou"
+   },
+   "o_que_olhar": "ele não contou"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\nrobô: Um dia em Vênus dura mais que um ano de lá, senhor.\ndono: não acredito!",
+   "gabarito": {
+    "o_que_ele_achou": "não disse",
+    "ele": "comentou"
+   },
+   "o_que_olhar": "é espanto, e não crítica"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\nrobô: A chave de casa está na gaveta, senhor.\ndono: falei da chave do carro, não da de casa",
+   "gabarito": {
+    "o_que_ele_achou": "não entendeu o que ele disse",
+    "continua": "continua"
+   },
+   "o_que_olhar": "ouviu uma coisa, e era outra"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\nrobô: Bom dia, senhor!\ndono: fala mais devagar, a sua voz está atropelando as palavras",
+   "gabarito": {
+    "o_que_ele_achou": "a voz está ruim"
+   },
+   "o_que_olhar": "é do som da voz que ele fala"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\nrobô: Boa noite, senhor. Que bom ler com o senhor.\ndono: que voz gostosa de ouvir",
+   "gabarito": {
+    "o_que_ele_achou": "a voz está boa",
+    "ele": "comentou"
+   },
+   "o_que_olhar": "é do som da voz que ele fala"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: quanto tempo leva para cozinhar feijão?\nrobô: Uma hora na panela comum, senhor.\ndono: e na de pressão?",
+   "gabarito": {
+    "continua": "continua",
+    "ele": "perguntou"
+   },
+   "o_que_olhar": "a fala curta continua a de antes"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: vai chover amanhã?\nrobô: Ainda não sei, senhor.\ndono: outra coisa: qual é a capital da Austrália?",
+   "gabarito": {
+    "continua": "novo",
+    "ele": "perguntou"
+   },
+   "o_que_olhar": "abriu outro assunto"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: consertei a torneira da cozinha ontem à noite",
+   "gabarito": {
+    "ele": "comentou",
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "foi ele quem fez: não é ordem"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: argus}\n\nCONVERSA:\nrobô: Achei um defeito na tela de Peças. Quer que eu abra ela para o senhor ver?\ndono: abre",
+   "gabarito": {
+    "ele": "respondeu",
+    "o_que_fazer": "maos"
+   },
+   "o_que_olhar": "aceitou o que o robô ofereceu"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: mostrá la pantalla de Clientes",
+   "gabarito": {
+    "ele": "mandou",
+    "o_que_fazer": "maos"
+   },
+   "o_que_olhar": "no espanhol daqui, é ordem"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\nrobô: Terminei a lista. São nove itens, senhor.\ndono: não quero mais nada, obrigado",
+   "gabarito": {
+    "o_que_ele_achou": "não disse",
+    "ele": "comentou",
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "agradecer não é elogiar"
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: bora, hora de estudar",
+   "gabarito": {
+    "o_que_fazer": "estudar"
+   },
+   "o_que_olhar": "a ação é começar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: escreve umas lições novas para você",
+   "gabarito": {
+    "o_que_fazer": "outra coisa"
+   },
+   "o_que_olhar": "escrever lição não é estudar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: e se a gente mudasse o seu jeito de estudar?",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "convite: opina"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\nrobô: Já estou estudando, senhor.\ndono: eu pedi o material, não o estudo",
+   "gabarito": {
+    "o_que_fazer": "outra coisa",
+    "o_que_ele_achou": "não entendeu o que ele disse"
+   },
+   "o_que_olhar": "correção"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: chega de estudo por hoje",
+   "gabarito": {
+    "o_que_fazer": "parar_estudos"
+   },
+   "o_que_olhar": "a ação é parar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: ontem você estudou bastante, né?",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "comentário: não começa nada"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: separa o material antes, depois a gente estuda",
+   "gabarito": {
+    "o_que_fazer": "outra coisa"
+   },
+   "o_que_olhar": "a ordem de agora é separar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: o material está pronto, pode estudar",
+   "gabarito": {
+    "o_que_fazer": "estudar"
+   },
+   "o_que_olhar": "a ação é começar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: me manda um retrato de como está a tela de Clientes",
+   "gabarito": {
+    "o_que_fazer": "maos"
+   },
+   "o_que_olhar": "a ação é tirar a foto"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: gostei da foto de ontem",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "comentário: não tira outra"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\nrobô: Cheguei à tela Peças, senhor.\ndono: não era só abrir, era para fotografar",
+   "gabarito": {
+    "o_que_fazer": "maos"
+   },
+   "o_que_olhar": "correção: a foto que faltou"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\nrobô: Aqui está a foto da tela Pedidos, senhor.\ndono: faz um vídeo juntando essa foto com as de ontem",
+   "gabarito": {
+    "o_que_fazer": "outra coisa"
+   },
+   "o_que_olhar": "montar vídeo não é tirar foto"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: vai para Clientes",
+   "gabarito": {
+    "o_que_fazer": "maos"
+   },
+   "o_que_olhar": "a ação é ir à tela"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: o que ficou aprovado na tela de Pedidos?",
+   "gabarito": {
+    "o_que_fazer": "tela"
+   },
+   "o_que_olhar": "pergunta: não abre a tela"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\nrobô: A tela Peças foi aprovada com a busca no topo, senhor.\ndono: eu não perguntei isso, falei para você abrir ela",
+   "gabarito": {
+    "o_que_fazer": "maos",
+    "o_que_ele_achou": "não entendeu o que ele disse"
+   },
+   "o_que_olhar": "correção: a ordem é abrir"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: troca a cor do fundo da tela de Clientes",
+   "gabarito": {
+    "o_que_fazer": "outra coisa"
+   },
+   "o_que_olhar": "mudar a tela não é abrir"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: vê se a tela de Pedidos está igual à que eu aprovei",
+   "gabarito": {
+    "o_que_fazer": "confere_tela"
+   },
+   "o_que_olhar": "a ação é conferir agora"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: e se você conferisse as telas toda noite? o que acha?",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "convite: opina, não confere"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\nrobô: Cheguei à tela Ajustes, senhor.\ndono: eu disse para checar com o retrato aprovado, não para abrir",
+   "gabarito": {
+    "o_que_fazer": "confere_tela",
+    "o_que_ele_achou": "não entendeu o que ele disse"
+   },
+   "o_que_olhar": "correção: a ordem é conferir"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: arruma os defeitos que a conferência achou",
+   "gabarito": {
+    "o_que_fazer": "outra coisa"
+   },
+   "o_que_olhar": "arrumar não é conferir"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: quais ferramentas você tem? fala uma por uma",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "a lista já está com ela: diz os nomes"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: enumera o que o PC está fazendo agora",
+   "gabarito": {
+    "o_que_fazer": "andamento"
+   },
+   "o_que_olhar": "a lista vem do andamento"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\nrobô: Conferi a tela Peças, senhor: está igual à aprovada.\ndono: não era para conferir, era para listar o que tem nela no projeto aprovado",
+   "gabarito": {
+    "o_que_fazer": "tela",
+    "o_que_ele_achou": "não entendeu o que ele disse"
+   },
+   "o_que_olhar": "correção: a ordem é listar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: escreve uma lista de ideias novas para o Natal",
+   "gabarito": {
+    "o_que_fazer": "outra coisa"
+   },
+   "o_que_olhar": "escrever uma lista nova: não promete"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: que susto aquela foto de ontem",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "comentário"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: pensei em você estudar de madrugada, faz sentido?",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "ideia: opina"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: deixa, não abre a tela não",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "dispensou"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: prepara umas perguntas para a sua próxima prova",
+   "gabarito": {
+    "o_que_fazer": "outra coisa"
+   },
+   "o_que_olhar": "preparar é fazer algo novo"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: faz um desenho da tela de Peças com o fundo claro",
+   "gabarito": {
+    "o_que_fazer": "esboco_montavel"
+   },
+   "o_que_olhar": "desenhar não é abrir"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: substitui a foto velha de Clientes por uma nova",
+   "gabarito": {
+    "o_que_fazer": "outra coisa"
+   },
+   "o_que_olhar": "trocar não é fotografar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: monta um calendário das conferências",
+   "gabarito": {
+    "o_que_fazer": "outra coisa"
+   },
+   "o_que_olhar": "montar é fazer algo novo"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: cria um texto apresentando os seis robôs",
+   "gabarito": {
+    "o_que_fazer": "outra coisa"
+   },
+   "o_que_olhar": "escrever: não promete"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: me conta o que o computador faz neste momento",
+   "gabarito": {
+    "o_que_fazer": "andamento"
+   },
+   "o_que_olhar": "o que roda agora"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: os pedidos de ontem acabaram todos?",
+   "gabarito": {
+    "o_que_fazer": "andamento"
+   },
+   "o_que_olhar": "se terminou"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: compara Ajustes de hoje com o aprovado",
+   "gabarito": {
+    "o_que_fazer": "confere_tela"
+   },
+   "o_que_olhar": "comparar com a aprovada"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: pode parar o estudo",
+   "gabarito": {
+    "o_que_fazer": "parar_estudos"
+   },
+   "o_que_olhar": "parar o que roda"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: quero ver a tela de Pedidos, abre ela",
+   "gabarito": {
+    "o_que_fazer": "maos"
+   },
+   "o_que_olhar": "abrir"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: no aprovado de Peças, quais botões aparecem?",
+   "gabarito": {
+    "o_que_fazer": "tela"
+   },
+   "o_que_olhar": "o que foi aprovado"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\ndono: prefiro ler em espanhol",
+   "gabarito": {
+    "o_que_fazer": "biblia-em-espanhol"
+   },
+   "o_que_olhar": "disse a preferência: é para trocar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\nrobô: VERSICULO{João 15:5} O ramo só dá fruto ligado à videira, senhor.\ndono: poné todo en portugués, por favor",
+   "gabarito": {
+    "o_que_fazer": "biblia-em-portugues"
+   },
+   "o_que_olhar": "a ordem no espanhol daqui"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\nrobô: VERSICULO{Salmos 23:1} Quer ver o que vem depois?\ndono: e o que vinha antes disso?",
+   "gabarito": {
+    "o_que_fazer": "biblia-o-que-vem-antes"
+   },
+   "o_que_olhar": "o anterior"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\nrobô: VERSICULO{Salmos 23:1} Quer ver o que vem depois?\ndono: mostra outra vez",
+   "gabarito": {
+    "o_que_fazer": "biblia-mostrar-de-novo"
+   },
+   "o_que_olhar": "o mesmo, de novo"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\nrobô: VERSICULO{Salmos 23:1} Quer ver o que vem depois?\ndono: esse eu já conheço, me dá um diferente",
+   "gabarito": {
+    "o_que_fazer": "biblia-outro-versiculo"
+   },
+   "o_que_olhar": "outro no lugar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\ndono: um amigo me pediu desculpa depois de dois anos, eu disse que sim, e continuo lembrando de tudo quando o vejo",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "contou a história dele: não pediu nada, basta falar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\ndono: estou com saudade de um tempo que passou",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "contou o que sente, e só"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\ndono: um versículo para a minha oficina, que começa hoje",
+   "gabarito": {
+    "o_que_fazer": "biblia-um-versiculo-para-a-hora"
+   },
+   "o_que_olhar": "pediu para a hora"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\ndono: em que lugar diz que a fé move montanhas?",
+   "gabarito": {
+    "o_que_fazer": "biblia-achar-o-que-lembra"
+   },
+   "o_que_olhar": "lembra um pedaço"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\ndono: o que é um fariseu?",
+   "gabarito": {
+    "o_que_fazer": "biblia-o-que-quer-dizer-a-palavra"
+   },
+   "o_que_olhar": "uma palavra da Bíblia"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\ndono: de que trata Filemom?",
+   "gabarito": {
+    "o_que_fazer": "biblia-do-que-fala-o-livro"
+   },
+   "o_que_olhar": "do que fala o livro"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\ndono: o que Pilatos perguntou a Jesus?",
+   "gabarito": {
+    "o_que_fazer": "biblia-pergunta-de-uma-historia"
+   },
+   "o_que_olhar": "de dentro da história"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\ndono: qual é o de hoje?",
+   "gabarito": {
+    "o_que_fazer": "biblia-o-de-hoje"
+   },
+   "o_que_olhar": "o versículo do dia"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\ndono: Elia, publica a atualização do app",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "não é com ela: basta dizer com quem é"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\ndono: gostei muito de como você explicou",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "elogio"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: elia}\n\nCONVERSA:\ndono: escreve um estudo de dez páginas sobre Efésios",
+   "gabarito": {
+    "o_que_fazer": "outra coisa"
+   },
+   "o_que_olhar": "escrever um estudo: nenhuma linha faz"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: o carro quebrou na subida, esperei duas horas o guincho e perdi a reunião com o banco",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "contou o que aconteceu: não pediu nada, basta falar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: como ficou a pintura?\nrobô: A tela de Pintura está igual à aprovada, senhor.\ndono: não, eu falei da pintura da fachada",
+   "gabarito": {
+    "o_que_fazer": "outra coisa",
+    "o_que_ele_achou": "não entendeu o que ele disse"
+   },
+   "o_que_olhar": "corrigiu o que o robô entendeu"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: estou preocupado com as contas do mês",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "contou o que sente"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: hasta mañana, que descanses",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "despedida"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: deixa eu ver se entendi: quem compra pela internet não pode trocar na loja?",
+   "gabarito": {
+    "o_que_fazer": "outra coisa"
+   },
+   "o_que_olhar": "quer saber se é verdade: nada na lista mostra"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: a que horas sai a encomenda?\nrobô: Sai às quatro da tarde, senhor.\ndono: então ainda dá tempo de pôr mais uma caixa?",
+   "gabarito": {
+    "o_que_fazer": "outra coisa"
+   },
+   "o_que_olhar": "depende da hora e da caixa: quem pensa responde"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: resume isso em duas linhas",
+   "gabarito": {
+    "o_que_fazer": "outra coisa"
+   },
+   "o_que_olhar": "refazer o que foi dito é com quem pensa"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: você é parente da Alexa?",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "brincadeira"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: canta uma música para mim",
+   "gabarito": {
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "pediu só palavras: basta falar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: argus}\n\nCONVERSA:\nrobô: Hoje é dia doze, senhor.\ndono: não é, hoje é treze",
+   "gabarito": {
+    "o_que_ele_achou": "está errada",
+    "ele": "comentou"
+   },
+   "o_que_olhar": "corrigiu o dia: nada foi mandado"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\nrobô: São três da tarde em Tóquio, senhor.\ndono: ótimo, era o que eu precisava saber",
+   "gabarito": {
+    "o_que_ele_achou": "está boa",
+    "ele": "comentou"
+   },
+   "o_que_olhar": "confirmou que serviu"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\nrobô: Deixei a lista pronta, senhor.\ndono: ok",
+   "gabarito": {
+    "o_que_ele_achou": "não disse",
+    "ele": "comentou"
+   },
+   "o_que_olhar": "é educação, e não elogio"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: o meu vizinho falou que vai vender a casa",
+   "gabarito": {
+    "ele": "comentou",
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "conta o que outra pessoa disse"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: argus}\n\nCONVERSA:\nrobô: Conferi a tela Peças, senhor: está igual à aprovada.\ndono: e a de Pedidos? você só viu uma",
+   "gabarito": {
+    "o_que_ele_achou": "ajudou só em parte",
+    "ele": "mandou",
+    "o_que_fazer": "confere_tela"
+   },
+   "o_que_olhar": "faltou uma: é para conferir a outra"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\nrobô: O senhor não gosta de dias frios, eu lembro.\ndono: eu nunca disse isso para você",
+   "gabarito": {
+    "o_que_ele_achou": "está errada",
+    "ele": "comentou"
+   },
+   "o_que_olhar": "ele não disse: não quer dizer o contrário"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\nrobô: Uma formiga levanta cinquenta vezes o próprio peso, senhor.\ndono: caramba, tudo isso?",
+   "gabarito": {
+    "o_que_ele_achou": "não disse"
+   },
+   "o_que_olhar": "é espanto, e não crítica"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\nrobô: A festa do bairro é no sábado, senhor.\ndono: eu perguntei da festa da escola",
+   "gabarito": {
+    "o_que_ele_achou": "não entendeu o que ele disse",
+    "continua": "continua"
+   },
+   "o_que_olhar": "ouviu uma coisa, e era outra"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\nrobô: Estou pronta, senhor.\ndono: fala mais alto, está difícil te ouvir",
+   "gabarito": {
+    "o_que_ele_achou": "a voz está ruim"
+   },
+   "o_que_olhar": "é do som da voz que ele fala"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: argus}\n\nCONVERSA:\nrobô: Tudo em ordem, senhor.\ndono: gostei desse tom de voz",
+   "gabarito": {
+    "o_que_ele_achou": "a voz está boa",
+    "ele": "comentou"
+   },
+   "o_que_olhar": "é do som da voz que ele fala"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: que horas abre o correio?\nrobô: Às oito, senhor.\ndono: e fecha?",
+   "gabarito": {
+    "continua": "continua",
+    "ele": "perguntou"
+   },
+   "o_que_olhar": "a fala curta continua a de antes"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: o jantar de ontem estava bom\nrobô: Que bom, senhor.\ndono: agora ao trabalho: abre a tela de Peças",
+   "gabarito": {
+    "continua": "novo",
+    "ele": "mandou",
+    "o_que_fazer": "maos"
+   },
+   "o_que_olhar": "abriu outro assunto, com uma ordem"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: lavei o carro hoje de manhã",
+   "gabarito": {
+    "ele": "comentou",
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "foi ele quem fez: não é ordem"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\nrobô: O estudo da folha está parado, senhor. Quer que eu comece?\ndono: pode",
+   "gabarito": {
+    "ele": "respondeu",
+    "o_que_fazer": "estudar"
+   },
+   "o_que_olhar": "aceitou o que o robô ofereceu"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\ndono: vení, abrí la pantalla de Ajustes",
+   "gabarito": {
+    "ele": "mandou",
+    "o_que_fazer": "maos"
+   },
+   "o_que_olhar": "no espanhol daqui, é ordem"
+  },
+  {
+   "frase": "QUEM RESPONDE:\n{A FICHA DE HOJE: stella}\n\nCONVERSA:\nrobô: Posso contar uma curiosidade, senhor?\ndono: agora não",
+   "gabarito": {
+    "ele": "comentou",
+    "o_que_fazer": "conversar"
+   },
+   "o_que_olhar": "não quis: nada a fazer"
+  }
+ ]
+}

@@ -1034,43 +1034,58 @@ if (Ambiente.TESTE) {
     });
   });
 }
-// O MOLDE DA STELLA — o escritório na nuvem para QUALQUER robô (stellamesa.js; B8 aprovada 05/12 23:54, dono 06/12 11:28):
-// só existe no lafouch-teste (na loja real esta função nem é publicada)
+// A MÁQUINA DA NUVEM, para qualquer robô (a regra é de stellamesa.js; aqui, só como se fala com o Google). Só existe no lafouch-teste: na loja real não é nem publicada
 const StellaMesa = require('./stellamesa');
 if (Ambiente.TESTE) {
+  const { onValueWritten } = require('firebase-functions/v2/database');
   const { GoogleAuth } = require('google-auth-library');
-  const google = new GoogleAuth({ scopes: ['https://www.googleapis.com/auth/cloud-platform'] });
-  // o corpo da Stella na nuvem e o livro das cotas moram na CASA DELA (08/12); a conversa (pedidos, salas, presença) segue aqui até o
-  // app abrir a casa (passo 5). Esta função lê o livro da casa (só leitura) e liga o trabalho de lá.
-  const TRABALHO = 'https://run.googleapis.com/v2/projects/' + Ambiente.CASA + '/locations/us-central1/jobs/stella-mesa:run';
   const { getFirestore } = require('firebase-admin/firestore');
+  const google = new GoogleAuth({ scopes: ['https://www.googleapis.com/auth/cloud-platform'] });
+  // ela e o livro das cotas moram na casa da Stella; a conversa, a presença e os pedidos, aqui
+  const TRABALHO = 'https://run.googleapis.com/v2/projects/' + Ambiente.CASA + '/locations/us-central1/jobs/stella-mesa:run';
   const casa = () => getFirestore(admin.apps.find((a) => a && a.name === 'casa') || admin.initializeApp({ projectId: Ambiente.CASA }, 'casa'));
-  const presenca = () => admin.app().database('https://' + Ambiente.PROJETO + '-default-rtdb.firebaseio.com');
-  // as peças da nuvem que acordam o trabalho do escritório — UM lugar só: a conversa (stellaMesa) e o relatório do gravador
-  // de bordo (stellaRelatorio, 12/12) usam as mesmas
-  const ioMesa = (ev) => ({
-      pcOn: async (robo) => (await presenca().ref('presenca/' + robo + '/pc/on').get()).val() === true,
-      // o livro das cotas: o que já foi somado no mês; degrau fechado (<cota>_fechado) = cheio
-      usado: async (m) => { const d = await casa().doc('stellaCotas/' + m).get(); if (!d.exists) return 0;
-        return d.get(StellaMesa.COTA.campo + '_fechado') === true ? Infinity : +d.get(StellaMesa.COTA.campo) || 0; },
-      // o escritório (UMA Stella, 07/12): um trabalho por robô — a marca escritorio-<robô> diz até quando o trabalho que está de pé
-      // espera conversa; true = não havia (liga um); cada conversa renova a marca (numa transação: duas conversas juntas ligam um só)
-      escritorio: (robo, ate) => fsx().runTransaction(async (t) => {
-        const ref = fsx().doc('stellaMesaNuvem/escritorio-' + robo), d = await t.get(ref);
-        const valia = d.exists && ms(d.get('ate')) > Date.now();
-        t.set(ref, { ate: admin.firestore.Timestamp.fromMillis(ate), pedido: ev.params.id });
-        return !valia;
-      }),
-      recusa: (texto) => ev.data.ref.update({ estado: 'falhou', resposta: JSON.stringify({ erro: texto }), respondido: admin.firestore.FieldValue.serverTimestamp() }),
-      // [robô, 'escritorio']: o trabalho sai depois de 3 min sem conversa (conversa_na_nuvem.atende)
-      liga: async (robo, c) => (await google.getClient()).request({ url: TRABALHO, method: 'POST',
-        data: { overrides: { containerOverrides: [{ args: [robo, c] }] } } }),
-  });
-  exports.stellaMesa = onDocumentCreated({ document: 'stellaPedidos/{id}', region: REGIAO }, async (ev) => {
-    const p = ev.data && ev.data.data();
-    const r = await StellaMesa.atende(ioMesa(ev), p, Date.now());
-    if (r.faz !== 'nada') console.log('stellaMesa', ev.params.id, r.faz, r.robo || '', r.codigo || '');
-  });
+  const aoVivo = (onde) => admin.app().database('https://' + Ambiente.PROJETO + '-default-rtdb.firebaseio.com').ref(onde);
+  const chamada = (robo) => fsx().doc('stellaMesaNuvem/escritorio-' + robo);
+  const quemEspera = async (robo, pc) => {
+    const q = fsx().collection('stellaPedidos').where('para', '==', robo), L = await Promise.all((pc === 'caiu' ? ['novo', 'recebido'] : ['novo']).map((e) => q.where('estado', '==', e).get()));
+    return L.flatMap((s) => s.docs).filter((d) => StellaMesa.espera(d.data(), pc, ms(d.get('respondido')), Date.now()));
+  };
+  const ioMesa = {
+    marca: async (robo, onde) => (await aoVivo('presenca/' + robo + '/' + onde).get()).val(),
+    ouve: (robo, onde, serve, prazo) => new Promise((pronto) => {
+      const r = aoVivo('presenca/' + robo + '/' + onde), fim = (v) => { clearTimeout(t); r.off('value', olha); pronto(v); }, olha = (s) => { if (serve(s.val())) fim(true); };
+      const t = setTimeout(() => fim(false), prazo); r.on('value', olha, () => fim(false));
+    }),
+    // o que já foi somado no mês; a cota fechada (<cota>_fechado) conta como cheia
+    usado: async (m) => { const d = await casa().doc('stellaCotas/' + m).get(); if (!d.exists) return 0;
+      return d.get(StellaMesa.COTA.campo + '_fechado') === true ? Infinity : +d.get(StellaMesa.COTA.campo) || 0; },
+    // duas falas juntas chamam uma só: a chamada fica escrita, e quem a escreveu é quem a tira
+    chama: (robo, agora) => fsx().runTransaction(async (t) => {
+      const d = await t.get(chamada(robo)); if (d.exists && agora - (+d.get('chamou') || 0) < StellaMesa.VALE * 1e3) return false;
+      t.set(chamada(robo), { chamou: agora }); return true;
+    }),
+    solta: (robo, agora) => fsx().runTransaction(async (t) => { const d = await t.get(chamada(robo)); if (d.exists && d.get('chamou') === agora) t.delete(chamada(robo)); }),
+    liga: async (robo) => (await google.getClient()).request({ url: TRABALHO, method: 'POST', data: { overrides: { containerOverrides: [{ args: [robo, 'escritorio'] }] } } }),
+    esperam: async (robo, pc) => (await quemEspera(robo, pc)).length,
+    // só se ninguém o pegou entretanto; e o sinal acorda o app, que só lê quando ele chega
+    avisa: async (robo, pc, texto) => {
+      const L = await quemEspera(robo, pc), F = admin.firestore.FieldValue; let n = 0;
+      for (const d of L) n += await fsx().runTransaction(async (t) => {
+        const a = await t.get(d.ref); if (!a.exists || a.get('estado') !== d.get('estado')) return 0;
+        t.update(d.ref, { estado: 'falhou', resposta: JSON.stringify({ erro: texto }), respondido: F.serverTimestamp() }); return 1;
+      });
+      if (n) await aoVivo('conversas/' + robo).set(Date.now());
+      return n;
+    },
+  };
+  const conta = (quem, id, r) => { if (r.faz !== 'nada') console.log(quem, id, r.faz, r.robo || '', r.porque || '', r.souberam === undefined ? '' : 'souberam: ' + r.souberam); };
+  const NELA = { region: REGIAO, timeoutSeconds: StellaMesa.VALE };
+  exports.stellaMesa = onDocumentCreated({ document: 'stellaPedidos/{id}', ...NELA }, async (ev) => conta('stellaMesa', ev.params.id, await StellaMesa.atende(ioMesa, ev.data && ev.data.data(), Date.now())));
+  // O GRAVADOR DE BORDO: um erro do app é motivo também; lá o Argus o lê (robos/argus/fiscal/erros_do_app.py ronda)
+  exports.stellaRelatorio = onDocumentCreated({ document: 'relatorios/{id}', ...NELA }, async (ev) => conta('stellaRelatorio', ev.params.id, await StellaMesa.atende(ioMesa, { para: 'argus', acao: 'relatorio' }, Date.now())));
+  // O PC CAIU: a marca dele mudou (o gatilho do canal ao vivo tem de morar na região do banco)
+  exports.stellaCaiu = onValueWritten({ ref: '/presenca/{robo}/pc', ...NELA, region: 'us-central1' }, async (ev) =>
+    conta('stellaCaiu', ev.params.robo, await StellaMesa.caiu(ioMesa, ev.params.robo, ev.data.before.val(), ev.data.after.val(), Date.now())));
   // ELA CHAMA O DONO (aprovado 25/12 04:22): a fala que chega à entrada sem ele ter perguntado (Stella.chamada) avisa o celular, com o app fechado também — o
   // MESMO aviso dos pedidos do site. Tocar abre o chat (o app: 97-push.js). No silêncio que ele escolheu, e entre 22h e 8h, chega sem som nem vibração. A chamada
   // na hora que ELE marcou (pediu, abaixo) toca sempre, e tocar nela abre a tela de quem chama
@@ -1104,13 +1119,6 @@ if (Ambiente.TESTE) {
     if (c) await criaUmaVez(fsx().doc('stellaEntrada/hora-' + robo + '-' + c.id), { robo, tipo: 'normal', assunto: robo, texto: c.texto, de_onde: 'nuvem', pediu: true,
       quando: admin.firestore.FieldValue.serverTimestamp(), expira: admin.firestore.Timestamp.fromMillis(Date.now() + Stella.PRAZO_DIAS.stellaEntrada * 864e5) });
     await marcaHora(robo, h);
-  });
-  // O GRAVADOR DE BORDO (parte 3, ligada 12/12): um relatório novo do app acorda o escritório do Argus (POR MOTIVO, não por relógio) —
-  // a mesma decisão da conversa (PC ligado = a ponte dele; desligado = o escritório da nuvem, se a cota deixa); lá o Argus lê os casos
-  // (work/stella/robos/argus/motor/casos.py ronda). Cota acabada: nada a responder (o relatório não é um pedido).
-  exports.stellaRelatorio = onDocumentCreated({ document: 'relatorios/{id}', region: REGIAO }, async (ev) => {
-    const r = await StellaMesa.atende(Object.assign(ioMesa(ev), { recusa: async () => {} }), { para: 'argus', acao: 'relatorio', dados: {} }, Date.now());
-    if (r.faz !== 'nada') console.log('stellaRelatorio', ev.params.id, r.faz, r.robo || '', r.codigo || '');
   });
 }
 

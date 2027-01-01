@@ -1,6 +1,6 @@
 # PROVA · Fila 123 Teste ao vivo: a conversa da sessão com a sala, contra um APARELHO DE MENTIRA (sem nuvem, sem celular).
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'setor_app'))
-import ao_vivo as A
+import sala_do_app as A
 import valores
 
 

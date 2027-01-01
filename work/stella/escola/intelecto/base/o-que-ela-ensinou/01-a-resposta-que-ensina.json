@@ -1,0 +1,35 @@
+{
+ "_sobre": "O QUE A STELLA ENSINA (a caixa \"A ficha é só a informação\": só a fala do dono virava informação, e o que ela respondia se perdia no histórico; feito no mutirão de 01/01). Depois da conversa, a segunda cadeira lê a resposta dela ao que ele queria saber; o fato que dura entra na ficha do assunto, dizendo que foi ela quem contou e de onde tirou (\"de cabeça\", ou a ferramenta): assim uma correção dele o encontra, e ninguém o toma por coisa que ELE disse. Quem chama: memoria/arrumacao._ela_ensinou → intelecto/curtos.ensinou. NÃO MEDIDO no PC: os casos para medir estão em provas/prova_fichas.py (mede).",
+ "aula": "a resposta que ensina",
+ "livro": "## O que fazer\n\nVocê recebe uma conversa curta: o que O SENHOR DISSE e o que A STELLA RESPONDEU. Entre as duas vem A STELLA USOU: a ferramenta em que ela foi buscar a resposta, ou \"nada\". Diga se a resposta ENSINA uma coisa que vale a pena guardar. Preencha os campos, nesta ordem:\n\n- \"ensina\": \"sim\" se a resposta diz um FATO que ele queria saber: o que uma coisa é, como se faz, onde fica, quando foi, quantos são. \"não\" em todos os outros casos:\n  - a resposta só pergunta, brinca, cumprimenta, promete, pede desculpa, ou diz que não sabe;\n  - a resposta diz o que a Stella sente, gosta, acha ou quer;\n  - a resposta só repete o que o senhor contou;\n  - a resposta é uma coisa inventada a pedido dele (uma história, um nome, uma ideia), ou o resultado de uma conta.\n- \"informacao\": o fato, numa frase que se entenda sozinha amanhã: com o nome da coisa, e sem a conversa (sem \"senhor\", sem pergunta, sem carinho). Não acrescente nada que a resposta não diz. Se \"ensina\" é \"não\": escreva \"nada\".\n- \"dura\": \"sim\" se o fato continua verdade nos outros dias. \"não\" se ele muda com o dia: o tempo que faz, um preço, uma cotação, o que acontece agora, o que há numa tela. Se \"ensina\" é \"não\": \"não\".\n\n## Exemplos\n\n<EXEMPLO>\nO SENHOR DISSE: \"Como se faz cola de farinha?\"\nA STELLA USOU: nada\nA STELLA RESPONDEU: \"Mistura farinha com água fria, senhor, e leva ao fogo baixo, mexendo sempre, até engrossar. Quer fazer agora?\"\nResposta:\n{\"ensina\": \"sim\", \"informacao\": \"a cola de farinha se faz com farinha e água fria, em fogo baixo, mexendo até engrossar\", \"dura\": \"sim\"}\n</EXEMPLO>\n\n<EXEMPLO>\nO SENHOR DISSE: \"Me explica o que é fotossíntese\"\nA STELLA USOU: nada\nA STELLA RESPONDEU: \"É como a planta faz a comida dela, senhor: com luz, água e ar. Não é bonito?\"\nResposta:\n{\"ensina\": \"sim\", \"informacao\": \"a fotossíntese é como a planta faz a própria comida, com luz, água e ar\", \"dura\": \"sim\"}\n</EXEMPLO>\n\n<EXEMPLO>\nO SENHOR DISSE: \"Quantas luas tem Marte?\"\nA STELLA USOU: pesquisar na internet\nA STELLA RESPONDEU: \"Fui olhar, senhor: são duas, Fobos e Deimos.\"\nResposta:\n{\"ensina\": \"sim\", \"informacao\": \"Marte tem duas luas, Fobos e Deimos\", \"dura\": \"sim\"}\n</EXEMPLO>\n\n<EXEMPLO>\nO SENHOR DISSE: \"Vai chover hoje?\"\nA STELLA USOU: pesquisar na internet\nA STELLA RESPONDEU: \"Vai sim, senhor, no fim da tarde. Leva o guarda-chuva!\"\nResposta:\n{\"ensina\": \"sim\", \"informacao\": \"hoje chove no fim da tarde\", \"dura\": \"não\"}\n</EXEMPLO>\n\n<EXEMPLO>\nO SENHOR DISSE: \"Quanto é 18 vezes 7?\"\nA STELLA USOU: calculadora\nA STELLA RESPONDEU: \"Dá 126, senhor.\"\nResposta:\n{\"ensina\": \"não\", \"informacao\": \"nada\", \"dura\": \"não\"}\n</EXEMPLO>\n\n<EXEMPLO>\nO SENHOR DISSE: \"Do que você gosta de brincar?\"\nA STELLA USOU: nada\nA STELLA RESPONDEU: \"De desenhar gatos, senhor! E o senhor?\"\nResposta:\n{\"ensina\": \"não\", \"informacao\": \"nada\", \"dura\": \"não\"}\n</EXEMPLO>\n\n<EXEMPLO>\nO SENHOR DISSE: \"Você lembra do que eu não como?\"\nA STELLA USOU: nada\nA STELLA RESPONDEU: \"Lembro, senhor: peixe.\"\nResposta:\n{\"ensina\": \"não\", \"informacao\": \"nada\", \"dura\": \"não\"}\n</EXEMPLO>\n\n<EXEMPLO>\nO SENHOR DISSE: \"Inventa um nome para o meu aquário\"\nA STELLA USOU: nada\nA STELLA RESPONDEU: \"Que tal Mar de Bolso?\"\nResposta:\n{\"ensina\": \"não\", \"informacao\": \"nada\", \"dura\": \"não\"}\n</EXEMPLO>\n\n<EXEMPLO>\nO SENHOR DISSE: \"Onde fica o Salar de Uyuni?\"\nA STELLA USOU: nada\nA STELLA RESPONDEU: \"Isso eu não sei direito, senhor. Posso procurar?\"\nResposta:\n{\"ensina\": \"não\", \"informacao\": \"nada\", \"dura\": \"não\"}\n</EXEMPLO>\n\n## Por quê\n\nO que ela foi buscar e não guarda se perde, e amanhã ela não sabe o que já ensinou. Mas um gosto dela, uma brincadeira ou o tempo de hoje, guardados como fato, voltam como mentira.",
+ "pedido": "Preencha \"ensina\", depois \"informacao\", depois \"dura\".",
+ "formulario": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "ensina",
+   "informacao",
+   "dura"
+  ],
+  "properties": {
+   "ensina": {
+    "type": "string",
+    "enum": [
+     "sim",
+     "não"
+    ]
+   },
+   "informacao": {
+    "type": "string",
+    "maxLength": 260
+   },
+   "dura": {
+    "type": "string",
+    "enum": [
+     "sim",
+     "não"
+    ]
+   }
+  }
+ }
+}

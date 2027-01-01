@@ -2,48 +2,38 @@
 
     1º O PLANO DA SEMANA: o Claude Code com o login do dono. Já está pago, e vem sempre primeiro
     2º OS CRÉDITOS DO MÊS: os que vêm com o plano, pela chave da conta dele
-    3º A RESERVA: a que ele compra, na conta da loja. Só numa emergência, com o sim dele
+    3º A RESERVA: a que ele compra, na conta da loja. Fica fechada: nada gasta dela
     nenhum dos três: o Claude fica de fora
 
 Para estudar, só o 1º. Quanto há em cada bolso de dinheiro, quem sabe é o livro das cotas (base/cotas.py); do plano, quem diz é o próprio Claude Code: o retrato
 que ele manda em cada resposta fica guardado, e decide o próximo pensamento e o próximo trabalho. É a página "QUEM PAGA · de que bolso sai" do circuito."""
 import json, os, re, shutil, time
 import cotas
-from .motores import SemChave
 
 RETRATO = os.path.join(os.path.expanduser('~'), '.stella', 'sessoes', 'plano.json')      # quanto do plano já se usou, e até quando ele está cheio
 DESCANSA = 3600                  # s: bateu no limite e não disse a hora da volta
 LIMITE = re.compile(r"usage limit|limit reached|hit your (usage )?limit|out of (extra )?usage|weekly limit|limite de uso", re.I)
-RESERVA = 'ANTHROPIC_RESERVA_API_KEY'
-CHAVES = ('ANTHROPIC_API_KEY', RESERVA, 'ANTHROPIC_AUTH_TOKEN')
+CHAVES = ('ANTHROPIC_API_KEY', 'ANTHROPIC_RESERVA_API_KEY', 'ANTHROPIC_AUTH_TOKEN')      # a dos créditos do mês, a da reserva, e a outra forma de entrar
 
 
-def bolso(emergencia=False, so_plano=False):
-    """de onde sai o próximo pensamento do Claude → 'plano' · 'mes' · 'reserva' · None: ele fica de fora"""
+def bolso(so_plano=False):
+    """de onde sai o próximo pensamento do Claude → 'plano' · 'mes' · None: ele fica de fora"""
     if plano_livre(): return 'plano'
-    return None if so_plano else cotas.bolso(0, emergencia)
+    return 'mes' if not so_plano and creditos() else None
+
+
+def creditos():
+    """◇ há créditos do mês, e a chave deles neste computador?"""
+    return bool(chave_do_mes()) and cotas.pode(cotas.DO_CLAUDE['mes'])
 
 
 def claude_pode(): return bool(bolso())
-def alguem_pode(): return claude_pode() or cotas.pode('groq')      # TODOS FORA? A pergunta espera até isto mudar
 
 
 # ── as chaves ──────────────────────────────────────────────────────────────────────────────
 
-def _valor(nome): return os.environ.get(nome) or os.environ.get('STELLA_' + nome)      # (dentro do Claude Code ela vem com o outro nome: sem_as_chaves)
-def chave_do_mes(): return _valor(CHAVES[0])
-
-
-def creditos():
-    """◇ há créditos do mês, e a chave deles?"""
-    return bool(chave_do_mes()) and cotas.bolso(0) == 'mes'
-
-
-def chave(d, b=None):
-    """a chave deste motor, a do bolso que paga"""
-    nome = RESERVA if b == 'reserva' and d.get('usd_mtok') else d.get('chave')
-    if nome and not _valor(nome): raise SemChave('sem a chave %s neste computador' % nome)
-    return _valor(nome) if nome else None
+def a_chave(nome): return os.environ.get(nome) or os.environ.get('STELLA_' + nome)      # (dentro do Claude Code ela vem com o outro nome: sem_as_chaves)
+def chave_do_mes(): return a_chave(CHAVES[0])
 
 
 def sem_as_chaves(guarda=False):
@@ -66,9 +56,14 @@ def plano_livre():
     return bool(claude_bin()) and tem_login() and not plano_cheio()
 
 
-def plano_cheio():
-    try: return time.time() < float(json.load(open(RETRATO, encoding='utf-8')).get('cheio_ate') or 0)
-    except (OSError, ValueError): return False
+def plano_volta():
+    """a semana está cheia até quando, em segundos; 0 = não está"""
+    try: ate = float(json.load(open(RETRATO, encoding='utf-8')).get('cheio_ate') or 0)
+    except (OSError, ValueError): return 0
+    return ate if ate > time.time() else 0
+
+
+def plano_cheio(): return bool(plano_volta())
 
 
 def le_retrato(saida):

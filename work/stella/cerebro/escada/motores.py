@@ -1,9 +1,9 @@
 """OS MOTORES que pensam quando a memória não sabe, do mais barato ao mais forte: o Groq, de graça até a cota do dia, e o Claude: o Haiku, o Sonnet e o Opus.
 Quem são, quanto custam, e quais servem a cada uso.
 
-As chaves moram só nas variáveis do computador do dono e no cofre da nuvem, nunca no projeto (regra 22). O que ele quiser trocar sem mexer no código
-(o modelo, o preço, o dia em que uma chave vence) fica em ~/.argus/escada.json."""
-import datetime, json, os
+As chaves moram só nas variáveis do computador do dono e no cofre da nuvem, nunca no projeto (regra 22).
+O que o dono quiser trocar sem mexer no código (o modelo, o preço) fica em ~/.argus/escada.json."""
+import json, os
 
 GRATIS, CLAUDE = 'Groq', ('Haiku', 'Sonnet', 'Opus')
 TROCADO = os.path.join(os.path.expanduser('~'), '.argus', 'escada.json')
@@ -19,7 +19,6 @@ PADRAO = {
         {'nome': 'Opus', 'modelo': 'claude-opus-5-6', 'usd_mtok': [4.0, 20.0], **_CLAUDE},
     ],
     'certeza_minima': 0.7,
-    'vence': {'ANTHROPIC_API_KEY': '2027-12-15', 'ANTHROPIC_RESERVA_API_KEY': '2027-12-03'},
 }
 ESCREVE, LE = 1.25, 0.10         # a memória rápida do Claude tem preço próprio: escrever nela, e ler dela, sobre o preço do que entra
 
@@ -35,10 +34,6 @@ SEM_PRAZO = float('inf')                    # quem espera a resposta inteira, de
 
 class Pula(Exception):
     """este motor fica de fora desta vez; o texto diz por quê"""
-
-
-class SemChave(Pula):
-    """não é doença dele: é este computador que não tem a chave"""
 
 
 def cfg():
@@ -57,13 +52,3 @@ def custo(d, uso):
 
 
 def segundos(prazo): return None if prazo == SEM_PRAZO else (prazo or 90)
-
-
-def avisos(hoje=None):
-    """AVISAR O SENHOR, ainda sem ligar: a chave que vence em 15 dias ou menos, ou que já venceu"""
-    hoje = hoje or datetime.date.today(); L = []
-    for k, dia in cfg().get('vence', {}).items():
-        faltam = (datetime.date.fromisoformat(dia) - hoje).days
-        if faltam < 0: L.append('a chave %s VENCEU em %s — crie outra (a Stella guia)' % (k, dia))
-        elif faltam <= 15: L.append('a chave %s vence em %d dia(s) (%s) — renove antes (a Stella guia)' % (k, faltam, dia))
-    return L

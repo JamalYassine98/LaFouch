@@ -1,6 +1,27 @@
-"""COMO A NUVEM GUARDA UM VALOR: o Firestore quer cada um com o tipo dele ({'integerValue': '3'}), e o Python, só o valor. Um lugar só para ir e voltar."""
-import calendar, time
+"""COMO SE GUARDA: um valor, na nuvem (o Firestore quer cada um com o tipo dele, {'integerValue': '3'}, e o Python, só o valor); e um caderno, na nuvem e na cópia: uma linha por coisa.
+Um lugar só para ir e voltar."""
+import calendar, json, time
 
+
+# ── um caderno: uma linha por coisa ───────────────────────────────────────────────────────────────
+
+QUEBRAM = {c: '\\u%04x' % ord(c) for c in '\u2028\u2029\x85'}        # o que também parte uma linha em duas, e vem num texto colado: vai escrito por extenso, e volta igual
+
+
+def linha(x):
+    """uma coisa, na linha dela, pronta para gravar. Nada do que há dentro a parte ao meio, nem meio emoji (o que foi cortado) a impede de entrar"""
+    t = json.dumps(x, ensure_ascii=False)
+    if not t.isascii():
+        for c, por_extenso in QUEBRAM.items(): t = t.replace(c, por_extenso)
+    return t.encode('utf-8', 'backslashreplace') + b'\n'
+
+
+def linhas(t):
+    """de volta: o texto de um caderno → as coisas dele"""
+    return [json.loads(l) for l in t.split('\n') if l.strip()]
+
+
+# ── um valor ────────────────────────────────────────────────────────────────────────────────────
 
 def para_a_nuvem(v):
     """do Python para a nuvem"""

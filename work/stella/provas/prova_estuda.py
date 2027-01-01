@@ -55,8 +55,8 @@ for nome, script, commit in (('src/ recusado', 'src/x.py', C1), ('".." recusado'
 # QUEM LIGA CONTA À CENTRAL (18/12): a escola de mentira anota o que o plantão conta — o programa oi.py não conta nada
 sys.path.insert(0, os.path.join(R, 'escola')); import aula_ao_vivo; CONTOU = []
 # A TRAVA DO NOME (19/12): com o módulo da escola já carregado NESTE programa, a porta do laboratório continua sendo a porta — o Argus pede
-# `import ao_vivo` (central/vigia.abre_sala) e tem de receber a SalaNuvem (até 19/12 os dois arquivos chamavam-se ao_vivo e ele recebia o da escola)
-sys.path.insert(0, os.path.join(R, 'robos', 'argus', 'setor_app')); import ao_vivo as _porta
+# `import sala_do_app` (central/vigia.abre_sala) e tem de receber a SalaNuvem (até 19/12 os dois arquivos chamavam-se sala_do_app e ele recebia o da escola)
+sys.path.insert(0, os.path.join(R, 'robos', 'argus', 'setor_app')); import sala_do_app as _porta
 _TRAVA_NOME = hasattr(_porta, 'SalaNuvem') and not hasattr(aula_ao_vivo, 'SalaNuvem') and hasattr(aula_ao_vivo, 'Aula')
 class _Aula:
     def __init__(s, materia, nome, total, log=print, grava=None, faz='aula'): s.x = (materia, nome, total, faz); s.fila = s

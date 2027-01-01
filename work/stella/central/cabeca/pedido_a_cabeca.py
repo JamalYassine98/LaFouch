@@ -53,18 +53,23 @@ def pede(papel, tarefa, quem='chat', raiz=None, caixa=None, modelo=None, **mais)
     pid = '%s-%s-%03d' % (papel.lower(), time.strftime('%m%d-%H%M%S'), int(time.time() * 1000) % 1000)
     p = {'id': pid, 'papel': papel, 'tarefa': tarefa, 'commit': git(raiz, 'rev-parse', 'origin/main').stdout.strip(), 'quem': quem, 'em': agora()}
     p.update({k: v for k, v in dict(mais, modelo=modelo).items() if v is not None})
-    json.dump(valida(p), open(os.path.join(caixa, pid + '.json'), 'w', encoding='utf-8'), ensure_ascii=False); return pid
+    arq = os.path.join(caixa, pid)
+    with open(arq + '.novo', 'w', encoding='utf-8') as f: json.dump(valida(p), f, ensure_ascii=False)
+    os.replace(arq + '.novo', arq + '.json'); return pid          # (entra inteiro: o plantão pode estar lendo a caixa agora)
 
 
 # ── A CAIXA DE PEDIDOS ───────────────────────────────────────────────────────────────────────
 
 def da_caixa_do_pc(caixa=None):
-    """os pedidos da conversa (_arq = o arquivo dele: o que for recusado sai da caixa)"""
+    """os pedidos da conversa (_arq = o arquivo dele: o que for recusado, ou não se lê, sai da caixa)"""
     L = []
     for f in sorted(glob.glob(os.path.join(caixa or CAIXA, '*.json'))):
         try: L.append(dict(json.load(open(f, encoding='utf-8')), _arq=f))
-        except ValueError: continue
+        except ValueError: L.append({'id': os.path.basename(f)[:-5], '_arq': f})
     return L
+
+
+def na_caixa(pid): return os.path.exists(os.path.join(CAIXA, pid + '.json'))      # o pedido da conversa (o recusado saiu dela)
 
 
 def todos(raiz, caixa=None, so_deste_pc=False):

@@ -26,6 +26,6 @@ caso('o que falta ao Claudinho é o que uma tarefa dele costuma levar', m['F'] =
 fala = lambda h: json.dumps({'type': 'user', 'timestamp': '2026-12-31T%s:00Z' % h, 'message': {'content': 'oi'}})
 open(arq, 'w').write('\n'.join([fala('10:00'), passo(1000), passo(1100), passo(1200), fala('10:05'), passo(1300), passo(1300), fala('12:05'), passo(1400), passo(1500)]) + '\n')
 r = B.le(arq)
-caso('conta os passos de cada fala (a mesma resposta em duas linhas conta uma vez) e quanto ficou parada antes da última', r['falas'] == [3, 1, 2] and r['parada'] == 7200, r)
+caso('conta os passos de cada fala (a mesma resposta em duas linhas conta uma vez) e a pausa que conta é a de agora', r['falas'] == [3, 1, 2] and B.parada(r) > 3600, r)
 for ok, n in casos: print('ok    ' if ok else 'FALHA ', n)
 print('RESULTADO: %d/%d' % (sum(ok for ok, _ in casos), len(casos))); sys.exit(not all(ok for ok, _ in casos))

@@ -332,6 +332,15 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['vezes'])
         && request.resource.data.vezes == resource.data.get('vezes', 1) + 1;
     }
+    // TESTE (01/01/2027): o mapa vivo do app — o aparelho só acrescenta ao próprio documento; só o Argus lê e apaga
+    match /mapaVivo/{uid} {
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.auth.token.firebase.sign_in_provider == 'anonymous'
+        && request.resource.data.keys().hasOnly(['novas', 'ts']) && request.resource.data.ts == request.time
+        && request.resource.data.novas is list && request.resource.data.novas.size() <= 500
+        && (resource == null || request.resource.data.novas.hasAll(resource.data.novas));
+      allow read, delete: if cracha() && request.auth.token.robo == 'argus';
+    }
     // TESTE (03/12/2026): Argus AO VIVO da Sala — só o crachá do Argus escreve; só o dono lê
     match /stellaArgus/{que} {
       allow read: if dono();
@@ -435,7 +444,8 @@ service cloud.firestore {
       // 'diagnostico' (Fila 144, 08/12): o pacote do gravador de bordo em texto — o mesmo teto do 'registro' de relatorios/
       match /respostas/{n} {
         allow create: if n.matches('^(OLHO1|OLHO2|OLHO3|OLHO4|OLHO5|OLHO6|OLHO7|OLHO8|CLAUDINHO|ARGUS|SEMP|TITAN|ELIA|LULINET|LAULINET)-[0-9]{4,9}$') && doAparelho(c) && viva(c) && sala(c).estado == 'ligada'
-          && request.resource.data.keys().hasOnly(['n', 'ok', 'erro', 'tela', 'coleta', 'foto', 'ms', 'diagnostico'])
+          && request.resource.data.keys().hasOnly(['n', 'ok', 'erro', 'tela', 'coleta', 'foto', 'ms', 'diagnostico', 'viu'])
+          && (!('viu' in request.resource.data) || (request.resource.data.viu is list && request.resource.data.viu.size() <= 40))   // 'viu' = o que aconteceu na tela do dono (01/01/2027: o filme)
           && (!('diagnostico' in request.resource.data) || (request.resource.data.diagnostico is string && request.resource.data.diagnostico.size() <= 30000))
           && request.resource.data.n == int(n.split('-')[1]) && request.resource.data.ok is bool
           && (!('coleta' in request.resource.data) || request.resource.data.coleta is map)
@@ -463,9 +473,9 @@ service cloud.firestore {
             && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['rev', 'st'])));       // só dizer "estou aqui"
     }
     // TESTE (06/12/2026): o LIVRO DAS COTAS — os crachás da Stella somam (números que só crescem; 'estado' guarda o tamanho de agora)
-    // e marcam <cota>_fechado; o dono e os robôs leem; ninguém apaga; a página 'plano' é do dono e do Argus do PC (o que ele leu nas páginas)
+    // e marcam <cota>_fechado e <cota>_aviso (o aviso já dado); o dono e os robôs leem; ninguém apaga; a página 'plano' é do dono e do Argus do PC (o que ele leu nas páginas)
     function cotaOk(p, d, a) {
-      return d.keys().hasOnly(['claude_mes_usd', 'claude_reserva_usd', 'estudo_claude_usd', 'groq', 'cloudrun_vcpu_s', 'cloudrun_gib_s', 'cloudbuild_min', 'testlab_fisico_min', 'testlab_virtual_min', 'imagens_gb', 'claude_mes_usd_fechado', 'claude_reserva_usd_fechado', 'estudo_claude_usd_fechado', 'groq_fechado', 'cloudrun_vcpu_s_fechado', 'cloudrun_gib_s_fechado', 'cloudbuild_min_fechado', 'testlab_fisico_min_fechado', 'testlab_virtual_min_fechado', 'imagens_gb_fechado'])
+      return d.keys().hasOnly(['claude_mes_usd', 'claude_reserva_usd', 'estudo_claude_usd', 'groq', 'cloudrun_vcpu_s', 'cloudrun_gib_s', 'cloudbuild_min', 'testlab_fisico_min', 'testlab_virtual_min', 'imagens_gb', 'claude_mes_usd_fechado', 'claude_reserva_usd_fechado', 'estudo_claude_usd_fechado', 'groq_fechado', 'cloudrun_vcpu_s_fechado', 'cloudrun_gib_s_fechado', 'cloudbuild_min_fechado', 'testlab_fisico_min_fechado', 'testlab_virtual_min_fechado', 'imagens_gb_fechado', 'claude_mes_usd_aviso', 'claude_reserva_usd_aviso', 'estudo_claude_usd_aviso', 'groq_aviso', 'cloudrun_vcpu_s_aviso', 'cloudrun_gib_s_aviso', 'cloudbuild_min_aviso', 'testlab_fisico_min_aviso', 'testlab_virtual_min_aviso', 'imagens_gb_aviso', 'claude_mes_usd_falta'])
           && (!('claude_mes_usd' in d) || (d.claude_mes_usd is number && (p == 'estado' || d.claude_mes_usd >= a.get('claude_mes_usd', 0))))
           && (!('claude_reserva_usd' in d) || (d.claude_reserva_usd is number && (p == 'estado' || d.claude_reserva_usd >= a.get('claude_reserva_usd', 0))))
           && (!('estudo_claude_usd' in d) || (d.estudo_claude_usd is number && (p == 'estado' || d.estudo_claude_usd >= a.get('estudo_claude_usd', 0))))
@@ -485,7 +495,18 @@ service cloud.firestore {
           && (!('cloudbuild_min_fechado' in d) || d.cloudbuild_min_fechado is bool)
           && (!('testlab_fisico_min_fechado' in d) || d.testlab_fisico_min_fechado is bool)
           && (!('testlab_virtual_min_fechado' in d) || d.testlab_virtual_min_fechado is bool)
-          && (!('imagens_gb_fechado' in d) || d.imagens_gb_fechado is bool);
+          && (!('imagens_gb_fechado' in d) || d.imagens_gb_fechado is bool)
+          && (!('claude_mes_usd_aviso' in d) || d.claude_mes_usd_aviso is number)
+          && (!('claude_reserva_usd_aviso' in d) || d.claude_reserva_usd_aviso is number)
+          && (!('estudo_claude_usd_aviso' in d) || d.estudo_claude_usd_aviso is number)
+          && (!('groq_aviso' in d) || d.groq_aviso is number)
+          && (!('cloudrun_vcpu_s_aviso' in d) || d.cloudrun_vcpu_s_aviso is number)
+          && (!('cloudrun_gib_s_aviso' in d) || d.cloudrun_gib_s_aviso is number)
+          && (!('cloudbuild_min_aviso' in d) || d.cloudbuild_min_aviso is number)
+          && (!('testlab_fisico_min_aviso' in d) || d.testlab_fisico_min_aviso is number)
+          && (!('testlab_virtual_min_aviso' in d) || d.testlab_virtual_min_aviso is number)
+          && (!('imagens_gb_aviso' in d) || d.imagens_gb_aviso is number)
+          && (!('claude_mes_usd_falta' in d) || (d.claude_mes_usd_falta is number && d.claude_mes_usd_falta >= 0));
     }
     // o PLANO DO MÊS (08/12): um dado só — o plano do Claude, o dia em que renova e o teto da reserva (US$ por mês)
     function planoValores(d) {
@@ -522,7 +543,8 @@ service cloud.firestore {
       allow create, update: if cracha() && id.matches('^[A-Za-z0-9_.:-]{1,80}$')
         && (doCerebro(id) ? (request.resource.data.robo in robos() && (resource == null || resource.data.robo == request.resource.data.robo))
                           : ((resource == null || resource.data.robo == request.auth.token.robo) && request.resource.data.robo == request.auth.token.robo))
-        && request.resource.data.keys().hasOnly(['robo', 'titulo', 'sub', 'grave', 'em', 'vezes', 'desde', 'ultimo', 'onde', 'causa', 'quem', 'caminho', 'porque', 'aparelhos'])
+        && request.resource.data.keys().hasOnly(['robo', 'titulo', 'sub', 'grave', 'em', 'vezes', 'desde', 'ultimo', 'onde', 'causa', 'quem', 'caminho', 'porque', 'aparelhos', 'ate'])
+        && request.resource.data.get('ate', '') is string && request.resource.data.get('ate', '').size() <= 15
         && request.resource.data.keys().hasAll(['robo', 'titulo', 'grave', 'em'])
         && texto(request.resource.data.titulo, 80)
         && request.resource.data.grave is bool && request.resource.data.em == request.time
@@ -532,7 +554,7 @@ service cloud.firestore {
         && request.resource.data.get('ultimo', '') is string && request.resource.data.get('ultimo', '').size() <= 40
         && request.resource.data.get('onde', '') is string && request.resource.data.get('onde', '').size() <= 120
         && request.resource.data.get('causa', '') is string && request.resource.data.get('causa', '').size() <= 500
-        // o caso do gravador (12/12): o que o Argus leu do registro e o app mostra na tela do caso (motor/casos.py pendencia)
+        // o caso do gravador (12/12): o que o Argus leu do registro e o app mostra na tela do caso (robos/argus/fiscal/erros_do_app.py pendencia)
         && request.resource.data.get('caminho', '') is string && request.resource.data.get('caminho', '').size() <= 200
         && request.resource.data.get('porque', '') is string && request.resource.data.get('porque', '').size() <= 400
         && request.resource.data.get('aparelhos', '') is string && request.resource.data.get('aparelhos', '').size() <= 200

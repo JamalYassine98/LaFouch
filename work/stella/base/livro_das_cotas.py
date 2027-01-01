@@ -12,8 +12,9 @@ class LivroNaNuvem:
     def __init__(self, cracha): self.cracha = cracha
 
     def chama(self, metodo, url, corpo=None):
-        projeto = url.split('/projects/', 1)[1].split('/', 1)[0]
-        q = urllib.request.Request(url, data=json.dumps(corpo).encode() if corpo is not None else None, method=metodo, headers={'Content-Type': 'application/json', 'Authorization': 'Bearer ' + self.cracha(projeto)})
+        try: cracha = self.cracha(url.split('/projects/', 1)[1].split('/', 1)[0])
+        except Exception as e: raise IOError('sem o crachá para o livro das cotas (%s)' % str(e)[:160])
+        q = urllib.request.Request(url, data=json.dumps(corpo).encode() if corpo is not None else None, method=metodo, headers={'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cracha})
         with urllib.request.urlopen(q, timeout=20) as r: return json.loads(r.read() or b'{}')
 
     def _escreve(self, documento, **o_que):

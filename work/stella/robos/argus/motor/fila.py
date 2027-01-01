@@ -43,11 +43,13 @@ def feito(setor, commit, chave):
 
 # ── o olho (um processo): abre o próprio navegador uma vez e faz os itens que recebe ───────────────────────────────────────────────
 _OLHO = {}
+ORDEM = (6, 5, 4, 3, 2, 1, 7, 0)   # a 1ª câmera é a que o próprio Argus usa no app, e a última a da pesquisa: ficam para o fim
 
 
 def _abre_olho(env):
     os.environ.update(env)   # ARGUS_PORTA etc.: o olho usa a cópia que a rodada já serve (nunca sobe outra)
     sys.path[:0] = [os.path.join(A, 'motor'), os.path.join(A, 'setor_app'), os.path.join(A, 'setor_site'), os.path.join(os.path.dirname(A), 'kit')]
+    import casa, olhos; _OLHO['n'] = casa.OLHOS_TODOS.index(olhos.senta([casa.OLHOS_TODOS[i] for i in ORDEM]) or casa.OLHOS_TODOS[6]) + 1   # a cadeira dele, no grupo dos oito (motor/olhos.py)
     try:   # se o olho não consegue abrir o navegador, ele NÃO some (a fila travaria esperando): cada item dele vira "não conferido"
         from playwright.sync_api import sync_playwright
         import sim
@@ -74,7 +76,7 @@ def _faz(arg):
 
 
 def _marca(olho_dir, chave):   # o que este olho está fazendo agora (a Sala lê)
-    try: _grava(os.path.join(olho_dir, '%d.json' % os.getpid()), {'item': chave, 'desde': time.time()})
+    try: _grava(os.path.join(olho_dir, '%d.json' % os.getpid()), {'item': chave, 'desde': time.time(), 'n': _OLHO['n']})
     except Exception: pass
 
 
@@ -92,8 +94,9 @@ def roda(setor, commit, itens, olhos=None, env=None, pausa=None, aviso=print):
         (res.__setitem__(kj, r) if r is not None else falta.append((setor, commit, k, a, list(x), olho_dir)))
     _progresso(d, len(todos), len(res), 'rodando' if falta else 'pronta')
     if falta:
-        aviso('fila %s · %s: %d itens (%d já feitos neste commit, %d a fazer) · %d olhos' % (setor, commit[:9], len(todos), len(res), len(falta), olhos or OLHOS))
-        n = max(1, min(olhos or OLHOS, len(falta)))
+        import olhos as cadeiras; olhos = max(1, min(olhos or OLHOS, cadeiras.livres()))   # os que a cabeça já pôs para trabalhar são destes mesmos oito
+        aviso('fila %s · %s: %d itens (%d já feitos neste commit, %d a fazer) · %d olhos' % (setor, commit[:9], len(todos), len(res), len(falta), olhos))
+        n = min(olhos, len(falta))
         ctx = mp.get_context('spawn')   # processo novo de verdade (o navegador do pai não passa para o filho)
         import aovivo   # a Sala do Teste vê esta fila (só nas rodadas de verdade; uma queda da nuvem não mexe na conferência)
         vivo = aovivo.Sinal(setor, commit, d, set(todos)).comeca() if aovivo.ligado() else None

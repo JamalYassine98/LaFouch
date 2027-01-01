@@ -1,9 +1,9 @@
-"""O FILME DO NAVEGADOR DO PC, ao vivo, no celular do dono: a câmera da conferência (maos/confere_tela) e a da pesquisa (fonte/pesquisa).
+"""O FILME DO NAVEGADOR DO PC, ao vivo, no celular do dono: a câmera da conferência (robos/argus/setor_app/confere_tela) e a da pesquisa (fonte/pesquisa).
 
     o celular abre a câmera e deixa um pedido na nuvem (stellaVideoPede/<câmera>) → o PC responde (stellaVideoResp/<câmera>), e os dois se ligam direto: o filme não passa pela nuvem
     → o Chrome filma a própria aba, quadro a quadro; uma aba ao lado os desenha e os transmite → quem olha também toca, pela mesma ligação
 
-Só filma enquanto alguém olha: sem ninguém, não pesa no PC."""
+Só filma enquanto alguém olha: sem ninguém, não pesa no PC. O filme de uma aba é um só (filme): o dono e a visão (cerebro/visao) assistem ao mesmo, sem perda de cor."""
 import json, threading, time
 
 STUN = [{'urls': 'stun:stun.l.google.com:19302'}]      # quem diz a cada lado o endereço dele na internet
@@ -16,7 +16,7 @@ window.vsIni = (w, h, qps, stun) => {
   const c = document.createElement('canvas'); c.width = w; c.height = h; document.body.appendChild(c);
   window._vs = { cx: c.getContext('2d'), w, h, stun, pcs: [], q: 0, caiu: 0, toques: [], stream: c.captureStream(qps) };
   _vs.stream.getVideoTracks().forEach(t => { try { t.contentHint = 'detail'; } catch (e) {} });   // texto nítido vale mais que movimento liso
-  window.vsQuadro = b64 => { const i = new Image(); i.onload = () => { _vs.ultima = i; _vs.cx.drawImage(i, 0, 0, w, h); _vs.q++; }; i.src = 'data:image/jpeg;base64,' + b64; };
+  window.vsQuadro = b64 => { const i = new Image(); i.onload = () => { _vs.ultima = i; _vs.cx.drawImage(i, 0, 0, w, h); _vs.q++; }; i.src = 'data:image/png;base64,' + b64; };
   // a tela parada fica nítida: o Chrome só manda quadro quando algo muda, e redesenhar o último deixa a imagem se refinar
   setInterval(() => { if (_vs.ultima) _vs.cx.drawImage(_vs.ultima, 0, 0, w, h); }, Math.round(1000 / qps));
 };
@@ -66,28 +66,59 @@ class SinalEscritorio:
         except Exception as e: self.erro = 'gravar a resposta do PC: %s: %s' % (type(e).__name__, str(e)[:80])
 
 
+class Filme:
+    """O FILME DE UMA ABA (visao.navegador): o Chrome manda um quadro a cada vez que algo muda, sem perda. Liga com o primeiro que olha, e desliga com o último. Cada um recebe (o PNG em base64, o instante em que
+    apareceu na tela): podem chegar fora de ordem, e quem olha é que os põe em ordem"""
+    def __init__(self, pg): self.pg, self.cdp, self.quem, self.ultimo = pg, None, [], None
+
+    def olha(self, quem):
+        self.quem.append(quem)
+        if self.cdp:
+            if self.ultimo: quem(*self.ultimo)
+            return
+        self.cdp = self.pg.context.new_cdp_session(self.pg); self.cdp.on('Page.screencastFrame', self._quadro); self.cdp.send('Page.startScreencast', {'format': 'png', 'everyNthFrame': 1})
+
+    def larga(self, quem):
+        if quem in self.quem: self.quem.remove(quem)
+        if self.quem or not self.cdp: return
+        cdp, self.cdp, self.ultimo = self.cdp, None, None
+        try: cdp.send('Page.stopScreencast'); cdp.detach()
+        except Exception: pass      # (a aba já fechou)
+
+    def _quadro(self, e):
+        try: self.cdp.send('Page.screencastFrameAck', {'sessionId': e['sessionId']})
+        except Exception: return
+        q = e['data'], e['metadata']['timestamp']
+        if not self.ultimo or q[1] >= self.ultimo[1]: self.ultimo = q
+        for quem in list(self.quem): quem(*q)
+
+
+def filme(pg):
+    """o filme desta aba, o mesmo para todos"""
+    if not hasattr(pg, '_filme'): pg._filme = Filme(pg)
+    return pg._filme
+
+
 class Transmissor:
     """o filme de UMA aba (pg), para a câmera do sinal. Quem usa chama volta() a cada segundo, mais ou menos"""
     def __init__(self, navegador, pg, sinal, w, h, dpr=2, log=print):
-        self.sinal, self.log, self.visto, self.filmando, self.falhou = sinal, log, None, False, None; self.w, self.h, self.quadros, self.cdp, self.medida = w * dpr, h * dpr, 0, None, None
+        self.sinal, self.log, self.visto, self.filmando, self.falhou = sinal, log, None, False, None; self.w, self.h, self.quadros, self.em, self.pg, self.medida = w * dpr, h * dpr, 0, 0, None, None
         self.tx = navegador.new_page(); self.tx.evaluate(JS); self.tx.evaluate('([w,h,q,s])=>vsIni(w,h,q,s)', [self.w, self.h, QPS, STUN]); self.segue(pg)
 
     def segue(self, pg):
         """a câmera passa a filmar esta aba; quem olha continua na mesma ligação"""
-        try: self.cdp and self.cdp.detach()
-        except Exception: pass
-        self.pg, self.cdp = pg, pg.context.new_cdp_session(pg); self.cdp.on('Page.screencastFrame', self._quadro)
-        if self.filmando: self.filmando = False; self._filma(True)
+        if self.filmando: filme(self.pg).larga(self._quadro)
+        self.pg, self.em = pg, 0
+        if self.filmando: filme(pg).olha(self._quadro)
 
-    def _quadro(self, e):
-        try: self.cdp.send('Page.screencastFrameAck', {'sessionId': e['sessionId']}); self.tx.evaluate('b=>vsQuadro(b)', e['data']); self.quadros += 1
+    def _quadro(self, b64, em):
+        if em < self.em: return      # um quadro que se atrasou: desenhá-lo agora faria a tela voltar atrás
+        try: self.tx.evaluate('b=>vsQuadro(b)', b64); self.em = em; self.quadros += 1
         except Exception: pass
 
     def _filma(self, sim):
         if sim == self.filmando: return
-        if sim: self.cdp.send('Page.startScreencast', {'format': 'jpeg', 'quality': 75, 'maxWidth': self.w, 'maxHeight': self.h, 'everyNthFrame': 1})
-        else: self.cdp.send('Page.stopScreencast')
-        self.filmando = sim; self.log('vídeo: %s' % ('alguém está olhando — filmando' if sim else 'ninguém olhando — câmera desligada'))
+        (filme(self.pg).olha if sim else filme(self.pg).larga)(self._quadro); self.filmando = sim; self.log('vídeo: %s' % ('alguém está olhando — filmando' if sim else 'ninguém olhando — câmera desligada'))
 
     def volta(self):
         """responde a quem pediu o filme, fecha para quem saiu (o pedido volta vazio), e liga ou desliga a câmera"""

@@ -7,7 +7,6 @@ Não há corpo agora? Ele diz na hora, sem ficar esperando. É a página "O CORP
 import os, queue, re
 
 GESTOS = {'olha': None, 'vai': 'tela', 'toca': 'texto', 'foto': None, 'vem': None, 'sai': None, 've_dono': None, 'fecha': None}      # os do celular, e o alvo de cada um
-MAX_PASSOS = 4
 NAO_DEU = re.compile(r'^(parei|n[ãa]o conhe[çc]o|n[ãa]o entendi|n[ãa]o fui|n[ãa]o sa[íi]|o toque em|achei .* mas o toque falhou|fiz o caminho de .* mas a tela diz)|recus|n[ãa]o achei', re.I)
 
 
@@ -26,12 +25,11 @@ def deu(resultado):
 
 
 def executa(passos, faz_um):
-    """VÁRIOS PASSOS, um de cada vez, cada um conferido: no primeiro que não deu, para, e diz onde → (o que dizer ao dono, deu tudo?, [(o passo, o que aconteceu)])"""
-    passos, feitos = list(passos or []), []; contou = lambda F: '; '.join(str(r) for _, r in F)
-    for g in passos[:MAX_PASSOS]:
+    """OS PASSOS, todos, um de cada vez, cada um conferido: no primeiro que não deu, para, e diz onde → (o que dizer ao dono, deu tudo?, [(o passo, o que aconteceu)])"""
+    feitos = []; contou = lambda F: '; '.join(str(r) for _, r in F)
+    for g in passos or ():
         r = faz_um(g); feitos.append((g, r))
         if not deu(r): return 'Não consegui tudo, senhor: %s%s.' % (r, ' (antes: %s)' % contou(feitos[:-1]) if feitos[:-1] else ''), False, feitos
-    if len(passos) > MAX_PASSOS: return 'Fiz os %d primeiros passos, senhor (mais que isso, peço de novo): %s.' % (MAX_PASSOS, contou(feitos)), False, feitos
     return 'Feito: %s.' % contou(feitos) if feitos else '', bool(feitos), feitos
 
 

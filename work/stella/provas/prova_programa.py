@@ -16,7 +16,7 @@ ok('fora do projeto não existe', P.existe('/etc/passwd') is None and P.existe('
 passos = [{'programa': 'x.py', 'codigo': "print('recusado · não achei · tudo certo')"}]
 ok('o que ele leu volta inteiro (a palavra "recusado" não é um passo que falhou)', F.consulta({'onde': 'maos', 'busca': 'x', 'quem': 'ARGUS', 'passos': passos}).endswith('tudo certo'))
 ok('sem o carimbo do dono, nada roda', F.consulta({'onde': 'maos', 'busca': 'x', 'passos': passos}).startswith('não achei nada'))
-import bibliotecaria as B, conversa
-conversa._arq = lambda r: __file__; conversa._todas = lambda r: [{'em': '2026-12-21T%02d' % i, 'lugar': 'sala', 'de': r, 'texto': str(i) + 'a' * 1200} for i in range(8)] if r == 'argus' else []
-f = B.fio('argus'); ok('o fio: a fala mais nova inteira, e o todo cabe', len(f[-1][1]) > 1200 and sum(len(t) for _, t in f) <= B.FIO_LETRAS + 8 * 200 and [t[0] for _, t in f] == list('01234567'), [len(t) for _, t in f])
+import fio_da_conversa, conversa
+conversa.arquivo = lambda r: __file__; conversa.todas = lambda r: [{'em': '2026-12-21T%02d' % i, 'lugar': 'sala', 'de': r, 'texto': str(i) + 'a' * 1200} for i in range(8)] if r == 'argus' else []
+f = fio_da_conversa.fio('argus'); ok('o fio: a fala mais nova inteira, e o todo cabe', len(f[-1][1]) > 1200 and sum(len(t) for _, t in f) <= fio_da_conversa.FIO_LETRAS + 8 * 200 and [t[0] for _, t in f] == list('01234567'), [len(t) for _, t in f])
 print('RESULTADO: %d/%d' % (sum(R), len(R))); sys.exit(0 if all(R) else 1)

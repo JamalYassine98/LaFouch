@@ -1,7 +1,8 @@
 """QUEM OUVE ENQUANTO ELA PENSA: o balão da conversa (central/balao.py) recebe o que acontece antes de a resposta sair: a quem ele fala, a ferramenta que ela
 usa, e o texto, enquanto é escrito. A conversa diz quem ouve (poe); quem pensa só conta (conta), sem saber quem é. Um por linha de execução: duas
-conversas ao mesmo tempo nunca se misturam. É a página "A FALA APARECE ENQUANTO ELE ESCREVE" do circuito."""
-import threading
+conversas ao mesmo tempo nunca se misturam. O que o corpo faz também se conta, mas não vai ao balão: quem atende o junta (junta), para guardar com a fala.
+É a página "A FALA APARECE ENQUANTO ELE ESCREVE" do circuito."""
+import contextlib, threading
 
 _NESTA_LINHA = threading.local()
 
@@ -15,9 +16,18 @@ def quem(): return getattr(_NESTA_LINHA, 'ouve', None)
 
 
 def conta(o_que, valor):
-    """'para': os nomes a quem ele fala · 'passo': o que ela está fazendo · o nome de quem escreve: o texto até aqui"""
+    """'para': os nomes a quem ele fala · 'passo': o que ela está fazendo · 'gesto': o que o corpo fez · o nome de quem escreve: o texto até aqui"""
     ouve = quem()
     if ouve: ouve(o_que, valor)
+
+
+@contextlib.contextmanager
+def junta(o_que):
+    """o que se contar com este nome, enquanto dura, vem numa lista, na ordem; o resto continua indo a quem ouve"""
+    antes, L = quem(), []
+    poe(lambda q, v: L.append(v) if q == o_que else antes(q, v) if antes else None)
+    try: yield L
+    finally: poe(antes)
 
 
 def ja_escreveu(formulario, campo='resposta'):

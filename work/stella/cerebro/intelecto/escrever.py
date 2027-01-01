@@ -1,32 +1,32 @@
 """✎ ESCREVER A FALA: quem pensou já escolheu falar, e agora escreve. Primeiro a FORMA (em conversa, ou em linhas: uma lista, uma receita), depois o livro curto dessa forma, no formulário dele.
 
-    fala() → a forma e a fala pronta · cola: os pedaços da fala, lidos em seguida, com as linhas dela · ao_escrever: A FALA APARECE ENQUANTO ELE ESCREVE, letra a letra, no balão
+    fala() → a forma, a fala pronta, e O QUE ELA DISSE, CONTADO ("disse que…, e perguntei…"): é isto que volta à mesa dela na próxima fala, e não as palavras prontas
+    cola: os pedaços da fala, lidos em seguida, com as linhas dela · ao_escrever: A FALA APARECE ENQUANTO ELE ESCREVE, letra a letra, no balão
 
-O livro ensina o que dizer; o traço, o número e a linha em branco são do programa. É a caixa ESCREVER A FALA das páginas do Intelecto e do Pensar."""
-import re
+O livro ensina o que dizer; o traço, o número e a linha em branco são do programa. São as caixas ESCREVER A FALA e A FALA APARECE ENQUANTO ELE ESCREVE das páginas do Intelecto e do Pensar."""
+import json, re
 import quem_ouve
-from . import livros
+from . import livros, modelo
 
-def forma(pensa, T, pagina):
-    """A FORMA DO QUE ELA VAI ESCREVER: a conversa, ou a de um dos livros curtos (T), pelos exemplos que cada um traz. Uma leitura só, e firme"""
+
+def forma(T, a_fala):
+    """A FORMA DO QUE ELA VAI ESCREVER: a conversa, ou a de um dos livros curtos (T), pelos exemplos que cada um traz. É uma leitura, e firme: basta o que ele disse e o que ela vai dizer"""
     outras = [m for m in T if m != livros.CONVERSA]
-    if not outras: return 'conversa'
-    livro = ('## O que fazer\n\nVocê já escolheu falar. Leia a última fala dele na CONVERSA. Marque em "forma" o nome de UMA linha desta lista:\n- conversa — a resposta é uma coisa só, um comentário, um agradecimento ou uma pergunta\n'
+    livro = ('## O que fazer\n\nVocê já escolheu falar. Leia O QUE ELE DISSE AGORA. Marque em "forma" o nome de UMA linha desta lista:\n- conversa — a resposta é uma coisa só, um comentário, um agradecimento ou uma pergunta\n'
              + '\n'.join('- %s — %s' % (m, T[m]['quando']) for m in outras) + '\n\n## Exemplos\n\n' + '\n'.join('Ele disse: "%s"\nforma: %s\n' % (x['pedido'], x['forma']) for a in T.values() for x in a.get('formas') or []))
-    return pensa(livro, pagina + 'AGORA, A FORMA: marque "forma".', {'type': 'object', 'required': ['forma'], 'additionalProperties': False, 'properties': {'forma': {'type': 'string', 'enum': ['conversa', *outras]}}}, 30)[0].get('forma')
+    return modelo.usa(prazo=modelo.da_conversa())(livro, a_fala + '\n\nAGORA, A FORMA: marque "forma".', {'type': 'object', 'required': ['forma'], 'additionalProperties': False, 'properties': {'forma': {'type': 'string', 'enum': ['conversa', *outras]}}}, 30)[0].get('forma')
 
 
-def fala(pensa, pagina, solta):
-    """→ {'forma', 'fala', 'promete'}, pelo livro curto da forma; ou None: nenhum serve, e vale o livro grande. pensa = o Intelecto, com o livro mestre na frente"""
-    T = livros.da_fala(); qual = forma(pensa, T, pagina)
-    if qual == 'conversa' and livros.CONVERSA in T: qual = livros.CONVERSA
-    if not isinstance(qual, str) or qual not in T: return None
-    a = T[qual]; x = pensa(a['livro'] + '\n\n' + a['pedido'], pagina + 'AGORA, ENTREGAR: preencha o formulário, até o último item.', a['formulario'], 1700, solta=a.get('solta', solta))[0]      # quanto ela varia é da aula: uma lista tem forma certa, e pede menos sorteio que uma conversa
-    return {'forma': qual, 'promete': 'nada', 'fala': cola((_em_frases if qual == livros.CONVERSA else _em_linhas)(x))}
+def fala(mesa, a_fala, solta, antes=''):
+    """→ {'forma', 'fala', 'disse'}, pelo livro curto da forma. mesa = o que serve para escrever, e só isso · a_fala = o que ele disse e o que ela vai dizer · antes = o que já disse nesta mesma resposta"""
+    T = livros.da_fala(); qual = forma(T, a_fala); qual = qual if qual in T else livros.CONVERSA; livro, formulario = livros.aula(qual); monta = _em_frases if qual == livros.CONVERSA else _em_linhas
+    x = modelo.usa(prazo=modelo.da_conversa())(livro, mesa + '\n\nAGORA, ENTREGAR: preencha o formulário, até o último item.', formulario, 1700, ve=ao_escrever('Vontade', antes=antes, monta=lambda f: cola(monta(f))),
+                                               solta=T[qual].get('solta', solta))[0]; x = livros.inteiro(x, formulario)      # quanto ela varia é da aula: uma lista tem forma certa, e pede menos sorteio que uma conversa
+    return {'forma': qual, 'fala': cola(monta(x)), 'disse': _limpo(x.get('disse'))}
 
 
 def _limpo(t): return ' '.join(str(t or '').split())
-def _nada(t): return t.strip(' ."').lower() in ('', 'nada')
+def _nada(t): return 'nada'.startswith(t.strip(' ."').lower())       # vazio, "nada", ou "nada" ainda a meio (a fala que aparece enquanto se escreve)
 
 
 def _em_frases(x): return [t for t in (_limpo(x.get('resposta')), *map(_limpo, x.get('apoio') or []), _limpo(x.get('fecho'))) if not _nada(t)]       # um parágrafo: a resposta · o que a sustenta · o que fecha
@@ -61,13 +61,29 @@ def cola(pedacos):
     return re.sub(r'\n{3,}', '\n\n', re.sub(r'[ \t]*\n[ \t]*', '\n', t)).strip()
 
 
-def ao_escrever(degrau, cala='(?!)', antes=''):
-    """→ quem vê a resposta enquanto ela é escrita, e a mostra a quem ouve (quem_ouve). cala = o que diz que esta fala não vai sair · antes = o que já foi dito nesta mesma resposta: fica no
-    balão, e o de agora vem embaixo. Para na primeira {lacuna} ou marca: é preenchida depois"""
+# ── A FALA APARECE ENQUANTO ELE ESCREVE ──────────────────────────────────────────────────────────
+
+def ao_escrever(degrau, cala='(?!)', antes='', monta=lambda f: f.get('fala')):
+    """→ quem vê a resposta enquanto ela é escrita, e a mostra a quem ouve (quem_ouve). monta = do formulário à fala: é a mesma que faz a fala pronta, e por isso o que aparece é o começo dela ·
+    cala = o que diz que esta fala não vai sair · antes = o que já foi dito nesta mesma resposta: fica no balão, e o de agora vem embaixo. Para na primeira {lacuna} ou marca: é preenchida depois"""
     ouve = quem_ouve.quem()
     def ve(t):
         if not ouve or re.search(cala, t): return
-        dito = cola(quem_ouve.ja_escreveu('"digo"' + x, 'digo') for x in t.split('"digo"')[1:]) or quem_ouve.ja_escreveu(t, 'fala')      # pensando e falando, ela vem aos pedaços (a trama); montada, inteira
-        dito = re.sub(r'\s*\b[A-ZÍ]{2,}$', '', dito.split('{')[0])
+        dito = re.sub(r'\s*\b[A-ZÍ]{2,}$', '', str(monta(_ate_aqui(t)) or '').split('{')[0])
         if dito.strip(): ouve(degrau, antes + '\n\n' + dito if antes else dito)
     return ve
+
+
+def _ate_aqui(t):
+    """o formulário que ainda se escreve, lido como se acabasse aqui: o que ficou aberto se fecha, e o campo que ainda não tem nada dentro sai (sem isto, aparecia o nome dele)"""
+    t = t[max(t.find('{'), 0):]; abertos, dentro, k = [], False, 0
+    while k < len(t):
+        c = t[k]; k += 1
+        if dentro and c == '\\': k += 1
+        elif c == '"': dentro = not dentro
+        elif not dentro and c in '{[': abertos.append('}' if c == '{' else ']')
+        elif not dentro and c in '}]' and abertos: abertos.pop()
+    if dentro: t = re.sub(r'\\u[0-9a-fA-F]{0,3}$', '', t[:-1] if k > len(t) else t) + '"'      # a letra escrita com barra ainda não veio inteira
+    if abertos[-1:] == ['}']: t = re.sub(r'(?:(?<=\{)|,)\s*(?:"(?:[^"\\]|\\.)*"\s*:?\s*)?$', '', t)
+    try: return json.loads(re.sub(r',\s*$', '', t) + ''.join(reversed(abertos)), strict=False)
+    except ValueError: return {}

@@ -12,7 +12,7 @@ os.makedirs(pkg, exist_ok=True)
 shutil.copy('android-extra/LfPrinterPlugin.java', os.path.join(pkg, 'LfPrinterPlugin.java'))
 shutil.copy('android-extra/LfSharePlugin.java', os.path.join(pkg, 'LfSharePlugin.java'))  # v427: compartilhar direto no app
 shutil.copy('android-extra/LfInstallPlugin.java', os.path.join(pkg, 'LfInstallPlugin.java'))  # S334: instalar o APK novo de dentro do app
-for f in ('LfBarsPlugin.java',):  # v464: barras do Android no tema (o LfNotif do PIX pelo Nubank saiu na v633)
+for f in ('LfBarsPlugin.java', 'LfFotoPlugin.java', 'LfFilme.java', 'LfOuvePlugin.java', 'LfMesaPlugin.java', 'LfMesaServico.java'):  # v464: barras do Android no tema (o LfNotif do PIX pelo Nubank saiu na v633) · v647: a foto da tela do Teste ao vivo
     shutil.copy('android-extra/' + f, os.path.join(pkg, f))
 
 # MainActivity: registerPlugin antes do super.onCreate
@@ -38,6 +38,18 @@ if 'LfInstallPlugin' not in s:
     s = s.replace('registerPlugin(LfBarsPlugin.class);', 'registerPlugin(LfBarsPlugin.class);\n        registerPlugin(LfInstallPlugin.class);', 1)
     open(ma, 'w').write(s)
 assert 'registerPlugin(LfInstallPlugin.class)' in s, 'MainActivity sem o LfInstall'
+if 'LfFotoPlugin' not in s:  # v647 (Fila 123): a foto da tela, só o LaFouch Teste chama
+    s = s.replace('registerPlugin(LfInstallPlugin.class);', 'registerPlugin(LfInstallPlugin.class);\n        registerPlugin(LfFotoPlugin.class);', 1)
+    open(ma, 'w').write(s)
+assert 'registerPlugin(LfFotoPlugin.class)' in s, 'MainActivity sem o LfFoto'
+if 'LfOuvePlugin' not in s:  # 10/12: o ouvido do modo conversa (o microfone do chat fechava o app)
+    s = s.replace('registerPlugin(LfFotoPlugin.class);', 'registerPlugin(LfFotoPlugin.class);\n        registerPlugin(LfOuvePlugin.class);', 1)
+    open(ma, 'w').write(s)
+assert 'registerPlugin(LfOuvePlugin.class)' in s, 'MainActivity sem o LfOuve'
+if 'LfMesaPlugin' not in s:  # 15/12 (dono 15:15 e 17:14): a mesa aberta em segundo plano — o serviço que mantém o app acordado, só o LaFouch Teste chama
+    s = s.replace('registerPlugin(LfOuvePlugin.class);', 'registerPlugin(LfOuvePlugin.class);\n        registerPlugin(LfMesaPlugin.class);', 1)
+    open(ma, 'w').write(s)
+assert 'registerPlugin(LfMesaPlugin.class)' in s, 'MainActivity sem o LfMesa'
 
 # Permissões
 mf = os.path.join(andr, 'app/src/main/AndroidManifest.xml')
@@ -52,14 +64,26 @@ perms = [
     '<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />',
     '<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />',  # S334: abrir o instalador com o APK novo
     '<uses-feature android:name="android.hardware.bluetooth" android:required="false" />',
+    '<uses-permission android:name="android.permission.RECORD_AUDIO" />',  # 10/12: o microfone do modo conversa (LfOuve)
+    '<uses-feature android:name="android.hardware.microphone" android:required="false" />',
+    '<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />',  # o serviço da mesa em segundo plano (LfMesaServico)
+    '<uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />',  # 15/12: a mesa aberta em segundo plano (LfMesaServico)
+    '<uses-permission android:name="android.permission.WAKE_LOCK" />',  # o processador acordado enquanto a mesa vive (a tela pode apagar)
 ]
 add = [p for p in perms if re.search(r'android:name="([^"]+)"', p).group(1) not in m]
 if add:
     m = m.replace('<application', '\n    '.join(add) + '\n    <application', 1)
     open(mf, 'w').write(m)
+# 15/12: o serviço da mesa aberta em segundo plano (tipo "uso especial": o Android 14 pede o tipo e a frase do para quê)
+if 'LfMesaServico' not in m:
+    m = m.replace('</application>', '    <service android:name=".LfMesaServico" android:exported="false" android:foregroundServiceType="specialUse">\n'
+                  '            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="mesa de teste do laboratorio: o app segue cumprindo as ordens do teste com a tela em segundo plano" />\n'
+                  '        </service>\n    </application>', 1)
+    open(mf, 'w').write(m)
+assert 'LfMesaServico' in m, 'manifesto sem o serviço da mesa'
 # v427: o app pode ver se WhatsApp Business, WhatsApp e Instagram estão instalados (Android 11+)
 if '<queries>' not in m:
-    q = '<queries>\n        <package android:name="com.whatsapp.w4b" />\n        <package android:name="com.whatsapp" />\n        <package android:name="com.instagram.android" />\n    </queries>\n    '
+    q = '<queries>\n        <package android:name="com.whatsapp.w4b" />\n        <package android:name="com.whatsapp" />\n        <package android:name="com.instagram.android" />\n        <intent>\n            <action android:name="android.speech.RecognitionService" />\n        </intent>\n    </queries>\n    '
     m = m.replace('<application', q + '<application', 1)
     open(mf, 'w').write(m)
 print('LfPrinter, LfShare e LfBars instalados;', len(add), 'permissões novas')

@@ -7,6 +7,8 @@ const { Falha } = require('./falha');
 
 // os 6 robôs da colmeia S.T.E.L.L.A
 const ROBOS = ['semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus'];
+// quem só responde ao dono, e só no PC: a nuvem não atende a conversa com eles (a mesma lista de work/stella/casa.py)
+const SO_DO_DONO = ['elia'];
 // onde o robô rodou: no PC do dono (o "potenciador", dono 03/12) ou na nuvem
 const ONDES = ['pc', 'nuvem'];
 // tudo o que se pode pedir a um robô (lista fechada: ação fora daqui é recusada)
@@ -78,4 +80,4 @@ async function passe(io, b, projeto, agora) {
   return { ok: true, token: await io.criaToken(uidRobo(robo, onde), { robo, onde, ate }), robo, onde, ate };
 }
 
-module.exports = { ROBOS, VOZES, chamada, proximaHora, naHora, ONDES, ACOES, MEXE, PRAZO_DIAS, CRACHA_HORAS, DIGITAL_MIN, pedeDigital, uidRobo, CONTAS, ondeDaConta, passe };
+module.exports = { ROBOS, SO_DO_DONO, VOZES, chamada, proximaHora, naHora, ONDES, ACOES, MEXE, PRAZO_DIAS, CRACHA_HORAS, DIGITAL_MIN, pedeDigital, uidRobo, CONTAS, ondeDaConta, passe };

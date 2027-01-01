@@ -1,10 +1,11 @@
 """▤ O PLACAR DA ESCADA: o que cada motor já mostrou que dá conta, em cada tipo de pergunta. Mora no placar da escola (escola/placar.py, as linhas da 'escada'), e quem
 ensina são três: as subidas (o de baixo não bastou), as conferências (o de cima confere uma amostra do que o de baixo resolveu) e o “bom” ou “errado” do dono.
+Num trabalho do PC, quem ensina é a conferência da parte de cada olho, e a do Argus: é por elas que se escolhe o motor do próximo (rota.modelo_sessao).
 
     {tipo, ok}                       o Groq respondeu com certeza, e foi conferido: estava certo?
     {tipo, degrau, subiu}            este motor bastou, ou foi preciso subir?
-    {tipo, degrau, subiu, auditado}  ele bastou, e foi conferido pelo de cima: estava certo?
-    {pc:<peso>, degrau, mudou}       o trabalho no PC mudou alguma coisa, ou só leu? (ainda ninguém lê)"""
+    {tipo, degrau, subiu, auditado}  ele bastou, e foi conferido pelo de cima: estava certo?"""
+import casa
 from .motores import CLAUDE, GRATIS
 
 MINIMO = 10                      # menos conferências que isto não provam nada
@@ -57,7 +58,11 @@ def anota_dono(motor, tipo, bom):
     elif motor in CLAUDE: conferido(tipo, motor, bom, 'dono')
 
 
-def tipo_do_trabalho(olho, peso): return 'olho:%s:%s' % ((olho or 'argus').lower(), peso)      # o tipo de um trabalho: de quem é, e o peso
+def tipo_do_trabalho(quem, peso):
+    """o tipo de um trabalho: de quem é, e o peso. Os oito olhos são iguais: o que um mostrou vale para todos (o número é só a câmera dele)"""
+    quem = str(quem or 'argus').upper(); return 'olho:%s:%s' % ((casa.OLHO if quem in casa.OLHOS_TODOS else quem).lower(), peso)
+
+
 def tipo_dificil(peso): return 'peso:%s' % peso                                                     # o tipo de uma pergunta difícil: o Groq dá conta dela?
 
 
@@ -65,5 +70,3 @@ def anota_olho(olho, peso, motor, passou):
     """a conferência do trabalho de um olho, ou do Argus: passou = este motor deu conta"""
     bastou(tipo_do_trabalho(olho, peso), str(motor or '').capitalize(), passou)
 
-
-def anota_pc(peso, motor, mudou): _anota('pc:%s' % (peso or 'normal'), degrau=str(motor or '').capitalize(), mudou=int(mudou or 0))

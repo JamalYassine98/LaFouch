@@ -1,6 +1,7 @@
 name: Olho na nuvem (o PC desligado)
 # UM TRABALHO DO CLAUDINHO, NA NUVEM: o PC está desligado, e ele mandou um pedido à cabeça (docs/status/pc/<id>.json, no main) → esta máquina do GitHub o faz, com a mesma cabeça
-# (central/nuvem/trabalho_na_nuvem.py), no ramo só dele. Quem decide se faz é a PRESENÇA do PC. Só no Teste (central/cabeca/travas.py); o oficial continua fechado.
+# (central/nuvem/trabalho_na_nuvem.py), no ramo só dele. Quem a acorda é o pedido, e nenhum relógio; e quem decide se é dela é a PRESENÇA do PC: ligado, é dele, e ela o ouve até ele começar;
+# caiu antes disso, é dela. Só depois desse sim ela se prepara. Só no Teste (central/cabeca/travas.py); o oficial continua fechado.
 # As chaves moram no cofre da casa dela (Secret Manager do lafouch-stella): são lidas na hora, por uma ponte só deste robô, e nunca copiadas para cá. Uma hierarquia só: o plano da
 # semana primeiro, os créditos depois. Sem a ponte, não faz nada. O NOME deste robô, o deste arquivo e a conta olho-nuvem@ não mudam: a ponte do Google exige estes, exatos
 # (tools/configura-olho-nuvem.sh).
@@ -8,8 +9,6 @@ on:
   push:
     branches: [main]
     paths: ['docs/status/pc/*.json']
-  schedule:
-    - cron: '7,22,37,52 * * * *'   # a rede de segurança: o pedido que ficou para trás
   workflow_dispatch:
 
 permissions:
@@ -54,8 +53,14 @@ jobs:
           id_token_include_email: true
           create_credentials_file: false
           export_environment_variables: false
-      - name: O Claude Code
+      - name: É para ela? (o PC está ligado, e é dele; ou caiu, e é dela)
+        id: e_meu
         if: steps.chave.outcome == 'success'
+        env:
+          STELLA_PROVA: '${{ steps.prova.outputs.id_token }}'
+        run: python3 work/stella/central/nuvem/trabalho_na_nuvem.py e_meu
+      - name: O Claude Code
+        if: steps.e_meu.outputs.meu == 'sim'
         run: |
           # L = o plano da semana (o `claude setup-token` do dono) · K = os créditos. O que ainda não está no cofre não derruba o passo
           L=$(gcloud secrets versions access latest --secret="${{ vars.OLHO_PLANO || 'stella-claude-plano' }}" --project=lafouch-stella 2>/dev/null || true)
@@ -66,13 +71,13 @@ jobs:
           npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 && claude --version
           git config --global user.name "Argus nuvem"; git config --global user.email "argus-nuvem@lafouch"
       - name: O navegador (o mesmo do PC)
-        if: steps.chave.outcome == 'success'
+        if: steps.e_meu.outputs.meu == 'sim'
         run: |
           pip install -q playwright pillow --break-system-packages
           python3 -m playwright install --with-deps chromium >/dev/null
           echo "ARGUS_CHROMIUM=$(python3 -c 'from playwright.sync_api import sync_playwright as s; p=s().start(); print(p.chromium.executable_path); p.stop()')" >> "$GITHUB_ENV"
       - name: Os pedidos que o PC não pegou
-        if: steps.chave.outcome == 'success'
+        if: steps.e_meu.outputs.meu == 'sim'
         env:
           GH_TOKEN: '${{ github.token }}'
           STELLA_PROVA: '${{ steps.prova.outputs.id_token }}'
