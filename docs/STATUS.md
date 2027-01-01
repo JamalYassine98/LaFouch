@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a conferidora vê o nome escondido | work/stella/robos/argus/setor_codigo/conferidora.py |
 
 ## Fila
 
