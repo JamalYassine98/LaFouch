@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | o código inteiro, página por página, igual ao circuito — começa pela FALA (vigia.atende) | work/stella/robos/argus/vigia.py |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 22:29 — CLAUDINHO: o código igual ao circuito: página O PLANTÃO (o plantão repartido nas caixas dele; 3dc881ead)
 - 31/12 20:22 — CLAUDINHO: circuito inteiro no padrão de fluxograma (local e no artefato)
 - 31/12 17:48 — CLAUDINHO: a ferramenta que ela escolhe chega à cabeça com o nome; o resultado não vira aula; saiu o recado que ninguém lia
 - 31/12 17:46 — CLAUDINHO: o caminho velho das palavras saiu; o circuito arrumado: 53 caixas repetidas a menos, linhas retas
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 15:15 — CLAUDINHO: circuito fechado: 69 de 69 páginas relidas contra o código, sem caixa solta; ficam as setas dos quadros densos
 - 31/12 15:12 — CLAUDINHO: circuito: 62 páginas relidas por dentro, 5 só com endereço, repetidas viraram porta; pendências no caderno
 - 31/12 15:08 — CLAUDINHO: circuito: todas as páginas com endereço e sem caixa solta; relidas por dentro ~34, só endereço ~33; pendências no caderno
-- 31/12 15:03 — CLAUDINHO: circuito: 25 de 69 conferidas; medido o que falta (384 peças sem endereço em 44 páginas); anotado no caderno
