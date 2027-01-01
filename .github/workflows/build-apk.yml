@@ -174,16 +174,15 @@ jobs:
             android/app/build/outputs/apk/oficial/debug/app-oficial-debug.apk
             android/app/build/outputs/apk/LaFouch-Teste-debug.apk
 
-      # S334: com a chave fixa, os APKs vão para a release "apk": LaFouch-<build>.apk (oficial) e LaFouch-Teste-<build>.apk;
-      # cada app instalado acha o seu (nome em src/01-canal.js), baixa e oferece instalar.
-      - name: Publicar os APKs para a atualizacao dentro do app
+      # S334: com a chave fixa, o APK do TESTE vai para a release "apk" (LaFouch-Teste-<build>.apk): o LaFouch Teste o acha, baixa e oferece instalar.
+      # O do oficial, que está lá, fica como está: este é o ramo do Teste, e o oficial só muda com o PUBLICAR do dono (01/01).
+      - name: Publicar o APK do Teste para a atualizacao dentro do app
         if: env.CHAVE_FIXA == '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           N=$(grep -o 'lafouch-v[0-9]*' www/sw.js | head -1 | grep -o '[0-9]*$')
           test -n "$N"
-          cp android/app/build/outputs/apk/oficial/debug/app-oficial-debug.apk "LaFouch-$N.apk"
           cp android/app/build/outputs/apk/LaFouch-Teste-debug.apk "LaFouch-Teste-$N.apk"
-          for a in $(gh release view apk --json assets --jq '.assets[].name' | grep -E '^LaFouch-(Teste-)?[0-9]+\.apk$' || true); do gh release delete-asset apk "$a" -y; done
-          gh release upload apk "LaFouch-$N.apk" "LaFouch-Teste-$N.apk" --clobber
+          for a in $(gh release view apk --json assets --jq '.assets[].name' | grep -E '^LaFouch-Teste-[0-9]+\.apk$' || true); do gh release delete-asset apk "$a" -y; done
+          gh release upload apk "LaFouch-Teste-$N.apk" --clobber
