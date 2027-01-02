@@ -1,6 +1,6 @@
 """OS TRABALHOS CURTOS: cada um com o seu livro, e um assunto só. O mesmo Intelecto lê, escreve e olha.
 
-    vale: O QUE AINDA VALE numa ficha, depois do que ele corrigiu · guardar: COMO GUARDAR a conversa que passou · duas: COMO JUNTAR duas pastas (as três são da arrumação) · respondeu: ELE RESPONDEU AO QUE ELA PEDIU? · caderno: ESCREVER NO CADERNO · passa: PASSAR PARA O ESPANHOL ·
+    vale: O QUE AINDA VALE numa ficha, depois do que ele corrigiu · cuida: CUIDAR DA PASTA, pela conversa que passou: guardar, corrigir ou esquecer · duas: COMO JUNTAR duas pastas (as três são da arrumação) · respondeu: ELE RESPONDEU AO QUE ELA PEDIU? · caderno: ESCREVER NO CADERNO · passa: PASSAR PARA O ESPANHOL ·
     olha: A LUPA, uma foto ou um vídeo de perto. São caixas da página "O INTELECTO · ele ouve" do circuito; a lupa, e o livro dela, da página "A VISÃO"."""
 import functools, io, math, re, subprocess
 import casa
@@ -18,16 +18,17 @@ def vale(nome, linhas, disse, ouviu, porta):
     return modelo.usa(porta, prazo=600)(livro, 'A FICHA "%s":\n%s\n%sO SENHOR DISSE: "%s"' % (nome, '\n'.join('%d. %s' % x for x in enumerate(linhas, 1)), 'ELE RESPONDIA A ISTO: "%s"\n' % ouviu[:600] if ouviu else '', disse[:600]), forma, 300)[0]
 
 
-def guardar(conversa, pastas, prateleiras, nomes, linhas, porta):
-    """COMO GUARDAR: lê a conversa que passou, com as pastas parecidas ao lado → [{'coisa', 'pasta': uma destas, ou NOVA, 'de_onde': ELE ou ELA, 'da_linha', 'ate_linha': o texto pesquisado, como foi dito · 'frase': o que
-    ele contou, 'ja_diz', 'estante', 'prateleira'}], uma para cada informação inteira; [] = não ficou nenhuma. linhas = quantas a conversa tem com número"""
+def cuida(conversa, pastas, prateleiras, nomes, linhas, quantas, porta):
+    """CUIDAR DA PASTA: lê a conversa que passou, com as pastas parecidas ao lado → [{'coisa', 'pasta': uma destas, ou NOVA, 'faz': guardar, CORRIGIR ou ESQUECER, 'saem': [os números das fichas], 'de_onde': ELE ou ELA, 'da_linha', 'ate_linha': o texto pesquisado, como foi dito · 'frase': o que
+    ele contou, 'ja_diz', 'estante', 'prateleira'}], uma para cada coisa que muda; [] = nada muda. linhas = quantas a conversa tem com número · quantas = as fichas das pastas"""
     livro, forma = livros.aula('o-que-ela-ensinou'); P = forma['properties']; i = P['fichas']['items']; n = {'type': 'integer', 'minimum': 0, 'maximum': linhas}
-    i = dict(i, properties=dict(i['properties'], pasta={'type': 'string', 'enum': [*nomes, NOVA]}, da_linha=n, ate_linha=n)); forma = dict(forma, properties=dict(P, fichas=dict(P['fichas'], items=i)))
+    i = dict(i, properties=dict(i['properties'], pasta={'type': 'string', 'enum': [*nomes, NOVA]}, da_linha=n, ate_linha=n, saem=dict(i['properties']['saem'], items={'type': 'integer', 'minimum': 1, 'maximum': max(1, quantas)}))); forma = dict(forma, properties=dict(P, fichas=dict(P['fichas'], items=i)))
     r = modelo.usa(porta, prazo=600)(livro, 'A CONVERSA:\n%s\n\nAS PASTAS PARECIDAS:\n%s\n\nAS ESTANTES E AS PRATELEIRAS QUE JÁ EXISTEM:\n%s' % (conversa, pastas or '(nenhuma)', prateleiras or '(nenhuma)'), forma, 1200)[0]
-    return [f for f in r.get('fichas') or [] if isinstance(f, dict)] if r.get('ha_informacao') == 'sim' else []
+    return [f for f in r.get('fichas') or [] if isinstance(f, dict)] if r.get('ha_o_que_fazer') == 'sim' else []
 
 
-NOVA, ELE, ELA = 'nova', 'ele contou', 'ela pesquisou'      # a pasta que ainda não existe · de onde veio (o livro 'como guardar')
+NOVA, ELE, ELA = 'nova', 'ele contou', 'ela pesquisou'      # a pasta que ainda não existe · de onde veio (o livro 'cuidar da pasta')
+CORRIGIR, ESQUECER = 'corrigir', 'esquecer'                 # os finais em que uma ficha sai
 MESMA, FALA_DELA = 'a mesma coisa', 'uma fala da outra'      # o que duas pastas são uma da outra (o livro 'como juntar'); a que falta é não serem nada
 
 

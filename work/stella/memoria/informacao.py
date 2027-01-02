@@ -1,7 +1,7 @@
 """A INFORMAÇÃO: a ficha guarda o que foi CONTADO, e nunca a conversa (essa mora no histórico: conversa). Pedido, pergunta e queixa não são informação. Nada do que o dono disse se apaga.
     na conversa:    candidatas (as fichas que podem ser as desta fala) → antes_de_ler (ficam separadas) → apontada (o que já se sabia disso vai a quem pensa)
-    depois dela:    pergunta (de que pasta a fala fala) → junta (o que ele disse dela fica separado) → guarda (é de uma pessoa? vai já à ficha dela · corrige? vai já à pasta que existe · o resto espera pela arrumacao, que lê a conversa que
-                    passou e guarda pelo livro 5: nenhuma pasta de assunto nasce aqui, de uma fala só)
+    depois dela:    pergunta (de que pasta a fala fala) → junta (o que ele disse dela fica separado) → guarda (é de uma pessoa? vai já à ficha dela · o resto, e o que ele corrigiu ou
+                    mandou esquecer, espera pela arrumacao, que lê a conversa que passou e cuida da pasta pelo livro 5: nenhuma pasta de assunto nasce aqui, de uma fala só)
     entre pastas:   aponta: as que ela toca · brigam: os pares que não podem ser verdade juntos, até ele dizer qual vale (quem as compara é a arrumacao) · capitulo_de: só nas de antes de 02/01
     numa pasta:     contou: as fichas que valem, cada uma inteira · sairam: as que deixaram de valer, cada uma ligada ao que a tirou (inteira: as duas, na ordem em que foram ditas) · poe · tira
 Ela não entende nada: acha o lugar e separa. Uma fala é lida mais de uma vez, mas junta-se e guarda-se uma vez só."""
@@ -77,7 +77,7 @@ def junta(frase, anotou, assunto, ela=True, pessoa=None, com=''):
     traz = faz not in NAO_TRAZ                                           # quem diz que não há informação é a leitura curta, que tem os exemplos
     ficha, outra = (F.get(chave(anotou.get(c))) for c in ('ficha', 'outra_ficha')); dela = a_ficha_de(P, K)
     de = P['de_quem'] if traz and dela and P.get('de_quem') in (DELE, DE_OUTRA, DE_VARIAS) and P.get('dura') == 'sim' and not _nada(P.get('fato')) else ''
-    nome = dela if de else ficha if faz == CORRIGE and ela else ''; fato = ' '.join(str(P.get('fato') or '').split()) if nome and not _nada(P.get('fato')) else ''      # aqui só se escreve o que é de uma pessoa, e a correção numa pasta que já existe
+    nome = dela if de else ''; fato = ' '.join(str(P.get('fato') or '').split()) if nome and not _nada(P.get('fato')) else ''      # aqui só se escreve o que é de uma pessoa
     _APONTADA.pop(frase, None)
     _APONTADA[frase] = {
         'guardada': False, 'faz': faz,
@@ -85,7 +85,7 @@ def junta(frase, anotou, assunto, ela=True, pessoa=None, com=''):
         'nome': nome if chave(nome or '') else '', 'pessoa': de, 'ela': ela, 'traz': traz and not fato,                                      # a ficha em que a informação entra, e de quem ela é ('' = é de um assunto)
         'linha': '' if _nada(fato) else a_linha(fato, de, com, P),
         'cita': P.get('cita') if P.get('cita') in K else '',                                    # a pessoa conhecida de que a fala fala
-        'desfaz': [x for x in dict.fromkeys((ficha, dela)) if x] if faz in DESFAZ else [],      # as fichas em que a coisa errada pode estar escrita
+        'dela': dela,                                                                            # a pessoa em cuja ficha a coisa errada pode estar escrita
         'estante': ('pessoas', de) if de else None}
     while len(_APONTADA) > 12: _APONTADA.pop(next(iter(_APONTADA)))
 
@@ -123,9 +123,9 @@ def apontada(frase):
     return '\n'.join('a pasta "%s", com %s:\n%s' % (n, '1 ficha' if len(F[n]['contou']) == 1 else '%d fichas' % len(F[n]['contou']), '\n'.join([numeradas(F[n]['contou'][-MESA:])] + _leva_a(F[n], T))) for n in juntou(frase).get('leva') or () if n in F)
 
 
-def numeradas(L, recuo=''):
+def numeradas(L, recuo='', de=1):
     """as fichas de uma pasta, para ler: cada uma com o número dela, e inteira (a receita, com a lista e os passos como foram ditos)"""
-    return '\n'.join('%sFicha %d: %s' % (recuo, n, x.replace('\n', '\n' + recuo + '   ')) for n, x in enumerate(L, 1))
+    return '\n'.join('%sFicha %d: %s' % (recuo, n, x.replace('\n', '\n' + recuo + '   ')) for n, x in enumerate(L, de))
 
 
 def _leva_a(f, T):
@@ -145,15 +145,13 @@ def que_brigam(f, T):
 
 # ---------- depois dela
 def guarda(frase, robo=None, ouviu=None):
-    """a informação da fala vai à ficha dela, quem quer que tenha respondido: quem guarda é quem ouviu. Uma pergunta ou um bom-dia não trazem nenhuma, e nada nasce deles. robo = quem respondeu. O que ele corrigiu, ou mandou esquecer, espera pela arrumação com as linhas que já estavam lá, como estavam. ouviu = a fala a que ele respondia"""
+    """a informação da fala vai à ficha dela, quem quer que tenha respondido: quem guarda é quem ouviu. Uma pergunta ou um bom-dia não trazem nenhuma, e nada nasce deles. robo = quem respondeu. O que ele corrigiu, ou mandou esquecer, espera pela arrumação, que lê a conversa. ouviu = a fala a que ele respondia"""
     a = juntou(frase)
     if a.get('guardada', True): return
     a['guardada'] = True
-    antes = {n: _a_julgar(n) for n in a['desfaz']}; por = a['linha'] or 'ele disse: "%s"' % frase
     if a['linha'] and a['nome']: poe(a['nome'], a['linha'], a['pessoa'], a['estante'])
-    for n, L in antes.items():
-        if L: arrumacao.espera(n, linhas=L, disse=frase, ouviu=o_que_ele_ouviu(frase) if ouviu is None else ouviu, por=por)
-    if a.get('ela'): arrumacao.espera(arrumacao.A_CONVERSA, disse=frase, ouviu=o_que_ele_ouviu(frase) if ouviu is None else ouviu, traz=a['traz'])
+    mexe = a['faz'] in DESFAZ
+    if a['ela'] or mexe and a['dela']: arrumacao.espera(arrumacao.A_CONVERSA, disse=frase, ouviu=o_que_ele_ouviu(frase) if ouviu is None else ouviu, traz=a['traz'] and a['ela'], mexe=mexe, pastas=[x for x in (*a['leva'], a['dela']) if x] if mexe else [], entrou=a['linha'] if a['nome'] else '')
 
 
 def o_que_ele_ouviu(frase, fio=None):
@@ -185,11 +183,6 @@ def _reparte(f, T):
     """e de volta: as que valem em 'contou', e as que saíram em 'sairam', com o lugar de cada uma"""
     f['contou'] = [x['linha'] for x in T if not x.get('por')]; f['sairam'] = [dict(x, n=i) for i, x in enumerate(T) if x.get('por')]
     if not f['sairam']: f.pop('sairam')
-
-
-def _a_julgar(nome):
-    """as linhas que uma correção pode desmentir: as que valem, e as que outra linha desta ficha já tinha desmentido (se aquela cai, estas podem voltar)"""
-    import fichas; T = inteira(_acha(fichas.todas(), nome)); L = [x['linha'] for x in T]; return [x['linha'] for x in T if not x.get('por') or x['por'] in L]
 
 
 def _agora(): return time.strftime('%Y-%m-%dT%H:%M:%S')

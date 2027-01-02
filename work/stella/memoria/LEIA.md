@@ -40,7 +40,8 @@ mesa · as 217 do que ela viveu guardam a conversa copiada, uma ficha por fala (
 
 ### Como guardar e como juntar, 02/01 (o livro 5)
 - **Pasta = uma coisa. Ficha = uma informação inteira dela, sem limite.** No código, a pasta é a ficha de assunto, e as fichas dela estão em `contou`.
-- **Nenhuma fala cria pasta.** A leitura da fala só diz de que pasta ela fala (`informacao.pergunta`). Depois, a segunda cadeira lê a conversa que passou (`arrumacao._guarda`) com o livro `o-que-ela-ensinou/02-como-guardar`. O pesquisado entra como foi dito, pelo número das linhas; o que ela disse de cabeça não entra.
+- **Um processo só, quatro finais** (`arrumacao._cuida`, com o livro `o-que-ela-ensinou/03-cuidar-da-pasta`): de que coisa se fala → a pasta dela → as fichas → guardar, corrigir, esquecer, ou nada. Quem lê é a segunda cadeira, em paralelo, com a conversa que passou e o que ela tinha dito antes: "esse aqui pode esquecer" não depende da pasta que estava na mesa.
+- **Nenhuma fala cria pasta.** A leitura da hora só diz de que pasta a fala fala (`informacao.pergunta`). O pesquisado entra como foi dito, pelo número das linhas; o que ela disse de cabeça não entra.
 - **Parecida não é igual** (`arrumacao._as_vizinhas`, com `duas-fichas/02-como-juntar`): a mesma coisa vira uma pasta só; a ficha igual fica uma vez; na dúvida, ficam as duas. Nada se apaga.
 - O que é de uma pessoa vai na hora à ficha dela, como antes.
 

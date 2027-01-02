@@ -1,7 +1,7 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 """A ARRUMAÇÃO: depois da conversa, a segunda cadeira (o mesmo Intelecto, fora da placa) cuida das fichas do que foi contado, uma por vez.
-    espera (quem guarda avisa: a conversa que passou · ele corrigiu, ou mandou esquecer), e fica ESCRITO na caixa do PC: se ele religa, nada se perde → mexidas → o_que_vale:
-        a conversa que passou é lida inteira, e a informação vai à pasta da coisa (guarda) · o que ele corrigiu sai · a pasta de antes tem cada ficha posta no lugar dela (separa) · e a que mudou é posta ao lado das
+    espera (quem ouviu avisa: há uma conversa que passou), e fica ESCRITO na caixa do PC: se ele religa, nada se perde → mexidas → o_que_vale:
+        a conversa que passou é lida inteira, e a pasta da coisa se abre: a informação nova entra, a errada sai, e a que ele mandou esquecer também (cuida: um processo, e quatro finais) · a pasta de antes tem cada ficha posta no lugar dela (separa) · e a que mudou é posta ao lado das
         vizinhas: a mesma coisa vira uma pasta só, com o nome da coisa, e o que é igual fica uma vez; a que fala da outra aponta para ela, e duas fichas que brigam esperam que ele diga qual vale (as_vizinhas)
 PASTA = uma coisa (no código, a ficha de assunto) · FICHA = uma informação inteira dela, sem limite (cada uma das que estão em 'contou'). Como guardar, e como juntar, quem ensina é o livro 5
 Nada do que ele disse se apaga: a linha que sai fica na ficha, ligada ao que a tirou; volta se isso cai, ou se ele a diz de novo (informacao.tira · poe). Cada leitura fica inteira no registro (VALE).
@@ -18,7 +18,7 @@ _NA_LISTA, _UMA_POR_VEZ = threading.Lock(), threading.Lock()
 
 # ---------- o que espera por ela
 def espera(ficha, **x):
-    """mais uma coisa para a segunda cadeira, nesta ficha: linhas, disse, ouviu, por = ele corrigiu, ou mandou esquecer · com A_CONVERSA: disse, ouviu, traz = a fala dele pode trazer informação"""
+    """mais uma fala para a segunda cadeira (A_CONVERSA): disse, ouviu = a fala a que ele respondia · traz = pode trazer informação · mexe = corrigiu, negou, ou mandou esquecer · pastas = as que a leitura da hora apontou · entrou = o que já foi à ficha de uma pessoa"""
     _muda(lambda L: L + [dict(x, ficha=ficha, em=_agora())])
 
 
@@ -60,11 +60,11 @@ def o_que_vale(nome, log=print):
     try:
         porta = modelo.a_segunda()
         X = [x for x in lista() if x['ficha'] == nome]
-        for G in ([X] if X else []) if nome == A_CONVERSA else [[x] for x in X]:      # a conversa se lê de uma vez: é vendo tudo junto que se sabe o que ficou
-            try: _guarda(G, porta, log) if nome == A_CONVERSA else _ele_corrigiu(G[0], porta, log); [_troca(x) for x in G]
+        if X:                                               # a conversa se lê de uma vez: é vendo tudo junto que se sabe o que ficou
+            try: _cuida(X, porta, log); [_troca(x) for x in X]
             except Exception as e:
                 log('a segunda cadeira não leu isto da ficha "%s" (segue): %s' % (nome[:60], str(e)[:160]))
-                for x in G: n = x.get('tentou', 0) + 1; _troca(x, dict(x, tentou=n) if n < TENTA else None)
+                for x in X: n = x.get('tentou', 0) + 1; _troca(x, dict(x, tentou=n) if n < TENTA else None)
         if not (_a_ficha(nome) or {'separada': True}).get('separada'): _separa(nome, porta, log)
         if (_a_ficha(nome) or {}).get('contou') and not _comparada(_a_ficha(nome)): _as_vizinhas(nome, porta, log)
     except Exception as e: log('a segunda cadeira não leu a ficha "%s" (segue): %s' % (nome[:60], str(e)[:160]))
@@ -78,41 +78,44 @@ def _no_registro(ficha, t, **x):
     with open(casa.pc_central(VALE), 'a', encoding='utf-8') as a: a.write(json.dumps(dict({'em': _agora(), 'ficha': ficha}, **x, s=round(time.time() - t, 1)), ensure_ascii=False) + '\n')
 
 
-def _ele_corrigiu(x, porta, log):
-    """ELE CORRIGIU, OU MANDOU ESQUECER: quais das linhas que já estavam na ficha dizem essa coisa? Elas saem, ligadas ao que ele disse. Uma bronca não é correção de nada, e uma correção é de UMA coisa: a linha que
-    não fala dela fica, ainda que ele a aponte (31/12: numa bronca saíram 5 das 6 linhas da ficha dele, cada uma de um assunto)"""
-    import informacao, intelecto; from intelecto import curtos
-    t = time.time(); L = x['linhas']; r = curtos.vale(x['ficha'], L, x['disse'], x.get('ouviu'), porta); coisa = intelecto.palavras(r.get('a_coisa'))
-    N = [L[i - 1] for i in sorted({int(i) for i in r.get('nao_valem') or []}) if 1 <= i <= len(L)] if r.get('o_que_ele_fez') != curtos.OUTRA_COISA else []
-    saem = [l for l in N if coisa & (intelecto.palavras(l) | intelecto.palavras(x['ficha']))]; sairam = informacao.tira(x['ficha'], saem, x['por']) if saem else []
-    _no_registro(x['ficha'], t, disse=x['disse'], ouviu=x.get('ouviu'), linhas=L, leu=r, sairam=sairam)
-    log('a segunda cadeira leu a ficha "%s" (%d linhas): %s' % (x['ficha'][:60], len(L), 'saiu %s · vale: "%s"' % (' · '.join('"%s"' % l[:60] for l in sairam), str(r.get('o_que_vale'))[:120]) if sairam else 'nada deixou de valer'))
-
-
-def _guarda(X, porta, log):
-    """COMO GUARDAR (o livro 5): a conversa que passou, lida de uma vez, com as pastas parecidas ao lado. O que ela foi buscar numa ferramenta vai com as linhas numeradas, e entra como foi dito, inteiro; o que disse de cabeça
-    vai sem número: não há como guardá-lo, e a receita inventada não vira verdade. Nada a guardar é o mais comum"""
+def _cuida(X, porta, log):
+    """CUIDAR DA PASTA (o livro 5): a conversa que passou, lida de uma vez, com as pastas parecidas ao lado. De que coisa se fala → a pasta dela → as fichas → o que fazer: guardar, corrigir, esquecer, ou nada, que é o mais comum.
+    Quem acha a pasta é esta leitura, e não a da hora da conversa: "esse aqui pode esquecer" só se entende com o que ela tinha dito.
+    O que ela foi buscar numa ferramenta vai com as linhas numeradas, e entra como foi dito, inteiro; o que disse de cabeça vai sem número: não há como guardá-lo, e a receita inventada não vira verdade"""
     import bibliotecaria, casos_da_conversa, informacao, intelecto; from intelecto import curtos
     t = time.time(); C = casos_da_conversa.todos(casa.STELLA); N, D = [], []      # as linhas com número: (o texto, a ferramenta) · o que se disse
     for x in X:
         c = next((c for c in reversed(C) if c.get('pedido') == x['disse']), {}); resposta = c.get('resposta') or ''; usou = ', '.join(n.replace('_', ' ') for n in c.get('consultas') or []) if c.get('degrau') == 'Vontade' else ''
-        if x.get('ouviu') and not D: D.append('ANTES, A STELLA TINHA DITO: "%s"' % ' '.join(x['ouviu'].split())[:300])
+        if x.get('ouviu') and (not D or x.get('mexe')): D.append('ANTES, A STELLA TINHA DITO: "%s"' % x['ouviu'][:3000])
         D.append('O SENHOR: "%s"' % x['disse'])
         if usou and resposta: L = resposta.strip().split('\n'); D.append('A STELLA (usou: %s):\n%s' % (usou, '\n'.join('%d| %s' % y for y in enumerate(L, len(N) + 1)))); N += [(l, usou) for l in L]
         elif resposta: D.append('A STELLA (de cabeça): "%s"' % ' '.join(resposta.split())[:300])
-    traz = any(x.get('traz') for x in X)
-    if not (N or traz): return
-    V = [a for a in informacao.todas() if a.get('contou') and not informacao.e_pessoa(a)]; V = [V[i] for i in bibliotecaria.perto(['%s. %s' % (a['assunto'], ' '.join(a['contou'][-8:])) for a in V], ' '.join([x['disse'] for x in X] + [l for l, _ in N]), PASTAS)]
-    nomes = [a['assunto'] for a in V]; mostra = '\n'.join('"%s" (%s › %s)\n%s' % (a['assunto'], a.get('categoria'), a.get('grupo'), informacao.numeradas(a['contou'][-LINHAS:], '   ')) for a in V)
-    F = curtos.guardar('\n'.join(D), mostra, '\n'.join('%s › %s' % (e, ' · '.join(g)) for e, g in informacao.grupos().items()), nomes, len(N), porta); fez = []
-    for f in F:
-        i, k = (int(f.get(c) or 0) for c in ('da_linha', 'ate_linha')); nome = f['pasta'] if f.get('pasta') in nomes else informacao._nome(f.get('coisa'), 60); texto = ''
-        if f.get('de_onde') == curtos.ELA and 1 <= i <= k <= len(N): texto = '\n'.join(l for l, _ in N[i - 1:k]).strip() + informacao.A_STELLA % ('; veio de: %s, em %s' % (N[i - 1][1], time.strftime('%d/%m/%Y')))
-        elif f.get('de_onde') == curtos.ELE and traz and not informacao._nada(f.get('frase')): texto = f['frase'].strip()
-        if not texto or intelecto.chave(nome) in ('', 'nada') or nome in nomes and f.get('ja_diz') == 'sim': continue
-        informacao.poe(nome, texto, estante=(f['estante'], informacao._nome(f.get('prateleira'), 40)) if f.get('estante') in informacao.CATEGORIAS else None); fez.append('na pasta "%s": "%s"' % (nome, ' '.join(texto.split())[:140]))
-    _no_registro(A_CONVERSA, t, disse=[x['disse'] for x in X], leu=F, entrou=fez)
-    log('a segunda cadeira leu a conversa que passou (%d falas): %s' % (len(X), ' · '.join(fez) or 'nada a guardar'))
+    traz, mexe = (any(x.get(k) for x in X) for k in ('traz', 'mexe'))
+    if not (N or traz or mexe): return
+    T = [a for a in informacao.todas() if a.get('contou') and (mexe or not informacao.e_pessoa(a))]; texto = ['%s. %s' % (a['assunto'], ' '.join(a['contou'][-8:])) for a in T]; perto = lambda q, n: bibliotecaria.perto(texto, q, n) if q.strip() else []
+    I = list(dict.fromkeys(perto(' '.join([x['disse'] for x in X] + [l for l, _ in N]), PASTAS) + [i for x in X if x.get('mexe') for i in perto(x.get('ouviu') or '', 3)] + [i for i, a in enumerate(T) if any(a['assunto'] in (x.get('pastas') or ()) for x in X)]))      # as que a hora da conversa já apontou ajudam, e nada depende delas
+    V = [T[i] for i in I]; nomes = [a['assunto'] for a in V]; F = []                # F: as fichas, com um número só para todas → (a pasta, a ficha)
+    mostra = '\n'.join('"%s" (%s › %s)\n%s' % (a['assunto'], a.get('categoria'), a.get('grupo'), informacao.numeradas(a['contou'][-LINHAS:], '   ', len(F) - len(a['contou'][-LINHAS:]) + 1)) for a in V if F.extend((a, l) for l in a['contou'][-LINHAS:]) is None)
+    leu = curtos.cuida('\n'.join(D), mostra, '\n'.join('%s › %s' % (e, ' · '.join(g)) for e, g in informacao.grupos().items()), nomes, len(N), len(F), porta); fez = []
+    ja = [x['entrou'] for x in X if x.get('entrou')]; ele = 'ele disse: "%s"' % next((x['disse'] for x in reversed(X) if x.get('mexe')), X[-1]['disse'])
+    for f in leu:
+        i, k = (int(f.get(c) or 0) for c in ('da_linha', 'ate_linha')); nome = f['pasta'] if f.get('pasta') in nomes else informacao._nome(f.get('coisa'), 60); entra = ''
+        if intelecto.chave(nome) in ('', 'nada'): continue
+        pessoa = next((informacao.e_pessoa(a) for a in V if a['assunto'] == nome), False)
+        if f.get('faz') == curtos.ESQUECER or pessoa: pass                                                                      # nada entra; e o que é de uma pessoa já foi à ficha dela, na hora
+        elif f.get('de_onde') == curtos.ELA and 1 <= i <= k <= len(N): entra = '\n'.join(l for l, _ in N[i - 1:k]).strip() + informacao.A_STELLA % ('; veio de: %s, em %s' % (N[i - 1][1], time.strftime('%d/%m/%Y')))
+        elif f.get('de_onde') == curtos.ELE and (traz or mexe) and not informacao._nada(f.get('frase')): entra = f['frase'].strip()
+        if entra and not (nome in nomes and f.get('ja_diz') == 'sim' and f.get('faz') != curtos.CORRIGIR): informacao.poe(nome, entra, estante=(f['estante'], informacao._nome(f.get('prateleira'), 40)) if f.get('estante') in informacao.CATEGORIAS else None); fez.append('entrou em "%s": "%s"' % (nome, ' '.join(entra.split())[:140]))
+        if mexe and f.get('faz') in (curtos.CORRIGIR, curtos.ESQUECER): fez += _sai(nome, [F[n - 1][1] for n in f.get('saem') or [] if isinstance(n, int) and 1 <= n <= len(F) and F[n - 1][0]['assunto'] == nome and F[n - 1][1] not in (entra, *ja)], f.get('coisa'), entra or next(iter(ja), ele), pessoa)
+    _no_registro(A_CONVERSA, t, disse=[x['disse'] for x in X], ouviu=[x.get('ouviu') for x in X], leu=leu, fez=fez)
+    log('a segunda cadeira leu a conversa que passou (%d falas): %s' % (len(X), ' · '.join(fez) or 'nada muda na memória'))
+
+
+def _sai(nome, L, coisa, por, pessoa):
+    """AS FICHAS QUE SAEM DE USO, ligadas ao que as tirou. Uma bronca não é correção de tudo: na ficha de uma pessoa, a linha que não fala da coisa fica, ainda que ele a aponte (31/12: numa bronca saíram 5 das 6)"""
+    import informacao, intelecto
+    if pessoa: L = [l for l in L if intelecto.palavras(coisa) & intelecto.palavras(l) - intelecto.palavras(nome)]
+    return ['saiu de "%s": "%s"' % (nome, ' '.join(l.split())[:100]) for l in (informacao.tira(nome, L, por) if L else ())]
 
 
 def _separa(nome, porta, log):
