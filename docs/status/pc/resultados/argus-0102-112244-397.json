@@ -19,6 +19,10 @@
  "motores": {
   "argus-0102-112244-397": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Acabou, mas com erro. A medição parou no meio: o modelo de texto da placa fechou a conexão (\"connection reset\"). Não tenho um resultado para mostrar desta vez. Não repeti, como você pediu.\n\nTÉCNICO: `git fetch origin main` trouxe o `main`, sem erro. Depois `python3 work/esbocos/o-que-fazer/mede_quatro.py` saiu com código 1: `ConnectionResetError` na hora de chamar o servidor do modelo (`work/stella/cerebro/intelecto/modelo.py`, função `_pede`, porta do `/completion`). O script não terminou e não imprimiu medidas. Não mudei nenhum arquivo do projeto e não chamei olho nenhum. Não verifiquei se o servidor do modelo caiu por conta própria ou se a medição o sobrecarregou; isso precisa ser visto na placa.",
+ "fim": "2027-01-02 11:23:48",
+ "mudou": 0,
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
