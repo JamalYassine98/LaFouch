@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-0102-094651-506",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "189695f3439a65871f0b0d3eeef8007b0c1286d0",
  "ramo": "pc/argus/argus-0102-094651-506",
  "pedido_em": "2027-01-02 09:46:51",
+ "commit": "189695f3439a65871f0b0d3eeef8007b0c1286d0",
  "comeco": "2027-01-02 09:47:08",
- "onde": "pc",
  "argus": [
   "argus-0102-094651-506"
  ],
@@ -19,10 +20,19 @@
  "motores": {
   "argus-0102-094651-506": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: Os dois comandos rodaram sem erro. O código 189695f recebeu a marca `selo/codigo/57b66186e24890e29bf0` no GitHub. Nenhum arquivo foi alterado. — TÉCNICO: (1) `git fetch origin main` → trouxe `main` de origin (FETCH_HEAD, sem erro). (2) `git push origin 189695f3439a65871f0b0d3eeef8007b0c1286d0:refs/tags/selo/codigo/57b66186e24890e29bf0` → \"[new tag]\", tag criada no remoto, sem force. Nenhum arquivo do projeto foi mudado; a pasta continua no ramo `lf-pc/argus/argus-0102-092100-940`, sem troca de ramo.",
  "fim": "2027-01-02 09:47:15",
  "mudou": 0,
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 0.013521390000000001,
+ "tokens": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 12669,
+  "cache_read_input_tokens": 173901,
+  "output_tokens": 28,
+  "falas": 3
+ },
+ "voltas": 3,
+ "minutos": 0.1
 }
