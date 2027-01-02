@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1798868288.1652596,
+   "r": "a arrumação da memória usa só o que o processador tem livre; selo do código no GitHub"
+  },
+  {
    "t": 1798866680.442976,
    "r": "os selos do Argus, e a conversa sem rascunho (em teste): a fala nasce do que o Intelecto entendeu; selo do código no GitHub"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1798766971.885823,
    "r": "o código igual ao circuito: página O PLANTÃO (o plantão repartido nas caixas dele; 3dc881ead)"
-  },
-  {
-   "t": 1798759362.7480001,
-   "r": "circuito inteiro no padrão de fluxograma (local e no artefato)"
   }
  ],
  "bateria": {
