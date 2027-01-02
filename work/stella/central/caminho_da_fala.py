@@ -414,5 +414,5 @@ def ela_segue(CX, log, conversou=None):
         if r: log(r)
     except Exception as e: log('o que ela faz depois da conversa (segue): %s' % str(e)[:160])
     try:
-        for nome in arrumacao.mexidas(): arrumacao.o_que_vale(nome, log)
+        arrumacao.arruma(log)
     except Exception as e: log('a segunda cadeira (segue): %s' % str(e)[:160])

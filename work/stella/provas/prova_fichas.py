@@ -172,6 +172,9 @@ DIZ['duas-fichas', 'o senhor adorou o doce de amendoim']['linha_da_2'] = min(n, 
 caso('duas linhas que não podem ser verdade juntas ficam as duas, e quem pensa sabe que tem de perguntar a ele', 'pergunte a ele: "o senhor adorou o doce de amendoim" ou "o senhor não come amendoim"' in t and {'o senhor não come amendoim', 'o senhor adorou o doce de amendoim'} <= set(ficha('o dono')['contou']), t)
 informacao.tira('o dono', ['o senhor não come amendoim'], 'ele disse'); caso('ele disse qual vale: a briga acaba', 'pergunte a ele' not in ficha_da_pessoa.leva('stella', 'oi'))
 
+informacao.poe('encomenda', 'o senhor quer fazer uma encomenda'); DIZ['duas-fichas', '1 "encomenda"'] = dict(JUNTAR, nao_sao_informacao=[1]); arrumacao.arruma(lambda t: None)
+caso('a biblioteca inteira se arruma sem ele falar; a pasta que só tem um pedido, sem vizinha, também é lida; e a volta acaba', not arrumacao.mexidas() and not ficha('encomenda')['contou'], (arrumacao.mexidas(), ficha('encomenda')))
+
 # ── O QUE FOI DITO ─────────────────────────────────────────────────────────────────────────────────
 em = lambda n: '2026-12-30T10:%02d:00.000Z' % n
 for n, (q, f, r, quem) in enumerate((('stella', 'onde guardei o serrote azul?', 'No galpão, senhor.', 'dono'), ('stella', 'onde guardei o serrote azul?', 'Não sei, senhor.', 'dono'), ('argus', None, 'O gerador da oficina foi trocado.', 'dono'), ('argus', None, 'A bomba do poço parou.', 'dono'), ('argus', 'tem armação de titânio?', 'Tem sim.', 'cliente'))): conversa.lembra(q, 'sala', em(n), f, r, {'quem': quem})

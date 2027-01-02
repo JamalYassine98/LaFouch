@@ -6,7 +6,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 PASTA = uma coisa (no código, a ficha de assunto) · FICHA = uma informação inteira dela, sem limite (cada uma das que estão em 'contou'). Como guardar, e como juntar, quem ensina é o livro 5
 Nada do que ele disse se apaga: a linha que sai fica na ficha, ligada ao que a tirou; volta se isso cai, ou se ele a diz de novo (informacao.tira · poe). Cada leitura fica inteira no registro (VALE).
     python3 arrumacao.py   o que saiu de cada ficha, e por quê          python3 arrumacao.py devolve "<a ficha>" "<a linha>"   a leitura errou: ela volta"""
-import json, threading, time
+import json, os, threading, time
 import guarda_copia
 
 LISTA, VALE = 'a-arrumar.jsonl', 'o-que-vale.jsonl'      # o que espera pela segunda cadeira · o que ela já leu, e no que deu
@@ -40,13 +40,26 @@ def _troca(x, y=None):
 
 
 def mexidas():
-    """→ as fichas em que há o que arrumar, uma vez cada: as da lista; UMA das de antes, que ainda não passou pela porta de hoje; e UMA que mudou, a mais nova, e ainda não foi posta ao lado das vizinhas. Vão aos
-    poucos: a conversa não espera por elas"""
+    """→ as pastas em que há o que arrumar, uma vez cada, a mais urgente na frente: a conversa que espera; uma das de antes, que ainda não passou pela porta de hoje; e a que mudou, ou que a lição de hoje ainda não viu, a mais nova"""
     import informacao; T = informacao.todas(); mudou = max((a for a in T if a.get('contou') and not _comparada(a)), key=lambda a: str(a.get('em')), default=None)
     return list(dict.fromkeys([x['ficha'] for x in lista()] + [a['assunto'] for a in T if not a.get('separada')][:1] + ([mudou['assunto']] if mudou else [])))
 
 
-def _comparada(a): return a.get('comparada') == len(a.get('contou') or ())      # a ficha, como está, já foi posta ao lado das vizinhas
+def _vista(n):
+    """com quantas fichas a pasta foi posta ao lado das vizinhas, e por qual lição: a lição mudou, e a biblioteca inteira é vista outra vez"""
+    import glob; return '%d por %s' % (n, os.path.basename(max(glob.glob(casa.escola('intelecto', 'base', 'duas-fichas', '*.json'))))[:2])
+
+
+def _comparada(a): return a.get('comparada') == _vista(len(a.get('contou') or ()))      # a pasta, como está, já foi posta ao lado das vizinhas
+
+
+def arruma(log=print):
+    """A BIBLIOTECA INTEIRA, uma pasta por vez, até não haver o que arrumar. Em paralelo com a conversa: a fala que chega no meio passa na frente. O que não deu agora não se tenta outra vez nesta volta"""
+    vi = set()
+    while True:
+        como = {n: json.dumps([x for x in lista() if x['ficha'] == n] or (_a_ficha(n) or {}).get('comparada')) for n in mexidas()}; n = next((n for n, c in como.items() if (n, c) not in vi), None)
+        if n is None or _UMA_POR_VEZ.locked(): return
+        vi.add((n, como[n])); o_que_vale(n, log)
 
 
 def _agora(): return time.strftime('%Y-%m-%dT%H:%M:%S')
@@ -145,8 +158,8 @@ def _as_vizinhas(nome, porta, log):
     import bibliotecaria, informacao, intelecto; from intelecto import curtos
     t = time.time(); f = _a_ficha(nome); texto = lambda a: '%s. %s' % (a['assunto'], ' '.join(a['contou'][-8:])); fez = []
     V = [a for a in informacao.todas() if a.get('contou') and a['assunto'] != nome]; V = [V[i] for i in bibliotecaria.perto([texto(a) for a in V], texto(f), VIZINHAS)]
-    if len(f['contou']) > 1:
-        a, b = (nome, f['contou'][-1:]), (nome, f['contou'][-LINHAS - 1:-1]); r = curtos.duas(a, b, porta); fez += _brigam(a, b, r)
+    if len(f['contou']) > 1 or not (V or informacao.e_pessoa(f)):      # por dentro; e a que está sozinha também se lê: pode ser só um pedido
+        a, b = (nome, f['contou'][-1:]), (nome, f['contou'][-LINHAS - 1:-1]) if f['contou'][1:] else ('(nenhuma)', []); r = curtos.duas(a, b, porta); fez += _brigam(a, b, r)
         if not informacao.e_pessoa(f): fez += _o_que_sobra(nome, a[1] + b[1], r)
     for v in V:
         f = _a_ficha(nome)
@@ -158,7 +171,7 @@ def _as_vizinhas(nome, porta, log):
                 if n != fica: informacao.junta_em(fica, n)
             fez.append('"%s" e "%s" são a mesma coisa: ficou a pasta "%s"' % (nome, v['assunto'], fica)); nome = fica; fez += _o_que_sobra(nome, a[1] + b[1], r)
         elif r.get('sao') == curtos.FALA_DELA: informacao.aponta(nome, v['assunto']); fez.append('aponta "%s"' % v['assunto'])
-    informacao.marca(nome, comparada=len(_a_ficha(nome).get('contou') or ())); _no_registro(nome, t, ao_lado_de=[v['assunto'] for v in V], fez=fez)
+    informacao.marca(nome, comparada=_vista(len(_a_ficha(nome).get('contou') or ()))); _no_registro(nome, t, ao_lado_de=[v['assunto'] for v in V], fez=fez)
     log('a segunda cadeira pôs a pasta "%s" ao lado de %d: %s' % (nome[:60], len(V), ' · '.join(fez) or 'cada uma é uma coisa'))
 
 

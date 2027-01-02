@@ -193,6 +193,7 @@ def aquece(CX, log=print):
         if escada.plano_livre(): escada.deixa_aberta('haiku')
         informacao.antes_de_ler('oi'); lembrar.da_fala('oi', casa.STELLA, CX=CX); a_historia.indice(); a_busca.versiculos()
         log('a ponte está quente (a memória, as fichas, o Haiku pelo plano e a Bíblia prontos) em %.1f s' % (time.time() - t))
+        import arrumacao; threading.Thread(target=arrumacao.arruma, args=(log,), daemon=True).start()      # ficou pasta por arrumar? a segunda cadeira continua de onde parou
     except Exception as e: log('aquecer (segue frio): %s' % str(e)[:160])
 
 
