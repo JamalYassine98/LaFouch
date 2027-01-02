@@ -18,6 +18,10 @@
  "motores": {
   "argus-0102-020546-034": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: não consegui enviar a etiqueta do selo do código. O comando foi bloqueado antes de rodar por uma permissão que pede aprovação, e aqui não há quem aprove. Não tentei outro caminho, como dividir o comando ou usar outra ferramenta, por causa da sua ordem. Precisa do dono: liberar este comando, ou rodá-lo ele mesmo. — TÉCNICO: comando pedido: `git fetch origin main && git push origin e0395fefae8cc07adcbf93725f9a7baa044f1587:refs/tags/selo/codigo/4fc33ffe1bdf24aa9208 && git ls-remote --tags origin \"selo/codigo/*\"`. Erro completo devolvido pela ferramenta Bash: \"This Bash command contains multiple operations. The following part requires approval: git ls-remote --tags origin \"selo/codigo/*\"\". Pelo texto, o comando inteiro foi barrado antes da execução, então não sei se o fetch ou o push rodaram; não verifiquei o estado remoto por outro meio. Nenhum arquivo do projeto foi alterado e nada foi commitado.",
+ "fim": "2027-01-02 02:06:09",
+ "mudou": 0,
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
