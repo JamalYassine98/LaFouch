@@ -27,7 +27,9 @@ def fio(robo, frase=None, aula=None, citou=None):
         for em, _, q, tx in reversed(sorted(set(falas))[-(VAIVEM if robo == casa.STELLA else FIO):]):   # de trás para a frente: o feito e o pensado ficam antes da fala que os conta
             junto = [x for x in (() if q in ('dono', 'cliente') else (FEZ.get((em, tx)), PENSOU.get((em, tx)))) if x]
             tx = tx if soma + len(tx) <= FIO_LETRAS else tx[:200]; soma += len(tx); T += [(q, tx)] + junto
-        if marcada and not any(q not in ('dono', 'cliente') and tx[:200] == _liso(marcada[1]['texto'])[:200] for q, tx in T): T.insert(0, _a_marcada(robo, *marcada))   # a que já está na mesa não vem duas vezes
+        if marcada:      # já está entre as últimas? volta só o começo dela, para quem responde saber QUAL ele apontou; a Elia, que só lê as próprias falas, não precisa
+            q, tx = _a_marcada(robo, *marcada); na_mesa = any(x not in ('dono', 'cliente') and y[:200] == _liso(marcada[1]['texto'])[:200] for x, y in T)
+            if not na_mesa or q != 'robô': T.insert(0, (q, tx[:200] if na_mesa else tx))
         return frente + tuple(reversed(T)) + na_pagina
     except Exception: return ()
 
