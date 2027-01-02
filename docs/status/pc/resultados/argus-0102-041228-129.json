@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-0102-041228-129",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "4c955f05dbe2fb49315c20314dd5c4e6e427a49c",
  "ramo": "pc/argus/argus-0102-041228-129",
  "pedido_em": "2027-01-02 04:12:28",
+ "commit": "4c955f05dbe2fb49315c20314dd5c4e6e427a49c",
  "comeco": "2027-01-02 04:12:49",
- "onde": "pc",
  "argus": [
   "argus-0102-041228-129"
  ],
@@ -19,10 +20,19 @@
  "motores": {
   "argus-0102-041228-129": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: a etiqueta do selo do código foi enviada ao GitHub. Os dois comandos rodaram sem serem barrados, e nenhum arquivo do projeto foi mexido. — TÉCNICO: `git fetch origin main` rodou sem erro. `git push origin 4c955f05dbe2fb49315c20314dd5c4e6e427a49c:refs/tags/selo/codigo/b1ee1b49ef94d214403d` criou a tag nova `selo/codigo/b1ee1b49ef94d214403d` no origin, sem forçar. Conforme a ordem, não conferi depois. Nenhum olho foi chamado; não houve trabalho no app, no site nem na nuvem.",
  "fim": "2027-01-02 04:12:57",
  "mudou": 0,
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 0.10107994000000002,
+ "tokens": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 12776,
+  "cache_read_input_tokens": 371824,
+  "output_tokens": 40,
+  "falas": 3
+ },
+ "voltas": 3,
+ "minutos": 0.2
 }
