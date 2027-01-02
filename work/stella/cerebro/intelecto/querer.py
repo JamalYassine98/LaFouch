@@ -1,7 +1,7 @@
 """QUERER E ESCOLHER: a vontade, uma só, na conversa e no tempo livre.
 
     NA CONVERSA (conversa), UM PEDIDO SÓ, TRÊS LINHAS: o que ele quis dizer → falar, ou o que vai fazer → a fala, que já aparece enquanto se escreve (dono 02/01: quem guia é o livro; o formulário leva só o que o
-        programa precisa saber). Depois da fala, na mesma folha, o que fica para ela: o que disse, contado, e o que escolheu. Escolheu uma ferramenta: no lugar da fala vai o que entrega a ela
+        programa precisa saber). Depois da fala, na mesma folha, o que fica para ela: o que escolheu. Escolheu uma ferramenta: no lugar da fala vai o que entrega a ela
     NO TEMPO LIVRE (quer), DOIS TEMPOS, porque ninguém espera: PENSA E QUER → vai à memória → ESCOLHE, já lembrando, e só então vendo a lista do que pode
 
 O QUE NÃO MUDA DE UMA FALA PARA A OUTRA VAI COM O LIVRO: quem ela é, e o que pode fazer. Fica lido e guardado na vaga dele (modelo), e cada fala só lê o que é dela: a memória, a conversa, e o que ele disse.
@@ -16,7 +16,7 @@ FALAR, AJUDA, EM_LINHAS = 'falar', 'pedir ajuda', 'entregar em linhas'
 # ── NA CONVERSA: UM PEDIDO SÓ ───────────────────────────────────────────────────────────────────────
 
 def conversa(eu, sei_fazer, pode, mesa, disse, entendi='', ainda=0, aulas=(), entrega=lambda e: False, avisa=lambda e: False, antes=''):
-    """→ {quero: o que ele quis dizer, escolha, fala, e, se falou: disse, escolhi, da_vontade; se não: com (o que entrega), aula}. Levanta se o Intelecto não está ligado, ou não respondeu a tempo.
+    """→ {quero: o que ele quis dizer, escolha, fala, e, se falou: escolhi, da_vontade; se não: com (o que entrega), aula}. Levanta se o Intelecto não está ligado, ou não respondeu a tempo.
 
     eu = quem ela é · sei_fazer = {o nome: o que é}: a lista inteira, sempre a mesma: vai com o livro · pode = as que cabem agora: a cerca é esta · mesa = o que lembra, a conversa até aqui, e o que já fez ·
     disse = as palavras dele · entendi = o que querem dizer, se já se leu (a Elia; a volta de uma ferramenta) · ainda = quantas coisas ela ainda quer · entrega(a escolha) → leva um pedido escrito por ela? ·
@@ -32,13 +32,13 @@ def conversa(eu, sei_fazer, pode, mesa, disse, entendi='', ainda=0, aulas=(), en
 
 
 def _casos(F, pode, entendi, ainda, aulas, entrega, avisa):
-    """O FORMULÁRIO DE CADA ESCOLHA: fala, e conta o que disse · entrega um pedido, com o aviso se ela avisa · só escolhe. O que já se entendeu não se pergunta"""
+    """O FORMULÁRIO DE CADA ESCOLHA: fala · entrega um pedido, com o aviso se ela avisa · só escolhe. O que já se entendeu não se pergunta"""
     um_de = lambda X: {'type': 'string', 'enum': list(X)}; com_aula = ['estudar'] if aulas and 'estudar' in pode else []
     def caso(quais, *campos):
         P = {**({} if entendi else {'o_senhor': F['o_senhor']}), 'escolha': um_de(quais), **dict(c if isinstance(c, tuple) else (c, F[c]) for c in campos)}
         return {'type': 'object', 'properties': P, 'required': list(P), 'additionalProperties': False}
     outras = [n for n in pode if n != FALAR and n not in com_aula]; levam = [n for n in outras if entrega(n) and n != AJUDA]; da = [('da_vontade', um_de(['nenhuma', *(chr(97 + i) for i in range(ainda))]))] * bool(ainda)
-    return [caso(q, *c) for q, c in (([FALAR] if FALAR in pode else [], ('fala', 'disse', 'escolhi', *da)), ([AJUDA] if AJUDA in pode else [], ('com', *da)),
+    return [caso(q, *c) for q, c in (([FALAR] if FALAR in pode else [], ('fala', 'escolhi', *da)), ([AJUDA] if AJUDA in pode else [], ('com', *da)),
                                      ([n for n in levam if avisa(n)], ('aviso', 'com')), ([n for n in levam if not avisa(n)], ('com',)), ([n for n in outras if n not in levam and n != AJUDA], ()),
                                      (com_aula, (('aula', um_de(['nenhuma', *aulas])),))) if q]
 
@@ -49,7 +49,7 @@ def o_que_ele_disse(disse, entendi=''):
 
 
 def em_linhas(eu, mesa, disse, entendi, antes=''):
-    """ESCOLHEU ENTREGAR EM LINHAS (uma lista, uma receita): escreve-se com o livro curto disso → {'fala', 'disse'}"""
+    """ESCOLHEU ENTREGAR EM LINHAS (uma lista, uma receita): escreve-se com o livro curto disso → {'fala'}"""
     return escrever.linhas('QUEM EU SOU:\n%s\n\n%s\n\n%s' % (eu, mesa, o_que_ele_disse(disse, entendi)), SOLTA, antes)
 
 

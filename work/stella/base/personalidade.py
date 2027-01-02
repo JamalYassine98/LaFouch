@@ -32,7 +32,7 @@ def colegas(nome):
     """QUEM SÃO OS OUTROS → {o nome: o que ele faz}, da ficha de cada um. Robô novo: o nome em casa.ROBOS, e a ficha dele"""
     C = {}
     for r in casa.ROBOS + (casa.STELLA,):
-        m = r != nome and re.search(r'^### O que el[ea] faz[^\n]*\n(.*?)(?=^#|\Z)', _le(r), re.M | re.S)
+        m = r != nome and re.search(r'^### O que (?:el[ea] faz|eu faço)[^\n]*\n(.*?)(?=^#|\Z)', _le(r), re.M | re.S)
         faz = re.sub(r'^%s = ' % r, '', m.group(1).strip().split('\n')[0].strip().strip('“”"'), flags=re.I) if m else ''      # a primeira linha é o ofício; o resto é para ele mesmo
         if faz: C[r] = faz if len(faz) <= 320 else re.sub(r'(?<=[.!?])[^.!?]*$', '', faz[:320]) or faz[:320]
     return C

@@ -57,15 +57,14 @@ def _sem_esse_dia(dia, comeco):
 
 def _momentos(agora):
     """→ [((o robô, a hora, quem falou), [a fala, a resposta])], sem a fala de agora; a mesma fala em dois cadernos é um momento só. O que o robô disse sem ninguém perguntar é um momento dele.
-    A resposta vem CONTADA por quem a deu ("sugeri um misto quente"); a que ninguém contou vem entre aspas, com as palavras dela"""
-    from vontade import lembrar
+    A fala e a resposta vêm como foram ditas, entre aspas (dono 02/01: o resumo mentia, e a receita que ela deu não voltava)"""
     M, Q = {}, {}
     for r in fio_da_conversa.cadernos(casa.STELLA):
         for x in conversa.todas(r):
             if x.get('de') != 'dono': Q[r, x.get('em')] = (x.get('caso') or {}).get('quem')
             if (x.get('texto') or '').strip():
                 t = ' '.join(re.sub(r'ARQUIVO\{[^}]*\}', '(uma foto)', x['texto']).split())
-                M.setdefault((r, x.get('em')), ['', ''])[x.get('de') != 'dono'] = t if x.get('de') == 'dono' else lembrar.separa((x.get('caso') or {}).get('pensou'))[2] or '"%s"' % t[:250]
+                M.setdefault((r, x.get('em')), ['', ''])[x.get('de') != 'dono'] = t if x.get('de') == 'dono' else '"%s"' % t[:casa.BALAO]
     U = {}
     for k, v in M.items():
         c = v[0] or k

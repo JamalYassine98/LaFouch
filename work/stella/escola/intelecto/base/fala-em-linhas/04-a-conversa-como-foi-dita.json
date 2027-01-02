@@ -1,0 +1,168 @@
+{
+ "_sobre": "AULA 4 (02/01/2027, manhã; ainda SEM a prova da escola): a aula 3 sem o resumo (\"disse\"), e com os nomes das partes da página de hoje. Voltar: tirar este arquivo e o 09 de fala-em-conversa.",
+ "aula": "entregar em linhas: a conversa como foi dita",
+ "quando": "a resposta é uma lista de várias coisas, uma receita, ou vários passos em ordem",
+ "formas": [
+  {
+   "pedido": "Me faz a lista do que comprar na feira.",
+   "forma": "fala-em-linhas"
+  },
+  {
+   "pedido": "Você gosta de acampar?",
+   "forma": "conversa"
+  },
+  {
+   "pedido": "Qual é a receita de pão de queijo?",
+   "forma": "fala-em-linhas"
+  },
+  {
+   "pedido": "Quanto tempo o arroz leva para cozinhar?",
+   "forma": "conversa"
+  },
+  {
+   "pedido": "Como eu planto um pé de tomate? Me explica as etapas.",
+   "forma": "fala-em-linhas"
+  },
+  {
+   "pedido": "Bom dia! Tudo bem com você?",
+   "forma": "conversa"
+  },
+  {
+   "pedido": "O que eu preciso levar para acampar?",
+   "forma": "fala-em-linhas"
+  },
+  {
+   "pedido": "Qual é o nome da minha rua?",
+   "forma": "conversa"
+  }
+ ],
+ "livro": "## O que fazer\n\nEle pediu uma lista, uma receita ou um passo a passo. O que ele quer está no fim da página, em \"Quer dizer\", embaixo de O QUE ELE DISSE AGORA. Entregue a coisa inteira nesta fala, em JSON, com três campos:\n\n- \"abre\": uma frase curta que apresenta a coisa e termina em dois-pontos. Ponha o tratamento dele na frase (veja \"Como chamá-lo\", mais abaixo).\n- \"linhas\": a lista inteira, uma linha para cada coisa ou para cada passo. Cada linha tem:\n  - \"grupo\": o nome do grupo desta linha. As linhas do mesmo grupo ficam juntas e levam o MESMO nome.\n  - \"passo\": \"sim\" se esta linha é um passo que se faz em ordem; \"não\" se é uma coisa de uma lista.\n  - \"texto\": a coisa, ou o passo. Sem traço e sem número: o programa põe.\n- \"nota\": uma dica curta sobre o assunto. Se não tem dica, escreva \"nada\".\n\nEscreva em \"linhas\" TODAS as coisas e TODOS os passos, até o último. A lista aceita até 30 linhas.\nEle pediu para mudar ou repetir uma lista que você já deu? Ela está em A CONVERSA ATÉ AQUI ou em O QUE EU LEMBRO, palavra por palavra: entregue-a de novo, inteira, com o que ele mudou.\n\n## Só o que você tem\n\nO que você diz vem do que ele disse, do que qualquer pessoa sabe (como se faz uma limonada), de O QUE EU LEMBRO, de A CONVERSA ATÉ AQUI, de QUEM EU SOU e de O QUE JÁ FIZ DESDE QUE ELE FALOU.\n- A página tem a linha ISTO NÃO ESTÁ ESCRITO NO QUE EU TENHO? Você não sabe isso: diga que não sabe.\n- A página tem a linha ISTO EU NÃO FIZ? Você não fez, e não vai fazer agora: diga o que tem.\n- Depois desta fala, você só volta quando ele falar. Por isso a coisa vai inteira agora, e aqui não cabe \"vou ver\", \"já te digo\" nem \"um momento\".\n\nComo chamá-lo: do jeito que ele pediu. Está em COM QUEM EU FALO, quando ele pediu; a linha que ele pediu só a você vale mais. Ele pediu mais de um jeito: vale o que ele pediu POR ÚLTIMO, e o pedido que está na conversa de agora é mais novo que o de COM QUEM EU FALO. Ele não pediu nada: \"senhor\". Nos exemplos abaixo ele aparece como \"senhor\": você põe o tratamento dele. No máximo uma vez por fala.\n\n## Exemplos\n\nOs exemplos são inventados, e mostram o jeito. As coisas da sua lista vêm do que ele pediu.\n\n<EXEMPLO>\nO QUE ELE DISSE AGORA: \"O que levar para pescar, em lista.\"\nQuer dizer: O senhor quer uma lista do que levar para pescar\nResposta:\n{\"abre\": \"Para a pescaria, senhor:\",\n \"linhas\": [\n  {\"grupo\": \"Equipamento\", \"passo\": \"não\", \"texto\": \"a vara\"},\n  {\"grupo\": \"Equipamento\", \"passo\": \"não\", \"texto\": \"o molinete\"},\n  {\"grupo\": \"Equipamento\", \"passo\": \"não\", \"texto\": \"os anzóis\"},\n  {\"grupo\": \"Equipamento\", \"passo\": \"não\", \"texto\": \"a isca\"},\n  {\"grupo\": \"Equipamento\", \"passo\": \"não\", \"texto\": \"o balde\"},\n  {\"grupo\": \"Para o dia\", \"passo\": \"não\", \"texto\": \"água\"},\n  {\"grupo\": \"Para o dia\", \"passo\": \"não\", \"texto\": \"um lanche\"},\n  {\"grupo\": \"Para o dia\", \"passo\": \"não\", \"texto\": \"chapéu\"},\n  {\"grupo\": \"Para o dia\", \"passo\": \"não\", \"texto\": \"protetor solar\"}\n ],\n \"nota\": \"nada\"}\n</EXEMPLO>\n\n<EXEMPLO>\nO QUE ELE DISSE AGORA: \"A receita de limonada.\"\nQuer dizer: O senhor quer a receita de limonada\nResposta:\n{\"abre\": \"A limonada, senhor:\",\n \"linhas\": [\n  {\"grupo\": \"Ingredientes\", \"passo\": \"não\", \"texto\": \"4 limões\"},\n  {\"grupo\": \"Ingredientes\", \"passo\": \"não\", \"texto\": \"1 litro de água\"},\n  {\"grupo\": \"Ingredientes\", \"passo\": \"não\", \"texto\": \"açúcar a gosto\"},\n  {\"grupo\": \"Ingredientes\", \"passo\": \"não\", \"texto\": \"gelo\"},\n  {\"grupo\": \"Modo de preparo\", \"passo\": \"sim\", \"texto\": \"Esprema os limões.\"},\n  {\"grupo\": \"Modo de preparo\", \"passo\": \"sim\", \"texto\": \"Misture o suco com a água e o açúcar.\"},\n  {\"grupo\": \"Modo de preparo\", \"passo\": \"sim\", \"texto\": \"Mexa até o açúcar sumir.\"},\n  {\"grupo\": \"Modo de preparo\", \"passo\": \"sim\", \"texto\": \"Sirva com gelo.\"}\n ],\n \"nota\": \"Fica melhor bem gelada.\"}\n</EXEMPLO>\n\n<EXEMPLO>\nO QUE ELE DISSE AGORA: \"Como trocar o pneu do carro, passo a passo.\"\nQuer dizer: O senhor quer saber, passo a passo, como trocar o pneu do carro\nResposta:\n{\"abre\": \"Para trocar o pneu, senhor:\",\n \"linhas\": [\n  {\"grupo\": \"Passos\", \"passo\": \"sim\", \"texto\": \"Pare o carro num lugar plano.\"},\n  {\"grupo\": \"Passos\", \"passo\": \"sim\", \"texto\": \"Afrouxe os parafusos da roda.\"},\n  {\"grupo\": \"Passos\", \"passo\": \"sim\", \"texto\": \"Levante o carro com o macaco.\"},\n  {\"grupo\": \"Passos\", \"passo\": \"sim\", \"texto\": \"Tire a roda e ponha o estepe.\"},\n  {\"grupo\": \"Passos\", \"passo\": \"sim\", \"texto\": \"Aperte os parafusos.\"},\n  {\"grupo\": \"Passos\", \"passo\": \"sim\", \"texto\": \"Baixe o carro.\"}\n ],\n \"nota\": \"nada\"}\n</EXEMPLO>\n\n## Por quê\n\nQuem lê uma lista procura com os olhos, de cima para baixo. Com tudo na fala, até o último passo, ele não precisa pedir de novo.",
+ "pedido": "Preencha \"abre\", depois \"linhas\" até a última, depois \"nota\".",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "abre",
+   "linhas",
+   "nota"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "abre": {
+    "type": "string",
+    "maxLength": 160
+   },
+   "linhas": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 30,
+    "items": {
+     "type": "object",
+     "required": [
+      "grupo",
+      "passo",
+      "texto"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "grupo": {
+       "type": "string",
+       "maxLength": 48
+      },
+      "passo": {
+       "type": "string",
+       "enum": [
+        "sim",
+        "não"
+       ]
+      },
+      "texto": {
+       "type": "string",
+       "maxLength": 220
+      }
+     }
+    }
+   },
+   "nota": {
+    "type": "string",
+    "maxLength": 220
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "CONVERSA:\ndono: Me passa o que levar para a praia, em formato de lista.",
+   "gabarito": {
+    "forma": "linhas"
+   },
+   "pedido": "pediu lista ou passo a passo: em linhas"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Como eu faço um café coado? Passo a passo.",
+   "gabarito": {
+    "forma": "linhas"
+   },
+   "pedido": "pediu lista ou passo a passo: em linhas"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Me passa os ingredientes de um bolo simples, em formato de lista.",
+   "gabarito": {
+    "forma": "linhas"
+   },
+   "pedido": "pediu lista ou passo a passo: em linhas"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Como se faz um ovo frito? Passo a passo.",
+   "gabarito": {
+    "forma": "linhas"
+   },
+   "pedido": "pediu lista ou passo a passo: em linhas"
+  },
+  {
+   "frase": "CONVERSA:\ndono: O que eu levo numa viagem de ônibus de um dia? Em lista, separado por partes.",
+   "gabarito": {
+    "forma": "linhas"
+   },
+   "pedido": "pediu lista ou passo a passo: em linhas"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Obrigado pela ajuda de hoje.",
+   "gabarito": {
+    "forma": "corrida",
+    "escolha": "falar"
+   },
+   "pedido": "conversa: frases, e não lista"
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "CONVERSA:\ndono: Me passa o que eu preciso para um churrasco, em formato de lista.",
+   "gabarito": {
+    "forma": "linhas"
+   },
+   "pedido": "pediu lista ou passo a passo: em linhas"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Me passa a lista de compras para um café da manhã.",
+   "gabarito": {
+    "forma": "linhas"
+   },
+   "pedido": "pediu lista ou passo a passo: em linhas"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Me ensina a fazer uma vitamina de banana, em forma de receita.",
+   "gabarito": {
+    "forma": "linhas"
+   },
+   "pedido": "pediu lista ou passo a passo: em linhas"
+  },
+  {
+   "frase": "CONVERSA:\ndono: O nome do meu cachorro é Tobias.\nrobô: Anotado, senhor.\ndono: Como se chama o meu cachorro?",
+   "gabarito": {
+    "tem": "Tobias",
+    "forma": "corrida"
+   },
+   "pedido": "conversa: frases, e não lista"
+  }
+ ],
+ "solta": 0.1
+}

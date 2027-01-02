@@ -68,6 +68,7 @@ NAO_SEI = arruma() if TEM else []
 MODULOS = os_modulos() if TEM else {}   # um .js com o nome de um .py (mesa, conversa): "mesa.entra" é do .py
 if TEM: sys.path.insert(0, CIRCUITO); import quadros as Q
 caixa = lambda x: Q.QUADROS[x.split('.')[0]]['pecas'][x.split('.')[1]]
+dito = lambda o: dict(a.split('=', 1) for a in (sys.argv[n + 1] for n, a in enumerate(sys.argv) if a == o))   # o que se responde a ela na linha de comando: --saiu, --pagina, --ainda "nome=resposta"
 onde = lambda p: ' · '.join(x for x in (p[6].get('onde'), p[6].get('nota')) if x)   # o endereço no código, e o que se anotou junto dele
 
 
@@ -133,7 +134,9 @@ def conferencia(avisa=False, grava=True):
     arq = os.path.join(CIRCUITO, 'conferido.json'); M = json.load(open(arq, encoding='utf-8')) if os.path.exists(arq) else {}
     CASA = {}; [CASA.setdefault(casa_de(f).split('.')[0], {}).update({f.split('work/stella/')[-1][:-3] + '.*': o_resto(f)}) for f in sorted([os.path.relpath(c, RAIZ_).replace(os.sep, '/') for cs in MODULOS.values() for c in cs] + do_codigo([d for d in TELAS[:2] if os.path.isdir(os.path.join(RAIZ_, d))])) if casa_de(f)]
     agora = {k: {**CASA.get(k, {}), **{'%s.%s' % c: marca(*c) for c in sorted(CITA.get(k, ()))}, **{'@' + c + ('' if n_ == '*' else '#' + n_): (marca_de(acha(c)) if n_ == '*' else trecho(acha(c), n_)) for c, ns in sorted(CAMINHOS.get(k, {}).items()) for n_ in sorted(['*'] if '*' in ns else ns)}} for k in Q.QUADROS}
-    for k in (' '.join(sys.argv) + ' --').split(' --conferi ')[-1].split(' --')[0].split() * ('--conferi' in sys.argv): M[k] = agora[k]   # o quadro que acabo de conferir (ou de reler) ganha a marca de hoje
+    relidas = (' '.join(sys.argv) + ' --').split(' --conferi ')[-1].split(' --')[0].split() * ('--conferi' in sys.argv); velhas = [x for k in relidas for x in por_confirmar(k, M.get(k, {}), agora[k], dito('--ainda'))]
+    assert not velhas, 'O CÓDIGO MUDOU, E A PÁGINA AINDA DIZ ISTO:\n  ' + '\n  '.join(velhas) + '\nOlhe o código de cada uma. Já foi feito: tire a linha da caixa. Ainda está assim: --ainda "página.caixa=o que viu, e onde"'
+    for k in relidas: M[k] = agora[k]   # o quadro que acabo de conferir (ou de reler) ganha a marca de hoje
     for k in ok: M.setdefault(k, {})   # a página sem marca ninguém leu: entra como não relida (dono 01/01 16:04)
     for k in M:
         for c in [c for c in M[k] if c.startswith('@') and c not in agora.get(k, {}) and any(x.startswith(c + '#') for x in agora.get(k, {}))]: del M[k][c]   # a marca do arquivo inteiro deu lugar às marcas finas dele
@@ -216,7 +219,7 @@ def o_que_sumiu(V, A, ditos=(), paginas=()):
 def nada_some(avisa=False):
     """NADA SOME CALADO (dono 31/12 19:39 e 01/01 02:37): mapa.json guarda o que o circuito tinha; sumiu uma caixa, um endereço ou uma ligação, ou nasceu ou sumiu uma página, nada sai até alguém dizer onde aquilo ficou (--saiu, --pagina), e a resposta fica guardada com o texto inteiro. avisa = só diz, sem gravar"""
     arq = os.path.join(CIRCUITO, 'mapa.json'); V = json.load(open(arq, encoding='utf-8')) if os.path.exists(arq) else {'pecas': {}, 'enderecos': {}, 'sairam': {}}; A = o_mapa(); P = A['pecas']
-    dito = lambda o: dict(a.split('=', 1) for a in (sys.argv[n + 1] for n, a in enumerate(sys.argv) if a == o)); ditos, paginas = dito('--saiu'), dito('--pagina')
+    ditos, paginas = dito('--saiu'), dito('--pagina')
     for n, d in ditos.items():
         assert n in V['pecas'] or n in V['enderecos'] or n in V.get('ligacoes', ()), '--saiu: "%s" não estava no mapa' % n; assert d in P or d.startswith('porque ') and len(d) > 15, '--saiu: "%s" não é uma peça de hoje, nem um motivo ("porque …")' % d
     for g, d in paginas.items(): assert re.match(r'dono \d\d:\d\d ', d), '--pagina: a página só nasce, some ou se parte com a palavra dele: "%s=dono hh:mm …"' % g
@@ -590,6 +593,8 @@ def enxerga():
         Z = {k: dict(q, pecas={i: (*p[:6], dict(p[6])) for i, p in q['pecas'].items()}, ligacoes=list(q['ligacoes'])) for k, q in Q.QUADROS.items() if k != 'cerebro'}; antes_ = len(nao_e_verdade(Z)[0]); muda(Z, next(x for k in Z if k not in por_nascer() for x in acha(k, Z[k]))); return len(nao_e_verdade(Z)[0]) > antes_
     R += [('a caixa que diz que falta, desenhada como pronta', mente(lambda k, q: ((k, i) for i, p in q['pecas'].items() if p[6].get('falta') and p[6].get('faltam') and not p[6].get('errado')), lambda Z, x: Z[x[0]]['pecas'][x[1]][6].pop('falta'))),
           ('a caixa sem código, desenhada como pronta', mente(lambda k, q: ((k, i) for i, p in q['pecas'].items() if p[6].get('onde') and not any(p[6].get(c) for c in ('falta', 'errado', 'faltam'))), lambda Z, x: Z[x[0]]['pecas'][x[1]][6].update(onde='ainda não existe'))),
+          ('a caixa que diz que não existe o que já existe', mente(lambda k, q: ((k, i) for i, p in q['pecas'].items() if p[6].get('onde') and 'ainda não existe' not in onde(p)), lambda Z, x: Z[x[0]]['pecas'][x[1]][6].update(onde='%s.%s' % (m, n.name), nota='ainda não existe'))),
+          ('a falta que ninguém confirmou, com o código mudado', bool((lambda k: por_confirmar(k, {}, {Z: '1'}, {}) and not por_confirmar(k, {Z: '1'}, {Z: '1'}, {}))(next(k for k, q in Q.QUADROS.items() if k != 'cerebro' and any(a_fazer(k + '.' + i) for i in q['pecas']))))),
           ('a linha cheia para quem não nasceu', mente(lambda k, q: ((k, n) for n, g in enumerate(q['ligacoes']) if g[3] == Q.FALTA and q['pecas'][g[1]][5] in por_nascer() and q['pecas'][g[1]][6].get('em') != 'jeito' and not q['pecas'][g[1]][6].get('onde')), lambda Z, x: Z[x[0]]['ligacoes'].__setitem__(x[1], (*Z[x[0]]['ligacoes'][x[1]][:3], Q.SIM, *Z[x[0]]['ligacoes'][x[1]][4:]))))]
     pyw = next(f for f in do_codigo(['work/stella/central']) if f.endswith('.pyw')); E = {pyw: texto(os.path.join(RAIZ_, pyw)) + '\n\nESTRAGO = S.%s_que_nao_ha\n' % Z}; R.append(('o estrago no escudinho do PC, que não é .py', 'saude.%s_que_nao_ha, que não existe' % Z in ' | '.join(quebrado(list(E), E)) and all(do_codigo([os.path.join('work/stella', x)]) for x in ('central/presenca.mjs', 'central/instalar_wsl.sh', 'robos/argus/motor/js/base.js'))))
     R.append(('o robô do envio fora da guarda', {'tools/envia.py', '.github/workflows/publicar-app.yml'} <= set(do_codigo(['tools', '.github/workflows']))))
@@ -680,6 +685,12 @@ def por_nascer():
     return {r for r in os.listdir(os.path.join(STELLA, 'robos')) if os.path.isdir(os.path.join(STELLA, 'robos', r, 'identidade'))} - set(nasceu)
 
 
+def por_confirmar(k, era, e_hoje, disse):
+    """A LINHA QUE PODE TER ENVELHECIDO (dono 02/01 05:38: "ela devia acusar"; o circuito dizia que faltava o que já estava feito). O código da página mudou desde a última releitura: cada falta e cada defeito dela volta a ser perguntado. Se foi mesmo resolvido, quem vê é o Claudinho, no código → ['página.caixa: a linha']"""
+    if all(era.get(c) == h for c, h in e_hoje.items()): return []
+    return ['%s.%s: %s' % (k, i, ' · '.join(a_fazer(k + '.' + i))) for i in Q.QUADROS[k]['pecas'] if a_fazer(k + '.' + i) and len(disse.get(k + '.' + i, '')) < 15]
+
+
 def nao_e_verdade(Z=None):
     """O DESENHO DIZ A VERDADE? (dono 31/12 14:27 e 01/01 14:54: ela garante a qualidade do circuito.) → (o que parece pronto, e não está: barra; o que entra por linha cheia e só sai por tracejada: só avisa, que o caminho pode acabar ali). A linha para a ficha
     de um robô (.jeito) é verdade: a ficha já existe"""
@@ -689,6 +700,8 @@ def nao_e_verdade(Z=None):
         P, G = q['pecas'], q['ligacoes']
         for i, p in P.items():
             m = p[6]; diz = lambda x, onde=R: onde.append('%s.%s (%s): %s' % (k, i, p[3].strip('› '), x))
+            ja = [x[0] + '.' + x[1] for x in re.findall(r'\b([a-z_]{3,})\.(_?[a-zA-Z]\w*)', onde(p)) if any(re.search(r'\b%s\b' % x[1], _LIDO(c)) for c in MODULOS.get(x[0], ()))] if 'ainda não existe' in onde(p) else []
+            if ja: diz('diz que ainda não existe, e já existe: %s' % ', '.join(ja[:3]))
             if m.get('falta') or m.get('errado'): continue
             if m.get('faltam'): diz('diz que falta “%s”, e está desenhada como pronta' % m['faltam'][0][:90])
             if 'ainda não existe' in (m.get('onde') or ''): diz('o código ainda não existe, e está desenhada como pronta')

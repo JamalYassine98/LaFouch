@@ -2,9 +2,8 @@
 são só da Stella.
 
     QUEM ELA É, e com quem fala · O QUE ELA LEMBRA · A CONVERSA ATÉ AQUI · O QUE ELE DISSE AGORA → intelecto.conversa → uma destas:
-        FALAR: a fala já veio · ENTREGAR EM LINHAS: a lista se escreve com o livro dela · RELER: a fala dela de antes vem, palavra por palavra, e escolhe de novo · UMA FERRAMENTA: entrega o pedido
-        inteiro a ela, e o que veio volta: escolhe de novo, já sabendo · AVISAR NA HORA: guarda a hora · PEDIR AJUDA: sobe a quem pensa mais fundo, com o que pede
-    o que disse antes da ferramenta fica, e o de depois completa · o que respondeu fica guardado com a fala, e volta só para ela, contado (lembrar)
+        FALAR: a fala já veio · ENTREGAR EM LINHAS: a lista se escreve com o livro dela · UMA FERRAMENTA: entrega o pedido inteiro a ela, e o que veio volta: escolhe de novo, já sabendo · AVISAR NA HORA: guarda a hora · PEDIR AJUDA: sobe a quem pensa mais fundo, com o que pede
+    o que disse antes da ferramenta fica, e o de depois completa · o que respondeu fica no histórico, e volta como foi dito (lembrar)
 
 Uma coisa feita por fala: depois dela, só falar, ou olhar. Quem conta ao senhor é ela; o aviso do programa fica de reserva. É a página "PENSAR E QUERER" do circuito."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
@@ -15,7 +14,7 @@ from intelecto.querer import AJUDA, EM_LINHAS, FALAR
 from . import com_o_senhor, diario, estudar, lembrar, o_dia
 
 TAM = 3000                      # quanto do que uma ferramenta trouxe cabe na página dela
-AVISAR, RELER = 'avisar na hora', 'reler a minha fala'
+AVISAR = 'avisar na hora'
 
 
 class Vez:
@@ -26,7 +25,7 @@ class Vez:
         self.frase, self.fio, self.r, self.aula, self.cumpre, self.ajuda, self.usei, self.CX, self.log, self.F = frase, fio, robo, aula, cumpre, ajuda, usei, CX, log, ferramentas
         self.ela = robo == casa.STELLA
         self.de = de                                                                # quem fala com ele: o dono, ou um colega (fonte/o_colega)
-        self.ate_aqui, self.minha = lembrar.a_conversa(fio)                          # o que já se disse, contado · a última fala dela, inteira: só vem se ela escolher reler
+        self.ate_aqui = lembrar.a_conversa(fio)                                      # o que já se disse, de um lado e do outro, como foi dito
         self.tempos = []                                                            # quanto demorou cada busca: vai ao registro
         with modelo.a_conversa_busca(): self.vai_a_memoria(informacao, ferramentas)
         log('a busca na memória (s): ' + ' · '.join(self.tempos))
@@ -42,7 +41,7 @@ class Vez:
         self.ainda = mede('o que ainda quer', lambda: lembrar.ainda_quer(diario.paginas(CX))) if self.ela else []
         self.aulas = mede('as aulas novas', self.as_novas)
         self.pode_usar = ferramentas.de_quem(robo, aula)
-        self.usou, self.fez, self.releu = [(usei, ajuda[:TAM])] if ajuda else [], {}, ''      # [(a ferramenta, o que trouxe)] · {a que fez alguma coisa: o que aconteceu} · a fala dela de antes, se a quis reler
+        self.usou, self.fez = [(usei, ajuda[:TAM])] if ajuda else [], {}            # [(a ferramenta, o que trouxe)] · {a que fez alguma coisa: o que aconteceu}
         self.antes = []                                                             # o que já disse nesta mesma resposta
         self.vai_abrir = None                                                       # a aula que ela escolheu abrir quando a conversa acabar
         self.eu, self.com_quem = mede('quem ela é', self.quem_ela_e)
@@ -61,11 +60,10 @@ class Vez:
     # ── ENTENDE, ESCOLHE E FALA ───────────────────────────────────────────────────────────────────
 
     def o_que_pode(self):
-        """a lista: falar, entregar em linhas, reler, as ferramentas que ainda não usou (feita uma coisa, só as que olham), avisar na hora, e pedir ajuda"""
+        """a lista: falar, entregar em linhas, as ferramentas que ainda não usou (feita uma coisa, só as que olham), avisar na hora, e pedir ajuda"""
         F, usadas = self.F, dict(self.usou); ainda = lambda n: n not in usadas and not (self.fez and n not in F.DO_CADERNO and not F.so_consulta(n, self.r, self.aula))
         pode = {FALAR: 'dizer a ele, e fazer com as palavras tudo o que se faz falando (começar uma brincadeira, inventar, contar, perguntar, discordar): acontece nesta mesma fala',
                 EM_LINHAS: 'ele pediu uma coisa que se lê linha por linha: uma lista, uma receita, um passo a passo, uma tabela'}
-        if self.minha and not self.releu: pode[RELER] = 'ver, palavra por palavra, o que eu disse por último: ele pediu para repetir, mudar, continuar ou explicar um pedaço daquilo'
         if not self.ajuda: pode.update({n: F.linha(n, self.r, self.aula) for n in self.pode_usar if ainda(n)})
         if self.ela and not self.ajuda and not self.fez: pode[AVISAR] = 'ele pediu que eu avise, lembre ou chame numa HORA: eu guardo a hora agora, e quando ela chegar eu escrevo a ele'
         if not self.ajuda and not self.fez: pode[AJUDA] = 'subir ao motor, quem pensa mais fundo: quando eu não sei, não alcanço, ou ME FALTA UMA FERRAMENTA. Ele me ensina, faz o que eu não sei fazer, e faz para mim uma ferramenta nova, que entra nesta lista quando o senhor aprova'
@@ -74,7 +72,7 @@ class Vez:
 
     def o_que_ja_fez(self):
         def diz(n): return 'fiz "%s", e aconteceu isto' % n if n in self.fez else 'pedi ajuda, e quem pensa mais fundo me respondeu (as palavras são dele, e o que está feito foi ele quem fez)' if n == AJUDA else 'usei "%s", e ela trouxe' % n
-        return '\n'.join(['- %s: %s' % (diz(n), v) for n, v in self.usou] + ['- reli a minha fala de antes, palavra por palavra: "%s"' % self.releu] * bool(self.releu) + ['- avisei a ele o que ia fazer: o aviso já está na tela dele'] * bool(self.antes))      # contado, como toda fala dela: com as palavras na mesa, a segunda parte começava pelo mesmo aviso
+        return '\n'.join(['- %s: %s' % (diz(n), v) for n, v in self.usou] + ['- avisei a ele o que ia fazer: o aviso já está na tela dele'] * bool(self.antes))      # o aviso não vem escrito aqui: com ele à vista, a segunda parte da mesma resposta começava igual
 
     def a_mesa(self, pode):
         """A PÁGINA DESTA FALA, sem o que já foi com o livro. O que ele disse vai por último (querer.conversa)"""
@@ -98,11 +96,11 @@ class Vez:
         except Exception as x:
             if not self.fez: raise
             self.log('ela fez, e não conseguiu contar (vai o aviso): %s' % str(x)[:160]); q = {'escolha': FALAR}
-        q['pensou'] = lembrar.o_que_fica('', q.get('escolhi'), q.get('disse') if q['escolha'] == FALAR else '')
+        q['pensou'] = lembrar.o_que_fica('', q.get('escolhi'))
         self.conta_o_que_quis(q); return q
 
     def conta_o_que_quis(self, q):
-        self.log('a vontade dela: entendeu "%s" → %s%s · o que lembrava: %s' % (q.get('quero'), q['escolha'], ''.join(' · %s: "%s"' % (diz, q[k]) for k, diz in (('com', 'pede'), ('escolhi', 'escolheu'), ('disse', 'contou')) if not lembrar.vazio(q.get(k))),
+        self.log('a vontade dela: entendeu "%s" → %s%s · o que lembrava: %s' % (q.get('quero'), q['escolha'], ''.join(' · %s: "%s"' % (diz, q[k]) for k, diz in (('com', 'pede'), ('escolhi', 'escolheu')) if not lembrar.vazio(q.get(k))),
                  ' · '.join(' '.join(x.split())[:90] for x in self.lembra) or 'nada'))
 
     # ── O QUE ELA ESCOLHEU ──────────────────────────────────────────────────────────────────────
@@ -174,7 +172,6 @@ def responde(frase, fio, CX=None, log=print, para=lambda: False, cumpre=None, aj
     while not para():       # acaba sempre: cada ferramenta sai da lista depois de usada
         q = V.pensa_e_escolhe(); e = q['escolha']
         if e == FALAR: return V.fala(q)
-        if e == RELER: V.releu = V.minha; continue
         if e == AJUDA: V.cumpriu(q); return dict(q, usou=V.usou)
         if e == AVISAR and cumpre: V.marca_a_hora(e, q); continue
         V.antes_de_fazer(e, q)

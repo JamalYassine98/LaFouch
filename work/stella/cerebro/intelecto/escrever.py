@@ -1,7 +1,7 @@
 """✎ ESCREVER A FALA. Em conversa, ela sai no mesmo pedido em que quem responde entende e escolhe (querer.conversa). Uma lista, uma receita, um passo a passo: escolheu ENTREGAR EM LINHAS, e escreve-se aqui, com o
 livro curto disso.
 
-    linhas() → a lista pronta, e O QUE ELA DISSE, CONTADO ("disse que…, e perguntei…"): é isto que volta à mesa dela na próxima fala, e não as palavras prontas
+    linhas() → a lista pronta
     cola: os pedaços da fala, lidos em seguida, com as linhas dela · ao_escrever: A FALA APARECE ENQUANTO ELE ESCREVE, letra a letra, no balão
 
 O livro ensina o que dizer; o traço, o número e a linha em branco são do programa. São as caixas ESCREVER A FALA e A FALA APARECE ENQUANTO ELE ESCREVE das páginas do Intelecto e do Pensar."""
@@ -11,11 +11,11 @@ from . import livros, modelo
 
 
 def linhas(mesa, solta, antes=''):
-    """→ {'fala', 'disse'}, pelo livro de entregar em linhas. mesa = o que serve para escrever, com o que ele disse no fim · antes = o que já disse nesta mesma resposta"""
+    """→ {'fala'}, pelo livro de entregar em linhas. mesa = o que serve para escrever, com o que ele disse no fim · antes = o que já disse nesta mesma resposta"""
     a = livros.da_fala()[livros.LINHAS]; livro, formulario = livros.aula(livros.LINHAS)
     x = modelo.usa(prazo=modelo.da_conversa())(livro, mesa + '\n\nAGORA, ENTREGAR: preencha o formulário, até o último item.', formulario, 1700, ve=ao_escrever('Vontade', antes=antes, monta=lambda f: cola(_em_linhas(f))),
                                                solta=a.get('solta', solta))[0]; x = livros.inteiro(x, formulario)      # quanto ela varia é da aula: uma lista tem forma certa, e pede menos sorteio que uma conversa
-    return {'fala': cola(_em_linhas(x)), 'disse': _limpo(x.get('disse'))}
+    return {'fala': cola(_em_linhas(x))}
 
 
 def _limpo(t): return ' '.join(str(t or '').split())
