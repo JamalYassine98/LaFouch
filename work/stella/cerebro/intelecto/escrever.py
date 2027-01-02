@@ -1,6 +1,7 @@
-"""✎ ESCREVER A FALA: quem pensou já escolheu falar, e agora escreve. Primeiro a FORMA (em conversa, ou em linhas: uma lista, uma receita), depois o livro curto dessa forma, no formulário dele.
+"""✎ ESCREVER A FALA. Em conversa, ela sai no mesmo pedido em que quem responde entende e escolhe (querer.conversa). Uma lista, uma receita, um passo a passo: escolheu ENTREGAR EM LINHAS, e escreve-se aqui, com o
+livro curto disso.
 
-    fala() → a forma, a fala pronta, e O QUE ELA DISSE, CONTADO ("disse que…, e perguntei…"): é isto que volta à mesa dela na próxima fala, e não as palavras prontas
+    linhas() → a lista pronta, e O QUE ELA DISSE, CONTADO ("disse que…, e perguntei…"): é isto que volta à mesa dela na próxima fala, e não as palavras prontas
     cola: os pedaços da fala, lidos em seguida, com as linhas dela · ao_escrever: A FALA APARECE ENQUANTO ELE ESCREVE, letra a letra, no balão
 
 O livro ensina o que dizer; o traço, o número e a linha em branco são do programa. São as caixas ESCREVER A FALA e A FALA APARECE ENQUANTO ELE ESCREVE das páginas do Intelecto e do Pensar."""
@@ -9,27 +10,16 @@ import quem_ouve
 from . import livros, modelo
 
 
-def forma(T, a_fala):
-    """A FORMA DO QUE ELA VAI ESCREVER: a conversa, ou a de um dos livros curtos (T), pelos exemplos que cada um traz. É uma leitura, e firme: basta o que ele disse e o que ela vai dizer"""
-    outras = [m for m in T if m != livros.CONVERSA]
-    livro = ('## O que fazer\n\nVocê já escolheu falar. Leia O QUE ELE DISSE AGORA. Marque em "forma" o nome de UMA linha desta lista:\n- conversa — a resposta é uma coisa só, um comentário, um agradecimento ou uma pergunta\n'
-             + '\n'.join('- %s — %s' % (m, T[m]['quando']) for m in outras) + '\n\n## Exemplos\n\n' + '\n'.join('Ele disse: "%s"\nforma: %s\n' % (x['pedido'], x['forma']) for a in T.values() for x in a.get('formas') or []))
-    return modelo.usa(prazo=modelo.da_conversa())(livro, a_fala + '\n\nAGORA, A FORMA: marque "forma".', {'type': 'object', 'required': ['forma'], 'additionalProperties': False, 'properties': {'forma': {'type': 'string', 'enum': ['conversa', *outras]}}}, 30)[0].get('forma')
-
-
-def fala(mesa, a_fala, solta, antes=''):
-    """→ {'forma', 'fala', 'disse'}, pelo livro curto da forma. mesa = o que serve para escrever, e só isso · a_fala = o que ele disse e o que ela vai dizer · antes = o que já disse nesta mesma resposta"""
-    T = livros.da_fala(); qual = forma(T, a_fala); qual = qual if qual in T else livros.CONVERSA; livro, formulario = livros.aula(qual); monta = _em_frases if qual == livros.CONVERSA else _em_linhas
-    x = modelo.usa(prazo=modelo.da_conversa())(livro, mesa + '\n\nAGORA, ENTREGAR: preencha o formulário, até o último item.', formulario, 1700, ve=ao_escrever('Vontade', antes=antes, monta=lambda f: cola(monta(f))),
-                                               solta=T[qual].get('solta', solta))[0]; x = livros.inteiro(x, formulario)      # quanto ela varia é da aula: uma lista tem forma certa, e pede menos sorteio que uma conversa
-    return {'forma': qual, 'fala': cola(monta(x)), 'disse': _limpo(x.get('disse'))}
+def linhas(mesa, solta, antes=''):
+    """→ {'fala', 'disse'}, pelo livro de entregar em linhas. mesa = o que serve para escrever, com o que ele disse no fim · antes = o que já disse nesta mesma resposta"""
+    a = livros.da_fala()[livros.LINHAS]; livro, formulario = livros.aula(livros.LINHAS)
+    x = modelo.usa(prazo=modelo.da_conversa())(livro, mesa + '\n\nAGORA, ENTREGAR: preencha o formulário, até o último item.', formulario, 1700, ve=ao_escrever('Vontade', antes=antes, monta=lambda f: cola(_em_linhas(f))),
+                                               solta=a.get('solta', solta))[0]; x = livros.inteiro(x, formulario)      # quanto ela varia é da aula: uma lista tem forma certa, e pede menos sorteio que uma conversa
+    return {'fala': cola(_em_linhas(x)), 'disse': _limpo(x.get('disse'))}
 
 
 def _limpo(t): return ' '.join(str(t or '').split())
 def _nada(t): return 'nada'.startswith(t.strip(' ."').lower())       # vazio, "nada", ou "nada" ainda a meio (a fala que aparece enquanto se escreve)
-
-
-def _em_frases(x): return [t for t in (_limpo(x.get('resposta')), *map(_limpo, x.get('apoio') or []), _limpo(x.get('fecho'))) if not _nada(t)]       # um parágrafo: a resposta · o que a sustenta · o que fecha
 
 
 def _em_linhas(x):

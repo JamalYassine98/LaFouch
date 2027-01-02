@@ -35,10 +35,15 @@ def _muda(robo, mudanca): return guarda.muda('stellaMemoria', robo, arquivo(robo
 
 def julgou(robo, id_, veredito, porque):
     """o veredito do dono vai ao caso dele (pelo id), dentro da fala do robô → ◇ achou?"""
+    return no_caso(robo, lambda x: x['caso'].get('id') == id_, veredito=veredito, porque=porque)
+
+
+def no_caso(robo, este, **mais):
+    """o que se ficou sabendo depois vai ao caso que já está guardado → ◇ achou? este(a fala do robô) = é dela o caso?"""
     achou = []
     def poe(L):
-        achou[:] = [x for x in L if x.get('de') == robo and (x.get('caso') or {}).get('id') == id_][:1]
-        for x in achou: x['caso'] = dict(x['caso'], veredito=veredito, porque=porque)
+        achou[:] = [x for x in L if x.get('de') == robo and x.get('caso') and este(x)][:1]
+        for x in achou: x['caso'] = dict(x['caso'], **mais)
         return L if achou else None
     _muda(robo, poe); return bool(achou)
 

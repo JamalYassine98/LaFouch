@@ -1,9 +1,10 @@
 """LEMBRAR: o que volta à mesa dela. O que ELE disse volta como ele disse. O que ELA disse volta CONTADO ("disse que gosto de chuva, e perguntei se ele gosta"), e nunca com as palavras prontas: o que
 está pronto na mesa, ela copia (dono 31/12). Quer as palavras? É ela que escolhe reler.
 
-    a_conversa: A CONVERSA ATÉ AQUI · da_fala: o que a fala dele já traz do histórico · ainda_quer: O QUE ELA AINDA QUER, por um caminho só, o caderno
-    busca: VAI À MEMÓRIA, pelo que ela disse que quer lembrar: o histórico, as aulas, o que aprendeu com quem pensa mais fundo, o diário (o que fez, e do que gostou) e o que o senhor achou. "Nada":
-    ninguém procura. As aulas, o diário e o que ele achou são só dela: os outros robôs vão ao histórico"""
+    a_conversa: A CONVERSA ATÉ AQUI · ainda_quer: O QUE ELA AINDA QUER, por um caminho só, o caderno
+    da_fala: O RESTO DO FIO DA CONVERSA. O fio leva só o último vaivém; o resto vem da memória, e a bibliotecária o procura como procura as fichas: pela fala dele e pelo assunto de antes
+    busca: no tempo livre, pelo que ela disse que quer lembrar. "Nada": ninguém procura
+    Os dois vão ao histórico, às aulas, ao que ela aprendeu com quem pensa mais fundo, ao diário e ao que o senhor achou. As aulas, o diário e o que ele achou são só dela"""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import re
 from . import diario
@@ -44,19 +45,28 @@ def a_conversa(fio):
 def _o_comeco(t): return t if len(t) <= CABE else (diario.inteira(t[:CABE]) or t[:CABE]) + ' (…)'
 
 
-def da_fala(frase, robo):
-    """O QUE A FALA DELE JÁ TRAZ DO HISTÓRICO, antes de ela pensar: só o que ELE disse. O que ela respondeu naquele dia não vem sozinho"""
-    import o_que_foi_dito; return [x for x in map(so_o_que_nao_e_meu, o_que_foi_dito.acha('', frase, robo=robo)) if x]
+def da_fala(frase, robo, fio=(), CX=None):
+    """O RESTO DO FIO → [uma frase por lembrança], antes de ela pensar: pela fala dele e, para a que só continua ("tem outro?"), pelo assunto de antes. O que já está no fio não vem outra vez: ali a fala dela
+    está contada, e daqui voltaria com as palavras prontas"""
+    import bibliotecaria, o_que_foi_dito; antes = bibliotecaria.o_assunto_de_antes(robo)
+    ditas = ['"%s' % t[:60] if len(t) > 60 else '"%s"' % t for t in (' '.join(str(t).split()) for q, t in fio if not q.startswith('o que o robô')) if t]
+    do_historico = lambda *que: [y for y in (sem_palavras_prontas(x) for x in o_que_foi_dito.acha(*que, robo=robo) if not any(t in x for t in ditas)) if y]
+    return list(dict.fromkeys(do_historico('', frase) + (do_historico(antes)[-1:] if antes else []))) + (_do_que_e_dela(frase, CX) if robo == casa.STELLA else [])
+
+
+def sem_palavras_prontas(x):
+    """a resposta dela que ninguém contou (a de antes de 01/01) não vem: fica só o que é dele"""
+    return so_o_que_nao_e_meu(x) if 'eu respondi: "' in x else x
+
+
+def _do_que_e_dela(t, CX):
+    """as aulas que estudou, o que aprendeu com quem pensa mais fundo, o diário, e o que o senhor achou: só da Stella"""
+    import bibliotecaria; return bibliotecaria.estudou(t) + diario.aprendido(t, CX) + diario.lembra(t, CX) + o_que_ele_achou(t)
 
 
 def so_o_que_nao_e_meu(x):
     """a linha do histórico, só com o que é dele; '' = é toda dela. É também o que serve de fonte: uma invenção dela voltava como lembrança"""
     dele, eu, _ = x.partition(E_EU); return dele + '" (e eu respondi)' if eu else '' if SO_MINHA.match(x) else x
-
-
-def so_o_que_falta(x, numeros):
-    """o momento que já está na mesa, com a fala dele, não vem outra vez inteiro: vem o que ela respondeu nele, e o número dele"""
-    dele = so_o_que_nao_e_meu(x); return 'o que eu respondi em [%d]: %s' % (numeros.index(dele) + 1, x.partition(E_EU)[2].split(' (a primeira fala é DELE')[0]) if E_EU in x and dele in numeros else x
 
 
 # ── O QUE ELA AINDA QUER ────────────────────────────────────────────────────────────────────────
@@ -75,10 +85,10 @@ def para_entender(CX=None):
 # ── VAI À MEMÓRIA ────────────────────────────────────────────────────────────────────────────
 
 def busca(quis, ela=True, robo=casa.STELLA, CX=None):
-    """→ [uma frase por lembrança]"""
-    import bibliotecaria, o_que_foi_dito
+    """NO TEMPO LIVRE → [uma frase por lembrança]"""
+    import o_que_foi_dito
     t = str(quis.get('lembrar') or '').strip(' ."')
-    return [] if vazio(t) else o_que_foi_dito.acha(t, robo=robo) + (bibliotecaria.estudou(t) + diario.aprendido(t, CX) + diario.lembra(t, CX) + o_que_ele_achou(t) if ela else [])
+    return [] if vazio(t) else o_que_foi_dito.acha(t, robo=robo) + (_do_que_e_dela(t, CX) if ela else [])
 
 
 def o_que_ele_achou(t, n=2, ultimos=80):

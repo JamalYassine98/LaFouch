@@ -38,14 +38,21 @@ def guarda(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, est
     if pensou: c['pensou'] = str(pensou)[:700]
     if quis: c['quis'] = str(quis)[:300]
     if licao: c['licao'] = licoes.nome(licao)
-    try:        # o assunto que o Intelecto leu nesta fala, e se ela o continua: é com ele que se faz o fio da conversa · e o que ele entendeu: se a resposta só chega depois, ou o PC religa, não se lê outra vez (leitura.volta)
-        a, leu = intelecto.assunto(pedido), intelecto.o_que_fica(pedido)
-        if a: c['assunto'] = [str(a[0])[:80], bool(a[1])]
-        if leu: c['leu'] = leu
-    except Exception: pass
+    c.update(_o_que_leu(pedido))
     if gaveta: c['gaveta'] = str(gaveta)[:120]
     em = em or time.strftime('%Y-%m-%dT%H:%M:%S', time.localtime(agora)) + '.%03d' % (int(agora * 1000) % 1000)        # em milésimos, como o id: dois casos nunca são o mesmo
     cadernos.a_conversa().lembra(robo, lugar, em, pedido or '', resposta or '', caso=c); return c['id']
+
+
+def _o_que_leu(pedido):
+    """o assunto que o Intelecto leu nesta fala, e se ela o continua: é com ele que se faz o fio da conversa · e o que ele entendeu: se a resposta só chega depois, ou o PC religa, não se lê outra vez (leitura.volta)"""
+    try: a, leu = intelecto.assunto(pedido), intelecto.o_que_fica(pedido); return dict({'assunto': [str(a[0])[:80], bool(a[1])]} if a else {}, **({'leu': leu} if leu else {}))
+    except Exception: return {}
+
+
+def leu_depois(robo, em, pedido):
+    """A LEITURA INTEIRA CHEGOU, e a resposta já está guardada: o caso dela (pela hora) ganha o assunto e o que o Intelecto disse"""
+    L = _o_que_leu(pedido); return bool(L) and cadernos.a_conversa().no_caso(robo, lambda x: x.get('em') == em, **L)
 
 
 def todos(robo=None):

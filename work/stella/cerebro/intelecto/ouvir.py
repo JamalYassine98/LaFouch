@@ -204,6 +204,13 @@ def anotou(frase): return _desta(frase or '').get('anotou') or {}            # o
 def hesitou(): return _desta().get('hesitou')                                # A DÚVIDA: (a que escolheu, a outra que pesou), as posições na fila; uma só: "esta, ou nenhuma?"
 def para_quem(): return _desta().get('para')                                 # os nomes a quem a fala é dita; None: não leu com a mesa
 def falta_o_nome(frase): _desta(frase)['falta'] = FALTA_O_NOME
+def respondeu(frase, f):
+    """QUEM RESPONDEU JÁ ENTENDEU, no mesmo pedido em que falou (querer.conversa): a primeira linha dele vale até a leitura inteira chegar, e ela toma o lugar"""
+    u = _LIDAS.get(frase)
+    if u is None: u = _nova(frase)
+    u['entendeu'] = quis_dizer(f); u['ultima'] = 'entendeu e respondeu num pedido só ("%s")' % u['entendeu'][:80]
+
+
 def vai_ler(frase): _nova(frase)                                            # o que se leu da mesma frase noutra hora não vale para a de agora
 def nao_leu(frase, e): u = _LIDAS.setdefault(frase, {}); u['ultima'] = ' · '.join(x for x in (u.get('ultima'), 'a leitura parou (%s: %s)' % (type(e).__name__, str(e)[:120])) if x)      # o erro em volta dela também vai ao registro
 

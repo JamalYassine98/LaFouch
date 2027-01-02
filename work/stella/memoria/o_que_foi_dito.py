@@ -56,12 +56,16 @@ def _sem_esse_dia(dia, comeco):
 
 
 def _momentos(agora):
-    """→ [((o robô, a hora, quem falou), [a fala, a resposta])], sem a fala de agora; a mesma fala em dois cadernos é um momento só. O que o robô disse sem ninguém perguntar é um momento dele"""
+    """→ [((o robô, a hora, quem falou), [a fala, a resposta])], sem a fala de agora; a mesma fala em dois cadernos é um momento só. O que o robô disse sem ninguém perguntar é um momento dele.
+    A resposta vem CONTADA por quem a deu ("sugeri um misto quente"); a que ninguém contou vem entre aspas, com as palavras dela"""
+    from vontade import lembrar
     M, Q = {}, {}
     for r in fio_da_conversa.cadernos(casa.STELLA):
         for x in conversa.todas(r):
             if x.get('de') != 'dono': Q[r, x.get('em')] = (x.get('caso') or {}).get('quem')
-            if (x.get('texto') or '').strip(): M.setdefault((r, x.get('em')), ['', ''])[x.get('de') != 'dono'] = ' '.join(re.sub(r'ARQUIVO\{[^}]*\}', '(uma foto)', x['texto']).split())
+            if (x.get('texto') or '').strip():
+                t = ' '.join(re.sub(r'ARQUIVO\{[^}]*\}', '(uma foto)', x['texto']).split())
+                M.setdefault((r, x.get('em')), ['', ''])[x.get('de') != 'dono'] = t if x.get('de') == 'dono' else lembrar.separa((x.get('caso') or {}).get('pensou'))[2] or '"%s"' % t[:250]
     U = {}
     for k, v in M.items():
         c = v[0] or k
@@ -80,5 +84,5 @@ def _quando(em):
 def _como_foi_dito(chave, ditos, robo):
     """a linha diz de quem é cada parte: sem isso, o gosto que ELA disse voltava como coisa que ELE contou"""
     (r, em, quem), (dele, resposta) = chave, ditos; minha = r == robo; ele = 'o senhor' if quem == 'dono' else 'um cliente'
-    partes = ['%s disse: "%s"' % (ele, dele[:600])] * bool(dele) + ['%s: "%s"' % ('eu respondi' if minha else '%s respondeu' % r.capitalize(), resposta[:250])] * bool(resposta)
+    partes = ['%s disse: "%s"' % (ele, dele[:600])] * bool(dele) + ['%s: %s' % ('eu respondi' if minha else '%s respondeu' % r.capitalize(), resposta)] * bool(resposta)
     return 'no histórico da conversa, em %s, %s%s' % (_quando(em), ' e '.join(partes), ' (a primeira fala é %s; a segunda é %s)' % ('DELE' if quem == 'dono' else 'de um cliente', 'MINHA: fui eu que disse, com palavras minhas, e ele já leu' if minha else 'de %s, e não minha nem dele' % r.capitalize()) if dele and resposta else '')

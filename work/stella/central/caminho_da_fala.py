@@ -3,10 +3,11 @@
 É a página "O CAMINHO DE UMA FALA" do circuito, e se lê como ela: cada caixa do desenho é uma função daqui, com o nome dela e na
 mesma ordem, e cada pergunta é um `if` de `atende`.
 
-    1 a fala chega → 2 o Intelecto lê → ◇ elogiou ou reclamou? → 3 quem responde, pensa → ◇ pensou?
+    1 a fala chega → 2 com quem ele fala → ◇ mandou aprender? → 3 quem responde entende, escolhe e fala, num pedido só → ◇ pensou?
         sim → 4 escolhe: falar · fazer · pedir ajuda
         não → a reserva → ◇ tinha escrito? não → um motor
-    → 5 a resposta sai → 6 a informação vai à ficha → 7 o que foi dito vai ao histórico → ◇ ela soube? não → a folha
+    → 5 a resposta sai → 6 o que foi dito vai ao histórico → ◇ ela soube? não → a folha
+    → 7 AS ANOTAÇÕES, ao lado, sem ele esperar: o Intelecto lê a fala por inteiro → ◇ elogiou ou reclamou? → a informação vai à ficha → o caso ganha o assunto
     → 8 depois, a Stella segue → a arrumação
 
 Quem chama é o caminho da mensagem (caminho_da_mensagem.o_atendimento), com a fala que chegou do app. No PC e na nuvem é o mesmo."""
@@ -40,7 +41,7 @@ class Fala:
         # o que o caminho descobre
         self.leu = None               # a quem ele fala (o Intelecto diz); None = não leu
         self.q, self.tambem = com, []  # quem responde, e os outros a quem ele falou
-        self.elogio = None            # (o que ele disse, a hora da fala elogiada): ensina depois da resposta
+        self.julgada = None           # a hora da última resposta de quem estava falando (ou da que ele arrastou): é dela que um elogio, ou uma reclamação, fala
         self.ela, self.caminho = None, []   # o que quem responde quis (vontade.responde; None = não pensou), e por onde a fala andou (o registro)
         self.gestos = []              # o que o corpo fez nesta fala, em ordem: é daí que sai a receita, se ele disser “bom”
         self.r = {}                   # a resposta de quem pensou: o texto, de onde veio (degrau), o caminho, e o mais que trouxer
@@ -73,7 +74,7 @@ def atende(F):
     try:
         a_fala_chega(F)
         if not o_intelecto_le(F): return F               # era só para o Claudinho: ninguém daqui responde
-        if elogiou_ou_reclamou(F): return F              # “aprende: …”: já ensinou, e já respondeu
+        if mandou_aprender(F): return F                  # “aprende: …”: já ensinou, e já respondeu
         quem_responde(F)
         F.ela = pensa(F)
         if F.foi_levada(): return F
@@ -82,15 +83,13 @@ def atende(F):
         if not F.r and not F.foi_levada(): F.r = um_motor(F)      # TINHA ESCRITO?
         if F.foi_levada(fecha=True): return F            # outra fala levou esta enquanto ele pensava: a resposta dela não sai
         a_resposta_sai(F)
-        a_informacao_vai_a_ficha(F)
         o_que_foi_dito_vai_ao_historico(F)
         o_que_ela_nao_soube_vai_a_folha(F)               # ELA SOUBE? quem responde é a própria folha
         return F
     finally:
-        o_elogio_ensina(F)
         if not F.levada:
             if not F.guardada: so_a_fala_vai_ao_historico(F)
-            a_stella_segue(F)
+            depois_da_resposta(F)
         F.marca('guardou'); F.log('tempos (s, somados desde a chegada): ' + ' · '.join(F.tempos))
 
 
@@ -105,12 +104,12 @@ def a_fala_chega(F):
 # ── 2 · O INTELECTO LÊ ──────────────────────────────────────────────────────────────────────────────────────────────
 
 def o_intelecto_le(F):
-    """2 · O INTELECTO LÊ, uma vez só: com quem ele fala e o que quis dizer. O balão ganha o nome na hora. → False: era só para o Claudinho. A fala não chegou à mesa dele? Quem estava falando diz isso, na hora:
+    """2 · COM QUEM ELE FALA. O que ele quis dizer, quem responde entende por si (pensa); só a Elia, e quem compra, são lidos por inteiro já aqui. O balão ganha o nome na hora. → False: era só para o Claudinho. A fala não chegou à mesa dele? Quem estava falando diz isso, na hora:
     ninguém fica esperando uma resposta que não vem"""
     if F.foto and not olha_a_foto(F): return True
     try: F.leu = leitura.pela_mesa(F.texto, F.com, F.mesa and F.mesa.quem or (F.com,), quem=F.quem, aula=F.aula)[0]
     except Exception as e: F.log('a leitura da mesa (segue com quem estava falando): %s' % str(e)[:160])
-    F.marca('o Intelecto leu')
+    F.marca('com quem ele fala')
     if F.leu and CLAUDINHO in F.leu and F.mesa and F.mesa.claudinho:   # é (também) para o Claudinho: vai à mesa dele, e quem responde daqui é o resto
         try: F.mesa.claudinho(F.texto); F.log('a leitura: a fala é para o Claudinho — foi à mesa')
         except Exception as e: F.nao_chegou = NAO_CHEGOU; F.log('a fala ao Claudinho não foi (%s)' % str(e)[:160])
@@ -138,29 +137,19 @@ def olha_a_foto(F):
     F.marca('o Intelecto olhou %s' % o_que); return F.viu
 
 
-# ── ◇ O SENHOR ELOGIOU OU RECLAMOU? ─────────────────────────────────────────────────────────────────────────────────
+# ── ◇ MANDOU APRENDER? ──────────────────────────────────────────────────────────────────────────────────────────────
 
-def elogiou_ou_reclamou(F):
-    """O SENHOR ELOGIOU OU RECLAMOU? Vale para a última resposta de quem ESTAVA falando (ou para a que ele arrastou). Julgar e ensinar são só
-    do dono, e com quem é só dele (a Elia) nada se julga. A reclamação vale já, antes da resposta: o que ela desfaz não pode voltar nesta; o
-    elogio não muda esta resposta, e ensina depois dela (o_elogio_ensina). → True: era “aprende: …”, e está cumprida"""
+def mandou_aprender(F):
+    """MANDOU APRENDER (“aprende: …”)? Cumpre-se já, e é a resposta. E guarda-se a hora da última resposta de quem ESTAVA falando (ou da que ele arrastou): se esta fala a elogia, ou reclama dela, quem diz é a
+    leitura inteira, depois (o_que_ele_achou). Só do dono; com quem é só dele (a Elia) nada se julga. → True: era “aprende: …”, e está cumprida"""
     if not F.do_dono or {F.com, *(F.leu or ())} <= set(casa.SO_DO_DONO): return False
     dela = F.com in casa.SO_DO_DONO
     try:
-        if not dela and casos_da_conversa.julga(F.texto) == 'bom': F.elogio = (F.texto, F.cita or (casos_da_conversa.todos(F.com) or [{}])[-1].get('em'))
-        elif not dela: casos_da_conversa.veredito(F.com, F.texto, cita=F.cita)
+        if not dela: F.julgada = F.cita or (casos_da_conversa.todos(F.com) or [{}])[-1].get('em')
         F.disse = ordens_do_dono.cumpre(F.leu[0] if dela else F.com, F.texto) or ''
     except Exception as e: F.log('aprendizado: %s' % str(e)[:160])
-    F.marca('elogio, reclamação e ordens de aprender')
+    F.marca('ordens de aprender')
     return bool(F.disse)
-
-
-def o_elogio_ensina(F):
-    """O ELOGIO ENSINA, com a resposta já dada: gravar os cadernos leva segundos, e um “obrigado” não espera por isso"""
-    def ensina(disse, hora):
-        try: casos_da_conversa.veredito(F.com, disse, cita=hora)
-        except Exception as e: F.log('aprendizado: %s' % str(e)[:160])
-    if F.elogio and F.elogio[1]: threading.Thread(target=ensina, args=F.elogio, daemon=True).start()
 
 
 # ── QUEM RESPONDE (a página A CONVERSA DE MESA) ─────────────────────────────────────────────────────────────────────
@@ -182,17 +171,17 @@ def quem_responde(F):
 
 def pensa(F, sozinho=False):
     """3 · QUEM RESPONDE, PENSA: a Stella, o Argus e a Elia do mesmo jeito (vontade.responde), cada um com a sua ficha, as suas ferramentas e o
-    que lembra. sozinho = é outro da mesa respondendo junto: só fala, não faz (tambem).
-    → o que ele quis, ou None (NÃO PENSOU): não é o dono, veio uma foto que ele não pôde ver, o Intelecto não leu esta fala, ou o versículo da Elia não passou pela
+    que lembra: entende, escolhe e fala num pedido só. sozinho = é outro da mesa respondendo junto: só fala, não faz (tambem).
+    → o que ele quis, ou None (NÃO PENSOU): não é o dono, veio uma foto que ele não pôde ver, o Intelecto não respondeu, ou o versículo da Elia não passou pela
     trava. Num perigo ele também pensa: a leitura diz que há perigo, e o livro mestre diz o que se faz (dono 31/12)."""
     if not F.do_dono or F.foto and not F.viu: return None
     aula = F.aula_de(F.q)
     try:
-        leitura.lida(F.texto, F.q, quem=F.quem, aula=aula)       # a leitura da mesa serve a quem responde? a Elia, chamada no meio da conversa de outro, lê com as coisas dela
-        if not intelecto.entendeu(F.texto): return None
-        ficha = casos_da_conversa.a_licao(F.q, F.texto)
-        ela = vontade.responde(F.texto, fio_da_conversa.fio(F.q, F.texto), a_receita(ficha), log=F.log, robo=F.q, aula=aula,
-                             para=(lambda: False) if sozinho else F.foi_levada, cumpre=None if sozinho else lambda ferramenta: faz(F, ficha, F.caminho, ferramenta))
+        if F.q in casa.SO_DO_DONO:
+            leitura.lida(F.texto, F.q, quem=F.quem, aula=aula)   # a Elia precisa do que se anota da aula; chamada no meio da conversa de outro, lê com as coisas dela
+            if not intelecto.entendeu(F.texto): return None
+        ela = vontade.responde(F.texto, fio_da_conversa.fio(F.q, F.texto), log=F.log, robo=F.q, aula=aula,
+                             para=(lambda: False) if sozinho else F.foi_levada, cumpre=None if sozinho else lambda ferramenta: faz(F, o_que_ja_aprendeu(F), F.caminho, ferramenta))
         if ela and F.q in casa.SO_DO_DONO and ela.get('escolha') == 'falar' and not ela.get('da_fonte'):   # (a que a fonte já tinha escrita sai como está)
             certa = a_trava.trava(ela.get('fala'), F.texto, a=aula, segue=True)
             if not certa: F.log('a fala de %s não passou pela trava do versículo (segue pela reserva)' % F.q); return None
@@ -201,9 +190,9 @@ def pensa(F, sozinho=False):
     except Exception as e: F.log('a vontade de %s não veio (segue pela reserva): %s' % (F.q, str(e)[:200])); return None
 
 
-def a_receita(ficha):
-    """a ferramenta que o “bom” dele, ou o cartão, ensinou para este pedido: a que ela ganhou tem o nome dela (ferramentas.ganha_de); a que são passos, "maos"; '' = nenhuma"""
-    return ferramentas.ganha_de(ficha) or ((ficha or {}).get('resolve') or {}).get('ferramenta') or ''
+def o_que_ja_aprendeu(F):
+    """PARA FAZER, a leitura inteira vem já: o que se aprendeu para este pedido (a_licao) depende da ação que ela diz → a ficha, ou None"""
+    leitura.anota(F.texto); return casos_da_conversa.a_licao(F.q, F.texto)
 
 
 # ── 4 · ESCOLHE: falar, fazer, ou pedir ajuda ───────────────────────────────────────────────────────────────────────
@@ -212,6 +201,7 @@ def escolhe(F):
     """4 · ESCOLHE: falar, fazer, ou pedir ajuda. O que se faz aqui já foi feito enquanto ele pensava (faz), e quem conta é ele, falando."""
     F.caminho.insert(0, 'a vontade de quem responde: %s%s · o intelecto: %s' % (''.join('%s → ' % n for n, _ in F.ela['usou']), F.ela['escolha'], ultima()))
     if F.ela['escolha'] == 'falar': return dict(da_vontade(F.ela), caminho=F.caminho)
+    leitura.anota(F.texto)                               # o que sobe leva o assunto, e se ele mandou fazer: a leitura inteira vem já
     if F.ela.get('seguiu'): return F.ela['seguiu']       # SÓ A CABEÇA FAZ: o pedido sobe com o nome da ferramenta
     return pede_ajuda(F)
 
@@ -235,6 +225,7 @@ def a_reserva(F):
     """NÃO PENSOU? A RESERVA: a resposta já escrita. A ferramenta que a leitura apontou é só uma primeira impressão, e aqui ninguém a escolheu: o que
     mexe, cria ou começa alguma coisa não se faz; sobe a quem pensa, que compara o pedido com a ferramenta. PARAR se faz na hora: nunca estraga nada.
     → None: nada escrito"""
+    if F.do_dono: leitura.anota(F.texto)                 # quem ia entender sozinho não respondeu: agora é a leitura que diz
     if F.foto: return None
     escrita, duvida, aula, para = None, None, F.aula_de(F.q), F.do_dono and intelecto.decidiu(F.texto)
     if para and ferramentas.ensino(para).get('acao') == 'para':
@@ -329,17 +320,10 @@ def no_registro(q, t):
     return re.sub(r'^".*"$|(?<=\()".*?"(?=\))|"[^"]*"|“[^”]*”|(?<=o assunto: ).*?(?= \((?:continua|novo)\))', '"…"', str(t), flags=re.S) if q in casa.SO_DO_DONO else str(t)   # (com aspas dentro da fala, também: sai a fala inteira)
 
 
-# ── 6 · 7 · A FICHA, O HISTÓRICO E A FOLHA ──────────────────────────────────────────────────────────────────────────
-
-def a_informacao_vai_a_ficha(F):
-    """6 · A INFORMAÇÃO VAI À FICHA, quando foi pela vontade que se respondeu: a do assunto, se foi a Stella; a da pessoa, sempre (informacao.guarda)"""
-    if not F.do_dono: return
-    try: informacao.guarda(F.texto, F.q)
-    except Exception as e: F.log('a informação à ficha (segue): %s' % str(e)[:160])
-
+# ── 6 · O HISTÓRICO E A FOLHA ──────────────────────────────────────────────────────────────────────────
 
 def o_que_foi_dito_vai_ao_historico(F):
-    """7 · O QUE FOI DITO VAI AO HISTÓRICO de quem respondeu: a fala, a resposta e o que foi feito, na mesma linha, inteiras; e com ela o que o Intelecto leu, o que quem respondeu pensou e queria (também se pediu ajuda: a resposta ainda vem) e os gestos"""
+    """6 · O QUE FOI DITO VAI AO HISTÓRICO de quem respondeu: a fala, a resposta e o que foi feito, na mesma linha, inteiras; e com ela o que o Intelecto entendeu, o que quem respondeu pensou e queria (também se pediu ajuda: a resposta ainda vem) e os gestos"""
     r, ela = F.r, F.ela or {}
     try:
         casos_da_conversa.guarda(F.q, F.texto, None, F.disse, F.gestos or None, r.get('resultado'), em=F.em, lugar=F.lugar, quem=F.quem, degrau=r.get('degrau') if F.soube else casos_da_conversa.NINGUEM, pensou=ela.get('pensou'), quis=ela.get('quero'),
@@ -364,13 +348,42 @@ def o_que_ela_nao_soube_vai_a_folha(F):
     if F.guardada: threading.Thread(target=anota, args=(cadernos.PASTA,), daemon=True).start()
 
 
+# ── 7 · AS ANOTAÇÕES, DEPOIS DA RESPOSTA ────────────────────────────────────────────────────────────────────────────
+
+def depois_da_resposta(F):
+    """A RESPOSTA JÁ FOI, e o resto corre ao lado: as anotações e, se foi a Stella quem respondeu ao dono, ela segue (8). Pediu ajuda: nada disse ainda, e só segue livre quando a explicação chegar"""
+    conversou = (F.ela['entendeu'], F.disse) if F.ela and F.disse else None
+    def segue():
+        if F.do_dono and F.guardada: as_anotacoes(F)
+        if F.do_dono and F.q == casa.STELLA: ela_segue(F.CX, F.log, conversou)
+    threading.Thread(target=segue, daemon=True).start()
+
+
+def as_anotacoes(F):
+    """7 · AS ANOTAÇÕES: o Intelecto lê a fala por inteiro (o assunto, o que ele achou, a informação que ela traz, de quem é), e cada coisa vai ao lugar dela."""
+    t = time.time(); fio = None
+    try: fio = leitura.anota(F.texto)
+    except Exception as e: F.log('a leitura inteira (segue): %s' % str(e)[:160])
+    o_que_ele_achou(F); a_informacao_vai_a_ficha(F, fio)
+    try: casos_da_conversa.leu_depois(F.q, F.em, F.texto)
+    except Exception as e: F.log('o assunto no caso (segue): %s' % str(e)[:160])
+    F.log('as anotações, depois da resposta, em %.1f s: %s' % (time.time() - t, no_registro(F.q, ultima())[:700]))
+
+
+def o_que_ele_achou(F):
+    """ELOGIOU OU RECLAMOU? Vale para a resposta de antes (F.julgada), e não para a que acabou de sair. O elogio ensina; o que a reclamação desfaz já não volta na próxima"""
+    if not F.julgada: return
+    try: casos_da_conversa.veredito(F.com, F.texto, cita=F.julgada)
+    except Exception as e: F.log('aprendizado: %s' % str(e)[:160])
+
+
+def a_informacao_vai_a_ficha(F, fio=None):
+    """A INFORMAÇÃO VAI À FICHA: a do assunto, se foi a Stella; a da pessoa, sempre (informacao.guarda). fio = o de quando ele falou: a resposta de agora já está no histórico, e não é a ela que ele respondia"""
+    try: informacao.guarda(F.texto, F.q, None if fio is None else informacao.o_que_ele_ouviu(F.texto, fio))
+    except Exception as e: F.log('a informação à ficha (segue): %s' % str(e)[:160])
+
+
 # ── 8 · DEPOIS, A STELLA SEGUE ──────────────────────────────────────────────────────────────────────────────────────
-
-def a_stella_segue(F):
-    """8 · DEPOIS, A STELLA SEGUE, só quando foi ela quem respondeu ao dono. Pediu ajuda: nada disse ainda, e só segue livre quando a explicação chegar"""
-    if F.do_dono and F.q == casa.STELLA:
-        threading.Thread(target=ela_segue, args=(F.CX, F.log, (F.ela['entendeu'], F.disse) if F.ela and F.disse else None), daemon=True).start()
-
 
 def ela_segue(CX, log, conversou=None):
     """ELA VÊ SE ELE ATENDEU o que ela pediu ou perguntou (vontade.ouviu). NA CONVERSA, UMA BOCA SÓ: ela só segue livre (vontade.vive) quando há

@@ -7,7 +7,7 @@
 from .porta import VAZIAS, lista, palavras, chave, inteira, por_extenso, girias, perto, MESMA, semelhanca, mesma_coisa, as_palavras, lingua, _CURTAS
 from .juncao import junta, so_conferencia, pela_hora
 from .ouvir import gaveta, com_quem, de_quem, a_conversa, leu, entendeu, julgou, assunto, mandou, decidiu, anotou, hesitou, para_quem, o_que_fica, ultima
-from .querer import quer, sabe, aprendi
+from .querer import conversa, em_linhas, quer, sabe, aprendi
 from .montar import monta
 from .curtos import vale, respondeu, caderno, passa, olha, quadros, e_video
 from .formas import unidades, forma, sentidos

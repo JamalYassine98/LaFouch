@@ -1,6 +1,6 @@
 """A INFORMAÇÃO: a ficha guarda o que foi CONTADO, e nunca a conversa (essa mora no histórico: conversa). Pedido, pergunta e queixa não são informação. Nada do que o dono disse se apaga.
-    na conversa:    candidatas (as fichas que podem ser as desta fala) → pergunta (o que o Intelecto anota a mais ao ouvir) → junta (o que ele disse dela fica separado) → apontada (o que já se sabia disso vai a quem pensa)
-    depois dela:    guarda (trouxe informação? → é de uma pessoa? → a ficha dela, ou a do assunto, com endereço) → o que ele corrigiu, e o que ela respondeu, esperam pela arrumacao
+    na conversa:    candidatas (as fichas que podem ser as desta fala) → antes_de_ler (ficam separadas) → apontada (o que já se sabia disso vai a quem pensa)
+    depois dela:    pergunta (o que o Intelecto anota a mais, na leitura inteira) → junta (o que ele disse dela fica separado) → guarda (trouxe informação? → é de uma pessoa? → a ficha dela, ou a do assunto, com endereço) → o que ele corrigiu, e o que ela respondeu, esperam pela arrumacao
     entre fichas:   capitulo_de: a coisa maior de que ela é uma parte · aponta: as que ela toca · brigam: os pares de linhas que não podem ser verdade juntas, até ele dizer qual vale (quem as compara é a arrumacao)
     numa ficha:     contou: as linhas que valem · sairam: as que deixaram de valer, cada uma ligada ao que a tirou (inteira: as duas, na ordem em que foram ditas) · poe · tira
 Ela não entende nada: acha o lugar e separa. Uma fala é lida mais de uma vez, mas junta-se e guarda-se uma vez só."""
@@ -32,11 +32,11 @@ def todas():
 
 
 # ---------- na conversa
-def candidatas(frase):
+def candidatas(frase, parecidas=PARECIDAS, de_antes=DE_ANTES):
     """as fichas de ASSUNTO que podem ser as desta fala, pelo sentido (o nome e as últimas linhas de cada uma): as mais parecidas com ela e, para a fala curta que só continua ("e a outra?"), as do assunto de antes.
     A mexida por último não vem só por isso: trazia a ficha do jogo de ontem numa bronca sobre a demora"""
     V = [a for a in todas() if a.get('contou') and not e_pessoa(a)]; T = ['%s. %s' % (a['assunto'], ' '.join(a['contou'][-8:])) for a in V]
-    C = [V[i] for i in dict.fromkeys(bibliotecaria.perto(T, frase, PARECIDAS) + bibliotecaria.perto(T, bibliotecaria.o_assunto_de_antes(casa.STELLA), DE_ANTES))]
+    C = [V[i] for i in dict.fromkeys(bibliotecaria.perto(T, frase, parecidas) + bibliotecaria.perto(T, bibliotecaria.o_assunto_de_antes(casa.STELLA), de_antes))]
     bibliotecaria.conta('a bibliotecária trouxe as fichas: %s · ' % (', '.join('"%s"' % a['assunto'] for a in C) or 'nenhuma')); return C
 
 
@@ -123,6 +123,15 @@ def a_linha(contou, de, com, P):
 def juntou(frase): return _APONTADA.get(frase) or {}
 
 
+def antes_de_ler(frase, fio=()):
+    """QUEM RESPONDE NÃO ESPERA PELA LEITURA INTEIRA: a bibliotecária separa, pelo sentido, as fichas que podem ser as desta fala e, pelo nome, a pessoa de que ela fala (ou de que ele falava há pouco). O que a
+    leitura disser depois (junta) toma o lugar"""
+    import intelecto
+    ditas = intelecto.palavras(' '.join([frase, *[t for q, t in fio if q == 'dono'][-2:]])); cita = next((n for n in conhecidas() if intelecto.palavras(n) and intelecto.palavras(n) <= ditas), '')
+    _APONTADA.pop(frase, None); _APONTADA[frase] = {'leva': [a['assunto'] for a in candidatas(frase, 2, 1)], 'cita': cita}
+    while len(_APONTADA) > 12: _APONTADA.pop(next(iter(_APONTADA)))
+
+
 def apontada(frase):
     """o que já se sabe do ASSUNTO desta fala: a ficha que fala da mesma coisa e, se ela junta duas, a outra → o texto para quem pensa, ou ''. (a de uma pessoa chega por ficha_da_pessoa.leva)"""
     T = todas(); F = {a['assunto']: a for a in T if a.get('contou')}
@@ -145,23 +154,23 @@ def que_brigam(f, T):
 
 
 # ---------- depois dela
-def guarda(frase, robo=None):
+def guarda(frase, robo=None, ouviu=None):
     """a informação da fala vai à ficha dela, quem quer que tenha respondido: quem guarda é quem ouviu. Uma pergunta ou um bom-dia não trazem nenhuma, e nada nasce deles. robo = quem respondeu: a resposta DELA ao que ele
-    queria saber pode ensinar. O que ele corrigiu, ou mandou esquecer, espera pela arrumação com as linhas que já estavam lá, como estavam"""
+    queria saber pode ensinar. O que ele corrigiu, ou mandou esquecer, espera pela arrumação com as linhas que já estavam lá, como estavam. ouviu = a fala a que ele respondia"""
     a = juntou(frase)
     if a.get('guardada', True): return
     a['guardada'] = True
     antes = {n: _a_julgar(n) for n in a['desfaz']}; por = a['linha'] or 'ele disse: "%s"' % frase
     if a['linha'] and a['nome']: poe(a['nome'], a['linha'], a['pessoa'], a['estante'])
     for n, L in antes.items():
-        if L: arrumacao.espera(n, linhas=L, disse=frase, ouviu=o_que_ele_ouviu(frase), por=por)
+        if L: arrumacao.espera(n, linhas=L, disse=frase, ouviu=o_que_ele_ouviu(frase) if ouviu is None else ouviu, por=por)
     if a['faz'] in QUER_SABER and a['nome'] and (robo or casa.STELLA) == casa.STELLA: arrumacao.espera(a['nome'], perguntou=frase, estante=a['estante'])
 
 
-def o_que_ele_ouviu(frase):
-    """a fala a que ele responde: a que marcou no app, ou a última de um robô. "Errado" só se entende com ela"""
+def o_que_ele_ouviu(frase, fio=None):
+    """a fala a que ele responde: a que marcou no app, ou a última de um robô. "Errado" só se entende com ela. fio = o de quando ele falou, se a resposta já foi ao histórico"""
     import fio_da_conversa
-    return next((t for q, t in reversed(fio_da_conversa.fio(casa.STELLA, citou=frase)) if q not in ('dono', 'cliente') and not q.startswith(('o que ', 'o plano'))), '')
+    return next((t for q, t in reversed(fio_da_conversa.fio(casa.STELLA, citou=frase) if fio is None else fio) if q not in ('dono', 'cliente') and not q.startswith(('o que ', 'o plano'))), '')
 
 
 # ---------- numa ficha

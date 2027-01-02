@@ -1,42 +1,40 @@
-"""PENSAR E QUERER, na conversa: o senhor falou, o Intelecto já ouviu, e agora quem responde QUER e ESCOLHE. É igual para todos os robôs, cada um com a ficha e as ferramentas dele; o diário, o dia e
-as aulas são só da Stella.
+"""PENSAR E QUERER, na conversa: o senhor falou, e quem responde ENTENDE, ESCOLHE E FALA, num pedido só. É igual para todos os robôs, cada um com a ficha e as ferramentas dele; o diário, o dia e as aulas
+são só da Stella.
 
-    QUEM ELA É, e com quem fala · O QUE ELA LEMBRA, com número · O QUE ELE DISSE AGORA → PENSA, QUER E ESCOLHE (intelecto.quer) → uma destas:
-        FALAR · UMA FERRAMENTA: entrega o pedido inteiro a ela, e o que veio volta: escolhe de novo, já sabendo · AVISAR NA HORA: guarda a hora · PEDIR AJUDA: sobe a quem pensa mais fundo, com o que pede
-    o que disse antes da ferramenta fica, e o de depois completa · o pensamento fica guardado com a fala, e volta só para ela, contado (lembrar)
+    QUEM ELA É, e com quem fala · O QUE ELA LEMBRA · A CONVERSA ATÉ AQUI · O QUE ELE DISSE AGORA → intelecto.conversa → uma destas:
+        FALAR: a fala já veio · ENTREGAR EM LINHAS: a lista se escreve com o livro dela · RELER: a fala dela de antes vem, palavra por palavra, e escolhe de novo · UMA FERRAMENTA: entrega o pedido
+        inteiro a ela, e o que veio volta: escolhe de novo, já sabendo · AVISAR NA HORA: guarda a hora · PEDIR AJUDA: sobe a quem pensa mais fundo, com o que pede
+    o que disse antes da ferramenta fica, e o de depois completa · o que respondeu fica guardado com a fala, e volta só para ela, contado (lembrar)
 
 Uma coisa feita por fala: depois dela, só falar, ou olhar. Quem conta ao senhor é ela; o aviso do programa fica de reserva. É a página "PENSAR E QUERER" do circuito."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import personalidade
+from intelecto.querer import AJUDA, EM_LINHAS, FALAR
 from . import com_o_senhor, diario, estudar, lembrar, o_dia
 
 TAM = 3000                      # quanto do que uma ferramenta trouxe cabe na página dela
-AJUDA, AVISAR = 'pedir ajuda', 'avisar na hora'
+AVISAR, RELER = 'avisar na hora', 'reler a minha fala'
 
 
 class Vez:
     """a vez de quem responde a uma fala: o que sabe, o que já usou e o que já fez"""
 
-    def __init__(self, frase, fio, robo, aula, receita, cumpre, ajuda, usei, CX, log, de='dono'):
+    def __init__(self, frase, fio, robo, aula, cumpre, ajuda, usei, CX, log, de='dono'):
         import informacao; from fonte import ferramentas
-        self.frase, self.fio, self.r, self.aula, self.receita, self.cumpre, self.ajuda, self.CX, self.log, self.F = frase, fio, robo, aula, receita, cumpre, ajuda, CX, log, ferramentas
+        self.frase, self.fio, self.r, self.aula, self.cumpre, self.ajuda, self.CX, self.log, self.F = frase, fio, robo, aula, cumpre, ajuda, CX, log, ferramentas
         self.ela = robo == casa.STELLA
         self.de = de                                                                # quem fala com ele: o dono, ou um colega (fonte/o_colega)
-        self.numeros = []                                                           # as lembranças, na ordem: ela aponta pelo número as que estão atrás do que diz, e só pode apontar uma que existe
-        self.ate_aqui, self.minha = lembrar.a_conversa(fio)                          # o que já se disse, contado · a última fala dela, inteira: só vem se ela quiser reler
-        self.sabido = lembrar.da_fala(frase, robo) + (diario.aprendido(frase, CX) if self.ela else [])       # o que a fala dele pede do histórico chega antes de ela pensar
-        self.lembra = '\n'.join(map(self.numera, [x for x in (informacao.apontada(frase),) if x] + self.sabido + (o_dia.vivi(CX) if self.ela else [])))
-        self.buscado, self.trouxe, self.relida = {}, {}, ''                         # o que ela foi buscar, e o que cada ferramenta trouxe, com o número
+        self.ate_aqui, self.minha = lembrar.a_conversa(fio)                          # o que já se disse, contado · a última fala dela, inteira: só vem se ela escolher reler
+        if not informacao.juntou(frase) and robo not in casa.SO_DO_DONO: informacao.antes_de_ler(frase, fio)      # as fichas que podem ser as desta fala, e a pessoa de que ela fala
+        self.lembra = [x for x in (informacao.apontada(frase),) if x] + lembrar.da_fala(frase, robo, fio, CX) + (o_dia.vivi(CX) if self.ela else [])      # o resto do fio chega antes de ela responder
         self.ainda = lembrar.ainda_quer(diario.paginas(CX)) if self.ela else []
         self.aulas = self.as_novas()
-        self.ficha = self.quem_ela_e()
         self.pode_usar = ferramentas.de_quem(robo, aula)
-        self.usou, self.fez = [(usei, ajuda[:TAM])] if ajuda else [], {}            # [(a ferramenta, o que trouxe)] · {a que fez alguma coisa: o que aconteceu}
+        self.usou, self.fez, self.releu = [(usei, ajuda[:TAM])] if ajuda else [], {}, ''      # [(a ferramenta, o que trouxe)] · {a que fez alguma coisa: o que aconteceu} · a fala dela de antes, se a quis reler
         self.antes = []                                                             # o que já disse nesta mesma resposta
-        self.quis = None                                                            # o 1º tempo da vontade vale para a resposta inteira
         self.vai_abrir = None                                                       # a aula que ela escolheu abrir quando a conversa acabar
-
-    def numera(self, t): self.numeros.append(t); return '[%d] %s' % (len(self.numeros), t)
+        self.eu, self.com_quem = self.quem_ela_e()
+        self.sei_fazer = self.o_que_pode()                                          # a lista inteira, e a mesma até o fim: vai com o livro, já lida
 
     def as_novas(self):
         """as aulas novas que ela pode abrir depois desta conversa (a folha já está rodando? quem estuda é ela, e não há o que abrir)"""
@@ -44,26 +42,18 @@ class Vez:
         except Exception as x: self.log('as aulas novas (segue sem elas): %s' % str(x)[:120]); return {}
 
     def quem_ela_e(self):
+        """→ (quem ela é, e os colegas: não muda de uma fala para a outra · com quem ela fala, e de quem ele fala agora)"""
         import ficha_da_pessoa; colegas = '\n'.join('- %s: %s' % (casa.o_a(c), o) for c, o in personalidade.colegas(self.r).items())
-        return '\n\n'.join(x for x in (personalidade.para_falar(self.r), 'OS MEUS COLEGAS (os outros da casa e o que cada um faz):\n' + colegas, ficha_da_pessoa.leva(self.r, self.frase)) if x)
+        return '%s\n\nOS MEUS COLEGAS (os outros da casa e o que cada um faz):\n%s' % (personalidade.para_falar(self.r), colegas), ficha_da_pessoa.leva(self.r, self.frase)
 
-    # ── VAI À MEMÓRIA ─────────────────────────────────────────────────────────────────────────
-
-    def busca(self, quis):
-        """o que ela foi buscar também ganha número, e nada vem duas vezes; e a fala dela de antes, palavra por palavra, só se quis reler (ele pediu para repetir, mudar ou continuar)"""
-        if quis.get('reler') == 'sim': self.relida = self.numera('a minha fala de antes, palavra por palavra: "%s"' % self.minha)
-        return [self.relida] * bool(self.relida) + [self.buscado.get(x) or self.buscado.setdefault(x, self.numera(lembrar.so_o_que_falta(x, self.numeros))) for x in lembrar.busca(quis, self.ela, self.r, self.CX) if x not in self.sabido]
-
-    def lembradas(self, apontou):
-        """as lembranças que vão a quem escreve: as que ela apontou, e a fala que quis reler"""
-        L = ['[%s] %s' % (n, self.numeros[int(n) - 1]) for n in apontou if str(n).isdigit() and int(n) <= len(self.numeros)]; return [self.relida] * bool(self.relida and self.relida not in L) + L
-
-    # ── PENSA, QUER E ESCOLHE ────────────────────────────────────────────────────────────────────
+    # ── ENTENDE, ESCOLHE E FALA ───────────────────────────────────────────────────────────────────
 
     def o_que_pode(self):
-        """a lista: falar, as ferramentas que ainda não usou (feita uma coisa, só as que olham), avisar na hora, e pedir ajuda"""
+        """a lista: falar, entregar em linhas, reler, as ferramentas que ainda não usou (feita uma coisa, só as que olham), avisar na hora, e pedir ajuda"""
         F, usadas = self.F, dict(self.usou); ainda = lambda n: n not in usadas and not (self.fez and n not in F.DO_CADERNO and not F.so_consulta(n, self.r, self.aula))
-        pode = {'falar': 'dizer a ele, e fazer com as palavras tudo o que se faz falando (começar uma brincadeira, inventar, contar, perguntar, discordar): acontece nesta mesma fala'}
+        pode = {FALAR: 'dizer a ele, e fazer com as palavras tudo o que se faz falando (começar uma brincadeira, inventar, contar, perguntar, discordar): acontece nesta mesma fala',
+                EM_LINHAS: 'ele pediu uma coisa que se lê linha por linha: uma lista, uma receita, um passo a passo, uma tabela'}
+        if self.minha and not self.releu: pode[RELER] = 'ver, palavra por palavra, o que eu disse por último: ele pediu para repetir, mudar, continuar ou explicar um pedaço daquilo'
         if not self.ajuda: pode.update({n: F.linha(n, self.r, self.aula) for n in self.pode_usar if ainda(n)})
         if self.ela and not self.ajuda and not self.fez: pode[AVISAR] = 'ele pediu que eu avise, lembre ou chame numa HORA: eu guardo a hora agora, e quando ela chegar eu escrevo a ele'
         if not self.ajuda and not self.fez: pode[AJUDA] = 'subir ao motor, quem pensa mais fundo: quando eu não sei, não alcanço, ou ME FALTA UMA FERRAMENTA. Ele me ensina, faz o que eu não sei fazer, e faz para mim uma ferramenta nova, que entra nesta lista quando o senhor aprova'
@@ -72,44 +62,36 @@ class Vez:
 
     def o_que_ja_fez(self):
         def diz(n): return 'fiz "%s", e aconteceu isto' % n if n in self.fez else 'pedi ajuda, e quem pensa mais fundo me respondeu (as palavras são dele, e o que está feito foi ele quem fez)' if n == AJUDA else 'usei "%s", e ela trouxe' % n
-        L = ['- %s: %s' % (diz(n), self.trouxe.get(n) or self.trouxe.setdefault(n, self.numera(v))) for n, v in self.usou]
-        return '\n'.join(L + ['- avisei a ele o que ia fazer: o aviso já está na tela dele'] * bool(self.antes))      # contado, como toda fala dela: com as palavras na mesa, a segunda parte começava pelo mesmo aviso
+        return '\n'.join(['- %s: %s' % (diz(n), v) for n, v in self.usou] + ['- reli a minha fala de antes, palavra por palavra: "%s"' % self.releu] * bool(self.releu) + ['- avisei a ele o que ia fazer: o aviso já está na tela dele'] * bool(self.antes))      # contado, como toda fala dela: com as palavras na mesa, a segunda parte começava pelo mesmo aviso
+
+    def a_mesa(self, pode):
+        """A PÁGINA DESTA FALA, sem o que já foi com o livro. O que ele disse vai por último (querer.conversa)"""
+        import intelecto as I
+        de = '' if self.de == 'dono' else '%s me perguntou uma coisa, e o senhor está ouvindo. Respondo a quem me perguntou.' % casa.o_a(self.de).capitalize()
+        return '\n\n'.join(t + x for t, x in (('', self.com_quem), ('AGORA É: ', I.querer.agora_e()), ('O QUE EU LEMBRO:\n', '\n'.join('- ' + x for x in self.lembra)), ('O QUE EU AINDA QUERO:\n', '\n'.join('[%s] %s' % (chr(97 + i), t) for i, (_, t) in enumerate(self.ainda))),
+                                              ('A CONVERSA ATÉ AQUI:\n', self.ate_aqui), ('O QUE ME AJUDA A ESCOLHER:\n', I.aprendi(self.frase, pode)), ('O QUE JÁ FIZ DESDE QUE ELE FALOU:\n', self.o_que_ja_fez()), ('', de)) if x)
 
     def entrega(self, e):
         """◇ esta leva um pedido escrito por ela? As que olham, e quem pensa mais fundo; as da Bíblia leem a fala dele, e as que fazem também"""
         return e == AJUDA or self.r not in casa.SO_DO_DONO and self.F.so_consulta(e, self.r, self.aula)
 
     def pensa_e_escolhe(self):
-        """→ o que ela quis, com a escolha em 'escolha'. Ela fez uma coisa e não conseguiu contar? vai o aviso do programa"""
+        """→ o que ela quis, com a escolha em 'escolha' e, se falou, a fala. Ela fez uma coisa e não conseguiu contar? vai o aviso do programa"""
         import intelecto as I
-        pode = self.o_que_pode(); aprendi = I.aprendi(self.frase, pode, self.receita)
-        self.log('o que ela tinha para escolher: %s · o que a leitura lhe disse: %s' % (', '.join(pode), ' '.join(aprendi.split())[:300] or 'nada'))
-        try: q = I.quer(self.ficha, 'O senhor falou comigo.' if self.de == 'dono' else '%s me perguntou uma coisa, e o senhor está ouvindo. Respondo a quem me perguntou.' % casa.o_a(self.de).capitalize(), self.o_que_ja_fez(), pode, aulas=tuple(self.aulas) if 'estudar' in pode else (), ainda=[t for _, t in self.ainda], vivi=self.lembra,
-                        conversa={'ate_aqui': self.ate_aqui, 'disse': self.frase, 'entendi': I.entendeu(self.frase), 'reler': bool(self.minha)}, aprendi=aprendi, busca=self.busca, conta=lambda: len(self.numeros), lembradas=self.lembradas,
-                        confere=None if self.ajuda else self.tem_isso, quis=self.quis, antes='\n\n'.join(self.antes), entrega=self.entrega)
+        pode = self.o_que_pode(); mesa = self.a_mesa(pode); entendi = I.entendeu(self.frase) or ('' if self.de == 'dono' else self.frase)
+        try:
+            q = I.conversa(self.eu, self.sei_fazer, pode, mesa, self.frase, entendi, ainda=len(self.ainda), aulas=tuple(self.aulas), entrega=self.entrega, avisa=self.F.avisa, antes='\n\n'.join(self.antes))
+            if not entendi: I.ouvir.respondeu(self.frase, q)
+            if q['escolha'] == EM_LINHAS: q.update(I.em_linhas(self.eu, mesa, self.frase, q['quero'], '\n\n'.join(self.antes)), escolha=FALAR)
         except Exception as x:
             if not self.fez: raise
-            self.log('ela fez, e não conseguiu contar (vai o aviso): %s' % str(x)[:160]); q = {}
-        q['pensou'] = lembrar.o_que_fica(q.get('penso'), q.get('escolhi'), q.get('disse') if q.get('escolha') == 'falar' else '')
-        if q.get('lembrou') is not None: self.quis = {k: q[k] for k in ('penso', 'importa', 'quero', 'porque', 'lembrar', 'lembrou', 'falta') if k in q}
-        e = q.get('escolha') if q.get('escolha') in pode or not self.fez else 'falar'
-        if e not in pode: raise RuntimeError('a escolha dela não veio: %s' % str(q)[:120])
-        self.conta_o_que_quis(e, q); return dict(q, escolha=e)
+            self.log('ela fez, e não conseguiu contar (vai o aviso): %s' % str(x)[:160]); q = {'escolha': FALAR}
+        q['pensou'] = lembrar.o_que_fica('', q.get('escolhi'), q.get('disse') if q['escolha'] == FALAR else '')
+        self.conta_o_que_quis(q); return q
 
-    def tem_isso(self, quis):
-        """SABER OU IMAGINAR, entre o pensar e o escolher: o que ela pensou saber está escrito no que ela tem? As falas DELA não são fonte: uma invenção voltava como lembrança. O que não está vai à mesa
-        dela, e quem decide é ela: um sentimento não precisa estar escrito"""
-        import intelecto
-        foi_dito = '\n'.join('%s: %s' % x for x in [*self.fio, (self.de, self.frase)] if not x[0].startswith(('robô', 'o que o robô pensou'))); sabe = '\n'.join(lembrar.so_o_que_nao_e_meu(x) for x in [*self.lembra.split('\n'), *(quis.get('lembrou') or ())] if x.strip() and x != self.relida)
-        try: f = intelecto.sabe('QUEM EU SOU:\n%s\n\nO QUE FOI DITO A ELA:\n%s\n\nO QUE ELA LEMBROU, APRENDEU OU VIVEU:\n%s' % (self.ficha, foi_dito, sabe or 'nada'), ' '.join(str(quis.get(k) or '') for k in ('penso', 'quero')))
-        except Exception as x: self.log('saber ou imaginar não leu (segue como ela pensou): %s' % str(x)[:120]); return ''
-        self.log('saber ou imaginar: %s' % ('ela pensou "%s", e isso não está escrito no que ela tem: vai à mesa dela' % f if f else 'o que ela pensou está no que ela tem, ou não é um fato daqui')); return f
-
-    def conta_o_que_quis(self, e, q):
-        lembra = ' · '.join('[%s] %s' % (n, self.numeros[int(n) - 1][:160]) if str(n).isdigit() else str(n) for n in q.get('lembro') or ()) or '-'
-        self.log('a vontade dela: %s%s — "%s" (%s)%s · foi lembrar de: "%s" e veio: %s · lembra: %s%s' % ('pensou: "%s" → ' % q['penso'] if q.get('penso') else '', e, q.get('quero'), q.get('porque'),
-                 ''.join(' · %s: "%s"' % (diz, q[k]) for k, diz in (('escolhi', 'escolheu'), ('desenvolve', 'decidiu dizer'), ('com', 'pede')) if not lembrar.vazio(q.get(k))), q.get('lembrar'), ' · '.join(x[:90] for x in q.get('lembrou') or ()) or 'nada', lembra,
-                 ' · falta fazer: "%s"' % q['falta_fazer'] if not lembrar.vazio(q.get('falta_fazer')) else ''))
+    def conta_o_que_quis(self, q):
+        self.log('a vontade dela: entendeu "%s" → %s%s · o que lembrava: %s' % (q.get('quero'), q['escolha'], ''.join(' · %s: "%s"' % (diz, q[k]) for k, diz in (('com', 'pede'), ('escolhi', 'escolheu'), ('disse', 'contou')) if not lembrar.vazio(q.get(k))),
+                 ' · '.join(' '.join(x.split())[:90] for x in self.lembra) or 'nada'))
 
     # ── O QUE ELA ESCOLHEU ──────────────────────────────────────────────────────────────────────
 
@@ -119,7 +101,7 @@ class Vez:
         fala = '\n\n'.join(self.antes + [x for x in (juncao.sem_o_dito(str(q.get('fala') or '').strip(), self.antes),) if x])
         if self.fez: fala = ' '.join(x for x in (next((f['foto'] for f in self.fez.values() if f.get('foto')), ''), fala or next(iter(self.fez.values()))['texto']) if x)
         if fala: self.cumpriu(q)
-        return dict(q, usou=self.usou, fala=fala, escolha='falar' if fala or self.fez else AJUDA)
+        return dict(q, usou=self.usou, fala=fala, escolha=FALAR if fala or self.fez else AJUDA)
 
     def cumpriu(self, q):
         """O QUE ELA QUERIA, E ACONTECEU NESTA RESPOSTA, deixa de estar em aberto: o que guardou para ele, e disse; o que pediu, ele deixou, e agora ela manda fazer. E a aula que disse que ia abrir
@@ -127,7 +109,7 @@ class Vez:
         if not (self.cumpre or self.ajuda): return
         if self.vai_abrir: estudar.ABRE['q'] = self.vai_abrir
         p = next((p for k, (p, _) in enumerate(self.ainda) if q.get('da_vontade') == chr(97 + k)), None)
-        if p and p['escolha'] == 'esperar' and q['escolha'] == 'falar': diario.marca(self.CX, p, resposta=diario.SEGUIU)
+        if p and p['escolha'] == 'esperar' and q['escolha'] == FALAR: diario.marca(self.CX, p, resposta=diario.SEGUIU)
         if p and p['escolha'] == 'pedir' and q['escolha'] == AJUDA: diario.marca(self.CX, p, feito=diario.quando())
 
     def antes_de_fazer(self, e, q):
@@ -165,21 +147,22 @@ class Vez:
         if hasattr(v, 'falas'):
             from fonte.elia import a_fala; import intelecto
             certa = v.falas[0] if v.certa and v.falas else ''; so = certa and (a_fala.sozinha(certa, self.frase, self.fio) or a_fala.noutra_lingua(certa, lambda t: intelecto.passa(t, 'es')))
-            if so: self.log('a fonte já tinha a resposta escrita: saiu como está'); return dict(q, usou=self.usou + [(e, so[:TAM])], escolha='falar', fala='\n\n'.join(self.antes + [so]), da_fonte=True)
+            if so: self.log('a fonte já tinha a resposta escrita: saiu como está'); return dict(q, usou=self.usou + [(e, so[:TAM])], escolha=FALAR, fala='\n\n'.join(self.antes + [so]), da_fonte=True)
             v = '\n'.join(x for x in ('O QUE FAZER: ' + str(v.situacao) if v.situacao else '', 'ESTÁ ESCRITO (as marcas VERSICULO{…} vão como estão):\n' + '\n'.join('- ' + str(x) for x in v.falas) if v.falas else '', 'O QUE SE SABE:\n' + '\n'.join('- %s: %s' % (n, ' · '.join(map(str, P))) for n, P in v.saber) if v.saber else '') if x)
         self.usou.append((e, str(v or 'nada')[:TAM])); self.log('o que "%s" lhe trouxe, com "%s": %s' % (e, com[:120], ' '.join(self.usou[-1][1].split())[:300])); return None
 
 
-def responde(frase, fio, receita='', CX=None, log=print, para=lambda: False, cumpre=None, ajuda='', robo=casa.STELLA, aula=None, usei=AJUDA, de='dono'):
-    """→ {escolha: falar, pedir ajuda, ou a ferramenta que quem atende segue; fala, pensou, importa, quero, porque, usou: [(a ferramenta, o que trouxe)], seguiu; com: o que ela pede a quem pensa mais
+def responde(frase, fio, CX=None, log=print, para=lambda: False, cumpre=None, ajuda='', robo=casa.STELLA, aula=None, usei=AJUDA, de='dono'):
+    """→ {escolha: falar, pedir ajuda, ou a ferramenta que quem atende segue; fala, pensou, quero: o que ele quis dizer, usou: [(a ferramenta, o que trouxe)], seguiu; com: o que ela pede a quem pensa mais
     fundo}; ou None: outra fala dele levou esta (para). Levanta se o Intelecto não está ligado: vale o caminho de reserva.
 
-    receita = a ferramenta que a aula desta situação ensinou · cumpre(a ferramenta) → a roda, e diz o que aconteceu (sem ele, nada se faz e nada se escreve: é uma prova, ou ele só acompanha outro) ·
+    cumpre(a ferramenta) → a roda, e diz o que aconteceu (sem ele, nada se faz e nada se escreve: é uma prova, ou ele só acompanha outro) ·
     robo = quem responde · aula = a da Elia, aberta na tela dele · ajuda = o que lhe explicaram, ou o que a cabeça trouxe (usei): já sabe, e agora só conta · de = quem fala com ele: o dono, ou um colega"""
-    V = Vez(frase, fio, robo, aula, receita, cumpre, ajuda, usei, CX or casa.pc_central(), log, de)
+    V = Vez(frase, fio, robo, aula, cumpre, ajuda, usei, CX or casa.pc_central(), log, de)
     while not para():       # acaba sempre: cada ferramenta sai da lista depois de usada
         q = V.pensa_e_escolhe(); e = q['escolha']
-        if e == 'falar': return V.fala(q)
+        if e == FALAR: return V.fala(q)
+        if e == RELER: V.releu = V.minha; continue
         if e == AJUDA: V.cumpriu(q); return dict(q, usou=V.usou)
         if e == AVISAR and cumpre: V.marca_a_hora(e, q); continue
         V.antes_de_fazer(e, q)
@@ -190,5 +173,5 @@ def responde(frase, fio, receita='', CX=None, log=print, para=lambda: False, cum
 
 def aprendeu(frase, explicou, fio, CX=None, log=print, ferramenta=None):
     """QUEM PENSA MAIS FUNDO ENSINA, E ELA CONTA, com as palavras dela → a fala; ou None: não conseguiu, e vai a explicação. ferramenta = o que ela usou, quando não foi pedir ajuda"""
-    try: q = responde(frase, fio, CX=CX, log=log, ajuda=explicou, usei=ferramenta or AJUDA); return q and q['escolha'] == 'falar' and q.get('fala') or None
+    try: q = responde(frase, fio, CX=CX, log=log, ajuda=explicou, usei=ferramenta or AJUDA); return q and q['escolha'] == FALAR and q.get('fala') or None
     except Exception as e: log('ela não conseguiu contar o que aprendeu (vai a explicação): %s' % str(e)[:160]); return None

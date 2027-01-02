@@ -1,14 +1,14 @@
 """OS LIVROS: cada trabalho do Intelecto tem o seu (escola/intelecto/base/<matéria>), e o mais novo da pasta é o que vale. O que a escola aprova é o que ele usa na conversa: o mesmo arquivo.
 
-    aula(matéria) → o livro, com o pedido no fim, e o formulário · capitulo(nome) → a página do tempo livre que se lê à parte (o caderno, o aviso) · da_fala() → os livros curtos da fala
+    aula(matéria) → o livro, com o pedido no fim, e o formulário · capitulo(nome) → a página do tempo livre que se lê à parte (o caderno, o aviso) · da_fala() → os livros da fala
     inteiro(o que ele preencheu, o formulário) → o mesmo, sem frase cortada no meio
     O LIVRO MESTRE vai na frente de todo livro com que alguém pensa, escolhe ou escreve (dono 30/12: proteger as pessoas). Quem o põe é aula(), aqui, e mais ninguém: o livro que é só para ler vai
     sem ele"""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import contextlib, glob, json, os, re
 
-CONVERSA = 'fala-em-conversa'
-DA_FALA = ('fala-em-linhas', CONVERSA)     # os livros curtos da fala, um para cada forma (dono 29/12: quanto mais específico, menor a chance de erro)
+CONVERSA, LINHAS = 'fala-em-conversa', 'fala-em-linhas'
+DA_FALA = (LINHAS, CONVERSA)     # o da conversa ensina a ouvir, decidir e falar, e é um só (dono 02/01: lê uma vez, guarda, e faz tudo já sabendo) · o de entregar uma lista é curto, e só disso
 QUEM_FALA = ('tempo-livre', 'montar-frase', *DA_FALA)      # os que vão com o livro mestre na frente: deles sai uma escolha, ou uma fala
 _ABERTOS = {}                   # a matéria → (o arquivo e a hora dele, a aula)
 _NA_PROVA = {}                  # a aula que a escola está provando, no lugar da de hoje: só no programa da escola

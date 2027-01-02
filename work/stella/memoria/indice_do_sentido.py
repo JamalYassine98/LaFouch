@@ -96,7 +96,6 @@ def refaz(onde=None, log=print, ligado=None):
 
 
 # ---------- as aulas: a explicação de cada uma, lida da escola na hora, sem cópia
-DE_PENSAR = ('situacao', 'tempo-livre', 'montar-frase', 'resposta-do-dono', 'vontade', 'lingua-certa', 'lingua-real')   # as matérias que já são o próprio pensar dela, ou que só leem a fala: não são assunto
 TITULO = re.compile(r'^[=\s]*[A-ZÀ-Ý¿¡"“][^a-zà-ÿ\n]{4,}')
 DA_PROVA = re.compile(r'^[=\s]*(?:AINDA MAIS CASOS|MAIS (?:CASOS|UM GRUPO)|M[ÁA]S CASOS|CASOS? (?:RESOLVIDOS?|DIF[ÍI]CEIS)|TREINO|ENTRENAMIENTO|SEM ARTIGO|SIN ART[ÍI]CULO|A ORDEM D[EA]|ORDEM PARA|M[ÉE]TODO|C[OÓ]MO (?:RESPONDER|ESCOLHER|DECIDIR)|REGRAS DE OURO|EXEMPLOS|FONTE)', re.I)
 DE_MARCAR = re.compile(r'\b(?:risque|risca|a certa|op[çc](?:ão|ões)|alternativas?|a que sobr(?:a|ou)|não escolha pel|responda (?:só|uma)|escreva em "|nesta aula|nas provas|en esta lección|formulário|fonte da aula)\b', re.I)
@@ -104,10 +103,11 @@ PAGINA = 1200   # quanto cabe numa página: ela leva à conversa a que ajuda, e 
 
 
 def aulas():
-    """→ [(o título da aula, uma página)]: o conceito, os exemplos e o que confunde; sem os casos resolvidos e sem como marcar a resposta"""
-    P = []
+    """→ [(o título da aula, uma página)]: o conceito, os exemplos e o que confunde; sem os casos resolvidos e sem como marcar a resposta. Só as de ASSUNTO: o livro de pensar já está aberto na frente dela
+    (materias: o cartão de cada matéria diz qual é), e procurado voltava como lembrança, com as aulas velhas junto"""
+    import materias; P = []
     for f in sorted(glob.glob(casa.escola('intelecto', 'base', '*', '*.json'))):
-        if os.path.basename(os.path.dirname(f)) in DE_PENSAR: continue
+        if materias.cartao(os.path.basename(os.path.dirname(f)))['de_pensar']: continue
         a = json.load(open(f, encoding='utf-8')); fora, folha = False, []
         for l in filter(None, map(str.strip, a['livro'].splitlines())):
             if TITULO.match(l): fora = bool(DA_PROVA.match(l))

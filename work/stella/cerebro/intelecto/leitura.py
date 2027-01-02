@@ -1,6 +1,8 @@
 """◉ O QUE O INTELECTO LEU NA FALA. Ela se lê uma vez só: quem responde, e quem mais entrar, usa a mesma leitura.
 
-    pela_mesa: a quem o dono fala, e o que ele quis dizer → lida: a mesma, para quem responde · volta: a de uma fala que esperou, guardada com ela no histórico
+    pela_mesa: a quem o dono fala → lida: a leitura serve a quem responde? · volta: a de uma fala que esperou, guardada com ela no histórico
+    anota: A LEITURA INTEIRA DA FALA DO DONO vem DEPOIS da resposta (dono 02/01: ele não espera pelas anotações). Quem responde entende por si, no mesmo pedido em que fala. Só se lê antes quando a fala é
+    com a Elia (a aula dela depende do que ele anotou), ou quando é preciso para fazer
 
 O DONO é sempre ouvido, e com ele não há situação de atendimento: quem responde pensa. QUEM COMPRA é ouvido quando quem atende é uma das duas irmãs (DO_CLIENTE): a leitura acha a situação dele, ou
 fica em dúvida (hesitou). Sem o Intelecto nesta máquina (a nuvem, ou ele desligado), valem as palavras (memoria/atendimento.achados)."""
@@ -16,10 +18,11 @@ NAO_SEI = 'não sei'                         # de quem é o fato: a saída do li
 
 
 def pela_mesa(pergunta, robo, na_mesa, *, quem, aula=None):
-    """A QUEM O DONO FALA. O Intelecto lê a fala uma vez, sabendo quem estava falando (robo): é com quem ele chamou; não chamou ninguém, é com quem já falava. A leitura fica guardada, e quem responde usa
-    a mesma. na_mesa com um nome só: ele arrastou a fala desse. aula = a da Elia, aberta na tela dele → (quem responde, na ordem da mesa; a quem ele falou: () = ninguém em especial)"""
+    """A QUEM O DONO FALA: é com quem ele chamou; não chamou ninguém, é com quem já falava (robo). O fio e o último caso ficam como estão agora, para a leitura inteira, que vem depois da resposta (anota);
+    com a Elia, e com quem compra, ela se faz já, e quem responde usa a mesma. na_mesa com um nome só: ele arrastou a fala desse. aula = a da Elia, aberta na tela dele → (quem responde, na ordem da mesa; a quem ele falou: () = ninguém em especial)"""
     na_mesa = tuple(na_mesa); _FALAS.pop(pergunta, None); F = _FALAS[pergunta] = {'quem': quem, 'mesa': na_mesa, 'ficha': None, 'leu_como': robo}
     while len(_FALAS) > 12: _FALAS.pop(next(iter(_FALAS)), None)
+    if quem == 'dono' and robo not in casa.SO_DO_DONO: return _so_a_quem(pergunta, robo, na_mesa, F)
     F['ficha'] = le(pergunta, robo, quem, de=na_mesa, aula=aula)
     para, volta = (), None
     if len(na_mesa) > 1:
@@ -28,6 +31,24 @@ def pela_mesa(pergunta, robo, na_mesa, *, quem, aula=None):
     if robo in casa.SO_DO_DONO or volta:        # o que ele conta à Elia não vai aos outros, e a resposta é de quem perguntou: só entra quem ele chamou pelo nome
         ditos = set(re.findall(r'\w+', casa.sem_acento(pergunta).lower())); para = tuple(n for n in para if n == robo or n in ditos)
     return (para or (robo,)), para
+
+
+def _so_a_quem(pergunta, robo, na_mesa, F):
+    """antes da resposta, só isto: com quem ele fala. O fio de agora fica com a fala: depois da resposta, ele já teria a resposta dentro"""
+    intelecto.ouvir.vai_ler(pergunta); fio = fio_da_conversa.fio(robo, citou=pergunta); mesa, chamou = _a_quem_ele_fala(pergunta, robo, na_mesa, fio)
+    para = tuple(n for n in na_mesa if n.capitalize() in chamou); F['leu_como'] = (para or (robo,))[0]
+    F['depois'] = {'robo': robo, 'mesa': mesa, 'chamou': chamou, 'fio': fio, 'caso': (casos_da_conversa.todos(F['leu_como']) or [{}])[-1]}
+    if F['leu_como'] != robo and F['leu_como'] not in casa.SO_DO_DONO: F['depois']['fio'] = fio_da_conversa.fio(F['leu_como'], citou=pergunta)
+    return (para or (robo,)), para
+
+
+def anota(pergunta):
+    """A LEITURA INTEIRA DA FALA DO DONO, uma vez: o assunto, o que ele achou, a informação, a ficha dela, de quem é o fato. → o fio de quando ele falou, ou None: já estava lida, ou é de outro caminho"""
+    F = _FALAS.get(pergunta) or {}; D = F.pop('depois', None)
+    if not D or F['leu_como'] in casa.SO_DO_DONO: return None
+    try: _le_o_dono(pergunta, D['robo'], F['mesa'], None, D['fio'], D['mesa'], D['chamou'], D['caso'])
+    except Exception as e: intelecto.ouvir.nao_leu(pergunta, e)
+    return D['fio']
 
 
 def lida(pergunta, robo, *, quem, aula=None):
@@ -48,21 +69,27 @@ def le(pergunta, robo, quem, de=None, aula=None):
 def _serve(F, pergunta, robo, quem):
     """a leitura que a mesa já fez desta fala serve a este robô? Não, se a ficha não é dele; nem quando ela disse uma ferramenta, e só um dos dois (como quem ela foi lida, ou este) é a Elia: cada um tem as suas"""
     from fonte import o_que_fazer
-    return 'mesa' in F and F['quem'] == quem and robo in F['mesa'] and (not F['ficha'] or fichas.do_robo(F['ficha'], robo)) and (
+    return 'mesa' in F and 'depois' not in F and F['quem'] == quem and robo in F['mesa'] and (not F['ficha'] or fichas.do_robo(F['ficha'], robo)) and (
         intelecto.decidiu(pergunta) in (None, o_que_fazer.CONVERSAR) or (robo in casa.SO_DO_DONO) == (F['leu_como'] in casa.SO_DO_DONO))
 
 
 # ── O DONO ──────────────────────────────────────────────────────────────────────────────────────
 
 def _ouve_o_dono(pergunta, robo, de, aula):
-    """com tudo na mesa: a conversa, quem o ouve, as ferramentas dele, e o que anotar a mais. Na mesma leitura ele diz o que o dono quis dizer, o que achou da última resposta, o que pareceu servir, e o que a fala contou"""
-    from fonte.elia import o_que_ele_quer; from fonte import o_que_fazer; import vontade
-    dela = robo in casa.SO_DO_DONO; ela = casa.STELLA in (de or (robo,)); fio = fio_da_conversa.fio(robo, aula=aula, citou=pergunta)
-    pessoa = None if dela else _de_quem_e_o_fato(pergunta, robo, fio); mesa, chamou = _a_quem_ele_fala(pergunta, robo, de, fio)
-    quem_le = robo if dela else next((x.lower() for x in chamou), robo)             # a fala se lê sendo quem ele chamou: com a ficha, as ferramentas e o fio dele
-    if quem_le != robo: fio = fio_da_conversa.fio(quem_le, aula=aula, citou=pergunta); dela = quem_le in casa.SO_DO_DONO
+    """ANTES DA RESPOSTA: com a Elia, ou quando a leitura inteira é precisa já"""
+    fio = fio_da_conversa.fio(robo, aula=aula, citou=pergunta); mesa, chamou = _a_quem_ele_fala(pergunta, robo, de, fio)
+    quem_le = robo if robo in casa.SO_DO_DONO else next((x.lower() for x in chamou), robo)
+    if quem_le != robo: fio = fio_da_conversa.fio(quem_le, aula=aula, citou=pergunta)
     if pergunta in _FALAS: _FALAS[pergunta]['leu_como'] = quem_le
-    antes = (casos_da_conversa.todos(quem_le) or [{}])[-1]
+    _le_o_dono(pergunta, robo, de, aula, fio, mesa, chamou, (casos_da_conversa.todos(quem_le) or [{}])[-1])
+
+
+def _le_o_dono(pergunta, robo, de, aula, fio, mesa, chamou, antes):
+    """com tudo na mesa: a conversa (fio), quem o ouve, as ferramentas dele, e o que anotar a mais. Na mesma leitura ele diz o que o dono quis dizer, o que achou da última resposta (antes), o que pareceu servir, e o que
+    a fala contou"""
+    from fonte.elia import o_que_ele_quer; from fonte import o_que_fazer; import vontade
+    quem_le = robo if robo in casa.SO_DO_DONO else next((x.lower() for x in chamou), robo); dela = quem_le in casa.SO_DO_DONO; ela = casa.STELLA in (de or (robo,))      # a fala se lê sendo quem ele chamou: com a ficha, as ferramentas e o fio dele
+    pessoa = None if dela else _de_quem_e_o_fato(pergunta, robo, fio)
     intelecto.gaveta(pergunta, quem_responde=bibliotecaria.quem_responde(quem_le, aula) + (vontade.para_entender() if quem_le == casa.STELLA else ''), fio=fio, mesa=mesa, para=chamou,
                      faz=o_que_fazer.saidas(quem_le, aula), anota=tuple(o_que_ele_quer.leitura(aula, fio)) if dela else informacao.pergunta(pergunta) if ela else (),
                      pensada=antes['resposta'] if antes.get('degrau') not in SEM_PENSAR else '', quem='dono')
