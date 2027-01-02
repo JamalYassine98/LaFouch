@@ -1,0 +1,9 @@
+{
+ "id": "argus-0102-111854-452",
+ "papel": "ARGUS",
+ "tarefa": "Rode dois comandos simples, um de cada vez, na pasta do projeto, e diga so se acabou. Nao mude nenhum arquivo. 1) git fetch origin main 2) python3 work/esbocos/o-que-fazer/mede_placa.py",
+ "commit": "2d76ea3f3ce1886e39efe02fda4bfe74c0805bf1",
+ "quem": "ARGUS",
+ "em": "2027-01-02 11:18:54",
+ "modelo": "haiku"
+}
