@@ -19,6 +19,10 @@
  "motores": {
   "argus-0102-032043-971": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: a etiqueta do selo do código foi enviada ao GitHub. Os dois comandos rodaram sem serem barrados, e nenhum arquivo do projeto foi mexido. — TÉCNICO: `git fetch origin main` rodou sem erro. `git push origin 70d1004674f0a72280d3de1e18594386cddf206f:refs/tags/selo/codigo/ee989f0d12ffdffa5684` criou a tag nova `selo/codigo/ee989f0d12ffdffa5684` no origin, sem forçar. Conforme a ordem, não conferi depois. Nenhum olho foi chamado; não houve trabalho no app, no site nem na nuvem.",
+ "fim": "2027-01-02 03:21:05",
+ "mudou": 0,
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
