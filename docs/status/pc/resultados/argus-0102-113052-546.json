@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-0102-113052-546",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "1e11d38a815ffddbbbbc133a2733fe5f00907747",
  "ramo": "pc/argus/argus-0102-113052-546",
  "pedido_em": "2027-01-02 11:30:52",
+ "commit": "1e11d38a815ffddbbbbc133a2733fe5f00907747",
  "comeco": "2027-01-02 11:31:08",
- "onde": "pc",
  "argus": [
   "argus-0102-113052-546"
  ],
@@ -19,10 +20,19 @@
  "motores": {
   "argus-0102-113052-546": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: Acabou. A medição rodou até o fim desta vez. Nas perguntas em fila, as 4 juntas foram 2,8 vezes mais rápidas que uma de cada vez na conversa, e 1,8 vez na arrumação. As respostas saíram iguais nos quatro casos.\n\nTÉCNICO: `git fetch origin main` trouxe o `main`, sem erro. Depois `python3 work/esbocos/o-que-fazer/mede_quatro.py` terminou com \"fim\", sem erro. Números: conversa, em fila 3,8 s contra 1,4 s em lote de 4, com 248 pedaços escritos; arrumação, em fila 71,0 s contra 40,2 s em lote de 4, com 248 pedaços escritos; respostas iguais em 4 de 4 nas duas. Você pediu para não repetir, então não rodei de novo. Não mudei nenhum arquivo do projeto e não chamei olho nenhum. Não verifiquei se o script grava algo em disco.",
  "fim": "2027-01-02 11:34:15",
  "mudou": 0,
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 1.6749273599999996,
+ "tokens": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 12886,
+  "cache_read_input_tokens": 728755,
+  "output_tokens": 40,
+  "falas": 3
+ },
+ "voltas": 3,
+ "minutos": 3.2
 }
