@@ -1,0 +1,9 @@
+{
+ "id": "argus-0102-100205-714",
+ "papel": "ARGUS",
+ "tarefa": "Rode tres comandos simples, um de cada vez, na pasta do projeto, e diga o que cada um respondeu, palavra por palavra. Nao mude nenhum arquivo do projeto. 1) git fetch origin main 2) git push origin 6ab1400320eca799641877c495941577061a2226:refs/tags/selo/codigo/c96b7c0147233f01a435 3) python3 -c 'import sys; sys.path.insert(0,\"work/stella\"); import casa, informacao as i; n=\"a segunda receita de chipa\"; f=next(a for a in i.todas() if a[\"assunto\"]==n); print(\"voltou\", [i.devolve(n,x[\"linha\"]) for x in list(f.get(\"sairam\") or []) if x[\"linha\"].startswith(\"a segunda receita utiliza\")]); [i.marca(k,comparada=-1) for k in (n,\"as receitas de chipa\")]; print([(a[\"assunto\"],len(a.get(\"contou\") or []),a.get(\"comparada\")) for a in i.todas() if \"chipa\" in a[\"assunto\"]])'",
+ "commit": "6ab1400320eca799641877c495941577061a2226",
+ "quem": "ARGUS",
+ "em": "2027-01-02 10:02:05",
+ "modelo": "haiku"
+}
