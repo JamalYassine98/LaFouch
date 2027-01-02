@@ -19,6 +19,10 @@
  "motores": {
   "argus-0102-110423-267": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Os dois comandos rodaram até o fim, sem repetir nenhum. A medição mostra que a conversa continua de pé e que a placa de vídeo responde bem com 10 mil a 30 mil pedaços de texto.\n\n- **Comando 1, `git fetch origin main`:** trouxe o `main` do GitHub, sem erro.\n- **Comando 2, o script de medição:** terminou com \"fim\". Resultados principais:\n  - O texto tem 169.572 letras, ou 54.070 pedaços.\n  - Com 10 mil pedaços, a primeira leitura levou 1,5 s. Cada pergunta levou cerca de 1,8 s.\n  - Com 20 mil pedaços, a primeira leitura levou 1,8 s. Cada pergunta levou cerca de 2,1 s.\n  - Com 30 mil pedaços, a primeira leitura levou 2,2 s. Cada pergunta levou cerca de 2,2 s.\n  - A placa saiu da medição com a mesma memória em uso em que entrou (7.208 de 8.188 MiB).\n  - Ao testar contextos de 49 mil, 65 mil e 131 mil pedaços, o modelo carregou em todos e ficou \"loaded\".\n  - Resultado final: \"a conversa continua de pé: True\".\n\nTÉCNICO: Rodei `git fetch origin main` e depois `git show origin/main:work/esbocos/o-que-fazer/mede_seis.py >/dev/null && python3 work/esbocos/o-que-fazer/mede_seis.py`, uma vez cada, em primeiro plano. Não chamei olho nenhum, não usei o aparelho e não rodei a conferência do app. Não verifiquei se o script grava algum arquivo; eu não mudei nenhum arquivo do projeto, mas não posso garantir que o script não grave nada.",
+ "fim": "2027-01-02 11:05:17",
+ "mudou": 0,
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
