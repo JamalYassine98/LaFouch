@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-0102-101942-952",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "001c466c7b3be88b071fecd4753a0d8ca401d1b2",
  "ramo": "pc/argus/argus-0102-101942-952",
  "pedido_em": "2027-01-02 10:19:42",
+ "commit": "001c466c7b3be88b071fecd4753a0d8ca401d1b2",
  "comeco": "2027-01-02 10:20:01",
- "onde": "pc",
  "argus": [
   "argus-0102-101942-952"
  ],
@@ -19,10 +20,19 @@
  "motores": {
   "argus-0102-101942-952": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: Os dois comandos rodaram sem erro. O código 001c466 recebeu a marca `selo/codigo/3a695c62c03891d7c1f6` no GitHub. Nenhum arquivo foi alterado. — TÉCNICO: (1) `git fetch origin main` → \"From https://github.com/JamalYassine98/LaFouch * branch main -> FETCH_HEAD\", sem erro. (2) `git push origin 001c466c7b3be88b071fecd4753a0d8ca401d1b2:refs/tags/selo/codigo/3a695c62c03891d7c1f6` → \"[new tag] 001c466c7b3be88b071fecd4753a0d8ca401d1b2 -> selo/codigo/3a695c62c03891d7c1f6\", sem force. Nenhum arquivo do projeto foi mudado, nenhuma gravação na memória, nenhum olho chamado.",
  "fim": "2027-01-02 10:20:08",
  "mudou": 0,
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 0.034625710000000004,
+ "tokens": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 13403,
+  "cache_read_input_tokens": 274248,
+  "output_tokens": 40,
+  "falas": 3
+ },
+ "voltas": 3,
+ "minutos": 0.2
 }
