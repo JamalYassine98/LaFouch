@@ -342,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 02/01 03:55 — CLAUDINHO: a busca na memória da Stella não espera mais pela arrumação; selo do código no GitHub
 - 02/01 03:21 — CLAUDINHO: a conversa da Stella num pedido só; selo do código no GitHub
 - 02/01 02:38 — CLAUDINHO: a arrumação da memória usa só o que o processador tem livre; selo do código no GitHub
 - 02/01 02:11 — CLAUDINHO: os selos do Argus, e a conversa sem rascunho (em teste): a fala nasce do que o Intelecto entendeu; selo do código no GitHub
@@ -351,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 01/01 06:37 — CLAUDINHO: a conferidora tranca o que já tem o selo (só local)
 - 01/01 06:36 — CLAUDINHO: parte 1: a conferidora do código, inteira (só local)
 - 01/01 05:30 — CLAUDINHO: o circuito pronto (104 desenhos), e a conferidora: olha a tela, entrega o mapa do arquivo, confere o código e tranca os arquivos da Stella no computador. Nada do código da Stella mudou
-- 31/12 23:05 — CLAUDINHO: o código pelo circuito: a parte do PC inteira (plantão, nuvem, Central, Claudinho, casas, bateria)
