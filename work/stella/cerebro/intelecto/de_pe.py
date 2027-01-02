@@ -15,6 +15,7 @@ LIVROS, QUANTOS = 'livros-abertos.json', 12      # na caixa do PC: os livros que
 
 def mantem(log=print, em_uso=lambda: False, nao_liga=lambda: False):
     """a cada volta do plantão. em_uso() = alguém o usa, ou pode usar, agora · nao_liga() = pausado, ou um estudo com a placa → True: está de pé"""
+    if nao_liga(): modelo.larga_a_segunda()
     if modelo.vivo(prazo=2):
         if not _e_antigo() or ELE['trocou'] or em_uso(): return _esta_de_pe(log)
         ELE.update(proc=None, trocou=True); _novidade('troca', 'o Intelecto está de pé de um jeito antigo: desligo, e ligo de novo', log); modelo.desliga()

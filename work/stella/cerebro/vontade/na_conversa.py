@@ -8,7 +8,9 @@ são só da Stella.
 
 Uma coisa feita por fala: depois dela, só falar, ou olhar. Quem conta ao senhor é ela; o aviso do programa fica de reserva. É a página "PENSAR E QUERER" do circuito."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
+import time
 import personalidade
+from intelecto import modelo
 from intelecto.querer import AJUDA, EM_LINHAS, FALAR
 from . import com_o_senhor, diario, estudar, lembrar, o_dia
 
@@ -21,20 +23,30 @@ class Vez:
 
     def __init__(self, frase, fio, robo, aula, cumpre, ajuda, usei, CX, log, de='dono'):
         import informacao; from fonte import ferramentas
-        self.frase, self.fio, self.r, self.aula, self.cumpre, self.ajuda, self.CX, self.log, self.F = frase, fio, robo, aula, cumpre, ajuda, CX, log, ferramentas
+        self.frase, self.fio, self.r, self.aula, self.cumpre, self.ajuda, self.usei, self.CX, self.log, self.F = frase, fio, robo, aula, cumpre, ajuda, usei, CX, log, ferramentas
         self.ela = robo == casa.STELLA
         self.de = de                                                                # quem fala com ele: o dono, ou um colega (fonte/o_colega)
         self.ate_aqui, self.minha = lembrar.a_conversa(fio)                          # o que já se disse, contado · a última fala dela, inteira: só vem se ela escolher reler
-        if not informacao.juntou(frase) and robo not in casa.SO_DO_DONO: informacao.antes_de_ler(frase, fio)      # as fichas que podem ser as desta fala, e a pessoa de que ela fala
-        self.lembra = [x for x in (informacao.apontada(frase),) if x] + lembrar.da_fala(frase, robo, fio, CX) + (o_dia.vivi(CX) if self.ela else [])      # o resto do fio chega antes de ela responder
-        self.ainda = lembrar.ainda_quer(diario.paginas(CX)) if self.ela else []
-        self.aulas = self.as_novas()
+        self.tempos = []                                                            # quanto demorou cada busca: vai ao registro
+        with modelo.a_conversa_busca(): self.vai_a_memoria(informacao, ferramentas)
+        log('a busca na memória (s): ' + ' · '.join(self.tempos))
+
+    def mede(self, nome, faz):
+        t = time.time(); r = faz(); self.tempos.append('%s %.2f' % (nome, time.time() - t)); return r
+
+    def vai_a_memoria(self, informacao, ferramentas):
+        """TUDO O QUE ELA TEM À MÃO ao responder, antes de o Intelecto começar"""
+        frase, fio, robo, aula, ajuda, usei, CX, mede = self.frase, self.fio, self.r, self.aula, self.ajuda, self.usei, self.CX, self.mede
+        if not informacao.juntou(frase) and robo not in casa.SO_DO_DONO: mede('as fichas', lambda: informacao.antes_de_ler(frase, fio))      # as fichas que podem ser as desta fala, e a pessoa de que ela fala
+        self.lembra = [x for x in (informacao.apontada(frase),) if x] + lembrar.da_fala(frase, robo, fio, CX, mede) + (mede('o dia', lambda: o_dia.vivi(CX)) if self.ela else [])      # o resto do fio chega antes de ela responder
+        self.ainda = mede('o que ainda quer', lambda: lembrar.ainda_quer(diario.paginas(CX))) if self.ela else []
+        self.aulas = mede('as aulas novas', self.as_novas)
         self.pode_usar = ferramentas.de_quem(robo, aula)
         self.usou, self.fez, self.releu = [(usei, ajuda[:TAM])] if ajuda else [], {}, ''      # [(a ferramenta, o que trouxe)] · {a que fez alguma coisa: o que aconteceu} · a fala dela de antes, se a quis reler
         self.antes = []                                                             # o que já disse nesta mesma resposta
         self.vai_abrir = None                                                       # a aula que ela escolheu abrir quando a conversa acabar
-        self.eu, self.com_quem = self.quem_ela_e()
-        self.sei_fazer = self.o_que_pode()                                          # a lista inteira, e a mesma até o fim: vai com o livro, já lida
+        self.eu, self.com_quem = mede('quem ela é', self.quem_ela_e)
+        self.sei_fazer = mede('o que pode', self.o_que_pode)                                          # a lista inteira, e a mesma até o fim: vai com o livro, já lida
 
     def as_novas(self):
         """as aulas novas que ela pode abrir depois desta conversa (a folha já está rodando? quem estuda é ela, e não há o que abrir)"""

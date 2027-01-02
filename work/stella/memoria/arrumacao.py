@@ -52,17 +52,16 @@ def _agora(): return time.strftime('%Y-%m-%dT%H:%M:%S')
 
 # ---------- a segunda cadeira
 def o_que_vale(nome, log=print):
-    """O QUE AINDA VALE NESTA FICHA: o mesmo Intelecto, noutra porta e fora da placa (modelo.FORA). Há outra ficha na mesa dele, ou ele não ligou: fica para a próxima conversa. Nunca derruba nada"""
+    """O QUE AINDA VALE NESTA FICHA: o mesmo Intelecto, na segunda cadeira (modelo.a_segunda). Há outra ficha na mesa dele, ou ele não ligou: fica para a próxima conversa. Nunca derruba nada"""
     from intelecto import modelo
     if not _UMA_POR_VEZ.acquire(blocking=False): return
     try:
-        porta = modelo.PORTA + 2
-        with modelo.ligado(log=lambda *_: None, porta=porta, camadas=modelo.FORA):
-            for x in [x for x in lista() if x['ficha'] == nome]:
-                try: (_ela_ensinou if x.get('perguntou') else _ele_corrigiu)(x, porta, log); _troca(x)
-                except Exception as e: n = x.get('tentou', 0) + 1; _troca(x, dict(x, tentou=n) if n < TENTA else None); log('a segunda cadeira não leu isto da ficha "%s" (%s): %s' % (nome[:60], 'fica para a próxima conversa' if n < TENTA else 'deixou: tentou %d vezes' % n, str(e)[:160]))
-            if not (_a_ficha(nome) or {'separada': True}).get('separada'): _separa(nome, porta, log)
-            if (_a_ficha(nome) or {}).get('contou') and not _comparada(_a_ficha(nome)): _as_vizinhas(nome, porta, log)
+        porta = modelo.a_segunda()
+        for x in [x for x in lista() if x['ficha'] == nome]:
+            try: (_ela_ensinou if x.get('perguntou') else _ele_corrigiu)(x, porta, log); _troca(x)
+            except Exception as e: n = x.get('tentou', 0) + 1; _troca(x, dict(x, tentou=n) if n < TENTA else None); log('a segunda cadeira não leu isto da ficha "%s" (%s): %s' % (nome[:60], 'fica para a próxima conversa' if n < TENTA else 'deixou: tentou %d vezes' % n, str(e)[:160]))
+        if not (_a_ficha(nome) or {'separada': True}).get('separada'): _separa(nome, porta, log)
+        if (_a_ficha(nome) or {}).get('contou') and not _comparada(_a_ficha(nome)): _as_vizinhas(nome, porta, log)
     except Exception as e: log('a segunda cadeira não leu a ficha "%s" (segue): %s' % (nome[:60], str(e)[:160]))
     finally: _UMA_POR_VEZ.release()
 

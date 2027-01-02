@@ -46,6 +46,20 @@ def sem_pressa(pid):
     pergunta('$p = Get-Process -Id %d -ErrorAction SilentlyContinue; if ($p) { $p.PriorityClass = "BelowNormal" }' % pid)
 
 
+_ABERTO = {}      # o powershell que fica à espera: abrir um a cada vez custava perto de um segundo
+
+
+def nucleos(numeros, quantos=None):
+    """EM QUANTOS NÚCLEOS estes programas trabalham, na hora e sem os desligar. None = em todos. Não espera: o pedido vai, e a conversa segue"""
+    linha = ('$t = [Environment]::ProcessorCount; $q = [math]::Min($t, %d); $m = ([int64][math]::Pow(2, $t) - 1) -bxor ([int64][math]::Pow(2, $t - $q) - 1); foreach ($n in @(%s)) '
+             '{ try { (Get-Process -Id $n -ErrorAction Stop).ProcessorAffinity = [IntPtr]$m } catch {} }\n\n') % (2 * quantos if quantos else 999, ','.join(map(str, numeros)))      # cada núcleo atende duas linhas
+    try:
+        p = _ABERTO.get('p')
+        if not p or p.poll() is not None: p = _ABERTO['p'] = subprocess.Popen(['powershell.exe', '-NoProfile', '-NonInteractive', '-Command', '-'], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, text=True)
+        p.stdin.write(linha); p.stdin.flush()
+    except OSError: _ABERTO.clear()
+
+
 def venv(pasta, lista, log):
     """O PYTHON DE UMA FERRAMENTA, com a placa de vídeo, num venv só dela, sempre preparado do mesmo jeito: o Python 3.10, o pip, o torch com CUDA e a
     lista dela. O que já foi instalado fica anotado (pronto.txt): mudou a lista, instala de novo. → o endereço do python"""

@@ -45,13 +45,13 @@ def a_conversa(fio):
 def _o_comeco(t): return t if len(t) <= CABE else (diario.inteira(t[:CABE]) or t[:CABE]) + ' (…)'
 
 
-def da_fala(frase, robo, fio=(), CX=None):
+def da_fala(frase, robo, fio=(), CX=None, mede=lambda nome, faz: faz()):
     """O RESTO DO FIO → [uma frase por lembrança], antes de ela pensar: pela fala dele e, para a que só continua ("tem outro?"), pelo assunto de antes. O que já está no fio não vem outra vez: ali a fala dela
     está contada, e daqui voltaria com as palavras prontas"""
     import bibliotecaria, o_que_foi_dito; antes = bibliotecaria.o_assunto_de_antes(robo)
     ditas = ['"%s' % t[:60] if len(t) > 60 else '"%s"' % t for t in (' '.join(str(t).split()) for q, t in fio if not q.startswith('o que o robô')) if t]
     do_historico = lambda *que: [y for y in (sem_palavras_prontas(x) for x in o_que_foi_dito.acha(*que, robo=robo) if not any(t in x for t in ditas)) if y]
-    return list(dict.fromkeys(do_historico('', frase) + (do_historico(antes)[-1:] if antes else []))) + (_do_que_e_dela(frase, CX) if robo == casa.STELLA else [])
+    return list(dict.fromkeys(mede('o histórico', lambda: do_historico('', frase) + (do_historico(antes)[-1:] if antes else [])))) + (_do_que_e_dela(frase, CX, mede) if robo == casa.STELLA else [])
 
 
 def sem_palavras_prontas(x):
@@ -59,9 +59,9 @@ def sem_palavras_prontas(x):
     return so_o_que_nao_e_meu(x) if 'eu respondi: "' in x else x
 
 
-def _do_que_e_dela(t, CX):
+def _do_que_e_dela(t, CX, mede=lambda nome, faz: faz()):
     """as aulas que estudou, o que aprendeu com quem pensa mais fundo, o diário, e o que o senhor achou: só da Stella"""
-    import bibliotecaria; return bibliotecaria.estudou(t) + diario.aprendido(t, CX) + diario.lembra(t, CX) + o_que_ele_achou(t)
+    import bibliotecaria; return mede('as aulas', lambda: bibliotecaria.estudou(t)) + mede('o que aprendeu', lambda: diario.aprendido(t, CX)) + mede('o diário', lambda: diario.lembra(t, CX)) + mede('o que ele achou', lambda: o_que_ele_achou(t))
 
 
 def so_o_que_nao_e_meu(x):

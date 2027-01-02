@@ -4,7 +4,8 @@
     letra: não sobra lugar para ele pensar fora dele
     cada livro é lido uma vez só: o que o servidor já leu fica na RAM do PC, e qualquer vaga o traz de volta
     três leituras ao mesmo tempo, num contexto só; quem chega depois espera na fila do servidor
-    quem o mantém de pé é o plantão (de_pe). Uma aula, uma prova, a segunda cadeira: usam o mesmo, ou ligam o seu e o desligam no fim (ligado)
+    quem o mantém de pé é o plantão (de_pe). Uma aula, uma prova: usam o mesmo, ou ligam o seu e o desligam no fim (ligado)
+    A SEGUNDA CADEIRA é ele outra vez, na RAM e no processador, para a arrumação: fica pronta (a_segunda), e cede os núcleos enquanto a conversa busca na memória (a_conversa_busca)
 
 É puro, sem nada treinado por cima (dono 17 e 30/12). É a caixa UM MODELO SÓ, NA PLACA DO PC da página "O INTELECTO · ele ouve" do circuito; os olhos dele são a caixa A LUPA da página "A VISÃO"."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
@@ -14,6 +15,8 @@ import aviso, no_windows
 GERADOR = ('gemma-4-e4b', 'gemma-4-E4B_q4_0-it.gguf')    # o modelo: a pasta dele (os candidatos da escola do PC), e o arquivo
 VISAO = 'mmproj-gemma-4-E4B-it-Q8_0.gguf'                # os olhos do mesmo modelo, ao lado dele
 PORTA = 8137
+SEGUNDA = PORTA + 2             # a porta da segunda cadeira
+CEDE = 2                        # em quantos dos oito núcleos ela trabalha enquanto a bibliotecária busca; acabou a busca, volta a todos
 INTEIRO, FORA = 99, 0           # quantas camadas vão à placa: todas, ou nenhuma (fica no processador, muito mais devagar). É o mesmo modelo, e a resposta é a mesma
 VAGAS, CABE = 4, 49152          # quantas leituras ao mesmo tempo · quantos pedaços cabem no contexto, que é um só: três das maiores de hoje (uns 13 mil cada), e as pequenas ao lado
 LETRAS, FOTO = 3, 280           # quantas letras tem um pedaço (contado em 15/12: 21 mil letras, 7 mil pedaços) · quantos pedaços é uma foto, no máximo
@@ -94,6 +97,45 @@ def ligado(log=print, porta=PORTA, camadas=INTEIRO, como=None):
         try: p.wait(20)
         except Exception: p.kill()
         desliga(porta); registro.close()
+
+
+# ── A SEGUNDA CADEIRA ────────────────────────────────────────────────────────────────────────
+
+CADEIRA = {'proc': None, 'numeros': [], 'buscam': 0}      # o programa · os números dele no Windows · quantas falas estão buscando na memória agora
+_TROCA = threading.Lock()
+
+
+def a_segunda():
+    """ELA FICA PRONTA NA RAM: ligada uma vez, serve todos os trabalhos da arrumação, com os livros já lidos → a porta. Levanta se não ligou"""
+    p = CADEIRA['proc']
+    if p and p.poll() is None and vivo(SEGUNDA): return SEGUNDA
+    desliga(SEGUNDA); p, registro = liga(SEGUNDA, FORA)      # (a que um plantão de antes deixou de pé sai: pode ser de um jeito antigo)
+    if not espera(p, SEGUNDA): desliga(SEGUNDA); raise RuntimeError('a segunda cadeira não ligou (ver %s)' % registro.name)
+    with _TROCA: CADEIRA.update(proc=p, numeros=no_windows.processos(MARCA % SEGUNDA)); _os_nucleos_dela()
+    return SEGUNDA
+
+
+def larga_a_segunda():
+    """um estudo precisa da placa, ou o senhor pausou: ela também sai, se não está no meio de uma leitura"""
+    if CADEIRA['proc'] and not _VAGAS[SEGUNDA].usam: CADEIRA.update(proc=None, numeros=[]); desliga(SEGUNDA)
+
+
+@contextlib.contextmanager
+def a_conversa_busca():
+    """ELE FALOU, e a bibliotecária procura no mesmo processador: a segunda cadeira se encolhe (CEDE) só por esse tempo, e não para. Duas falas juntas: ela volta quando a última acabar"""
+    _busca(1)
+    try: yield
+    finally: _busca(-1)
+
+
+def _busca(mais):
+    with _TROCA:
+        antes = CADEIRA['buscam']; CADEIRA['buscam'] += mais
+        if not antes or not CADEIRA['buscam']: _os_nucleos_dela()
+
+
+def _os_nucleos_dela():
+    if CADEIRA['numeros']: no_windows.nucleos(CADEIRA['numeros'], CEDE if CADEIRA['buscam'] else None)
 
 
 # ── PEDIR UMA LEITURA ───────────────────────────────────────────────────────────────────────────
