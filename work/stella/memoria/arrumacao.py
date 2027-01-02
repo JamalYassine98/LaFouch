@@ -92,7 +92,11 @@ def _cuida(X, porta, log):
         elif resposta: D.append('A STELLA (de cabeça): "%s"' % ' '.join(resposta.split())[:300])
     traz, mexe = (any(x.get(k) for x in X) for k in ('traz', 'mexe'))
     if not (N or traz or mexe): return
-    T = [a for a in informacao.todas() if a.get('contou') and (mexe or not informacao.e_pessoa(a))]; texto = ['%s. %s' % (a['assunto'], ' '.join(a['contou'][-8:])) for a in T]; perto = lambda q, n: bibliotecaria.perto(texto, q, n) if q.strip() else []
+    T = [a for a in informacao.todas() if a.get('contou') and (mexe or not informacao.e_pessoa(a))]; texto = ['%s. %s' % (a['assunto'], ' '.join(a['contou'][-8:])) for a in T]
+
+    def perto(q, n):
+        """as n mais perto e, outra vez, as que ficaram de fora: a bibliotecária não traz duas quase iguais, e duas pastas da mesma coisa são justamente as que é preciso ver lado a lado"""
+        E = bibliotecaria.perto(texto, q, n) if q.strip() else []; R = [i for i in range(len(T)) if i not in E]; return E + ([R[j] for j in bibliotecaria.perto([texto[i] for i in R], q, 2)] if E else [])
     I = list(dict.fromkeys(perto(' '.join([x['disse'] for x in X] + [l for l, _ in N]), PASTAS) + [i for x in X if x.get('mexe') for i in perto(x.get('ouviu') or '', 3)] + [i for i, a in enumerate(T) if any(a['assunto'] in (x.get('pastas') or ()) for x in X)]))      # as que a hora da conversa já apontou ajudam, e nada depende delas
     V = [T[i] for i in I]; nomes = [a['assunto'] for a in V]; F = []                # F: as fichas, com um número só para todas → (a pasta, a ficha)
     mostra = '\n'.join('"%s" (%s › %s)\n%s' % (a['assunto'], a.get('categoria'), a.get('grupo'), informacao.numeradas(a['contou'][-LINHAS:], '   ', len(F) - len(a['contou'][-LINHAS:]) + 1)) for a in V if F.extend((a, l) for l in a['contou'][-LINHAS:]) is None)
@@ -106,8 +110,8 @@ def _cuida(X, porta, log):
         elif f.get('de_onde') == curtos.ELA and 1 <= i <= k <= len(N): entra = '\n'.join(l for l, _ in N[i - 1:k]).strip() + informacao.A_STELLA % ('; veio de: %s, em %s' % (N[i - 1][1], time.strftime('%d/%m/%Y')))
         elif f.get('de_onde') == curtos.ELE and (traz or mexe) and not informacao._nada(f.get('frase')): entra = f['frase'].strip()
         if entra and not (nome in nomes and f.get('ja_diz') == 'sim' and f.get('faz') != curtos.CORRIGIR): informacao.poe(nome, entra, estante=(f['estante'], informacao._nome(f.get('prateleira'), 40)) if f.get('estante') in informacao.CATEGORIAS else None); fez.append('entrou em "%s": "%s"' % (nome, ' '.join(entra.split())[:140]))
-        if mexe and f.get('faz') in (curtos.CORRIGIR, curtos.ESQUECER): fez += _sai(nome, [F[n - 1][1] for n in f.get('saem') or [] if isinstance(n, int) and 1 <= n <= len(F) and F[n - 1][0]['assunto'] == nome and F[n - 1][1] not in (entra, *ja)], f.get('coisa'), entra or next(iter(ja), ele), pessoa)
-    _no_registro(A_CONVERSA, t, disse=[x['disse'] for x in X], ouviu=[x.get('ouviu') for x in X], leu=leu, fez=fez)
+        if mexe and f.get('faz') in (curtos.CORRIGIR, curtos.ESQUECER): fez += [d for a in V for d in _sai(a['assunto'], [F[n - 1][1] for n in f.get('saem') or [] if isinstance(n, int) and 1 <= n <= len(F) and F[n - 1][0] is a and F[n - 1][1] not in (entra, *ja)], f.get('coisa'), entra or next(iter(ja), ele), informacao.e_pessoa(a))]      # a ficha diz em que pasta está
+    _no_registro(A_CONVERSA, t, disse=[x['disse'] for x in X], ouviu=[x.get('ouviu') for x in X], pastas=nomes, leu=leu, fez=fez)
     log('a segunda cadeira leu a conversa que passou (%d falas): %s' % (len(X), ' · '.join(fez) or 'nada muda na memória'))
 
 

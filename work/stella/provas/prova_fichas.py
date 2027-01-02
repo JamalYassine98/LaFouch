@@ -154,6 +154,9 @@ fichas.muda(lambda F: F + [{'assunto': 'rede nova', 'oficio': 'stella', 'nomes':
 DIZ.update({('de-quem-e', 'armou a rede'): dict(NADA, a_fala='conta', fato='x', de_quem='quem fala', quem='o senhor', dura='sim'), ('de-quem-e', 'pediu silêncio'): dict(NADA, a_fala='pede'), ('de-quem-e', 'cria galinhas'): dict(NADA, a_fala='conta', fato='x', de_quem='outra pessoa', quem='o vizinho do senhor', dura='sim')}); arruma(); r = ficha('rede nova')
 caso('a ficha de antes passa uma vez pela porta de hoje: o pedido sai, o do vizinho vai à ficha dele, e o resto fica', r['contou'] == ['o senhor armou a rede nova na varanda'] and len(r['sairam']) == 2 and ficha('o vizinho do senhor')['contou'] == ['o vizinho do senhor cria galinhas (o senhor contou)'] and r['separada'], (r, arrumacao.mexidas()))
 
+informacao.poe('a segunda receita de cuscuz', 'cuscuz com leite'); informacao.poe('as receitas de cuscuz', 'cuscuz com 9 ovos'); DIZ['o-que-ela-ensinou', 'pode esquecer o cuscuz com 9 ovos'] = mexe('cuscuz', 'a segunda receita de cuscuz', 'cuscuz com 9 ovos'); disse('pode esquecer o cuscuz com 9 ovos', 'manda esquecer'); arruma()
+caso('esquecer: a ficha diz em que pasta está, ainda que a leitura escreva o nome da outra (dono 02/01)', ficha('a segunda receita de cuscuz')['contou'] == ['cuscuz com leite'] and not ficha('as receitas de cuscuz')['contou'], (ficha('a segunda receita de cuscuz'), ficha('as receitas de cuscuz')))
+
 # ── UMA FICHA AO LADO DA OUTRA ─────────────────────────────────────────────────────────────────────
 while arrumacao.mexidas(): arruma()
 caso('cada ficha é posta ao lado das vizinhas uma vez, e só de novo quando muda', not arrumacao.mexidas() and any(m == 'duas-fichas' for m, _ in LEU))

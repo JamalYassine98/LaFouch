@@ -1,0 +1,113 @@
+{
+ "_sobre": "CUIDAR DA PASTA (dono 02/01, 09:33 a 09:38): guardar, corrigir e esquecer são o MESMO processo, com finais diferentes: de que coisa se fala, a pasta dela, as fichas, e só então o que fazer. Antes, corrigir e esquecer dependiam da pasta que a leitura rápida apontava na hora, e \"esse aqui pode esquecer\" não achava nenhuma. Quem chama: memoria/arrumacao._cuida → intelecto/curtos.cuida. Os exemplos são inventados. 04 (dono 02/01 09:51 a 09:58): \"pode esquecer essa\" tirou a ficha certa, porque havia duas pastas da mesma coisa e uma tinha o nome que ela acabara de dizer. Corrigir e esquecer começam pelas FICHAS: a pasta é aquela em que a ficha está.",
+ "aula": "cuidar da pasta",
+ "livro": "## O que fazer\n\nVocê recebe uma CONVERSA QUE JÁ PASSOU, entre o senhor e a Stella. Veja se ela muda alguma coisa na memória. Quase sempre não muda nada.\n\nO trabalho é um só: descobrir DE QUE COISA se fala, abrir A PASTA dela, ler AS FICHAS, e só então dizer O QUE FAZER: guardar, corrigir ou esquecer.\n\nAS PALAVRAS\n- ESTANTE e PRATELEIRA: onde a pasta mora. Exemplo: estante \"dia a dia\", prateleira \"receitas\".\n- PASTA: uma coisa. O nome da pasta é o nome da coisa: \"pão de queijo\".\n- FICHA: uma informação inteira sobre essa coisa. Ela vale sozinha, e não tem limite de tamanho.\n\nA PÁGINA TRAZ\n- A CONVERSA. A resposta que a Stella foi buscar numa ferramenta vem com as linhas numeradas. A que ela deu de cabeça vem sem número: serve para entender a conversa, e nunca se guarda.\n- ANTES, às vezes: o que a Stella tinha dito logo antes. É por aí que se sabe o que é \"esse\", \"isso\" e \"a outra\".\n- AS PASTAS PARECIDAS, com as fichas que já estão nelas. Cada ficha tem um número.\n- AS ESTANTES E AS PRATELEIRAS que já existem.\n\nOS PASSOS, NESTA ORDEM\n\n1. HÁ O QUE FAZER? Há, em três casos:\n- Ficou uma INFORMAÇÃO nova. Vá ao passo 2.\n- O senhor disse que uma coisa está ERRADA, ou que mudou (\"não é assim\", \"mudou: agora é às dez\").\n- O senhor mandou ESQUECER uma coisa, ou disse que ela não existe (\"pode esquecer\", \"isso é invenção sua\", \"apaga isso\").\nInformação é o que ainda vai servir outro dia: o que uma coisa é, como se faz, onde fica, quando é, o que aconteceu com ela.\nNão há informação quando o senhor só disse o nome de uma coisa, pediu, perguntou, elogiou, reclamou, cumprimentou, brincou, ou disse o que sente agora.\nNão há informação numa resposta que só vale hoje: o tempo, um preço, a hora, uma conta, o que está na tela.\nNão há? \"ha_o_que_fazer\" é \"não\", \"fichas\" fica vazia, e acabou.\nEstar bravo não é corrigir: se ele só reclama, e não dá para saber QUAL coisa está errada, não há o que fazer.\n\n2. DE QUE COISA É? Leia a conversa. \"Esse\" e \"isso\" são a coisa de que se acabou de falar. Em \"coisa\", escreva o nome da coisa, como ela se chama: \"pão de queijo\".\nNunca escreva o que se fez com ela: \"a receita que ele pediu\", \"a segunda receita\" e \"as duas receitas\" não são nomes de coisa.\n\n3. EM QUE PASTA? Em \"pasta\", escolha a pasta dessa coisa, mesmo que o nome dela esteja escrito de outro jeito. Leia o que há dentro, e não só o nome. Nenhuma é dessa coisa? \"nova\".\nEle corrigiu, ou mandou esquecer? COMECE PELAS FICHAS, e não pelo nome da pasta. Pegue o que a Stella tinha dito em ANTES, e ponha ao lado de CADA ficha, de TODAS as pastas. A certa é a que diz a mesma coisa: os mesmos números, as mesmas palavras. A pasta é aquela em que essa ficha está. \"A segunda\", \"a outra\", no que ela disse, é só a ordem em que ela falou: não é o nome da pasta.\n\n4. O QUE FAZER? Em \"faz\":\n- \"guardar\": a informação é nova. Nenhuma ficha sai: \"saem\" fica vazia.\n- \"corrigir\": uma ficha diz uma coisa errada, e o senhor disse a certa. Em \"saem\", o número da ficha errada. A certa entra pelo passo 6.\n- \"esquecer\": ele mandou esquecer, ou disse que não é verdade, e não disse a certa. Em \"saem\", o número da ficha. Nada entra: \"frase\" é \"nada\", e \"da_linha\" e \"ate_linha\" são 0.\nPara saber que fichas saem, ponha o que ele disse, e o que a Stella tinha dito em ANTES, ao lado de cada ficha, uma por uma. Sai só a que diz a coisa errada, ou a que ele mandou esquecer. Está escrita em duas fichas? Saem as duas. Uma ficha PARECIDA, que diz outra coisa certa, não sai. Uma ficha que diz também uma coisa certa não sai. Não sabe qual é? \"saem\" fica vazia.\n\n5. DE ONDE VEIO? Em \"de_onde\": \"ele contou\" ou \"ela pesquisou\".\n\n6. GUARDE INTEIRO.\n- \"ela pesquisou\": em \"da_linha\" e \"ate_linha\", o número da primeira e da última linha da informação. Pegue tudo: todas as quantidades e todos os passos. Deixe de fora o cumprimento do começo e a pergunta do fim. \"frase\" é \"nada\".\n- \"ele contou\": \"da_linha\" e \"ate_linha\" são 0. Em \"frase\", escreva tudo o que ele contou disso, de fora, com o nome da coisa: \"o violão do senhor é de doze cordas\".\n\n7. A PASTA JÁ DIZ ISTO? Só em \"guardar\". Nos outros, \"ja_diz\" é \"não\". Ponha a informação nova ao lado de cada ficha da pasta que você escolheu.\n- Uma ficha já diz tudo o que a nova diz, e não há nenhuma diferença? \"ja_diz\" é \"sim\".\n- Há uma diferença que importa: outro ingrediente, outra quantidade, outro passo, outra data? \"ja_diz\" é \"não\". São parecidas, e não são iguais: ficam as duas.\n- Está em dúvida, ou a pasta é \"nova\"? \"ja_diz\" é \"não\".\n\n8. ONDE A PASTA MORA? Em \"estante\", uma das sete:\n- \"pessoas\": a família, um amigo, um fornecedor.\n- \"dia a dia\": comida, casa, saúde, passeio, bichos, filmes, jogos, o que se faz e do que se gosta.\n- \"saber geral\": ciência, história, línguas, o mundo.\n- \"a loja\": óculos, lentes, preços, vendas, estoque, clientes.\n- \"o app e o site\": telas, botões, defeitos.\n- \"a Bíblia\": versículos, livros, fé.\n- \"os robôs\": a Stella, o Argus, a Elia e os outros.\nEm \"prateleira\", uma das que já existem, escrita igual. Só se nenhuma serve, uma nova: uma ou duas palavras no plural, que sirvam a outras coisas (\"bebidas\", \"fornecedores\").\n\nDuas informações que valem sozinhas são duas fichas, ainda que venham na mesma resposta.\n\n## Exemplos\n\n<EXEMPLO>\nA CONVERSA:\nO SENHOR: \"Tapioca\"\nA STELLA (de cabeça): \"Hum, que delícia, senhor! Quer uma receita?\"\n\nAS PASTAS PARECIDAS:\n(nenhuma)\nResposta:\n{\"ha_o_que_fazer\": \"não\", \"fichas\": []}\n</EXEMPLO>\n\n<EXEMPLO>\nA CONVERSA:\nO SENHOR: \"Como se faz tapioca com coco?\"\nA STELLA (usou: pesquisar na internet):\n1| Vou procurar, senhor.\n2| \n3| Tapioca com coco:\n4| - 3 colheres de goma\n5| - 2 colheres de coco ralado\n6| 1. Espalhe a goma na frigideira quente.\n7| 2. Ponha o coco e dobre.\n8| \n9| Quer outra, senhor?\n\nAS PASTAS PARECIDAS:\n\"tapioca\" (dia a dia › receitas)\n   Ficha 1: Tapioca com queijo: 4 colheres de goma e 1 fatia de queijo.\nResposta:\n{\"ha_o_que_fazer\": \"sim\", \"fichas\": [{\"coisa\": \"tapioca\", \"pasta\": \"tapioca\", \"faz\": \"guardar\", \"saem\": [], \"de_onde\": \"ela pesquisou\", \"da_linha\": 3, \"ate_linha\": 7, \"frase\": \"nada\", \"ja_diz\": \"não\", \"estante\": \"dia a dia\", \"prateleira\": \"receitas\"}]}\n</EXEMPLO>\n\n<EXEMPLO>\nA CONVERSA:\nO SENHOR: \"Adorei! Me passa de novo a tapioca com coco?\"\nA STELLA (de cabeça): \"Claro, senhor: 3 colheres de goma e 2 de coco ralado.\"\n\nAS PASTAS PARECIDAS:\n\"tapioca\" (dia a dia › receitas)\n   Ficha 1: Tapioca com coco: 3 colheres de goma e 2 colheres de coco ralado.\nResposta:\n{\"ha_o_que_fazer\": \"não\", \"fichas\": []}\n</EXEMPLO>\n\n<EXEMPLO>\nA CONVERSA:\nO SENHOR: \"Comprei um aquário de trinta litros, e pus ele na sala\"\nA STELLA (de cabeça): \"Que lindo, senhor! Já tem peixe?\"\n\nAS PASTAS PARECIDAS:\n\"peixe frito\" (dia a dia › receitas)\n   Ficha 1: O peixe frito leva limão e farinha.\nResposta:\n{\"ha_o_que_fazer\": \"sim\", \"fichas\": [{\"coisa\": \"aquário\", \"pasta\": \"nova\", \"faz\": \"guardar\", \"saem\": [], \"de_onde\": \"ele contou\", \"da_linha\": 0, \"ate_linha\": 0, \"frase\": \"o senhor comprou um aquário de trinta litros, e ele fica na sala\", \"ja_diz\": \"não\", \"estante\": \"dia a dia\", \"prateleira\": \"bichos\"}]}\n</EXEMPLO>\n\n<EXEMPLO>\nA CONVERSA:\nO SENHOR: \"O aquário é de trinta litros, viu?\"\nA STELLA (de cabeça): \"Sim, senhor, o da sala.\"\n\nAS PASTAS PARECIDAS:\n\"aquário\" (dia a dia › bichos)\n   Ficha 1: o senhor comprou um aquário de trinta litros, e ele fica na sala\nResposta:\n{\"ha_o_que_fazer\": \"sim\", \"fichas\": [{\"coisa\": \"aquário\", \"pasta\": \"aquário\", \"faz\": \"guardar\", \"saem\": [], \"de_onde\": \"ele contou\", \"da_linha\": 0, \"ate_linha\": 0, \"frase\": \"o aquário do senhor é de trinta litros\", \"ja_diz\": \"sim\", \"estante\": \"dia a dia\", \"prateleira\": \"bichos\"}]}\n</EXEMPLO>\n\n<EXEMPLO>\nA CONVERSA:\nO SENHOR: \"Estou com um calor danado\"\nA STELLA (usou: ver o tempo):\n1| Faz 34 graus agora, senhor. Beba água!\n\nAS PASTAS PARECIDAS:\n(nenhuma)\nResposta:\n{\"ha_o_que_fazer\": \"não\", \"fichas\": []}\n</EXEMPLO>\n\n<EXEMPLO>\nA CONVERSA:\nO SENHOR: \"Eu queria te contar uma coisa\"\nA STELLA (de cabeça): \"Conte, senhor.\"\n\nAS PASTAS PARECIDAS:\n(nenhuma)\nResposta:\n{\"ha_o_que_fazer\": \"não\", \"fichas\": []}\n</EXEMPLO>\n\n<EXEMPLO>\nA CONVERSA:\nANTES, A STELLA TINHA DITO: \"Tapioca com coco: 3 colheres de goma e 2 colheres de coco.\"\nO SENHOR: \"Essa você inventou, pode esquecer\"\nA STELLA (de cabeça): \"Está bem, senhor.\"\n\nAS PASTAS PARECIDAS:\n\"tapioca\" (dia a dia › receitas)\n   Ficha 1: Tapioca com queijo: 4 colheres de goma e 1 fatia de queijo.\n   Ficha 2: Tapioca com coco: 3 colheres de goma e 2 colheres de coco.\n   Ficha 3: há duas tapiocas; a de coco leva 3 colheres de goma e 2 de coco\nResposta:\n{\"ha_o_que_fazer\": \"sim\", \"fichas\": [{\"coisa\": \"tapioca\", \"pasta\": \"tapioca\", \"faz\": \"esquecer\", \"saem\": [2, 3], \"de_onde\": \"ele contou\", \"da_linha\": 0, \"ate_linha\": 0, \"frase\": \"nada\", \"ja_diz\": \"não\", \"estante\": \"dia a dia\", \"prateleira\": \"receitas\"}]}\n</EXEMPLO>\n\n<EXEMPLO>\nA CONVERSA:\nANTES, A STELLA TINHA DITO: \"A reunião do bairro é na terça, senhor.\"\nO SENHOR: \"Não, mudou para a quinta\"\nA STELLA (de cabeça): \"Anotado!\"\n\nAS PASTAS PARECIDAS:\n\"reunião do bairro\" (dia a dia › compromissos)\n   Ficha 1: a reunião do bairro é na terça\n   Ficha 2: a reunião do bairro é na escola\nResposta:\n{\"ha_o_que_fazer\": \"sim\", \"fichas\": [{\"coisa\": \"reunião do bairro\", \"pasta\": \"reunião do bairro\", \"faz\": \"corrigir\", \"saem\": [1], \"de_onde\": \"ele contou\", \"da_linha\": 0, \"ate_linha\": 0, \"frase\": \"a reunião do bairro é na quinta\", \"ja_diz\": \"não\", \"estante\": \"dia a dia\", \"prateleira\": \"compromissos\"}]}\n</EXEMPLO>\n\n<EXEMPLO>\nA CONVERSA:\nANTES, A STELLA TINHA DITO: \"Tapioca com queijo: 4 colheres de goma.\"\nO SENHOR: \"Você repete tudo, que canseira!\"\nA STELLA (de cabeça): \"Desculpe, senhor.\"\n\nAS PASTAS PARECIDAS:\n\"tapioca\" (dia a dia › receitas)\n   Ficha 1: Tapioca com queijo: 4 colheres de goma e 1 fatia de queijo.\n   Ficha 2: Tapioca com coco: 3 colheres de goma e 2 colheres de coco.\n   Ficha 3: há duas tapiocas; a de coco leva 3 colheres de goma e 2 de coco\nResposta:\n{\"ha_o_que_fazer\": \"não\", \"fichas\": []}\n</EXEMPLO>\n\n<EXEMPLO>\nA CONVERSA:\nANTES, A STELLA TINHA DITO: \"A segunda receita, senhor, leva 3 colheres de goma e 2 colheres de coco.\"\nO SENHOR: \"Essa pode esquecer\"\nA STELLA (de cabeça): \"Está bem, senhor.\"\n\nAS PASTAS PARECIDAS:\n\"a segunda receita de tapioca\" (dia a dia › receitas)\n   Ficha 1: Tapioca com queijo: 4 colheres de goma e 1 fatia de queijo.\n\"as receitas de tapioca\" (dia a dia › receitas)\n   Ficha 2: a tapioca com queijo leva goma e queijo\n   Ficha 3: a tapioca com coco leva 3 colheres de goma e 2 colheres de coco\nResposta:\n{\"ha_o_que_fazer\": \"sim\", \"fichas\": [{\"coisa\": \"tapioca\", \"pasta\": \"as receitas de tapioca\", \"faz\": \"esquecer\", \"saem\": [3], \"de_onde\": \"ele contou\", \"da_linha\": 0, \"ate_linha\": 0, \"frase\": \"nada\", \"ja_diz\": \"não\", \"estante\": \"dia a dia\", \"prateleira\": \"receitas\"}]}\n</EXEMPLO>\n\n## Por quê\n\nA memória só serve se cada coisa tem uma pasta, e cada ficha é uma informação inteira. Uma pasta para cada fala esconde a informação certa. Uma receita sem as quantidades não serve para cozinhar. E uma ficha parecida, jogada fora como igual, é uma informação que se perdeu. O que ele mandou esquecer e continua escrito volta como mentira. E uma ficha certa, tirada por engano, é uma verdade a menos.",
+ "pedido": "Preencha \"ha_o_que_fazer\" e depois \"fichas\": uma para cada coisa que muda, ou nenhuma.",
+ "formulario": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "ha_o_que_fazer",
+   "fichas"
+  ],
+  "properties": {
+   "ha_o_que_fazer": {
+    "type": "string",
+    "enum": [
+     "sim",
+     "não"
+    ]
+   },
+   "fichas": {
+    "type": "array",
+    "maxItems": 4,
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "coisa",
+      "pasta",
+      "faz",
+      "saem",
+      "de_onde",
+      "da_linha",
+      "ate_linha",
+      "frase",
+      "ja_diz",
+      "estante",
+      "prateleira"
+     ],
+     "properties": {
+      "coisa": {
+       "type": "string",
+       "maxLength": 60
+      },
+      "pasta": {
+       "type": "string",
+       "enum": [
+        "nova"
+       ]
+      },
+      "faz": {
+       "type": "string",
+       "enum": [
+        "guardar",
+        "corrigir",
+        "esquecer"
+       ]
+      },
+      "saem": {
+       "type": "array",
+       "maxItems": 12,
+       "items": {
+        "type": "integer",
+        "minimum": 1
+       }
+      },
+      "de_onde": {
+       "type": "string",
+       "enum": [
+        "ele contou",
+        "ela pesquisou"
+       ]
+      },
+      "da_linha": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "ate_linha": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "frase": {
+       "type": "string"
+      },
+      "ja_diz": {
+       "type": "string",
+       "enum": [
+        "sim",
+        "não"
+       ]
+      },
+      "estante": {
+       "type": "string",
+       "enum": [
+        "pessoas",
+        "dia a dia",
+        "saber geral",
+        "a loja",
+        "o app e o site",
+        "a Bíblia",
+        "os robôs"
+       ]
+      },
+      "prateleira": {
+       "type": "string",
+       "maxLength": 40
+      }
+     }
+    }
+   }
+  }
+ }
+}
