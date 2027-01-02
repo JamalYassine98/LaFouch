@@ -342,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 02/01 09:47 — CLAUDINHO: Livro 5: guardar, corrigir e esquecer, um processo
 - 02/01 09:23 — CLAUDINHO: Livro 5: como guardar e como juntar
 - 02/01 05:59 — CLAUDINHO: a conversa volta a ela como foi dita; a conferidora acusa a linha velha; selo do codigo no GitHub
 - 02/01 04:13 — CLAUDINHO: a Stella mais rápida; selo do código no GitHub
@@ -351,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 02/01 02:11 — CLAUDINHO: os selos do Argus, e a conversa sem rascunho (em teste): a fala nasce do que o Intelecto entendeu; selo do código no GitHub
 - 01/01 14:02 — CLAUDINHO: instalado no PC e no Teste: pontos 1 a 6, memória por dia e hora, app v822 e o APK do Teste
 - 01/01 08:34 — CLAUDINHO: a casa do conferidor do app arrumada, e a conferidora sabe o que so mudou de casa (so local)
-- 01/01 06:47 — CLAUDINHO: a conferidora vê o nome escondido (só local)
