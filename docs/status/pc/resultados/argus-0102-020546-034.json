@@ -1,0 +1,23 @@
+{
+ "id": "argus-0102-020546-034",
+ "papel": "ARGUS",
+ "quem": "ARGUS",
+ "commit": "e0395fefae8cc07adcbf93725f9a7baa044f1587",
+ "ramo": "pc/argus/argus-0102-020546-034",
+ "pedido_em": "2027-01-02 02:05:46",
+ "comeco": "2027-01-02 02:06:00",
+ "onde": "pc",
+ "argus": [
+  "argus-0102-020546-034"
+ ],
+ "lugar": "argus",
+ "continua": null,
+ "sessao": "a bateria mandou recarregar: parada há mais de 1 h: acordar custa mais que recarregar",
+ "modelo": "haiku",
+ "peso": "muito",
+ "motores": {
+  "argus-0102-020546-034": "haiku"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
