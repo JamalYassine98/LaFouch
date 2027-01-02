@@ -3,7 +3,7 @@
     o dono toca nos Controles da Stella, pede na conversa, ou a folha encheu → o estado muda (<caixa>/estudo-da-folha.json) → o plantão acorda e cuida: ◇ ligado? chama o professor
     pausado ou cancelado: o próprio professor para entre um passo e o outro, e o que já leu está marcado · acabou: o estado diz como foi
 
-É a página "folha_sai" do circuito."""
+É a caixa ESTUDA A FOLHA da página "O PLANTÃO" do circuito."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import json, os, subprocess, time
 import aviso, conta_o_estudo, saude

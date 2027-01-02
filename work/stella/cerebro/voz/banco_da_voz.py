@@ -87,11 +87,11 @@ def grava(CX, robo, resposta, log=print):
 def grava_uma(CX, robo, et, frase, lingua, log):
     """UMA FRASE: o estúdio grava, o som sobe à nuvem, e a linha entra no banco. Não deu: nada fica guardado, e ela é tentada outra vez quando a frase voltar"""
     try:
-        import mundo; pid = 'fala-%s-%d' % (et[:12], int(time.time()))
+        import ffmpeg; pid = 'fala-%s-%d' % (et[:12], int(time.time()))
         g = no_estudio(CX, {'id': pid, 'setor': 'voz', 'fala': {'frase': frase, 'lingua': lingua, 'robo': robo, 'tentativas': 3, 'semente': 1}})
         if g.get('estado') != 'FALA PRONTA': raise RuntimeError(g.get('estado') or 'o estúdio não respondeu')
         wav, mp3 = (os.path.join(CX, 'resultados', pid, 'fala.' + x) for x in ('wav', 'mp3'))
-        subprocess.run([mundo.ffmpeg(), '-loglevel', 'error', '-y', '-i', wav, '-b:a', '96k', mp3], check=True)
+        subprocess.run([ffmpeg.ffmpeg(), '-loglevel', 'error', '-y', '-i', wav, '-b:a', '96k', mp3], check=True)
         cracha.chama('POST', '%s?uploadType=media&name=%s' % (_NA_NUVEM, _som(robo, et)), robo=robo, cab={'Content-Type': 'audio/mpeg'}, cru=open(mp3, 'rb').read())
         _escreve(CX, dict(le(CX), **{et: {'robo': robo, 'versao': VERSAO.get(robo), 'frase': frase, 'lingua': lingua, 'quando': time.strftime('%Y-%m-%d %H:%M:%S'), 'segundos': g.get('segundos'), 'pedido': pid}}))
         log('banco da voz: gravei "%s" (%s, %s s)' % (frase[:60], et[:8], g.get('segundos')))

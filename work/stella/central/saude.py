@@ -63,7 +63,7 @@ _TRAVA, _DITO = threading.Lock(), ['']
 
 def conta(CX, pausado=False, **mudou):
     """O PLANTÃO DIZ O QUE MUDOU: vai ao estado.json da caixa; e, se mudou mesmo, a uma linha na saída dele, que o escudinho lê na hora (o ícone muda
-    quando o estado muda). etapa = em que está (e desde quando) · fazendo = o pedido, ou None · online, atualizado, commit, motivo_rede = como foi a última
+    quando o estado muda). etapa = em que está (e desde quando) · fazendo = o pedido, ou None · online, atualizado, commit, motivo_rede = por que não está em dia, na última
     busca do código · maior = a última novidade do Intelecto · robos = o que cada robô faz agora (a luz dele no escudinho)"""
     with _TRAVA:
         if mudou.get('etapa', _CONTA['etapa']) != _CONTA['etapa']: mudou['desde'] = time.time()
@@ -104,4 +104,5 @@ def saude(e, vivo=True):
     elif e.get('etapa') in (None, 'esperando pedidos'): s['situacao'] = 'esperando'
     else: s['situacao'] = 'trabalhando'
     if not s['motivo'] and e.get('online') is False: s['motivo'] = e.get('motivo_rede') or 'sem internet'
+    elif not s['motivo'] and e.get('atualizado') is False: s['motivo'] = e.get('motivo_rede')      # (com internet, mas o código que chegou não tem o selo do Argus)
     return s

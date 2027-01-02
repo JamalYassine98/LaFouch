@@ -22,6 +22,6 @@ for nome, quer in (('pc', {'sans-serif': 'Inter-Regular.otf', 'system-ui': 'Inte
         ok('%s · "%s" cai em %s' % (nome, fam, arq), got == arq, got)
 h = fc(sim.letras_conf('pc'), 'match', '-v', 'sans-serif')
 ok('pc · desenho igual ao da nuvem (antialias, hintstyle 0, rgba 5, lcdfilter 0)', all(x in h for x in ('antialias: True', 'hintstyle: 0', 'rgba: 5', 'lcdfilter: 0')))
-f = mundo.ffmpeg(); r = subprocess.run([f, '-version'], capture_output=True, text=True)
+import ffmpeg; f = ffmpeg.ffmpeg(); r = subprocess.run([f, '-version'], capture_output=True, text=True)
 ok('há ffmpeg (o do sistema ou o do imageio-ffmpeg)', r.returncode == 0, f)
 print('%d/%d' % (sum(1 for x in R if x[1]), len(R))); sys.exit(0 if all(x[1] for x in R) else 1)

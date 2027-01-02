@@ -27,7 +27,7 @@ for o_que, caminho in (('um documento na gaveta das fotos', poe('olhos', 'a.txt'
 saida._converte = lambda arq, pronto, tipo, teto, ff: open(pronto, 'wb').write(b'x' * (teto + 1)); fala, A, _ = manda(foto); caso('grande demais para a conversa: não sobe', A is None and any('tamanho' in x for x in LOG), LOG)
 
 # COM O FFMPEG DE VERDADE: a foto vira um JPEG de até 1.600 px
-import mundo; ff = mundo.ffmpeg()
+import ffmpeg; ff = ffmpeg.ffmpeg()
 def png(l, a): bloco = lambda t, d: struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d)); return b'\x89PNG\r\n\x1a\n' + bloco(b'IHDR', struct.pack('>IIBBBBB', l, a, 8, 2, 0, 0, 0)) + bloco(b'IDAT', zlib.compress(b''.join(b'\0' + b'\x80\x40\x20' * l for _ in range(a)))) + bloco(b'IEND', b'')
 def ha(): 
     try: return subprocess.run([ff, '-version'], capture_output=True).returncode == 0

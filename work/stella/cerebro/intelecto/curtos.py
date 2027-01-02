@@ -104,6 +104,6 @@ def e_video(arq): return isinstance(arq, str) and arq.lower().endswith(VIDEO)
 
 def quadros(video):
     """UM VÍDEO, EM FOTOS espalhadas do começo ao fim, cada uma do tamanho de uma olhada: uma a cada 3 segundos, de 6 a 14 → {'aos 1,5 s': a foto, …}"""
-    import mundo; ff = mundo.ffmpeg(); h, m, s = re.search(r'Duration: (\d+):(\d+):([\d.]+)', subprocess.run([ff, '-i', video], capture_output=True, text=True, timeout=60).stderr).groups(); dura = int(h) * 3600 + int(m) * 60 + float(s); quantos = min(14, max(6, round(dura / 3)))
+    import ffmpeg; ff = ffmpeg.ffmpeg(); h, m, s = re.search(r'Duration: (\d+):(\d+):([\d.]+)', subprocess.run([ff, '-i', video], capture_output=True, text=True, timeout=60).stderr).groups(); dura = int(h) * 3600 + int(m) * 60 + float(s); quantos = min(14, max(6, round(dura / 3)))
     foto = lambda t: subprocess.run([ff, '-loglevel', 'error', '-ss', '%.2f' % t, '-i', video, '-frames:v', '1', '-vf', 'scale=960:672:force_original_aspect_ratio=decrease', '-f', 'image2pipe', '-c:v', 'png', '-'], capture_output=True, timeout=60).stdout
     return {('aos %.1f s' % t).replace('.', ','): foto(t) for t in (dura * (k + .5) / quantos for k in range(quantos))}

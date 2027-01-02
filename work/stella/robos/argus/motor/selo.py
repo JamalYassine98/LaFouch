@@ -5,9 +5,12 @@
     quem publica no OFICIAL pede o selo antes, os robôs do GitHub e a montagem do Hosting (confere) → ◇ há um selo para isto? não: não vai ao ar
     no TESTE ninguém o pede: o laboratório é para testar
 
+UM SELO PARA CADA COISA, e cada um diz uma só: o app e o site (a tela é a aprovada) · o código da Stella (está no lugar, e é igual ao circuito: setor_codigo/porta) · a nuvem (recusa o proibido:
+setor_nuvem/seguranca). O do código, quem o pede é o PC (central/atualiza); o da nuvem, o robô que a publica. Quem dá é a regra (grava), seja quem for que fez o trabalho.
+
 A impressão digital é do que há DENTRO, e não do número do envio: o mesmo app, noutro ramo, no pacote que passou pelo Teste ou numa versão de antes, tem o mesmo selo.
 
-    python3 work/stella/robos/argus/motor/selo.py app [a pasta que vai ao ar; sem dizer: www]      ·      … selo.py site
+    python3 work/stella/robos/argus/motor/selo.py app [a pasta que vai ao ar; sem dizer: www]      ·      … selo.py site      ·      … selo.py nuvem
 
 São as caixas SELO DADO e SEM SELO (argus) e O ENVIO PEDIR O SELO (porta) do circuito. Usa só a casa e o git: o robô do GitHub o abre sem o resto da Stella."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
@@ -15,7 +18,7 @@ import hashlib, json, os, re, subprocess, time
 
 D = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'selos')             # o último que esta máquina deu, de cada setor
 CAT = os.environ.get('ARGUS_CATALOGO') or os.path.join(os.path.dirname(casa.raiz()), 'catalogo')   # o site mora ao lado do projeto (ou onde o PC disser)
-REPO = {'app': (casa.raiz(), ['src', 'www', 'build.js']), 'site': (CAT, [])}                       # o repositório de cada setor, e o que não pode estar mexido fora do envio
+REPO = {'app': (casa.raiz(), ['src', 'www', 'build.js']), 'site': (CAT, []), 'codigo': (casa.raiz(), ['work/stella']), 'nuvem': (casa.raiz(), ['functions', 'firestore.rules', 'firebase.json'])}                       # o repositório de cada setor, e o que não pode estar mexido fora do envio
 CATALOGO = 'https://github.com/JamalYassine98/catalogo.git'                                        # o site no GitHub: o selo dele fica lá
 
 
@@ -26,11 +29,19 @@ def _deste(setor): return os.path.join(D, setor + '.json')
 def _versao(arq): return int(json.load(open(arq, encoding='utf-8'))['v'])
 
 
+O_QUE = {'app': 'este app', 'site': 'este site', 'codigo': 'este código da Stella', 'nuvem': 'esta nuvem'}
+
+
 # ── A IMPRESSÃO DIGITAL do que vai ao ar ─────────────────────────────────────────────────────────
 
 def impressao(setor='app', pasta=None):
     """do app: o número da versão, e cada arquivo do www com o que há nele. Não contam o pacote www-N.zip, que é o próprio www, nem a loja de dentro, que é a cópia do site e tem o
-    selo dela. Do site: o número da versão, que muda a cada envio do catalogo"""
+    selo dela. Do site: o número da versão, que muda a cada envio do catalogo. Do código e da nuvem: o que o git guarda de cada arquivo, num envio (pasta = qual; sem dizer: o de agora)"""
+    if setor in ('codigo', 'nuvem'):
+        r = _git(setor, 'ls-tree', '-r', '--full-tree', pasta or 'HEAD', '--', *REPO[setor][1]); L = r.stdout.splitlines()
+        if setor == 'codigo': sys.path.append(casa.robo('argus', 'setor_codigo')); import conferidora; dela = set(conferidora.do_codigo([l.split('\t')[1] for l in L])); L = [l for l in L if l.split('\t')[1] in dela]   # a lista é a da conferidora: o selo só cobre o que ela guarda
+        if r.returncode or not L: raise ValueError('o git não mostrou os arquivos de %s' % (pasta or 'agora'))
+        return hashlib.sha256('\n'.join(sorted(L)).encode()).hexdigest()[:20]
     pasta = pasta or (os.path.join(REPO['app'][0], 'www') if setor == 'app' else REPO['site'][0]); versao = _versao(os.path.join(pasta, 'version.json'))
     if setor == 'site': return str(versao)
     h = hashlib.sha256()
@@ -87,7 +98,7 @@ def confere(setor='app', pasta=None):
     perguntar: não vai"""
     try:
         nome = etiqueta(setor, impressao(setor, pasta)); la = _onde(setor, nome)
-        if not la: return False, 'SEM SELO, não vai ao ar: nenhuma conferência inteira do Argus passou com %s (%s)' % ({'app': 'este app', 'site': 'este site'}[setor], nome)
+        if not la: return False, 'SEM SELO, não vai ao ar: nenhuma conferência inteira do Argus passou com %s (%s)' % (O_QUE[setor], nome)
         if setor == 'site' and (la != commit('site') or sujo('site')): return False, 'SEM SELO, não vai ao ar: o catalogo mudou depois do selo (%s)' % nome
         loja = os.path.join(pasta or os.path.join(REPO['app'][0], 'www'), 'loja', 'manifest.json') if setor == 'app' else ''
         if loja and os.path.exists(loja):

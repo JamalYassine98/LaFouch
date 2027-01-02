@@ -47,6 +47,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.ramo }}
+      - name: O selo do Argus para a nuvem (sem ele, a da loja fica como está; no teste ninguém pede)
+        if: inputs.onde != 'teste' && contains(fromJSON('["functions","regras","tudo"]'), inputs.o_que)
+        run: python3 work/stella/robos/argus/motor/selo.py nuvem
       - uses: actions/setup-node@v4
         with:
           node-version: 22

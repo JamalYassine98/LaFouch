@@ -130,7 +130,7 @@ class Plantao:
         if not s['vivo']:
             return ('vermelha', 'parado — ' + self.motivo) if self.motivo else ('amarela', 'ligando…')
         if not self.ultimo: return 'amarela', 'ligando…'
-        rede = ' · sem internet' if s['online'] is False else ''
+        rede = ' · sem internet' if s['online'] is False else ' · com o código de antes: o novo não tem o selo' if s['atualizado'] is False else ''
         p = pausa()
         if e.get('fazendo') and robo == 'argus':
             f = e['fazendo']; m = int((time.time() - float(f.get('desde', time.time()))) / 60)

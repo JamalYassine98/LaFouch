@@ -3,7 +3,7 @@
   A ORDEM   ideia nova → circuito → código (dono 01/01 05:35). A ideia entra primeiro na caixa dela (falta: …); só então o código abre; e só sai quando a caixa já diz como ficou
   A PORTA   na entrada (tools/status.py comeco): antes de eu mexer num arquivo, ela diz que páginas do Guia ler e me faz perguntas; só abre com a resposta certa (--sei "A: …"), e entrega tudo o que o circuito sabe dele
             na saída (tools/envia.py): arquivo mexido sem passar por ela, caixa que não foi relida, código que não abre, função repetida ou sem uso, chamada para o que não existe = não sai. O circuito nunca sai
-  A TRANCA  o código da Stella, as telas dela no app, os livros e as fichas dos robôs ficam trancados no computador: fora da porta ninguém escreve neles; o envio, ou o fim do trabalho, tranca de novo. E o git só aceita um commit com o selo
+  A TRANCA  o código da Stella, as telas dela no app, os livros, as fichas dos robôs e por onde o código sai (tools/envia.py, os robôs do GitHub que publicam) ficam trancados no computador: fora da porta ninguém escreve neles; o envio, ou o fim do trabalho, tranca de novo. E o git só aceita um commit com o selo
   A CASA    todo arquivo tem uma caixa que o explica, e a função sem caixa própria mora nela: "código: arquivo.*" (com a pasta na frente, se há outro com o mesmo nome). A função NOVA que outro arquivo usa tem de estar dita pelo nome
   A PROVA   antes de cada selo ela põe estragos de propósito, na memória: se não vê um, nenhum selo vale (enxerga)
   A TELA    o que o texto diz aparece no desenho e no Guia; senão o circuito não monta (na_tela), e --tela abre tudo de verdade
@@ -71,6 +71,12 @@ caixa = lambda x: Q.QUADROS[x.split('.')[0]]['pecas'][x.split('.')[1]]
 onde = lambda p: ' · '.join(x for x in (p[6].get('onde'), p[6].get('nota')) if x)   # o endereço no código, e o que se anotou junto dele
 
 
+@UMA_VEZ
+def os_arquivos():
+    """o endereço de cada arquivo do projeto e do app, como o git os conhece. Da pasta do app, só o que é do app: a Stella que há naquele ramo é velha"""
+    return tuple(x for r in (RAIZ_, os.path.join(os.path.dirname(RAIZ_), 'lafouch-app')) if os.path.isdir(r) for x in subprocess.run(['git', '-C', r, 'ls-files', '-co', '--exclude-standard'], capture_output=True, text=True).stdout.split('\n') if x and 'obsoletos/' not in x and (r == RAIZ_ or not x.startswith('work/')) and os.path.exists(os.path.join(r, x)))
+
+
 def conferencia(avisa=False, grava=True):
     """O CIRCUITO × O CÓDIGO (dono 31/12 14:21 e 14:27): cada caixa diz onde mora no código e quando foi conferida. Diz: o endereço que já não existe · A REVER, a página cujo código mudou depois de conferida (conferido.json guarda a marca de cada função) · o título repetido · o arquivo que nenhuma caixa cita. Tudo fica em conferencia.txt; avisa = só diz, sem parar · grava = False: só olha"""
     RAIZ = STELLA; MOD = os_modulos()
@@ -106,7 +112,8 @@ def conferencia(avisa=False, grava=True):
                     CITA.setdefault(k, set()).add((mod, nome))
                     if nome not in ('py', 'jsonl', 'json', 'md', 'npz', 'js', 'mjs', 'yml', 'html', 'css', 'txt', 'rules') and not any(re.search(r'\b%s\b' % re.escape(nome), le_(c)) for c in MOD[mod]): some.append('%s: %s.%s' % (i, mod, nome))
                 elif mod in MODX: CITA.setdefault(k, set()).add((mod, nome))
-            cam = [m for m in re.finditer(r'[\w./-]+\.(?:js|mjs|yml|rules|md|pyw|sh|py)\b|[\w-]+(?:/[\w.-]+)+', o) if acha(m.group(0).rstrip('.'))]
+            some += ['%s: %s (o arquivo não existe)' % (i, x) for x in dict.fromkeys(re.findall(r'(?<![\w/<>.*-])[\w./-]*[\w-]\.(?:pyw|py|mjs|js|yml|java|sh|bat|rules)\b(?![\w*])', o)) if not acha(x) and not any(('/' + y).endswith('/' + x.lstrip('./')) for y in os_arquivos())]
+            cam = [m for m in re.finditer(r'[\w./-]+\.(?:js|mjs|yml|rules|md|pyw|sh|bat|py)\b|[\w-]+(?:/[\w.-]+)+', o) if acha(m.group(0).rstrip('.'))]
             for j, m in enumerate(cam):   # A MARCA FINA (31/12): "arquivo: nome · nome" → só os trechos desses nomes; o arquivo citado sem nome (ou uma pasta) continua inteiro ('*')
                 c = m.group(0).rstrip('.'); f = acha(c); depois = o[m.end():cam[j + 1].start() if j + 1 < len(cam) else len(o)]
                 itens = [x for x in re.split(r'\s*[·,]\s*', depois.strip().lstrip(':').strip()) if x] if depois.lstrip().startswith(':') and os.path.isfile(f) else []   # só vale lista de NOMES (um por item); frase escrita = o arquivo inteiro
@@ -126,11 +133,12 @@ def conferencia(avisa=False, grava=True):
     arq = os.path.join(CIRCUITO, 'conferido.json'); M = json.load(open(arq, encoding='utf-8')) if os.path.exists(arq) else {}
     CASA = {}; [CASA.setdefault(casa_de(f).split('.')[0], {}).update({f.split('work/stella/')[-1][:-3] + '.*': o_resto(f)}) for f in sorted([os.path.relpath(c, RAIZ_).replace(os.sep, '/') for cs in MODULOS.values() for c in cs] + do_codigo([d for d in TELAS[:2] if os.path.isdir(os.path.join(RAIZ_, d))])) if casa_de(f)]
     agora = {k: {**CASA.get(k, {}), **{'%s.%s' % c: marca(*c) for c in sorted(CITA.get(k, ()))}, **{'@' + c + ('' if n_ == '*' else '#' + n_): (marca_de(acha(c)) if n_ == '*' else trecho(acha(c), n_)) for c, ns in sorted(CAMINHOS.get(k, {}).items()) for n_ in sorted(['*'] if '*' in ns else ns)}} for k in Q.QUADROS}
-    for k in (' '.join(sys.argv) + ' --').split(' --conferi ')[-1].split(' --')[0].split() * ('--conferi' in sys.argv) + [k for k in ok if k not in M]: M[k] = agora[k]   # o quadro que acabo de conferir (ou de reler) ganha a marca de hoje
+    for k in (' '.join(sys.argv) + ' --').split(' --conferi ')[-1].split(' --')[0].split() * ('--conferi' in sys.argv): M[k] = agora[k]   # o quadro que acabo de conferir (ou de reler) ganha a marca de hoje
+    for k in ok: M.setdefault(k, {})   # a página sem marca ninguém leu: entra como não relida (dono 01/01 16:04)
     for k in M:
         for c in [c for c in M[k] if c.startswith('@') and c not in agora.get(k, {}) and any(x.startswith(c + '#') for x in agora.get(k, {}))]: del M[k][c]   # a marca do arquivo inteiro deu lugar às marcas finas dele
         for c in [c for c in M[k] if k in agora and c not in agora[k]]: del M[k][c]   # o que o quadro deixou de citar (a peça mudou de página, ou saiu) não tem mais o que vigiar
-        for c, h in agora.get(k, {}).items(): M[k].setdefault(c, h)   # o que ela passou a enxergar entra com a marca de hoje; o que já tinha marca fica como estava
+        for c, h in agora.get(k, {}).items(): M[k].setdefault(c, 'não relida')   # o endereço novo numa caixa também: só conta depois de lido; o que já tinha marca fica como estava
     if grava: json.dump(M, open(arq, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
     AVISOS.update({k: [c for c, h in sorted(v.items()) if agora.get(k, {}).get(c) != h] for k, v in M.items() if k in Q.QUADROS and any(agora[k].get(c) != h for c, h in v.items())})
     rever = ['%s: %s' % (k, ', '.join(c for c, h in sorted(v.items()) if agora.get(k, {}).get(c) != h)) for k, v in sorted(M.items()) if k in Q.QUADROS and any(agora[k].get(c) != h for c, h in v.items())]
@@ -163,7 +171,7 @@ def onde_mora(alvo):
 def o_resto(f):
     """do arquivo, o que nenhuma caixa cita pelo nome: é o que a casa dele explica → a marca. O que ele traz dos outros não conta"""
     t = _LIDO(os.path.join(RAIZ_, f)); L = t.split('\n'); diz = ' '.join(onde(caixa(x)) for x in caixas_de(f))
-    if f.endswith('.py'): B = [(getattr(n, 'name', ''), '\n'.join(L[n.lineno - 1:n.end_lineno])) for n in _LE(t).body if not isinstance(n, (ast.Import, ast.ImportFrom))]
+    if f.endswith(PY): B = [(getattr(n, 'name', ''), '\n'.join(L[n.lineno - 1:n.end_lineno])) for n in _LE(t).body if not isinstance(n, (ast.Import, ast.ImportFrom))]
     else: M = [*FUNCAO_JS.finditer(t)]; B = [('', t[:M[0].start()] if M else t)] + [(m.group(1) or m.group(2), t[m.start():x.start() if x else len(t)]) for m, x in zip(M, [*M[1:], None])]
     return hashlib.sha1('\n'.join(x for n, x in B if not (n and re.search(r'(?<!\w)%s(?!\w)' % re.escape(n), diz))).encode()).hexdigest()[:8]
 
@@ -231,7 +239,9 @@ def _porta(J=None):
     return json.load(open(PORTA, encoding='utf-8')) if os.path.exists(PORTA) else {'abertas': {}, 'selos': {}, 'tentou': {}}
 
 
-GUARDA = re.compile(r'(work/stella/.*\.py|work/stella/(escola/intelecto/base|memoria/conhecimentos)/.*\.(md|txt|jsonl?)|work/stella/(.*/)?identidade/[^/]*\.md|functions/[^/]*\.js|\.\./lafouch-app/src/.*\.js|firestore[^/]*\.rules)$')
+CADERNO = os.environ.get('LF_CADERNO', '/home/claude/guardado/caderno.md')   # as frases do dono, com a hora: "- 01/01 15:52 · DELE: …". Só nesta máquina: o projeto é público
+PY = ('.py', '.pyw')   # o escudinho do PC (stella.pyw) também é Python
+GUARDA = re.compile(r'(work/stella/.*(\.(pyw?|m?js|sh|bat|ps1)|/Dockerfile)|work/stella/(escola/intelecto/base|memoria/conhecimentos)/.*\.(md|txt|jsonl?)|work/stella/(.*/)?identidade/[^/]*\.md|functions/[^/]*\.js|\.\./lafouch-app/src/.*\.js|firestore[^/]*\.rules|(\.\./lafouch-app/)?(tools/[^/]+\.(py|m?js|sh)|\.github/workflows/[^/]+\.yml))$')
 
 
 def _telas(troca=()):
@@ -251,14 +261,14 @@ def do_codigo(fs):
     R = []
     for f in fs:
         a = f if os.path.isabs(f) else os.path.join(RAIZ_, f); T = [os.path.join(d, x) for d, _, xs in os.walk(a) for x in xs] if os.path.isdir(a) else [a]; R += [os.path.relpath(x, RAIZ_).replace(os.sep, '/') for x in T]
-    return sorted({f for f in R if GUARDA.match(f) and not re.search(r'/(provas|__pycache__|obsoletos)/|^functions/teste-', f) and (not f.startswith(('functions/', '../')) or caixas_de(f) or e_dela(f))})   # a loja tem a conferência do Argus
+    return sorted({f for f in R if GUARDA.match(f) and not re.search(r'/(provas|__pycache__|obsoletos)/|^functions/teste-', f) and (not f.startswith(('functions/', '../', 'tools/', '.github/')) or caixas_de(f) or ('/src/' in f or f.startswith('functions/')) and e_dela(f))})   # a loja tem a conferência do Argus; das ferramentas e dos robôs do GitHub, só por onde o código sai: os que têm caixa
 
 
 @UMA_VEZ
 def caixas_de(f):
     """as caixas que explicam este arquivo → ['página.caixa']. O livro é explicado também por quem cita a pasta dele; o código, só se a caixa cita a pasta inteira ("estudos/")"""
     m, nome, fim = os.path.splitext(os.path.basename(f))[0], re.escape(os.path.basename(f)), re.escape('/'.join(f.split('/')[-2:])); dois = len(MODULOS.get(m, ())) > 1 and f.endswith('.py') and os.path.exists(os.path.join(RAIZ_, f)); so = '(?=(?:%s)\\b)' % '|'.join({'0', *(x for a in re.findall(r'^(?:(?:async )?def|class) (\w+)|^(\w+)(?:, \w+)* = ', open(os.path.join(RAIZ_, f), encoding='utf-8').read(), re.M) for x in a if x)}) if dois else ''   # dois arquivos com o mesmo nome: "estudo.conta" é do que tem a função
-    E = re.compile((r'(?<![\w/.])%s\.%s(?!(?:%s)\b)\w|' % (re.escape(m), so, '|'.join(('pyw', *(e for e in EXT if not f.endswith('.' + e))))) if f.endswith('.py') or m not in MODULOS else '') + r'%s|(?<![\w/])%s' % (fim, nome))
+    E = re.compile((r'(?<![\w/.])%s\.%s(?!(?:%s)\b)\w|' % (re.escape(m), so, '|'.join(('pyw', *(e for e in EXT if not f.endswith('.' + e))))) if f.endswith('.py') or m not in MODULOS and not f.endswith('.pyw') else '') + r'%s|(?<![\w/])%s' % (fim, nome))
     rel, pasta = f.split('work/stella/')[-1], re.compile(r'[\w-]+(?:/[\w.-]+)*/(?=[\s,;·)]|$)' if f.endswith(('.py', '.js', '.rules')) else r'[\w-]+(?:/[\w.-]+)+/?'); da_pasta = lambda o: any(rel.startswith(x.rstrip('/.') + '/') for x in pasta.findall(o))
     casa = _casas()[0].get(f, ()); return [k + '.' + i for k, q in Q.QUADROS.items() if k != 'cerebro' for i, p in q['pecas'].items() for o in [onde(p)] if m in o and E.search(o) or '/' in o and da_pasta(o) or k + '.' + i in casa]
 
@@ -290,7 +300,7 @@ def _chave(fs, sinal):
 
 def destrancados():
     """dos arquivos que ela guarda, os que estão sem tranca agora"""
-    F = do_codigo([d for d in ('work/stella', 'functions', '../lafouch-app/src') if os.path.isdir(os.path.join(RAIZ_, d))] + [x for x in os.listdir(RAIZ_) if x.endswith('.rules')]) if TEM else []; S = set()
+    F = do_codigo([d for d in ('work/stella', 'functions', 'tools', '.github/workflows', *('../lafouch-app/' + x for x in ('src', 'tools', '.github/workflows'))) if os.path.isdir(os.path.join(RAIZ_, d))] + [x for x in os.listdir(RAIZ_) if x.endswith('.rules')]) if TEM else []; S = set()
     for n in range(0, len(F), 200):
         for l in subprocess.run(['lsattr', '-d', *(os.path.join(RAIZ_, f) for f in F[n:n + 200])], capture_output=True, text=True).stdout.split('\n'):
             a, _, x = l.partition(' ')
@@ -342,7 +352,7 @@ def entrega(alvos):
     """O MAPA DO ASSUNTO, NA MINHA MESA (31/12 14:21: como a bibliotecária põe as fichas na mesa do Intelecto, ela põe as caixas na minha): de cada arquivo, ou de um assunto em palavras, tudo o que o circuito já sabe → as linhas"""
     U, R = quem_usa(), []; cx = lambda c: Q.QUADROS[c.split('.')[0]]['pecas'][c.split('.')[1]]; TODAS = [k + '.' + i for k, q in Q.QUADROS.items() if k != 'cerebro' for i in q['pecas']]
     for a in alvos:
-        arq = bool(re.search(r'\.(py|js|rules)$', a)); m = os.path.splitext(os.path.basename(a))[0]; w = _palavras(a)
+        arq = bool(GUARDA.search(a)); m = os.path.splitext(os.path.basename(a))[0]; w = _palavras(a)
         C = caixas_de(a) if arq else [a] if a in TODAS else [c for c in TODAS if w and len(w & _palavras(cx(c)[3] + ' ' + ' '.join(map(str, [frase(cx(c)), *cx(c)[6].values()])))) == len(w)]
         R += ['', 'O QUE O CIRCUITO SABE DE %s · %d caixas: %s' % (a, len(C), ' · '.join('%s (%s)' % (c, cx(c)[3].strip('› ')) for c in C[:14]) + (' …' if len(C) > 14 else '') or 'nenhuma: falta a caixa dele')]
         for nome, campo in (('ESTÁ ERRADO', 'defeito'), ('O DONO DECIDIU', 'decisao'), ('FALTA', 'faltam'), ('CUIDADO', 'cuidado')): R += ['  %s · %s: %s' % (nome, c, x) for c in C for x in cx(c)[6].get(campo, ())]
@@ -354,7 +364,7 @@ def entrega(alvos):
 def antes(assunto, arquivos, respostas=()):
     """ANTES DE MEXER → (abriu?, o que ela diz)"""
     F = do_codigo(arquivos) if TEM else []; J = _porta() if F else {}; fechadas = [f for f in F if J['abertas'].get(f, {}).get('assunto') != assunto]   # outro trabalho, outra ideia: passa pela porta de novo
-    if not fechadas: return True, ''
+    if not fechadas: _chave([f for f in F if J['selos'].get(f) != _sha(f)], '-'); return True, ''   # a volta ao mesmo trabalho: abre o que uma recusa trancou
     ch = ' '.join(fechadas); vez = J['tentou'].get(ch, 0); PG = perguntas(assunto, fechadas, vez); sem = [f for f in fechadas if not caixas_de(f)]; S = {a.strip().upper()[:1]: b for a, _, b in (x.partition(':') for x in respostas)}; erro = []
     for l, p, certo in PG:
         if l not in S: erro.append('falta responder %s' % l); continue
@@ -365,11 +375,16 @@ def antes(assunto, arquivos, respostas=()):
             if len(c & d) < .5 * len(c): erro.append('%s: não é isso' % l)
     minhas = {c for f in fechadas for c in caixas_de(f)}; disse = re.findall(r'\w+\.\w+', S.get('D', '')); ideia = {c: a_fazer(c) for c in disse if a_fazer(c) and (c in minhas or not minhas)}   # IDEIA -> CIRCUITO -> CÓDIGO (dono 01/01 05:35)
     if not ideia: erro.append('D: ' + ('%s não diz nada do que vai mudar, ou não é caixa destes arquivos. A ideia entra primeiro lá (falta: …), e só depois no código' % ', '.join(disse) if disse else 'falta responder D'))
+    hora = re.search(r'\d\d/\d\d \d\d:\d\d', S.get('D', '')); frases = [l for l in (_LIDO(CADERNO).split('\n') if os.path.exists(CADERNO) else ()) if hora and l.startswith('- %s · DELE' % hora.group(0))]   # o pedido é a frase dele, e não o meu resumo (dono 01/01 15:52)
+    if not frases: erro.append('D: falta a hora da frase do dono, como está no caderno (dd/mm hh:mm)')
+    citam = {n for c in ideia for n in re.findall(r'\b\w+\.\w+', onde(caixa(c))) if n.split('.')[1] not in (*EXT, 'pyw')}   # e só se abre o que as caixas do pedido explicam, ou o que usa o que elas citam
+    erro += ['o dono não pediu %s: nenhuma caixa deste pedido o explica' % f for f in fechadas if ideia and caixas_de(f) and not set(caixas_de(f)) & set(ideia) and not (os.path.exists(os.path.join(RAIZ_, f)) and any(re.search(r'\b%s\b' % re.escape(n), _LIDO(os.path.join(RAIZ_, f))) for n in citam))]
     if not erro:
-        for f in fechadas: J['selos'].pop(f, None); J['abertas'][f] = {'ideia': ideia, 'quando': time.strftime('%d/%m %H:%M'), 'assunto': assunto, 'caixas': caixas_de(f)}
-        J['tentou'].pop(ch, None); _porta(J); tranca(); _chave(fechadas, '-'); return True, 'A CONFERIDORA ABRIU: %s%s' % (', '.join(os.path.basename(f) for f in fechadas), '\n  sem caixa no circuito, e sai só com a dela escrita: ' + ', '.join(sem) if sem else '') + '\n'.join(['', *entrega(fechadas)])
+        for f in fechadas: J['selos'].pop(f, None); J['abertas'][f] = {'ideia': ideia, 'quando': time.strftime('%d/%m %H:%M'), 'assunto': assunto, 'dono': frases[0][2:], 'caixas': caixas_de(f)}
+        J['tentou'].pop(ch, None); _porta(J); tranca(); _chave(fechadas, '-'); return True, 'A CONFERIDORA ABRIU: %s%s' % (', '.join(os.path.basename(f) for f in fechadas), '\n  sem caixa no circuito, e sai só com a dela escrita: ' + ', '.join(sem) if sem else '') + '\n'.join(['\n  O DONO DISSE · ' + frases[0][2:], *entrega(fechadas), *('  A REGRA DO PROJETO QUE FALA DISTO · ' + l.strip()[:300] for l in _LIDO(os.path.join(RAIZ_, 'CLAUDE.md')).split('\n') if len(_palavras(l) & _palavras(' '.join([assunto, *(x for v in ideia.values() for x in v)]))) >= 3)])
+    _chave(fechadas, '+')   # recusou, tranca na hora, mesmo o que outro trabalho tinha aberto (dono 01/01 16:07)
     if respostas: J['tentou'][ch] = vez + 1; _porta(J); PG = perguntas(assunto, fechadas, vez + 1)
-    return False, '\n'.join(['A PORTA ESTÁ FECHADA: %s' % ', '.join(os.path.basename(f) for f in fechadas), *('  ' + e for e in (erro if respostas else ())), '  Leia o Guia:  python3 ' + os.path.relpath(EU) + ' --le <página>   (onde mora: --onde %s)' % os.path.splitext(os.path.basename(fechadas[0]))[0], '  E responda, no mesmo comando, com --sei "A: …":', *('    %s · %s' % (l, p) for l, p, _ in PG), '    D · em que caixa (página.caixa) já está escrito o que o dono pediu?'])
+    return False, '\n'.join(['A PORTA ESTÁ FECHADA: %s' % ', '.join(os.path.basename(f) for f in fechadas), *('  ' + e for e in (erro if respostas else ())), '  Leia o Guia:  python3 ' + os.path.relpath(EU) + ' --le <página>   (onde mora: --onde %s)' % os.path.splitext(os.path.basename(fechadas[0]))[0], '  E responda, no mesmo comando, com --sei "A: …":', *('    %s · %s' % (l, p) for l, p, _ in PG), '    D · em que caixa (página.caixa) já está escrito o que o dono pediu, e a hora da frase dele no caderno (dd/mm hh:mm)?'])
 
 
 # ---------- O CÓDIGO (dono 31/12 20:28): o que nunca sai daqui. Ela lê o código da Stella inteiro, sem rodar nada
@@ -378,7 +393,7 @@ _LE, _NOS, _PALAVRAS = UMA_VEZ(ast.parse), UMA_VEZ(lambda t: list(ast.walk(t))),
 
 def _arvores(troca=()):
     """{arquivo: a árvore do código}, do código inteiro da Stella. troca = {arquivo: outro texto}, para provar uma mudança sem gravá-la"""
-    troca = {os.path.join(RAIZ_, f): x for f, x in dict(troca).items() if f.endswith('.py')}; A = {c: troca.get(c) for cs in os_modulos().values() for c in cs}; A.update(troca)
+    troca = {os.path.join(RAIZ_, f): x for f, x in dict(troca).items() if f.endswith(PY)}; A = {c: troca.get(c) for cs in os_modulos().values() for c in cs}; A.update({os.path.join(RAIZ_, f): None for f in os_arquivos() if f.startswith('work/stella/') and f.endswith('.pyw')}); A.update(troca)
     return {c: _LE(x if x is not None else open(c, encoding='utf-8').read()) for c, x in A.items()}
 
 
@@ -453,7 +468,7 @@ def _novas(F, A):
     def de_antes(f):
         try: return [n for n in ast.walk(ast.parse(_era(f))) if isinstance(n, DEF)]
         except SyntaxError: return []
-    saiu_ = {(n.name, _corpo(n)) for f in F if f.endswith('.py') and not os.path.exists(os.path.join(RAIZ_, f)) for n in de_antes(f)}
+    saiu_ = {(n.name, _corpo(n)) for f in F if f.endswith(PY) and not os.path.exists(os.path.join(RAIZ_, f)) for n in de_antes(f)}
     for f in F:
         c = os.path.join(RAIZ_, f)
         if c in A: antes_ = {n.name for n in de_antes(f)}; R += [(c, n) for n in _NOS(A[c]) if isinstance(n, DEF) and n.name not in antes_ and (n.name, _corpo(n)) not in saiu_]
@@ -531,13 +546,13 @@ def sobrando(F, troca=()):
     return barra, avisa
 
 
-CAMINHO = re.compile(r'(?<![\w/.<>*-])((?:work|tools|docs|functions|src|tests|\.github|\.claude|central|cerebro|memoria|escola|robos|base)/[\w./-]*[\w-]\.(?:py|js|mjs|yml|sh|md|json|rules|html))(?![\w*])')
+CAMINHO = re.compile(r'(?<![\w/.<>*-])((?:work|tools|docs|functions|src|tests|\.github|\.claude|central|cerebro|memoria|escola|robos|base)/[\w./-]*[\w-]\.(?:pyw?|js|mjs|yml|sh|bat|md|json|rules|html))(?![\w*])')
 
 
 def nos_textos(saiu=()):
     """O ENDEREÇO ESCRITO EM TEXTO (dono 01/01 06:14): nas regras, nos robôs do GitHub, nas ferramentas, nos documentos vivos e no próprio código → ['arquivo:linha diz caminho'] do que já não existe. saiu = só o que este trabalho tirou do lugar, dito com a pasta ou só pelo nome"""
     APP = os.path.join(os.path.dirname(RAIZ_), 'lafouch-app'); L = [os.path.join(RAIZ_, 'CLAUDE.md'), *(x for r in (RAIZ_, APP) for x in glob.glob(os.path.join(r, '.github', 'workflows', '*.yml'))), *glob.glob(os.path.join(RAIZ_, '.claude', '**', '*.md'), recursive=True), *glob.glob(os.path.join(RAIZ_, 'tools', '*.*')), *(os.path.join(RAIZ_, 'docs', x + '.md') for x in ('APP-MAPA', 'APP-BOTOES', 'APP-COMO-FUNCIONA', 'SITE-COMO-FUNCIONA', 'ATLAS-SITE'))]
-    L += [os.path.join(d, f) for d, _, fs in os.walk(STELLA) if not re.search(r'provas|__pycache__|obsoletos', d) for f in fs if f.endswith(('.py', '.mjs', '.sh', '.bat', 'Dockerfile')) or f == 'LEIA.md']; há = UMA_VEZ(lambda x: any(os.path.exists(os.path.join(r, x)) for r in (RAIZ_, APP, STELLA))); R = []
+    L += [os.path.join(d, f) for d, _, fs in os.walk(STELLA) if not re.search(r'provas|__pycache__|obsoletos', d) for f in fs if f.endswith((*PY, '.mjs', '.sh', '.bat', 'Dockerfile')) or f == 'LEIA.md']; há = UMA_VEZ(lambda x: any(os.path.exists(os.path.join(r, x)) for r in (RAIZ_, APP, STELLA))); R = []
     nomes = collections.Counter(os.path.basename(c) for cs in MODULOS.values() for c in cs if os.path.relpath(c, RAIZ_).replace(os.sep, '/') not in saiu)
     E = re.compile('|'.join(r"(?<![\w.-])%s(?!\w)" % (r"%s(?:/|',\s*')" % re.escape(f.split('/')[-2]) * (nomes[os.path.basename(f)] > 0) + re.escape(os.path.basename(f))) for f in saiu)) if saiu else CAMINHO
     for a in L:
@@ -564,8 +579,22 @@ def enxerga():
     if js: tela = {js[0]: texto(os.path.join(RAIZ_, js[0])) + '\n  function %s_tela() {}\n' % Z, js[1]: texto(os.path.join(RAIZ_, js[1])) + '\n  %s_tela();\n' % Z}; R.append(('a função nova numa tela do app, sem caixa', 'outro arquivo usa %s_tela' % Z in ' | '.join(sobrando(list(tela), tela)[0])))
     regra = re.search(r'work/stella/[\w/]+\.py', _LIDO(os.path.join(RAIZ_, 'CLAUDE.md'))).group(0); R.append(('o endereço velho, escrito nas regras', any(x.startswith('CLAUDE.md') for x in nos_textos([regra]))))
     k, i = caixas_de(rel(a))[0].split('.'); p = Q.QUADROS[k]['pecas'][i][6]; era = (p.get('onde'), list(ERROS), dict(AVISOS))
-    try: p['onde'] = (era[0] or '') + ' · %s.%s_que_nao_ha' % (m, Z); conferencia(avisa=True, grava=False); R.append(('a caixa que aponta para o que não existe', any(x[0] == k and Z + '_que_nao_ha' in ' '.join(x[1]) for x in ERROS)))
-    finally: p['onde'] = era[0]; ERROS[:] = era[1]; AVISOS.clear(); AVISOS.update(era[2])
+    try:
+        p['onde'] = (era[0] or '') + ' · %s.%s_que_nao_ha' % (m, Z); conferencia(avisa=True, grava=False); R.append(('a caixa que aponta para o que não existe', any(x[0] == k and Z + '_que_nao_ha' in ' '.join(x[1]) for x in ERROS)))
+        p['onde'] = (era[0] or '') + ' · central/%s_arquivo.py' % Z; conferencia(avisa=True, grava=False); R.append(('a caixa que cita um arquivo que não existe', any(x[0] == k and Z + '_arquivo.py' in ' '.join(x[1]) for x in ERROS)))
+        novo = next('%s.%s' % (k2, n.name) for k2 in sorted(M) for n in A[M[k2]].body if isinstance(n, ast.FunctionDef) and len(MODULOS.get(k2, ())) == 1 and len(k2) > 3 and k2.replace('_', '').isalpha() and '%s.%s' % (k2, n.name) not in ' '.join(onde(x) for x in Q.QUADROS[k]['pecas'].values()))
+        p['onde'] = (era[0] or '') + ' · ' + novo; AVISOS.clear(); conferencia(avisa=True, grava=False); R.append(('o endereço novo numa caixa, sem ninguém o ler', novo in AVISOS.get(k, ()))); p['onde'] = era[0]
+        Q.QUADROS[Z] = Q.QUADROS[k]; AVISOS.clear(); conferencia(avisa=True, grava=False); R.append(('a página sem marca, que ninguém leu', bool(AVISOS.get(Z))))
+    finally: Q.QUADROS.pop(Z, None); p['onde'] = era[0]; ERROS[:] = era[1]; AVISOS.clear(); AVISOS.update(era[2])
+    def mente(acha, muda):   # o desenho que mente: numa cópia das páginas, uma caixa passa a parecer pronta
+        Z = {k: dict(q, pecas={i: (*p[:6], dict(p[6])) for i, p in q['pecas'].items()}, ligacoes=list(q['ligacoes'])) for k, q in Q.QUADROS.items() if k != 'cerebro'}; antes_ = len(nao_e_verdade(Z)[0]); muda(Z, next(x for k in Z if k not in por_nascer() for x in acha(k, Z[k]))); return len(nao_e_verdade(Z)[0]) > antes_
+    R += [('a caixa que diz que falta, desenhada como pronta', mente(lambda k, q: ((k, i) for i, p in q['pecas'].items() if p[6].get('falta') and p[6].get('faltam') and not p[6].get('errado')), lambda Z, x: Z[x[0]]['pecas'][x[1]][6].pop('falta'))),
+          ('a caixa sem código, desenhada como pronta', mente(lambda k, q: ((k, i) for i, p in q['pecas'].items() if p[6].get('onde') and not any(p[6].get(c) for c in ('falta', 'errado', 'faltam'))), lambda Z, x: Z[x[0]]['pecas'][x[1]][6].update(onde='ainda não existe'))),
+          ('a linha cheia para quem não nasceu', mente(lambda k, q: ((k, n) for n, g in enumerate(q['ligacoes']) if g[3] == Q.FALTA and q['pecas'][g[1]][5] in por_nascer() and q['pecas'][g[1]][6].get('em') != 'jeito' and not q['pecas'][g[1]][6].get('onde')), lambda Z, x: Z[x[0]]['ligacoes'].__setitem__(x[1], (*Z[x[0]]['ligacoes'][x[1]][:3], Q.SIM, *Z[x[0]]['ligacoes'][x[1]][4:]))))]
+    pyw = next(f for f in do_codigo(['work/stella/central']) if f.endswith('.pyw')); E = {pyw: texto(os.path.join(RAIZ_, pyw)) + '\n\nESTRAGO = S.%s_que_nao_ha\n' % Z}; R.append(('o estrago no escudinho do PC, que não é .py', 'saude.%s_que_nao_ha, que não existe' % Z in ' | '.join(quebrado(list(E), E)) and all(do_codigo([os.path.join('work/stella', x)]) for x in ('central/presenca.mjs', 'central/instalar_wsl.sh', 'robos/argus/motor/js/base.js'))))
+    R.append(('o robô do envio fora da guarda', {'tools/envia.py', '.github/workflows/publicar-app.yml'} <= set(do_codigo(['tools', '.github/workflows']))))
+    meu, dele = next((f, c) for f in do_codigo(['work/stella']) for c in caixas_de(f) if a_fazer(c)); alheio = next(f for f in do_codigo(['work/stella/base']) if dele not in caixas_de(f) and f != meu); S = [l + ': ' + (' '.join(x) if isinstance(x, list) else x) for l, _, x in perguntas(Z, sorted([meu, alheio]), _porta()['tentou'].get(' '.join(sorted([meu, alheio])), 0))]
+    _chave([alheio], '-'); abriu, diz = antes(Z, [meu, alheio], [*S, 'D: %s 00/00 00:00' % dele]); J = _porta(); J['tentou'].pop(' '.join(sorted([meu, alheio])), None); _porta(J); R += [('o pedido sem a frase do dono', not abriu and 'falta a hora da frase do dono' in diz), ('o arquivo que o dono não pediu', not abriu and 'o dono não pediu ' + alheio in diz), ('o arquivo aberto depois de a porta recusar', not abriu and alheio not in destrancados())]; _chave([x for x in (meu, alheio) if x in J['abertas']], '-')
     f = next(f for f in do_codigo(['work/stella/base']) if f not in _porta()['abertas'])
     try: _chave([f], '-'); R.append(('o arquivo sem tranca', f in destrancados()))
     finally: _chave([f], '+')
@@ -583,10 +612,10 @@ def depois(arquivos):
     for f in F:
         if f not in J['abertas'] and J['selos'].get(f) != _sha(f): falta.append('%s: mexido sem passar pela porta' % f)
         if not caixas_de(f) and os.path.exists(os.path.join(RAIZ_, f)): falta.append('%s: nenhuma caixa do circuito o explica' % f)
-        if f.endswith('.py') and os.path.exists(os.path.join(RAIZ_, f)):
+        if f.endswith(PY) and os.path.exists(os.path.join(RAIZ_, f)):
             try: compile(open(os.path.join(RAIZ_, f), encoding='utf-8').read(), f, 'exec')
             except SyntaxError as e: falta.append('%s: não abre (linha %s: %s)' % (f, e.lineno, e.msg))
-        if f.endswith('.js') and os.path.exists(os.path.join(RAIZ_, f)):
+        if f.endswith(('.js', '.mjs')) and os.path.exists(os.path.join(RAIZ_, f)):
             r = subprocess.run(['node', '--check', os.path.join(RAIZ_, f)], capture_output=True, text=True)
             if r.returncode: falta.append('%s: não abre (%s)' % (f, r.stderr.strip().split('\n')[-1][:160]))
     if not any('não abre' in x for x in falta):
@@ -597,9 +626,17 @@ def depois(arquivos):
     falta += ['a página %s aponta para o que já não existe: %s' % (k, ' · '.join(x)) for k, x in sorted(ruins.items())]
     for c, era in {c: x for f in F for c, x in J['abertas'].get(f, {}).get('ideia', {}).items()}.items():
         if all(x in a_fazer(c) for x in era): falta.append('%s ainda diz o que ia mudar (%s). Ficou pronto? Tire de lá, e escreva como ficou' % (c, era[0][:110]))
+    falta += ['o desenho não diz a verdade: ' + x for x in nao_e_verdade()[0]]
     if not falta: falta += ['ELA NÃO VIU O ESTRAGO, e nenhum selo vale: ' + x for x, viu in enxerga() if not viu]   # só acredita no resultado quem prova que enxerga
     if not falta: J['selos'].update({f: _sha(f) for f in F}); _porta(J)
     return falta
+
+
+def inteira():
+    """O CÓDIGO INTEIRO, E NÃO SÓ O QUE MUDOU → o que o impede de ter o selo do Argus (setor_codigo/porta): o que está quebrado, sem caixa ou fora do lugar, e onde o circuito não é igual a ele"""
+    conferencia(avisa=True, grava=False); A = _arvores(); F = [os.path.relpath(c, RAIZ_).replace(os.sep, '/') for c in A]
+    return quebrado(F) + ['%s: %s não tem caixa no circuito' % (os.path.relpath(c, RAIZ_), n) for c, n in sorted(sem_caixa(A)[0])] + ['%s: nenhuma caixa do circuito o explica' % f for f in do_codigo(['work/stella']) if not caixas_de(f)] + ['%s: %s tem que ir para %s' % x for x in fora_do_lugar()] + ['a página %s: %s' % (k, ' · '.join(x)) for k, x in ERROS] + \
+        ['a página %s ficou velha: mudou %s' % (k, ', '.join(x)) for k, x in sorted(AVISOS.items())] + ['dito duas vezes: ' + x for x in repetidas()] + ['o desenho não diz a verdade: ' + x for x in nao_e_verdade()[0]] + as_fichas()
 
 
 def saida(arquivos):
@@ -635,6 +672,30 @@ def repetidas():
     pouco = {'quando', 'ainda', 'senhor', 'depois', 'antes', 'porque', 'outra', 'outro', 'cada', 'fala', 'para', 'pela', 'pelo', 'mais', 'esta', 'este', 'está'}; pal = lambda d: {w for w in re.findall(r'\w{4,}', d.lower())} - pouco
     L = [(k + '.' + i, d, pal(d)) for k, q in Q.QUADROS.items() if k != 'cerebro' for i, p in q['pecas'].items() for c in ('defeito', 'faltam', 'cuidado') for d in ([p[6][c]] if isinstance(p[6].get(c), str) else p[6].get(c) or ())]
     return ['%s = %s: %s' % (a, b, d[:110]) for n, (a, d, x) in enumerate(L) for b, _, y in L[n + 1:] if len(x & y) >= 4 and len(x & y) >= .55 * min(len(x), len(y))]
+
+
+def por_nascer():
+    """os robôs que têm ficha, e ainda não conversam: quem diz quem já nasceu é o código (casa.CONVERSAM)"""
+    nasceu = re.findall(r"'(\w+)'", re.search(r'^CONVERSAM = \((.*?)\)', _LIDO(os.path.join(STELLA, 'casa.py')), re.M).group(1))
+    return {r for r in os.listdir(os.path.join(STELLA, 'robos')) if os.path.isdir(os.path.join(STELLA, 'robos', r, 'identidade'))} - set(nasceu)
+
+
+def nao_e_verdade(Z=None):
+    """O DESENHO DIZ A VERDADE? (dono 31/12 14:27 e 01/01 14:54: ela garante a qualidade do circuito.) → (o que parece pronto, e não está: barra; o que entra por linha cheia e só sai por tracejada: só avisa, que o caminho pode acabar ali). A linha para a ficha
+    de um robô (.jeito) é verdade: a ficha já existe"""
+    Z, R, V, N = Z or Q.QUADROS, [], [], por_nascer()
+    for k, q in Z.items():
+        if k == 'cerebro' or k in N: continue   # a página de quem vai nascer é toda ela plano, e diz isso no alto
+        P, G = q['pecas'], q['ligacoes']
+        for i, p in P.items():
+            m = p[6]; diz = lambda x, onde=R: onde.append('%s.%s (%s): %s' % (k, i, p[3].strip('› '), x))
+            if m.get('falta') or m.get('errado'): continue
+            if m.get('faltam'): diz('diz que falta “%s”, e está desenhada como pronta' % m['faltam'][0][:90])
+            if 'ainda não existe' in (m.get('onde') or ''): diz('o código ainda não existe, e está desenhada como pronta')
+            sai = [g for g in G if g[0] == i and not p[5]]
+            if sai and all(g[3] == Q.FALTA for g in sai) and any(g[1] == i and g[3] == Q.SIM for g in G): diz('entra por linha cheia, e só sai por tracejada: acaba ali mesmo?', V)
+        R += ['%s.%s → %s: linha cheia para quem ainda não nasceu' % (k, g[0], g[1]) for g in G if g[3] == Q.SIM and P[g[1]][5] in N and P[g[1]][6].get('em') != 'jeito' and not P[g[1]][6].get('onde')]
+    return R, V
 
 
 def na_tela(D, F, G, ONDE):
@@ -695,6 +756,7 @@ def main(A):
     V = nos_textos()
     if V: print('ENDEREÇO VELHO, ESCRITO EM TEXTO: %d (--textos diz quais)' % len(V))
     for x in repetidas(): print('DITO DUAS VEZES: ' + x)
+    for t, L in zip(('O DESENHO NÃO DIZ A VERDADE: ', 'OLHAR NO DESENHO: '), nao_e_verdade()): [print(t + x) for x in L]
     for x in numeros_velhos(): print('NÚMERO VELHO, contar de novo no PC: ' + x)
     return 0
 

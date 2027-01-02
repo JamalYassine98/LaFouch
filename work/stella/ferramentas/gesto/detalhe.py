@@ -5,16 +5,12 @@ ferramenta (frequências baixas), o detalhe fino vem do retrato (frequências al
 acompanhar (a pálpebra fechada numa piscada), o detalhe do retrato sai e fica o da ferramenta (peso pela diferença entre os dois).
 Uso: detalhe.py retrato.jpg ferramenta.mp4 saida.mp4"""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-import sys, subprocess
+import subprocess
+import ffmpeg
 import numpy as np, cv2
 
 SIGMA = 2.2        # onde termina o "movimento e luz" e começa o "detalhe" (px)
 TOLERA = 40.0      # diferença de forma (0–255) a partir da qual o retrato deixa de valer; 40 = só onde o retrato não tem como acompanhar (pálpebra)
-
-def ffmpeg():
-    """o mesmo ffmpeg do mundo fixo (motor/mundo.py) — um lugar só"""
-    import sys, os
-    import mundo; return mundo.ffmpeg()
 
 def roda(retrato, video, saida, ancora=0.0):
     """ancora (segundos, o laço do porta.py): nas duas pontas o vídeo passa devagar (cosseno) ao retrato aprovado EXATO, então o
@@ -29,7 +25,7 @@ def roda(retrato, video, saida, ancora=0.0):
     dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); dis.setPatchSize(6); dis.setPatchStride(2); dis.setFinestScale(0)   # fino o bastante para a boca
     g0 = cv2.cvtColor(f0, cv2.COLOR_BGR2GRAY)
     gx, gy = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
-    enc = subprocess.Popen([ffmpeg(), '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (w, h), '-r', str(fps), '-i', '-',
+    enc = subprocess.Popen([ffmpeg.ffmpeg(), '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (w, h), '-r', str(fps), '-i', '-',
                             '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p', saida], stdin=subprocess.PIPE)
     f = f0; n = 0
     while ok:

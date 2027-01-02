@@ -1,12 +1,12 @@
 """O PC SE ATUALIZA: o GitHub avisa que houve envio ao main, e o código de hoje chega ao PC sozinho.
 
-    busca, com prazo (sem internet: desiste, diz por quê, e segue com o que tem) → troca as peças, e tira o que saiu do main
+    busca, com prazo (sem internet: desiste, diz por quê, e segue com o que tem) → ◇ o código que chegou tem o selo do Argus (robos/argus/motor/selo)? não: fica o de antes, e o PC diz por quê → troca as peças, e tira o que saiu do main
     → ◇ mudou alguma coisa que eu já carreguei? → ◇ alguém conversa, estuda ou trabalha? espera: nunca no meio → recomeça com o código novo
 
 É a caixa O PC SE ATUALIZA da página "O PLANTÃO" do circuito."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, shutil, signal, subprocess
-import montagem, saude
+import montagem, saude, selo
 
 LEITURA = ('docs/status', 'docs/APP-MAPA.md', 'docs/MEMORIA-PROJETO.md', 'docs/FALTA-APROVAR-15-11.md', 'CLAUDE.md')   # o que se lê do projeto: chega fresco também, e aqui ninguém escreve nele
 ESPERA = [False]                    # o código novo já chegou, e espera quem está no meio de alguma coisa
@@ -19,8 +19,8 @@ def git(*a): return subprocess.run(['git', '-C', casa.raiz(), *a], capture_outpu
 def atualiza(CX, pausado, quem_trabalha):
     """quem_trabalha() → o que está no meio agora ("a conversa", "o trabalho", "o estudo …"), ou '': ninguém"""
     meus = _carregados(); antes = [_conteudo(f) for f in meus]
-    saude.conta(CX, pausado, etapa='buscando o código'); r = busca(); saude.conta(CX, pausado, online=r['online'], atualizado=r['atualizado'], commit=r['commit'], motivo_rede=r['motivo'])
-    if r['atualizado']: _troca_as_pecas()
+    saude.conta(CX, pausado, etapa='buscando o código'); r = busca(); tem, diz = selo.confere('codigo', 'origin/main') if r['atualizado'] else (False, r['motivo']); saude.conta(CX, pausado, online=r['online'], atualizado=tem, commit=r['commit'], motivo_rede=None if tem else diz)
+    if r['atualizado']: _troca_as_pecas(tem)
     _o_que_nao_vem_no_git()
     mudou = ESPERA[0] or [_conteudo(f) for f in meus] != antes; no_meio = quem_trabalha() if mudou else ''; ESPERA[0] = bool(no_meio)
     if no_meio: print('código novo no main: espera %s terminar' % no_meio, flush=True)
@@ -38,9 +38,9 @@ def _conteudo(f):
     except OSError: return None     # (saiu do main, ou mudou de lugar: também é mudar)
 
 
-def _troca_as_pecas():
-    """as peças de hoje, e fora o que saiu do main (senão o velho podia ser aberto no lugar do novo). Só o que o git conhece: o que o PC gerou nunca é tocado"""
-    pecas = [p for p, _ in montagem.PECAS] + list(LEITURA); git('checkout', '-q', 'origin/main', '--', *pecas)
+def _troca_as_pecas(com_selo):
+    """as peças de hoje (sem o selo, só o que se lê do projeto: os pedidos e o status continuam chegando), e fora o que saiu do main (senão o velho podia ser aberto no lugar do novo). Só o que o git conhece: o que o PC gerou nunca é tocado"""
+    pecas = [p for p, _ in montagem.PECAS if com_selo] + list(LEITURA); git('checkout', '-q', 'origin/main', '--', *pecas)
     for f in git('diff', '--cached', '--name-only', '--diff-filter=A', 'origin/main', '--', *pecas).stdout.split(): git('rm', '-q', '-f', '--', f)
 
 

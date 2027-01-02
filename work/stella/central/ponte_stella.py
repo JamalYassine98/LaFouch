@@ -185,14 +185,14 @@ def _tenta_de_novo():
 
 
 def aquece(CX, log=print):
-    """ELA LIGA QUENTE: o Intelecto, a memória, o Haiku pelo plano e a Bíblia já prontos — a primeira fala não paga a partida"""
+    """ELA LIGA QUENTE: a memória, as fichas, o Haiku pelo plano e a Bíblia já prontos — a primeira fala não paga a partida"""
     t = time.time()
     try:
         import bibliotecaria, escada, cadernos, fichas, casos_da_conversa, licoes; from fonte.elia import a_historia, a_busca
         cadernos.na_caixa(CX); fichas.mapa(); casos_da_conversa.todos('argus'); [licoes.mapa(r) for r in casa.mesa('dono')]
         if escada.plano_livre(): escada.deixa_aberta('haiku')
         bibliotecaria.estudou('oi'); a_historia.indice(); a_busca.versiculos()
-        log('a ponte está quente (o intelecto, a memória, o Haiku pelo plano e a Bíblia prontos) em %.1f s' % (time.time() - t))
+        log('a ponte está quente (a memória, as fichas, o Haiku pelo plano e a Bíblia prontos) em %.1f s' % (time.time() - t))
     except Exception as e: log('aquecer (segue frio): %s' % str(e)[:160])
 
 

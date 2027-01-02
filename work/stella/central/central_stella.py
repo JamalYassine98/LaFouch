@@ -43,7 +43,7 @@ def conta_o_que_faz(CX, log=print):
     """O PC CONTA o que faz e desde quando, só quando muda o que importa; e o sinal acorda o app. O que já contou fica na caixa (maquina.json):
     sobrevive a religar. → True: contou"""
     faz = o_que_faz(CX); s = faz['saude']; guardado = os.path.join(CX, 'maquina.json')
-    chave = json.dumps([faz['fazendo'] and faz['fazendo']['o_que'], faz['pausado'], s['situacao'], s['online'], s['etapa'], faz['olhos']], ensure_ascii=False, sort_keys=True)
+    chave = json.dumps([faz['fazendo'] and faz['fazendo']['o_que'], faz['pausado'], s['situacao'], s['online'], s['motivo'], s['etapa'], faz['olhos']], ensure_ascii=False, sort_keys=True)
     try: antes = json.load(open(guardado, encoding='utf-8')).get('chave')
     except Exception: antes = None
     if antes == chave: return False

@@ -7,7 +7,7 @@
 
 A NUVEM MORA NO MAIN: quando o envio que se confere é do laboratório, que só tem o app, o que se prova é a do main (github.traz_o_main); a que ficou naquele ramo ninguém publica.
 
-    python3 seguranca.py            aqui + GitHub
+    python3 seguranca.py            aqui + GitHub, e dá o selo da nuvem (motor/selo): sem ele, a da loja não se publica
     python3 seguranca.py --aqui     só os testes das funções, aqui
 
 É a caixa A NUVEM RECUSA O PROIBIDO da página "O CONFERIDOR DO APP, POR DENTRO" do circuito."""
@@ -70,10 +70,14 @@ def resumo(aqui, gh=None):
 
 
 if __name__ == '__main__':
-    aqui = funcoes_aqui(); gh = None if '--aqui' in sys.argv else no_github(); F, AV = resumo(aqui, gh)
+    envio = subprocess.run(['git', '-C', casa.raiz(), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip(); aqui = funcoes_aqui(); gh = None if '--aqui' in sys.argv else no_github(); F, AV = resumo(aqui, gh)
     for n, e, d in aqui: print(e.ljust(14), n, ('· ' + d) if d else '')
     for arq, v in (gh['provas'] if gh else {}).items():
         if v: print('%s: %d/%d como devia%s' % (PROVAS[arq], sum(1 for x in v['casos'] if x[4]), len(v['casos']), ' · estragos vistos %d/%d' % (sum(1 for x in v['estragos'] if x[1]), len(v['estragos'])) if v.get('estragos') else ''))
     for l in F: print('FALHA ', l)
     for l in AV: print('aviso ', l)
+    if gh:
+        import selo
+        s = selo.grava('nuvem', {'completa': True, 'falhas': len(F), 'autoprova_ok': all(x[1] for v in gh['provas'].values() if v for x in v.get('estragos', ())), 'commit': envio, 'resumo': 'as regras e as funções, no emulador'})
+        print('SELO DADO · ' + selo.leva('nuvem')[1] if s else 'SEM SELO')
     sys.exit(1 if F else 0)

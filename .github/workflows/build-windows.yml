@@ -10,6 +10,8 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
+      # o Windows trocaria o fim das linhas, e o www ficaria com outra impressão digital: o selo do Argus não bateria nunca
+      - run: git config --global core.autocrlf false
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
@@ -18,6 +20,10 @@ jobs:
 
       - name: Montar o app (junta os modulos de src/ em www/app.js)
         run: node build.js
+
+      # este instalador é o do app OFICIAL: o programa instalado o acha na release e oferece instalar
+      - name: O selo do Argus para o app que vai dentro do instalador (sem ele, para aqui)
+        run: python work/stella/robos/argus/motor/selo.py app
 
       - name: Teste da atualizacao do Windows (modo loja e instalador)
         run: node desktop/teste-pc.js

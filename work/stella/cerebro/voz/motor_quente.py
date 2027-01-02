@@ -81,9 +81,9 @@ def liga(CX, nome, py, no_jeito, log):
 
 def ouve(CX, arq, log):
     """O QUE SE OUVE num vídeo, ou num som, que o dono mandou → as palavras; '' = ninguém fala nele"""
-    import mundo
+    import ffmpeg
     pid = 'ouve-' + os.path.splitext(os.path.basename(arq))[0]; base = os.path.join(CX, 'voz', pid); saida = os.path.join(CX, 'resultados', pid); os.makedirs(base, exist_ok=True); som = os.path.join(base, 'som.wav')
-    subprocess.run([mundo.ffmpeg(), '-loglevel', 'error', '-y', '-i', arq, '-vn', '-ac', '1', '-ar', '16000', som], capture_output=True, timeout=120)
+    subprocess.run([ffmpeg.ffmpeg(), '-loglevel', 'error', '-y', '-i', arq, '-vn', '-ac', '1', '-ar', '16000', som], capture_output=True, timeout=120)
     if not os.path.isfile(som) or os.path.getsize(som) < 8000: return ''      # um vídeo sem som, ou com menos de um quarto de segundo dele
     os.makedirs(saida, exist_ok=True); como = faz(CX, {'id': pid, 'setor': 'voz', 'ouve': ['som.wav']}, pid, saida, log)
     f = json.load(open(os.path.join(saida, 'resultado.json'), encoding='utf-8'))['falas'][0] if como == 0 else {'ok': False, 'problemas': [str(como)]}

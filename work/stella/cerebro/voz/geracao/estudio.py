@@ -125,7 +125,7 @@ def _ffmpeg():
     """a ferramenta de som: a da casa, que se instala uma vez; não deu, a da máquina"""
     try: lugares.biblioteca('imageio_ffmpeg', 'imageio-ffmpeg')
     except Exception: pass
-    try: import mundo; return mundo.ffmpeg()
+    try: import ffmpeg; return ffmpeg.ffmpeg()
     except Exception: return 'ffmpeg'
 
 
