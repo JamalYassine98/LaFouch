@@ -1,0 +1,9 @@
+{
+ "id": "argus-0102-023742-685",
+ "papel": "ARGUS",
+ "tarefa": "Ordem do dono (02/01 02:36). Ponha no GitHub a etiqueta do selo do código, sem mexer em nenhum arquivo do projeto. São dois comandos simples, um de cada vez. O primeiro: git fetch origin main   O segundo: git push origin da86bdaecabb6aafab24ad9a19f2c5da0f35fb2b:refs/tags/selo/codigo/b176fc09c599d5103112   Não confira depois: quem confere é o Claudinho. Se um deles for barrado ou der erro, pare, não tente de outro jeito, e responda com o erro inteiro.",
+ "commit": "da86bdaecabb6aafab24ad9a19f2c5da0f35fb2b",
+ "quem": "ARGUS",
+ "em": "2027-01-02 02:37:42",
+ "modelo": "haiku"
+}
