@@ -342,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 02/01 02:11 — CLAUDINHO: os selos do Argus, e a conversa sem rascunho (em teste): a fala nasce do que o Intelecto entendeu; selo do código no GitHub
 - 01/01 14:02 — CLAUDINHO: instalado no PC e no Teste: pontos 1 a 6, memória por dia e hora, app v822 e o APK do Teste
 - 01/01 08:34 — CLAUDINHO: a casa do conferidor do app arrumada, e a conferidora sabe o que so mudou de casa (so local)
 - 01/01 06:47 — CLAUDINHO: a conferidora vê o nome escondido (só local)
@@ -351,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 23:05 — CLAUDINHO: o código pelo circuito: a parte do PC inteira (plantão, nuvem, Central, Claudinho, casas, bateria)
 - 31/12 22:29 — CLAUDINHO: o código igual ao circuito: página O PLANTÃO (o plantão repartido nas caixas dele; 3dc881ead)
 - 31/12 20:22 — CLAUDINHO: circuito inteiro no padrão de fluxograma (local e no artefato)
-- 31/12 17:48 — CLAUDINHO: a ferramenta que ela escolhe chega à cabeça com o nome; o resultado não vira aula; saiu o recado que ninguém lia
