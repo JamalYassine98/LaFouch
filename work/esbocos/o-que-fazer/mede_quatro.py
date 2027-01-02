@@ -12,16 +12,21 @@ P = [('tapioca', '1. Tapioca com queijo: 4 colheres de goma e 1 fatia de queijo\
 PAG = ['PASTA 1 "%s":\n%s\nPASTA 2 "%s":\n%s' % p for p in P]
 
 if __name__ == '__main__':
-    livro, forma = livros.aula('duas-fichas')
-    for porta, onde in ((M.SEGUNDA, 'ARRUMAÇÃO (RAM e processador)'), (M.PORTA, 'CONVERSA (placa)')):
-        if not M.vivo(porta): diz(onde, 'não está de pé'); continue
+    livro, forma = livros.aula('duas-fichas'); MINHA = M.PORTA + 5
+    def mede(porta, onde):
         le = M.usa(porta, prazo=300)
         def uma(i, R): f, s, n, k = le(livro, PAG[i], forma, 260); R[i] = (s, n, {x: v for x, v in f.items() if x[0] != '_'})
         def juntas(n):
             R = {}; T = [threading.Thread(target=uma, args=(i, R)) for i in range(n)]; t = time.time(); [x.start() for x in T]; [x.join() for x in T]; return time.time() - t, R
         juntas(4)      # aquece: abre o livro nas quatro vagas; não conta
-        for volta in (1, 2):
-            A = {}; t = time.time(); [uma(i, A) for i in range(4)]; fila = time.time() - t
-            dois, _ = juntas(2); quatro, B = juntas(4); esc = sum(x[1] for x in A.values())
-            diz('%s · volta %d: em fila %.1f s · 4 juntas %.1f s (%.1f vezes mais rápido) · 2 juntas %.1f s · escreveu %d pedaços · respostas iguais: %d de 4' % (onde, volta, fila, quatro, fila / quatro, dois, esc, sum(A[i][2] == B[i][2] for i in A)))
+        quatro, B = juntas(4); A = {}; t = time.time(); [uma(i, A) for i in range(4)]; fila = time.time() - t
+        diz('%s: em fila %.1f s · 4 juntas %.1f s (%.1f vezes mais rápido) · escreveu %d pedaços · respostas iguais: %d de 4' % (onde, fila, quatro, fila / quatro, sum(x[1] for x in A.values()), sum(A[i][2] == B[i][2] for i in A)))
+    try: mede(M.PORTA, 'CONVERSA (placa)')
+    except Exception as e: diz('a placa caiu:', repr(e)[:200])
+    p, _ = M.liga(MINHA, M.FORA)      # uma cadeira só da medida, igual à da arrumação: a dela pode ser ligada de novo no meio
+    try:
+        if not M.espera(p, MINHA): diz('a cadeira da medida não ligou')
+        else: mede(MINHA, 'ARRUMAÇÃO (RAM e processador)')
+    except Exception as e: diz('a cadeira da medida caiu:', repr(e)[:200])
+    finally: M.desliga(MINHA)
     diz('fim')
