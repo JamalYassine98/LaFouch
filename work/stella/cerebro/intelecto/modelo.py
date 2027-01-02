@@ -17,6 +17,8 @@ PORTA = 8137
 INTEIRO, FORA = 99, 0           # quantas camadas vão à placa: todas, ou nenhuma (fica no processador, muito mais devagar). É o mesmo modelo, e a resposta é a mesma
 VAGAS, CABE = 4, 49152          # quantas leituras ao mesmo tempo · quantos pedaços cabem no contexto, que é um só: três das maiores de hoje (uns 13 mil cada), e as pequenas ao lado
 LETRAS, FOTO = 3, 280           # quantas letras tem um pedaço (contado em 15/12: 21 mil letras, 7 mil pedaços) · quantos pedaços é uma foto, no máximo
+DA_PASSAGEM = ['--prio', '-1', '--poll', '0']      # quem está no processador trabalha com o que estiver livre, e a conversa passa na frente: usa os oito núcleos se ninguém os quer, e os larga na hora (dono 02/01: vagas livres). Com a
+                                # mesma vez da conversa, a bibliotecária esperava até 8 s por ela
 PRAZO = 20                      # segundos que a conversa espera por uma leitura
 CARREGA = 240                   # segundos: passou disso, ele está de pé e fora do alcance
 MARCA = 'llama-server.exe*--port %d'      # como se acha, entre os programas do Windows, o que atende numa porta
@@ -31,7 +33,7 @@ def jeito(camadas=INTEIRO):
     """COMO ELE SE LIGA HOJE: as camadas na placa, as vagas e o contexto. O contexto é um só, e as vagas o dividem conforme precisam (--kv-unified): sem isso, pedir as vagas pelo número o repartia em partes
     iguais, e toda leitura grande voltava com erro (29/12). OS OLHOS vão com quem está na placa: no processador, uma foto para todas as leituras por 5 a 14 s (medido em 29/12)"""
     olhos = casa.pc_escola('candidatos', GERADOR[0], VISAO, materia='intelecto')
-    return ['-ngl', str(camadas), '-np', str(VAGAS), '--kv-unified', '-c', str(CABE), '--no-webui', '--reasoning', 'off', *(['--mmproj', no_windows.caminho(olhos)] if camadas and os.path.isfile(olhos) else [])]
+    return ['-ngl', str(camadas), '-np', str(VAGAS), '--kv-unified', '-c', str(CABE), '--no-webui', '--reasoning', 'off', *([] if camadas else DA_PASSAGEM), *(['--mmproj', no_windows.caminho(olhos)] if camadas and os.path.isfile(olhos) else [])]
 
 
 def liga(porta=PORTA, camadas=INTEIRO, como=None):
