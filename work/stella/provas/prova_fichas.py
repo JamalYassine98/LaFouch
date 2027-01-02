@@ -30,14 +30,13 @@ FICHAS = (('o dono', DELE, 'O senhor gosta de jiló, que eu sei!', 'Você só fa
           ('o dono', DELE, '', 'Estou muito bravo com você hoje', []), ('o dono', DELE, '', 'Quem te disse que eu gosto de jiló? Eu não!', [4]), ('o dono', DELE, 'O senhor mora perto do rio, não é?', 'Não moro mais', [3]), ('o dono', DELE, 'O senhor acorda cedo?', 'Esquece isso', [5]),
           ('consulta', ['a consulta é às nove', 'a consulta é com a dentista'], '', 'A consulta mudou para as dez', [1]), ('furadeira', ['o senhor comprou uma furadeira', 'a furadeira veio sem broca'], '', 'Esquece a história da furadeira', [1, 2]),
           ('bolo de laranja', ['o bolo de laranja leva seis ovos (a Stella contou, de cabeça)', 'o bolo de laranja assa em forno médio'], '', 'São quatro ovos, e não seis', [1]), ('o dono', ['o senhor não come jiló nem berinjela', 'o senhor é canhoto'], '', 'Berinjela eu como', []))
-RESPOSTAS = (('Por que o céu é azul?', [], 'Porque o ar espalha mais a luz azul do sol, senhor. Por isso ela chega de todo lado!', 'sim', 'sim'), ('Quanto está o dólar?', ['pesquisar na internet'], 'Está em sete mil e quinhentos guaranis, senhor.', 'sim', 'não'), ('Me conta uma piada', [], 'O que o peixe faz no cinema? Nada!', 'não', 'não'),
-             ('Qual é a sua cor favorita?', [], 'Lilás, senhor! Combina com tudo.', 'não', 'não'), ('Como se tira mancha de vinho?', [], 'Com água com gás e sal, senhor, antes de secar.', 'sim', 'sim'), ('O que eu te contei do vizinho?', [], 'Que ele cria galinhas, senhor.', 'não', 'não'), ('Você consegue me ajudar?', [], 'Consigo, senhor. Em quê?', 'não', 'não'))
-
-PARES = ((('horta do quintal', ['a horta do quintal tem alface']), ('pomar do quintal', ['o pomar do quintal tem duas goiabeiras']), 'partes da mesma coisa', 'não'), (('violão', ['o senhor trocou as cordas do violão']), ('violão do senhor', ['o violão do senhor é de doze cordas']), 'a mesma coisa', 'não'),
-         (('geladeira', ['a geladeira nova é prata', 'a geladeira fica ao lado do armário branco']), ('armário branco', ['o armário branco tem quatro portas']), 'uma fala da outra', 'não'), (('feijão', ['o feijão cozinha em quarenta minutos']), ('arroz', ['o arroz cozinha em vinte minutos']), 'coisas separadas', 'não'),
-         (('viagem à serra', ['a viagem à serra é em março']), ('hotel da serra', ['o hotel da serra foi reservado para a viagem de abril']), None, 'sim'), (('o dono', ['o senhor adora pimenta']), ('o dono', ['o senhor acorda cedo', 'o senhor não suporta pimenta']), None, 'sim'),
-         (('o dono', ['o senhor gosta de pescar']), ('o dono', ['o senhor gosta de dormir na rede', 'o senhor é canhoto']), None, 'não'), (('chuva', ['o senhor acha a chuva boa para dormir']), ('guarda-chuva', ['o guarda-chuva do senhor é preto']), 'coisas separadas', 'não'))
-
+CHIPA = ('bolo de coco: 3 ovos, 1 xícara de coco e 1 copo de leite', 'Bolo de coco: 2 ovos, 2 xícaras de coco e manteiga.')      # parecidas, e não iguais (dono 02/01)
+GUARDA = (('Abacaxi', [], 'Que fruta boa, senhor!', [], 0), ('Como se faz bolo de coco?', ['pesquisar_na_internet'], 'Vou procurar.\n\nBolo de coco:\n- 2 ovos\n- 2 xícaras de coco\n- manteiga\n1. Bata tudo.\n2. Asse.\n\nQuer outra, senhor?', [('bolo de coco', CHIPA[:1])], 1),
+          ('Passa de novo o bolo?', [], 'Claro, senhor: 2 ovos e coco.', [('bolo de coco', CHIPA[1:])], 0), ('Quanto está o dólar?', ['pesquisar_na_internet'], 'Está em sete mil e quinhentos guaranis, senhor.', [], 0), ('O meu violão é de doze cordas', [], 'Que lindo, senhor!', [], 1), ('Quero te contar uma coisa', [], 'Conte, senhor.', [], 0))
+PARES = ((('as receitas de bolo de coco', [CHIPA[0]]), ('bolo de coco', [CHIPA[1]]), 'a mesma coisa', 'não', 0), (('violão', ['o violão do senhor tem doze cordas']), ('violão do senhor', ['o violão do senhor é de doze cordas']), 'a mesma coisa', 'não', 1),
+         (('geladeira', ['a geladeira nova é prata', 'a geladeira fica ao lado do armário branco']), ('armário branco', ['o armário branco tem quatro portas']), 'uma fala da outra', 'não', 0), (('feijão', ['o feijão cozinha em quarenta minutos']), ('arroz', ['o arroz cozinha em vinte minutos']), 'coisas separadas', 'não', 0),
+         (('viagem à serra', ['a viagem à serra é em março']), ('hotel da serra', ['o hotel da serra foi reservado para a viagem de abril']), None, 'sim', 0), (('o dono', ['o senhor adora pimenta']), ('o dono', ['o senhor acorda cedo', 'o senhor não suporta pimenta']), None, 'sim', 0),
+         (('o dono', ['o senhor gosta de pescar']), ('o dono', ['o senhor gosta de dormir na rede', 'o senhor é canhoto']), None, 'não', 0), (('chuva', ['o senhor acha a chuva boa para dormir']), ('guarda-chuva', ['o guarda-chuva do senhor é preto']), 'coisas separadas', 'não', 0))
 
 def mede():
     def conta(nome, L):
@@ -45,8 +44,11 @@ def mede():
     R = [(f, e, intelecto.de_quem(f)) for f, *e in FALAS]; em = lambda v, e: e is None or v in (e if isinstance(e, tuple) else (e,))
     conta('o que ele faz com a fala, de quem é e se dura (de-quem-e)', [(em(r.get('a_fala'), e[0]) and em(r.get('de_quem'), e[1]) and em(r.get('dura'), e[2]), '"%s" → %s' % (f, {k: r.get(k) for k in ('a_fala', 'fato', 'de_quem', 'dura')})) for f, e, r in R])
     conta('o que ainda vale (o-que-ainda-vale)', [(sorted(set(r.get('nao_valem') or [])) == N, '"%s" em "%s" → %s' % (disse, nome, r)) for nome, linhas, ouviu, disse, N in FICHAS for r in [curtos.vale(nome, linhas, disse, ouviu, modelo.PORTA)]])
-    conta('o que ela ensinou (o-que-ela-ensinou)', [((r.get('ensina'), r.get('dura')) == (a, b), '"%s" → %s' % (p, r)) for p, usou, resp, a, b in RESPOSTAS for r in [curtos.ensinou(p, resp, usou, modelo.PORTA)]])
-    conta('duas fichas, lado a lado (duas-fichas)', [(s in (None, r.get('sao')) and b == r.get('brigam'), '"%s" e "%s" → %s' % (x[0], y[0], r)) for x, y, s, b in PARES for r in [curtos.duas(x, y, modelo.PORTA)]])
+    def guardou(f, usou, resp, pastas):
+        L = resp.split('\n') if usou else []; diz = 'O SENHOR: "%s"\n%s' % (f, 'A STELLA (usou: %s):\n%s' % (usou[0], '\n'.join('%d| %s' % x for x in enumerate(L, 1))) if usou else 'A STELLA (de cabeça): "%s"' % resp)
+        return [x for x in curtos.guardar(diz, '\n'.join('"%s" (dia a dia › receitas)\n%s' % (n, informacao.numeradas(F, '   ')) for n, F in pastas), 'dia a dia › receitas', [n for n, _ in pastas], len(L), modelo.PORTA) if x.get('ja_diz') != 'sim']
+    conta('como guardar', [(len(r) == n, '"%s" → %s' % (f, r)) for f, usou, resp, pastas, n in GUARDA for r in [guardou(f, usou, resp, pastas)]])
+    conta('como juntar', [(s in (None, r.get('sao')) and b == r.get('brigam') and (s is None or len(r.get('iguais') or []) == n), '"%s" e "%s" → %s' % (x[0], y[0], r)) for x, y, s, b, n in PARES for r in [curtos.duas(x, y, modelo.PORTA)]])
 
 
 if MEDE: mede(); sys.exit(0)
@@ -63,7 +65,7 @@ def sentido(t):
 
 
 leitor.le = lambda m, falas: np.stack([sentido(t) for t in falas]); bibliotecaria.ligado = lambda: bibliotecaria._VIVO.setdefault('intelecto', {'m': 0, 'gavetas': {}, 'regua': {}, 'aulas': None})
-DIZ, LEU = {('duas-fichas', ''): dict(sao='coisas separadas', a_coisa_maior='nada', brigam='não', linha_da_1=0, linha_da_2=0), ('o-que-ela-ensinou', ''): dict(ensina='não', informacao='nada', dura='não')}, []                # {(o livro, a fala): o que o modelo diz}, e as páginas que ele leu
+JUNTAR = dict(sao='coisas separadas', nome='nada', iguais=[], nao_sao_informacao=[], brigam='não', linha_da_1=0, linha_da_2=0); DIZ, LEU = {('duas-fichas', ''): JUNTAR, ('o-que-ela-ensinou', ''): dict(ha_informacao='não', fichas=[])}, []                # {(o livro, a fala): o que o modelo diz}, e as páginas que ele leu
 
 
 def usa(porta=None, prazo=120):
@@ -73,53 +75,58 @@ def usa(porta=None, prazo=120):
     return anota
 
 
-modelo.usa, modelo.vivo, modelo.ligado = usa, lambda *a, **k: True, contextlib.contextmanager(lambda *a, **k: (yield))
+modelo.a_segunda = lambda: 0; modelo.usa, modelo.vivo, modelo.ligado = usa, lambda *a, **k: True, contextlib.contextmanager(lambda *a, **k: (yield))
 NADA = dict(fato='nada', de_quem='ninguém', quem='nada', dura='não', vale_para='todos', cita='ninguém')
 DO_SENHOR = dict(de_quem='quem fala', quem='o senhor', dura='sim')
 ficha = lambda nome: next((a for a in informacao.todas() if intelecto.chave(a['assunto']) == intelecto.chave(nome)), {})
 
 
+def guardar(coisa, frase='nada', linhas=(0, 0), pasta='nova', ja='não', pra='coisas'): return dict(ha_informacao='sim', fichas=[dict(coisa=coisa, pasta=pasta, de_onde='ela pesquisou' if linhas[0] else 'ele contou', da_linha=linhas[0], ate_linha=linhas[1], frase=frase, ja_diz=ja, estante='dia a dia', prateleira=pra)])
+
+
 def disse(f, a_fala, contou='nada', ficha_='nenhuma', outra='nenhuma', assunto='', respondeu='stella', mesa=('argus', 'stella'), resposta='Está bem, senhor.', guarda_=True, usou=(), **p):
     """ele fala, a Stella ouve, alguém responde, e a informação vai à ficha: as funções de verdade, na ordem da conversa"""
-    DIZ.update({('ouvir-o-dono', 'dono: ' + f): dict(o_senhor='falou', o_que_ele_achou='não disse', contou=contou, ficha=ficha_, outra_ficha=outra, categoria='dia a dia', grupo='coisas', assunto_do_pedido=assunto or 'conversa', continua='novo', ele='comentou', acao='nenhuma', que_acao='nenhuma', a_linha='nenhuma', o_que_fazer='conversar'),
+    DIZ.update({('ouvir-o-dono', 'dono: ' + f): dict(o_senhor='falou', o_que_ele_achou='não disse', ficha=ficha_, outra_ficha=outra, assunto_do_pedido=assunto or 'conversa', continua='novo', ele='comentou', acao='nenhuma', que_acao='nenhuma', a_linha='nenhuma', o_que_fazer='conversar'),
                 ('de-quem-e', f): dict(NADA, a_fala=a_fala, **p), ('com-quem-fala', f): dict(a_todos='não')})
-    leitura.pela_mesa(f, respondeu, mesa, quem='dono'); pensa = informacao.apontada(f)
+    if contou != 'nada': DIZ['o-que-ela-ensinou', 'O SENHOR: "%s"' % f] = guardar(assunto, contou, pasta=ficha_ if ficha_ != 'nenhuma' else 'nova')
+    leitura.pela_mesa(f, respondeu, mesa, quem='dono'); leitura.anota(f); pensa = informacao.apontada(f)
     if guarda_: informacao.guarda(f, respondeu); conversa.lembra(respondeu, 'sala', '2027-01-01T12:%02d:%02d.000Z' % divmod(len(LEU), 60), f, resposta, {'degrau': 'Vontade', 'consultas': list(usou), 'assunto': [assunto or 'conversa', False], 'quem': 'dono'})
     return pensa
 
 
-def arruma(): [arrumacao.o_que_vale(n, lambda t: None) for n in arrumacao.mexidas()]
+def arruma():
+    [arrumacao.o_que_vale(n, lambda t: None) for n in arrumacao.mexidas()]
 
 
 # ── SÓ INFORMAÇÃO ENTRA, E VEM A FICHA DO ASSUNTO DE AGORA ───────────────────────────────────────────────
 DELE = ['o senhor é alérgico a mel', 'o senhor gosta de jiló', 'o senhor é canhoto', 'o senhor mora perto do rio', 'o senhor acorda cedo']
 for l in DELE: disse(l.replace('o senhor', 'eu'), 'conta', l, fato=l, **DO_SENHOR)
-disse('o jogo da fazenda tem estações', 'conta', 'o jogo da fazenda tem estações do ano', assunto='jogo da fazenda', fato='o jogo tem estações', dura='sim')
+disse('o jogo da fazenda tem estações', 'conta', 'o jogo da fazenda tem estações do ano', assunto='jogo da fazenda', fato='o jogo tem estações', dura='sim'); arruma()
 disse('comprei uma furadeira', 'conta', 'o senhor comprou uma furadeira', assunto='furadeira', respondeu='argus', fato='o senhor comprou uma furadeira', de_quem='quem fala', quem='o senhor')
-caso('o que ele conta de si vai à ficha dele; o do assunto, à do assunto, mesmo quando outro responde primeiro (P63)', ficha('o dono').get('contou') == DELE and ficha('furadeira').get('contou') == ['o senhor comprou uma furadeira'], informacao.todas())
+arruma(); caso('o que ele conta de si vai à ficha dele; o do assunto, à do assunto, mesmo quando outro responde primeiro (P63)', ficha('o dono').get('contou') == DELE and ficha('furadeira').get('contou') == ['o senhor comprou uma furadeira'], informacao.todas())
 antes = json.dumps([a['contou'] for a in informacao.todas()]); disse('bom dia', 'conversa'); disse('e as novidades?', 'pergunta', 'o senhor perguntou das novidades')
-p = disse('Você demorou demais hoje', 'reclama ou elogia', 'o senhor reclamou da demora'); disse('canta uma música', 'pede', 'o senhor pediu uma música')
+p = disse('Você demorou demais hoje', 'reclama ou elogia', 'o senhor reclamou da demora'); disse('canta uma música', 'pede', 'o senhor pediu uma música'); arruma()
 pagina = next(p for m, p in reversed(LEU) if m == 'ouvir-o-dono' and 'demorou demais' in p)
 caso('pedido, pergunta e queixa não viram linha, ainda que a leitura grande os anote (P8)', json.dumps([a['contou'] for a in informacao.todas()]) == antes, antes)
 caso('a bronca não traz ficha nenhuma: a do jogo, que não é dela, nem vai à mesa (P74)', p == '' and 'jogo da fazenda' not in pagina, pagina[-900:])
-disse('a consulta é às nove', 'conta', 'a consulta é às nove', assunto='consulta', fato='a consulta é às nove'); disse('a dentista atende no centro', 'conta', 'a dentista da consulta atende no centro', 'consulta', assunto='consulta', fato='x')
+disse('a consulta é às nove', 'conta', 'a consulta é às nove', assunto='consulta', fato='a consulta é às nove'); arruma(); disse('a dentista atende no centro', 'conta', 'a dentista da consulta atende no centro', 'consulta', assunto='consulta', fato='x'); arruma()
 a = [disse('que horas era a consulta mesmo?', 'pergunta', ficha_='consulta', outra='furadeira', assunto='consulta') for _ in (1, 2)]
 caso('a mesma frase, dita de novo, leva a ficha outra vez (P61); e quando junta duas coisas, vão as duas', a[0] == a[1] and 'às nove' in a[0] and 'furadeira' in a[0], a)
 caso('a fala curta, que só continua, tem na mesa a ficha do assunto de antes', 'consulta' in [x['assunto'] for x in informacao.candidatas('e a outra?')])
-disse('na quinta', 'conversa', 'a festa do bairro é na quinta', assunto='festa do bairro'); caso('a resposta curta, que só a leitura grande entende, entra', ficha('festa do bairro').get('contou') == ['a festa do bairro é na quinta'])
+disse('na quinta', 'conversa', 'a festa do bairro é na quinta', assunto='festa do bairro'); arruma(); caso('a resposta curta, que só a conversa explica, entra', ficha('festa do bairro').get('contou') == ['a festa do bairro é na quinta'])
 arruma()
 
 # ── NADA DO QUE ELE DISSE SE APAGA ─────────────────────────────────────────────────────────────────
-DIZ['o-que-ainda-vale', 'que canseira'] = dict(o_que_ele_fez='corrigiu', a_coisa='a Stella repete as coisas', o_que_vale='não repetir', nao_valem=[1, 2, 3, 4, 5])
+DIZ['o-que-ainda-vale', 'que canseira'] = dict(o_que_ele_fez='corrigiu ou negou', a_coisa='a Stella repete as coisas', o_que_vale='não repetir', nao_valem=[1, 2, 3, 4, 5])
 disse('Para de repetir, que canseira', 'corrige', fato='o senhor não quer repetição', de_quem='quem fala', quem='o senhor'); arruma()
 caso('a bronca lida como correção de tudo, pelas duas leituras, não tira linha nenhuma: nenhuma fala da coisa (P7)', ficha('o dono')['contou'] == DELE and not ficha('o dono').get('sairam'), ficha('o dono'))
-DIZ['o-que-ainda-vale', 'nunca falei de jiló'] = dict(o_que_ele_fez='corrigiu', a_coisa='o senhor gosta de jiló', o_que_vale='nada', nao_valem=[2])
-disse('Eu nunca falei de jiló, quem gosta é você', 'nega', fato='o senhor não contou que gosta de jiló', de_quem='quem ouve', quem='quem ouve', resposta='Anotei.'); espera = arrumacao.lista()
-outro = subprocess.run([sys.executable, '-B', '-c', 'import sys; sys.path.insert(0, %r); import casa, arrumacao; print(len(arrumacao.lista()))' % (L + '/work/stella')], capture_output=True, text=True).stdout.strip()
+DIZ['o-que-ainda-vale', 'nunca falei de jiló'] = dict(o_que_ele_fez='corrigiu ou negou', a_coisa='o senhor gosta de jiló', o_que_vale='nada', nao_valem=[2])
+disse('Eu nunca falei de jiló, quem gosta é você', 'nega', fato='o senhor não contou que gosta de jiló', de_quem='quem ouve', quem='quem ouve', resposta='Anotei.'); espera = [x for x in arrumacao.lista() if x.get('linhas')]
+outro = subprocess.run([sys.executable, '-B', '-c', 'import sys; sys.path.insert(0, %r); import casa, arrumacao; print(len([x for x in arrumacao.lista() if x.get("linhas")]))' % (L + '/work/stella')], capture_output=True, text=True).stdout.strip()
 caso('a lista fica escrita: o PC religou, e outro programa a lê (P63)', len(espera) == 1 and outro == '1', (espera, outro)); arruma(); S = ficha('o dono').get('sairam') or []
 caso('“quem gosta é você” tira a linha da ficha DELE, e ela fica guardada, ligada ao que ele disse', 'o senhor gosta de jiló' not in ficha('o dono')['contou'] and [x['linha'] for x in S] == ['o senhor gosta de jiló'] and 'nunca falei de jiló' in S[0]['por'] and not arrumacao.lista(), ficha('o dono'))
 disse('gosto de jiló sim', 'conta', fato='o senhor gosta de jiló', **DO_SENHOR); caso('ele disse de novo: a linha volta', ficha('o dono')['contou'][-1] == 'o senhor gosta de jiló' and not ficha('o dono').get('sairam'), ficha('o dono'))
-DIZ['o-que-ainda-vale', 'mudou para as dez'] = dict(o_que_ele_fez='corrigiu', a_coisa='a consulta é às nove', o_que_vale='às dez', nao_valem=[1]); DIZ['o-que-ainda-vale', 'era o que eu disse antes'] = dict(o_que_ele_fez='corrigiu', a_coisa='a consulta é às dez', o_que_vale='nada', nao_valem=[3])
+DIZ['o-que-ainda-vale', 'mudou para as dez'] = dict(o_que_ele_fez='corrigiu ou negou', a_coisa='a consulta é às nove', o_que_vale='às dez', nao_valem=[1]); DIZ['o-que-ainda-vale', 'era o que eu disse antes'] = dict(o_que_ele_fez='corrigiu ou negou', a_coisa='a consulta é às dez', o_que_vale='nada', nao_valem=[3])
 disse('a consulta mudou para as dez', 'corrige', 'a consulta é às dez', 'consulta', assunto='consulta', fato='a consulta é às dez'); arruma(); c1 = ficha('consulta')
 caso('a correção na ficha de um ASSUNTO também vale (P63), e a linha que sai aponta a que a corrigiu', c1['contou'] == ['a dentista da consulta atende no centro', 'a consulta é às dez'] and c1['sairam'][0]['por'] == 'a consulta é às dez', c1)
 disse('não, era o que eu disse antes', 'nega', ficha_='consulta', assunto='consulta'); arruma(); c2 = ficha('consulta')
@@ -128,10 +135,13 @@ DIZ['o-que-ainda-vale', 'esquece a furadeira'] = dict(o_que_ele_fez='mandou esqu
 disse('esquece a furadeira', 'manda esquecer', ficha_='furadeira', assunto='furadeira', fato='o senhor mandou esquecer a furadeira'); arruma(); caso('“esquece” é ordem: sai da mesa (P15), e pode voltar (devolve)', ficha('furadeira')['contou'] == [] and informacao.devolve('furadeira', 'o senhor comprou uma furadeira') and ficha('furadeira')['contou'], ficha('furadeira'))
 
 # ── O QUE ELA ENSINOU, E AS FICHAS DE ANTES ─────────────────────────────────────────────────────────
-DIZ['o-que-ela-ensinou', 'mancha de vinho'] = dict(ensina='sim', informacao='a mancha de vinho sai com água e açúcar', dura='sim'); DIZ['o-que-ainda-vale', 'com sal, e não com'] = dict(o_que_ele_fez='corrigiu', a_coisa='a mancha de vinho sai com açúcar', o_que_vale='com sal', nao_valem=[1])
-disse('como se tira mancha de vinho?', 'pergunta', assunto='mancha de vinho', resposta='Com água e açúcar, senhor.', usou=['pesquisar_na_internet']); arruma(); e = ficha('mancha de vinho').get('contou')
-caso('o que ela ensina entra, dizendo que foi ela, e de onde veio', e == ['a mancha de vinho sai com água e açúcar (a Stella contou; veio de: pesquisar na internet)'], e)
-disse('é com sal, e não com açúcar', 'corrige', 'a mancha de vinho sai com sal', 'mancha de vinho', assunto='mancha de vinho', fato='sai com sal', dura='sim'); arruma(); caso('e o que ela disse errado sai com a correção dele', ficha('mancha de vinho')['contou'] == ['a mancha de vinho sai com sal'], ficha('mancha de vinho'))
+R1, R2 = 'Mancha de vinho:\n- 1 copo de água\n- 2 colheres de açúcar\n1. Molhe.\n2. Esfregue.', 'Mancha de vinho:\n- 1 copo de leite\n1. Deixe de molho.'; DIZ['o-que-ela-ensinou', 'como se tira mancha'] = guardar('mancha de vinho', linhas=(3, 7), pra='limpeza'); DIZ['o-que-ainda-vale', 'com sal, e não com'] = dict(o_que_ele_fez='corrigiu ou negou', a_coisa='a mancha de vinho sai com açúcar', o_que_vale='com sal', nao_valem=[1])
+disse('como se tira mancha de vinho?', 'pergunta', assunto='mancha de vinho', resposta='Vou procurar, senhor.\n\n' + R1 + '\n\nMais alguma coisa?', usou=['pesquisar_na_internet']); arruma(); e = ficha('mancha de vinho').get('contou') or ['']
+caso('o que ela pesquisou entra inteiro, com a lista e os passos, e de onde veio', len(e) == 1 and e[0].startswith(R1 + ' (a Stella contou; veio de: pesquisar na internet, em '), e)
+DIZ['o-que-ela-ensinou', 'outro jeito de tirar'] = guardar('mancha de vinho', linhas=(1, 3), pasta='mancha de vinho'); disse('tem outro jeito de tirar a mancha?', 'pergunta', assunto='mancha de vinho', resposta=R2, usou=['pesquisar_na_internet']); arruma(); caso('parecida não é igual: as duas ficam, na mesma pasta (dono 02/01)', len(ficha('mancha de vinho')['contou']) == 2)
+DIZ['o-que-ela-ensinou', 'passa de novo a mancha'] = guardar('mancha de vinho', 'a mancha sai com vinagre e sal'); disse('passa de novo a mancha', 'pede', assunto='as receitas de mancha', resposta='Com vinagre e sal, senhor.'); arruma(); caso('o que ela disse de cabeça não se guarda, diga o que disser a leitura; e o pedido não faz pasta', len(ficha('mancha de vinho')['contou']) == 2 and not ficha('as receitas de mancha'), ficha('mancha de vinho'))
+p = disse('como era a da mancha?', 'pergunta', ficha_='mancha de vinho', assunto='mancha de vinho'); caso('a pasta vem inteira, com as fichas contadas', 'com 2 fichas:' in p and 'Ficha 2: Mancha de vinho:\n   - 1 copo de leite' in p, p)
+disse('é com sal, e não com açúcar', 'corrige', 'a mancha de vinho sai com sal', 'mancha de vinho', assunto='mancha de vinho', fato='sai com sal', dura='sim'); arruma(); caso('e o que ela disse errado sai com a correção dele', len(ficha('mancha de vinho')['contou']) == 2 and ficha('mancha de vinho')['contou'][-1] == 'sai com sal', ficha('mancha de vinho'))
 fichas.muda(lambda F: F + [{'assunto': 'rede nova', 'oficio': 'stella', 'nomes': [], 'fatos': {}, 'em': '2026-12-31', 'de': 'viveu', 'contou': ['o senhor armou a rede nova na varanda', 'o senhor pediu silêncio', 'o vizinho do senhor cria galinhas']}])
 DIZ.update({('de-quem-e', 'armou a rede'): dict(NADA, a_fala='conta', fato='x', de_quem='quem fala', quem='o senhor', dura='sim'), ('de-quem-e', 'pediu silêncio'): dict(NADA, a_fala='pede'), ('de-quem-e', 'cria galinhas'): dict(NADA, a_fala='conta', fato='x', de_quem='outra pessoa', quem='o vizinho do senhor', dura='sim')}); arruma(); r = ficha('rede nova')
 caso('a ficha de antes passa uma vez pela porta de hoje: o pedido sai, o do vizinho vai à ficha dele, e o resto fica', r['contou'] == ['o senhor armou a rede nova na varanda'] and len(r['sairam']) == 2 and ficha('o vizinho do senhor')['contou'] == ['o vizinho do senhor cria galinhas (o senhor contou)'] and r['separada'], (r, arrumacao.mexidas()))
@@ -139,14 +149,15 @@ caso('a ficha de antes passa uma vez pela porta de hoje: o pedido sai, o do vizi
 # ── UMA FICHA AO LADO DA OUTRA ─────────────────────────────────────────────────────────────────────
 while arrumacao.mexidas(): arruma()
 caso('cada ficha é posta ao lado das vizinhas uma vez, e só de novo quando muda', not arrumacao.mexidas() and any(m == 'duas-fichas' for m, _ in LEU))
-par = lambda a, b, **r: [DIZ.update({('duas-fichas', 'FICHA 1 "%s"' % x): dict(dict(sao='coisas separadas', a_coisa_maior='nada', brigam='não', linha_da_1=0, linha_da_2=0), **r)}) for x in (a, b)]
-par('fogão da casa nova', 'telhado da casa nova', sao='partes da mesma coisa', a_coisa_maior='casa nova'); par('gato da vizinha', 'gato cinza da vizinha', sao='a mesma coisa')
-for n, l in (('fogão da casa nova', 'o fogão da casa nova chega na sexta'), ('telhado da casa nova', 'o telhado da casa nova está pronto'), ('gato da vizinha', 'o gato da vizinha é cinza'), ('gato cinza da vizinha', 'o gato cinza da vizinha dorme no muro')): disse(l, 'conta', l, assunto=n, fato=l); arruma()
-p = disse('e o fogão?', 'pergunta', ficha_='fogão da casa nova', assunto='fogão da casa nova')
-caso('as partes viram capítulos da coisa maior; na conversa vem só o certo, e ele diz onde estão os outros', ficha('fogão da casa nova').get('capitulo_de') == ficha('telhado da casa nova').get('capitulo_de') == 'casa nova' and 'sexta' in p and 'está pronto' not in p and '"telhado da casa nova"' in p, p)
-G = [ficha(n) for n in ('gato da vizinha', 'gato cinza da vizinha')]; caso('a mesma coisa em duas fichas: fica uma só, com as duas linhas, e nada se perde', sorted(len(g['contou']) for g in G) == [0, 2] and next(g for g in G if not g['contou'])['sairam'], G)
-DIZ['duas-fichas', 'o senhor adorou o doce de amendoim'] = dict(sao='a mesma coisa', a_coisa_maior='nada', brigam='sim', linha_da_1=1, linha_da_2=1); informacao.poe('o dono', 'o senhor não come amendoim', 'quem fala'); n = ficha('o dono')['contou'].index('o senhor não come amendoim') + 1
-DIZ['duas-fichas', 'o senhor adorou o doce de amendoim']['linha_da_2'] = min(n, 20); disse('adorei o doce de amendoim', 'conta', fato='o senhor adorou o doce de amendoim', **DO_SENHOR); arruma(); t = ficha_da_pessoa.leva('stella', 'oi')
+par = lambda a, b, **r: [DIZ.update({('duas-fichas', '1 "%s"' % x): dict(JUNTAR, **r)}) for x in (a, b)]
+par('as receitas de tapioca', 'a segunda receita de tapioca', sao='a mesma coisa', nome='Tapioca', iguais=[dict(sai=2, fica=1)], nao_sao_informacao=[3])
+for n, L in (('as receitas de tapioca', ['tapioca com queijo', 'a tapioca leva queijo', 'o senhor quer a tapioca']), ('a segunda receita de tapioca', ['tapioca com coco'])):
+    for l in L: informacao.poe(n, l, estante=('dia a dia', 'receitas'))
+DIZ['duas-fichas', '1 "a segunda receita de tapioca"'] = dict(JUNTAR, sao='a mesma coisa', nome='Tapioca', iguais=[dict(sai=3, fica=2)], nao_sao_informacao=[4, 99]); arrumacao._as_vizinhas('a segunda receita de tapioca', None, lambda t: None); g = ficha('tapioca')
+caso('a mesma coisa vira uma pasta só, com o nome da coisa e a prateleira; a igual fica uma vez, a diferente fica, e o pedido sai (dono 02/01)', sorted(g['contou']) == ['tapioca com coco', 'tapioca com queijo'] and g['grupo'] == 'receitas' and len(g['sairam']) == 2 and not ficha('as receitas de tapioca')['contou'], g)
+informacao.poe('suco de uva', 'o suco de uva leva uva', estante=('saber geral', 'receitas')); caso('a prateleira mora numa estante só', ficha('suco de uva')['categoria'] == 'dia a dia', ficha('suco de uva'))
+DIZ['duas-fichas', 'o senhor adorou o doce de amendoim'] = dict(JUNTAR, sao='a mesma coisa', nome='o dono', brigam='sim', linha_da_1=1, linha_da_2=1); informacao.poe('o dono', 'o senhor não come amendoim', 'quem fala'); n = ficha('o dono')['contou'].index('o senhor não come amendoim') + 1
+DIZ['duas-fichas', 'o senhor adorou o doce de amendoim']['linha_da_2'] = min(n, 20) + 1; disse('adorei o doce de amendoim', 'conta', fato='o senhor adorou o doce de amendoim', **DO_SENHOR); arruma(); t = ficha_da_pessoa.leva('stella', 'oi')
 caso('duas linhas que não podem ser verdade juntas ficam as duas, e quem pensa sabe que tem de perguntar a ele', 'pergunte a ele: "o senhor adorou o doce de amendoim" ou "o senhor não come amendoim"' in t and {'o senhor não come amendoim', 'o senhor adorou o doce de amendoim'} <= set(ficha('o dono')['contou']), t)
 informacao.tira('o dono', ['o senhor não come amendoim'], 'ele disse'); caso('ele disse qual vale: a briga acaba', 'pergunte a ele' not in ficha_da_pessoa.leva('stella', 'oi'))
 

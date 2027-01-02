@@ -38,6 +38,12 @@ mesa · as 217 do que ela viveu guardam a conversa copiada, uma ficha por fala (
 **Feito em 31/12:** o Intelecto escolhe a ficha vendo o que está dentro (`bibliotecaria.candidatas`) · a leitura "de quem é o fato" diz
 `corrige` e `quem ouve`, e a correção de um fato de pessoa troca a linha na ficha dela (`bibliotecaria._CORRIGIU` → `o_que_vale`).
 
+### Como guardar e como juntar, 02/01 (o livro 5)
+- **Pasta = uma coisa. Ficha = uma informação inteira dela, sem limite.** No código, a pasta é a ficha de assunto, e as fichas dela estão em `contou`.
+- **Nenhuma fala cria pasta.** A leitura da fala só diz de que pasta ela fala (`informacao.pergunta`). Depois, a segunda cadeira lê a conversa que passou (`arrumacao._guarda`) com o livro `o-que-ela-ensinou/02-como-guardar`. O pesquisado entra como foi dito, pelo número das linhas; o que ela disse de cabeça não entra.
+- **Parecida não é igual** (`arrumacao._as_vizinhas`, com `duas-fichas/02-como-juntar`): a mesma coisa vira uma pasta só; a ficha igual fica uma vez; na dúvida, ficam as duas. Nada se apaga.
+- O que é de uma pessoa vai na hora à ficha dela, como antes.
+
 ### Aplicado no código em 31/12, 10:04 (1a754c2fc) e testado na mesa
 - **A ficha guarda a informação, e não a conversa** (`bibliotecaria.ouve_dela`: "contou" é a informação da fala; a que só pergunta ou conversa dá "nada" · `guarda_momento`: a resposta dela não é mais copiada; o que foi dito vem do histórico, por `foi_dito`). Mesa 10:07: "o pão de queijo leva polvilho, queijo, ovo e leite…" virou uma linha só. 10:08: "você gosta de dia de vento?" não criou ficha.
 - **Toda ficha nasce com endereço** (`bibliotecaria.CATEGORIAS`, as sete, fixas · `grupos()` · os campos "categoria" e "grupo" da leitura · `junta`: estante). Mesa: pão de queijo → dia a dia › receitas; o bolo de fubá entrou no mesmo grupo. A ficha de pessoa mora em "pessoas".

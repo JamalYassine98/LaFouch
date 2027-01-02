@@ -243,4 +243,4 @@ def de_quem(frase, conhecidas=(), fio=(), porta=modelo.PORTA):
     fio = a conversa até aqui: é nela que "ele" e "ela" têm nome"""
     livro, forma = livros.aula('de-quem-e'); K = [str(k) for k in conhecidas]; forma = dict(forma, properties=dict(forma['properties'], cita={'type': 'string', 'enum': [*K, 'ninguém']})); antes = _ditas(fio, 2)
     return modelo.usa(porta)(livro, '%s%sO senhor disse: "%s"' % ('AS PESSOAS E OS CONJUNTOS DE QUE ELE JÁ FALOU:\n%s\n' % '\n'.join('- ' + k for k in K) if K else '',
-        'A CONVERSA DE ANTES (só para saber de quem ele fala agora):\n%s\n' % '\n'.join('%s: %s' % x for x in antes) if antes else '', ' '.join(str(frase or '').split())[:600]), forma, 240)[0]
+        'A CONVERSA DE ANTES (só para saber de quem ele fala agora):\n%s\n' % '\n'.join('%s: %s' % x for x in antes) if antes else '', ' '.join(str(frase or '').split())), forma, 900)[0]

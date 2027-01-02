@@ -1,6 +1,6 @@
 """OS TRABALHOS CURTOS: cada um com o seu livro, e um assunto só. O mesmo Intelecto lê, escreve e olha.
 
-    vale: O QUE AINDA VALE numa ficha, depois do que ele corrigiu · ensinou: O QUE A RESPOSTA DELA ENSINOU · duas: DUAS FICHAS LADO A LADO (as três são da arrumação) · respondeu: ELE RESPONDEU AO QUE ELA PEDIU? · caderno: ESCREVER NO CADERNO · passa: PASSAR PARA O ESPANHOL ·
+    vale: O QUE AINDA VALE numa ficha, depois do que ele corrigiu · guardar: COMO GUARDAR a conversa que passou · duas: COMO JUNTAR duas pastas (as três são da arrumação) · respondeu: ELE RESPONDEU AO QUE ELA PEDIU? · caderno: ESCREVER NO CADERNO · passa: PASSAR PARA O ESPANHOL ·
     olha: A LUPA, uma foto ou um vídeo de perto. São caixas da página "O INTELECTO · ele ouve" do circuito; a lupa, e o livro dela, da página "A VISÃO"."""
 import functools, io, math, re, subprocess
 import casa
@@ -12,25 +12,30 @@ OUTRA_COISA = 'outra coisa'      # o que ele fez não mexe na ficha: uma bronca,
 
 
 def vale(nome, linhas, disse, ouviu, porta):
-    """lê as linhas de uma ficha, numeradas, e o que o dono disse depois (ouviu = a fala a que ele respondia) → {'o_que_ele_fez': corrigiu, mandou esquecer, ou OUTRA_COISA, 'a_coisa': a errada, uma só,
+    """lê as linhas de uma ficha, numeradas, e o que o dono disse depois (ouviu = a fala a que ele respondia) → {'o_que_ele_fez': corrigiu ou negou, mandou esquecer, ou OUTRA_COISA, 'a_coisa': a errada, uma só,
     'o_que_vale': a certa, 'nao_valem': [os números das linhas que dizem a errada]}. Não reescreve nada"""
     livro, forma = livros.aula('o-que-ainda-vale'); forma = dict(forma, properties=dict(forma['properties'], nao_valem={'type': 'array', 'maxItems': len(linhas), 'items': {'type': 'integer', 'enum': list(range(1, len(linhas) + 1))}}))
     return modelo.usa(porta, prazo=600)(livro, 'A FICHA "%s":\n%s\n%sO SENHOR DISSE: "%s"' % (nome, '\n'.join('%d. %s' % x for x in enumerate(linhas, 1)), 'ELE RESPONDIA A ISTO: "%s"\n' % ouviu[:600] if ouviu else '', disse[:600]), forma, 300)[0]
 
 
-def ensinou(perguntou, respondeu, usou, porta):
-    """lê o que o dono queria saber e o que ela respondeu (usou = as ferramentas em que ela foi buscar) → {'ensina': sim ou não, 'informacao': o fato, numa frase, 'dura': sim ou não}"""
-    livro, forma = livros.aula('o-que-ela-ensinou')
-    return modelo.usa(porta, prazo=600)(livro, 'O SENHOR DISSE: "%s"\nA STELLA USOU: %s\nA STELLA RESPONDEU: "%s"' % (perguntou[:600], ', '.join(usou) or 'nada', respondeu[:1500]), forma, 200)[0]
+def guardar(conversa, pastas, prateleiras, nomes, linhas, porta):
+    """COMO GUARDAR: lê a conversa que passou, com as pastas parecidas ao lado → [{'coisa', 'pasta': uma destas, ou NOVA, 'de_onde': ELE ou ELA, 'da_linha', 'ate_linha': o texto pesquisado, como foi dito · 'frase': o que
+    ele contou, 'ja_diz', 'estante', 'prateleira'}], uma para cada informação inteira; [] = não ficou nenhuma. linhas = quantas a conversa tem com número"""
+    livro, forma = livros.aula('o-que-ela-ensinou'); P = forma['properties']; i = P['fichas']['items']; n = {'type': 'integer', 'minimum': 0, 'maximum': linhas}
+    i = dict(i, properties=dict(i['properties'], pasta={'type': 'string', 'enum': [*nomes, NOVA]}, da_linha=n, ate_linha=n)); forma = dict(forma, properties=dict(P, fichas=dict(P['fichas'], items=i)))
+    r = modelo.usa(porta, prazo=600)(livro, 'A CONVERSA:\n%s\n\nAS PASTAS PARECIDAS:\n%s\n\nAS ESTANTES E AS PRATELEIRAS QUE JÁ EXISTEM:\n%s' % (conversa, pastas or '(nenhuma)', prateleiras or '(nenhuma)'), forma, 1200)[0]
+    return [f for f in r.get('fichas') or [] if isinstance(f, dict)] if r.get('ha_informacao') == 'sim' else []
 
 
-MESMA, PARTES, FALA_DELA = 'a mesma coisa', 'partes da mesma coisa', 'uma fala da outra'      # o que duas fichas são uma da outra (o livro 'duas-fichas'); a que falta é não serem nada
+NOVA, ELE, ELA = 'nova', 'ele contou', 'ela pesquisou'      # a pasta que ainda não existe · de onde veio (o livro 'como guardar')
+MESMA, FALA_DELA = 'a mesma coisa', 'uma fala da outra'      # o que duas pastas são uma da outra (o livro 'como juntar'); a que falta é não serem nada
 
 
 def duas(a, b, porta):
-    """lê duas fichas lado a lado, cada uma (o nome, as linhas) → {'sao': MESMA, PARTES, FALA_DELA, ou coisas separadas, 'a_coisa_maior': o nome do todo, 'brigam': sim ou não, 'linha_da_1', 'linha_da_2': as que brigam}"""
-    livro, forma = livros.aula('duas-fichas'); diz = lambda k, f: 'FICHA %d "%s":\n%s' % (k, f[0], '\n'.join('%d. %s' % x for x in enumerate(f[1], 1)))
-    return modelo.usa(porta, prazo=600)(livro, diz(1, a) + '\n' + diz(2, b), forma, 160)[0]
+    """COMO JUNTAR: lê duas pastas lado a lado, cada uma (o nome, as fichas), as fichas numeradas em seguida → {'sao': MESMA, FALA_DELA, ou coisas separadas, 'nome': o que fica, 'iguais': [{'sai', 'fica'}],
+    'nao_sao_informacao': [os números], 'brigam': sim ou não, 'linha_da_1', 'linha_da_2': as que brigam}"""
+    livro, forma = livros.aula('duas-fichas'); diz = lambda k, f, de: 'PASTA %d "%s":\n%s' % (k, f[0], '\n'.join('%d. %s' % x for x in enumerate(f[1], de)))
+    return modelo.usa(porta, prazo=600)(livro, diz(1, a, 1) + '\n' + diz(2, b, len(a[1]) + 1), forma, 400)[0]
 
 
 def respondeu(pedi, fio, fala, pedido=True):
