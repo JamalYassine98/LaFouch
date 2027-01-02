@@ -342,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 02/01 10:20 — CLAUDINHO: Livro 5: a biblioteca se arruma inteira
 - 02/01 10:05 — CLAUDINHO: Livro 5 enviado: para esquecer, primeiro a ficha
 - 02/01 10:02 — CLAUDINHO: Livro 5: primeiro a ficha, depois o nome
 - 02/01 09:47 — CLAUDINHO: Livro 5: guardar, corrigir e esquecer, um processo
@@ -351,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 02/01 03:55 — CLAUDINHO: a busca na memória da Stella não espera mais pela arrumação; selo do código no GitHub
 - 02/01 03:21 — CLAUDINHO: a conversa da Stella num pedido só; selo do código no GitHub
 - 02/01 02:38 — CLAUDINHO: a arrumação da memória usa só o que o processador tem livre; selo do código no GitHub
-- 02/01 02:11 — CLAUDINHO: os selos do Argus, e a conversa sem rascunho (em teste): a fala nasce do que o Intelecto entendeu; selo do código no GitHub
