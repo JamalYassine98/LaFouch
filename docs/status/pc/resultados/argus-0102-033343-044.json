@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-0102-033343-044",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "266a8b1fa830d682bc7416d1b88d453bf068bfea",
  "ramo": "pc/argus/argus-0102-033343-044",
  "pedido_em": "2027-01-02 03:33:43",
+ "commit": "266a8b1fa830d682bc7416d1b88d453bf068bfea",
  "comeco": "2027-01-02 03:34:05",
- "onde": "pc",
  "argus": [
   "argus-0102-033343-044"
  ],
@@ -19,10 +20,19 @@
  "motores": {
   "argus-0102-033343-044": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: não consegui medir o tempo das buscas da memória. O comando foi barrado por uma permissão que pede aprovação, e aqui não há quem aprove. Não tentei outro caminho, como mudar o comando ou rodar em partes. Precisa do dono: liberar este comando, ou rodá-lo ele mesmo. — TÉCNICO: o comando (um script Python em `~/.argus/venv/bin/python` lendo o trecho de `work/stella`, só leitura) foi devolvido pela ferramenta Bash com o erro completo: \"This command requires approval\". Pelo texto, nada foi executado, então não há linhas de tempo. Nenhum arquivo foi alterado e nada foi gravado ou reiniciado. Nenhum olho foi chamado.",
  "fim": "2027-01-02 03:34:12",
  "mudou": 0,
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 0.03787654,
+ "tokens": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 14346,
+  "cache_read_input_tokens": 189095,
+  "output_tokens": 13,
+  "falas": 2
+ },
+ "voltas": 2,
+ "minutos": 0.2
 }
