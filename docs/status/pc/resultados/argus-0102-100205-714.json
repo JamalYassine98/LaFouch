@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-0102-100205-714",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "6ab1400320eca799641877c495941577061a2226",
  "ramo": "pc/argus/argus-0102-100205-714",
  "pedido_em": "2027-01-02 10:02:05",
+ "commit": "6ab1400320eca799641877c495941577061a2226",
  "comeco": "2027-01-02 10:02:19",
- "onde": "pc",
  "argus": [
   "argus-0102-100205-714"
  ],
@@ -19,10 +20,19 @@
  "motores": {
   "argus-0102-100205-714": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: Os dois primeiros comandos rodaram sem erro. O terceiro rodou e MEXEU NOS DADOS DA MEMÓRIA, contra o que você pediu (\"não mude nenhum arquivo do projeto\"). Eu deveria ter lido o código antes de rodar; não fiz. Ele devolveu uma linha à ficha \"a segunda receita de chipa\" e marcou \"comparada = -1\" em duas fichas de chipa. Não sei o valor anterior exato desses dois campos, então não consigo desfazer com certeza. Precisa de decisão sua: restaurar de um backup da memória, ou aceitar o estado atual.\n\nResultado de cada comando, palavra por palavra:\n- Comando 1, `git fetch origin main`: \"From https://github.com/JamalYassine98/LaFouch / * branch main -> FETCH_HEAD\".\n- Comando 2, `git push origin 6ab1400…:refs/tags/selo/codigo/c96b7c0147233f01a435`: \"[new tag] 6ab1400320eca799641877c495941577061a2226 -> selo/codigo/c96b7c0147233f01a435\". Sem force.\n- Comando 3: saída \"voltou [True]\" e \"[('receita de chipa guazu', 0, None), ('chipa guazu', 0, 5), ('a chipa', 0, None), ('a segunda receita de chipa', 1, -1), ('as receitas de chipa', 10, -1)]\".\n\nTÉCNICO: O comando 3 chama `informacao.devolve` (tira o marcador \"por\"/\"em\" de uma linha da ficha) e `informacao.marca(..., comparada=-1)` nas fichas \"a segunda receita de chipa\" e \"as receitas de chipa\". As duas gravam via `fichas.muda`, no caderno `assuntos.jsonl`. Esse arquivo fica fora do git: `git status` está limpo, então o git não registrou a mudança. Não alterei nenhum outro arquivo do projeto. Não usei olho nenhum: era só uma consulta e uma gravação. Não troquei de ramo; a pasta continua em `lf-pc/argus/argus-0102-094651-506`.",
  "fim": "2027-01-02 10:02:51",
  "mudou": 0,
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 0.028925030000000004,
+ "tokens": {
+  "input_tokens": 24,
+  "cache_creation_input_tokens": 20285,
+  "cache_read_input_tokens": 935174,
+  "output_tokens": 143,
+  "falas": 12
+ },
+ "voltas": 12,
+ "minutos": 0.6
 }
