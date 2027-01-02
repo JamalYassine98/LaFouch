@@ -46,17 +46,17 @@ def sem_pressa(pid):
     pergunta('$p = Get-Process -Id %d -ErrorAction SilentlyContinue; if ($p) { $p.PriorityClass = "BelowNormal" }' % pid)
 
 
+NUCLEOS = ("$t = [Environment]::ProcessorCount; while ($null -ne ($l = [Console]::In.ReadLine())) { $p = $l.Trim().Split(' '); $q = [math]::Min($t, [int]$p[0]); "      # lê um pedido por linha, e o cumpre na hora
+           "$m = ([int64][math]::Pow(2, $t) - 1) -bxor ([int64][math]::Pow(2, $t - $q) - 1); foreach ($n in $p[1].Split(',')) { try { (Get-Process -Id $n -ErrorAction Stop).ProcessorAffinity = [IntPtr]$m } catch {} } }")
 _ABERTO = {}      # o powershell que fica à espera: abrir um a cada vez custava perto de um segundo
 
 
 def nucleos(numeros, quantos=None):
     """EM QUANTOS NÚCLEOS estes programas trabalham, na hora e sem os desligar. None = em todos. Não espera: o pedido vai, e a conversa segue"""
-    linha = ('$t = [Environment]::ProcessorCount; $q = [math]::Min($t, %d); $m = ([int64][math]::Pow(2, $t) - 1) -bxor ([int64][math]::Pow(2, $t - $q) - 1); foreach ($n in @(%s)) '
-             '{ try { (Get-Process -Id $n -ErrorAction Stop).ProcessorAffinity = [IntPtr]$m } catch {} }\n\n') % (2 * quantos if quantos else 999, ','.join(map(str, numeros)))      # cada núcleo atende duas linhas
     try:
         p = _ABERTO.get('p')
-        if not p or p.poll() is not None: p = _ABERTO['p'] = subprocess.Popen(['powershell.exe', '-NoProfile', '-NonInteractive', '-Command', '-'], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, text=True)
-        p.stdin.write(linha); p.stdin.flush()
+        if not p or p.poll() is not None: p = _ABERTO['p'] = subprocess.Popen(['powershell.exe', '-NoProfile', '-NonInteractive', '-Command', NUCLEOS], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, text=True)
+        p.stdin.write('%d %s\n' % (2 * quantos if quantos else 999, ','.join(map(str, numeros)))); p.stdin.flush()      # cada núcleo atende duas linhas
     except OSError: _ABERTO.clear()
 
 

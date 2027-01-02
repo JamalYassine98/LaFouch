@@ -10,8 +10,8 @@ Todas rodam por um lugar só (usa), e ela diz sempre uma de três coisas: o que 
 
     python3 work/stella/cerebro/fonte/ferramentas.py → a lista, para a cabeça · … consulta <nome> "<o quê>" → uma delas"""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-import collections, json, os, re
-import quem_ouve
+import collections, json, os, re, time
+import guarda_nuvem, quem_ouve
 from fonte import agora, as_maos, calculadora, comeca_e_para, o_colega, o_que_a_casa_sabe, pesquisa
 import como_o_app_e
 
@@ -127,12 +127,13 @@ def de_quem(robo='argus', aula=None):
     return {n: f for n, f in F.items() if f[1] and n not in FAZEM + ('perguntar_ao_colega',)} if o_colega.respondendo() else F      # a um colega, só se olha
 
 
-_GANHAS = [None, {}, {}]         # (quando o caderno das fichas mudou, as que havia nele, e a ficha de cada uma)
+_GANHAS = [None, {}, {}, 0]      # (quando o caderno das fichas mudou, as que havia nele, a ficha de cada uma, e quando se olhou)
 
 
 def ganhas():
     """AS QUE ELES GANHARAM (dono 28/12): a receita que se aprendeu, e que ele aprovou no cartão, é uma ferramenta como as da casa. Quem a roda é quem refaz as receitas"""
     import fichas, cadernos
+    if time.time() - _GANHAS[3] < guarda_nuvem.FRESCO: return _GANHAS[1]      # uma fala pergunta por dezenas delas: o disco do PC se olha uma vez só
     try: m = os.path.getmtime(cadernos.pasta('assuntos.jsonl'))
     except OSError: m = None
     if m is None or _GANHAS[0] != m:
@@ -142,7 +143,8 @@ def ganhas():
             if n and n not in FERRAMENTAS:      # (a casa passou a ter uma com este nome: vale a da casa)
                 feita = 'quem a fez e testou foi a cabeça, e não você%s; o dono a aprovou' % (', em ' + r['em'] if r.get('em') else '')
                 G[n] = (' — '.join(x for x in (str(r.get('faz') or f.get('em_palavras') or f['assunto']).strip(), str(r.get('regra') or '').strip(), feita, r.get('nao') and 'NÃO FAZ: ' + str(r['nao']).strip()) if x), _a_receita(r['passos']), None); F[n] = f
-        _GANHAS[:] = m, G, F
+        _GANHAS[:3] = m, G, F
+    _GANHAS[3] = time.time()
     return _GANHAS[1]
 
 

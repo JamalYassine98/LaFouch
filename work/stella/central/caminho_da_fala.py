@@ -13,7 +13,7 @@ mesma ordem, e cada pergunta é um `if` de `atende`.
 Quem chama é o caminho da mensagem (caminho_da_mensagem.o_atendimento), com a fala que chegou do app. No PC e na nuvem é o mesmo."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import copy, io, re, threading, time
-import conversa, intelecto, vontade, escada, ciclo, pedido_a_cabeca, reserva_da_fala, personalidade, quem_ouve, guarda_nuvem, cadernos, casos_da_conversa, ordens_do_dono, atendimento, fio_da_conversa, informacao, arrumacao; from intelecto import leitura
+import conversa, fichas, folha, intelecto, vontade, escada, ciclo, pedido_a_cabeca, reserva_da_fala, personalidade, quem_ouve, guarda_nuvem, cadernos, casos_da_conversa, ordens_do_dono, atendimento, fio_da_conversa, informacao, arrumacao; from intelecto import leitura, modelo
 from fonte.elia import a_trava; from fonte import ferramentas
 
 ARGUS = casa.ROBOS[0]                    # as mãos e os olhos são dele: um corpo só, qualquer que seja o robô que responde
@@ -99,6 +99,24 @@ def a_fala_chega(F):
     """1 · A FALA CHEGA: o login diz quem fala. A memória é a da caixa de quem atende, e a fala que ele arrastou vem junto."""
     guarda_nuvem.medida(True); cadernos.na_caixa(F.CX)
     if F.cita and F.do_dono: fio_da_conversa.arrastou(F.texto, F.cita)
+    if F.do_dono: tudo_de_uma_vez([lambda r=r: conversa.todas(r) for r in fio_da_conversa.cadernos(casa.STELLA)] + [fichas.todas, folha.le])
+
+
+def tudo_de_uma_vez(cadernos_da_fala):
+    """PERGUNTA À NUVEM DE UMA VEZ SÓ o que mudou em cada caderno que esta fala vai abrir: um depois do outro, ele esperava por cada ida. Logo a seguir, quem os abre já os tem na mão (guarda_nuvem.FRESCO)"""
+    T = [threading.Thread(target=x, daemon=True) for x in cadernos_da_fala]
+    for t in T: t.start()
+    for t in T: t.join(5)
+
+
+def ja_procura(F):
+    """A BIBLIOTECÁRIA JÁ PROCURA as fichas desta fala, no processador, enquanto o Intelecto vê, na placa, com quem ele fala. Quem responde ainda pode ser outro: as fichas são as mesmas → a linha que procura, ou None"""
+    if not F.do_dono or F.foto or F.com in casa.SO_DO_DONO: return None
+    def vai():
+        try:
+            with modelo.a_conversa_busca(): informacao.antes_de_ler(F.texto, fio_da_conversa.fio(F.com, citou=F.texto))
+        except Exception as e: F.log('a busca das fichas (segue: quem responde procura): %s' % str(e)[:160])
+    t = threading.Thread(target=vai, daemon=True); t.start(); return t
 
 
 # ── 2 · O INTELECTO LÊ ──────────────────────────────────────────────────────────────────────────────────────────────
@@ -107,9 +125,11 @@ def o_intelecto_le(F):
     """2 · COM QUEM ELE FALA. O que ele quis dizer, quem responde entende por si (pensa); só a Elia, e quem compra, são lidos por inteiro já aqui. O balão ganha o nome na hora. → False: era só para o Claudinho. A fala não chegou à mesa dele? Quem estava falando diz isso, na hora:
     ninguém fica esperando uma resposta que não vem"""
     if F.foto and not olha_a_foto(F): return True
+    procura = ja_procura(F)
     try: F.leu = leitura.pela_mesa(F.texto, F.com, F.mesa and F.mesa.quem or (F.com,), quem=F.quem, aula=F.aula)[0]
     except Exception as e: F.log('a leitura da mesa (segue com quem estava falando): %s' % str(e)[:160])
     F.marca('com quem ele fala')
+    if procura: procura.join(5)
     if F.leu and CLAUDINHO in F.leu and F.mesa and F.mesa.claudinho:   # é (também) para o Claudinho: vai à mesa dele, e quem responde daqui é o resto
         try: F.mesa.claudinho(F.texto); F.log('a leitura: a fala é para o Claudinho — foi à mesa')
         except Exception as e: F.nao_chegou = NAO_CHEGOU; F.log('a fala ao Claudinho não foi (%s)' % str(e)[:160])
